@@ -24,7 +24,6 @@ const planSummary = getBatchPlanSummary();
 
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const allPages = [...rankingPages, ...pricingPages, ...providerPages, ...alternativesPages, ...comparePages];
-const isSkeletonPreview = allPages.every((p) => p.isSkeletonPreview);
 const updatedAt = tablePage?.updatedAt ?? allPages[0]?.updatedAt;
 
 const schemas = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase)];
@@ -63,7 +62,7 @@ const priorityCards: PriorityCard[] = [
     title: 'Alibaba Cloud vs Tencent Cloud',
     blurb:
       'DeepSeek V4 Pro price across peak and off-peak windows, plus feature matrix, China availability notes and a scenario verdict.',
-    meta: 'Skeleton Preview',
+    meta: 'Draft comparison · pending verification',
     cta: 'Open cloud comparison',
     archetype: 'compare',
   },
@@ -74,7 +73,7 @@ const priorityCards: PriorityCard[] = [
     title: 'RunPod vs Vultr',
     blurb:
       'H100 per GPU-hour side by side: self-serve vs contact sales, with feature matrix, China availability and who-it-is-for lists.',
-    meta: 'Skeleton Preview',
+    meta: 'Draft comparison · pending verification',
     cta: 'Open GPU cloud comparison',
     archetype: 'compare',
   },
@@ -106,8 +105,8 @@ const priorityCards: PriorityCard[] = [
     kicker: 'Domestic Model · DeepSeek',
     title: 'DeepSeek API Pricing',
     blurb:
-      'Provider rate slots with provenance stamps, hidden-cost fields and a monthly cost example, kept as a skeleton preview until verified rates are bound.',
-    meta: 'Skeleton Preview',
+      'Provider rate slots with provenance stamps, hidden-cost fields and a monthly cost example; draft page pending verified vendor rates.',
+    meta: 'Draft provider page · pending verification',
     cta: 'Open DeepSeek pricing',
     archetype: 'provider-pricing',
   },
@@ -133,13 +132,19 @@ const HIDDEN_HOME_ALTERNATIVE = /(?:^|[^a-z0-9])(?:zapier|notion)(?=$|[^a-z0-9])
 const homeAlternativesPages = alternativesPages.filter(
   (page) => !HIDDEN_HOME_ALTERNATIVE.test(page.slug) && !HIDDEN_HOME_ALTERNATIVE.test(page.toolName)
 );
+/**
+ * Homepage rails only list real pages: sample/skeleton ranking stubs stay off
+ * the front page (they remain reachable from the /rankings/ hub).
+ */
+const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
 ---
 <MagazineLayout
   title={`${BRAND_NAME} — LLM API Pricing, Domestic Models & Cloud Hosting Comparisons`}
   description="Editorial field guide for AI tool pricing: domestic model API rates such as Tencent Hunyuan and DeepSeek, cloud hosting and GPU comparisons, an LLM API master table and head-to-head comparisons."
   canonicalPath="/"
   schemas={schemas}
-  isSkeletonPreview={isSkeletonPreview}
+  isSkeletonPreview={false}
+  noindex={true}
   pageKind="hub"
   updatedAt={updatedAt}
 >
@@ -261,8 +266,8 @@ const homeAlternativesPages = alternativesPages.filter(
     <p class="batch-plan-note">
       Rollout order follows the batch plan: Template C master table plus {planSummary.providers}
       provider pages first, then {planSummary.alternatives} alternatives slots, then
-      {planSummary.compare} comparison slots. Every published page below is a skeleton preview
-      marked noindex, nofollow until verified data is bound.
+      {planSummary.compare} comparison slots. Every page below stays noindex, nofollow until its
+      rates are verified against the vendor source.
     </p>
 
     <div class="hub-grid">
@@ -280,10 +285,10 @@ const homeAlternativesPages = alternativesPages.filter(
       <InternalLinkRail
         heading="Active Ranking Routes"
         slotId="home-ranking-index"
-        items={rankingPages.map((page) => ({
+        items={homeRankingPages.map((page) => ({
           label: page.titleSlot,
           href: `/rankings/${page.slug}/`,
-          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Ranking',
+          kicker: 'Ranking',
           archetype: 'ranking' as const,
         }))}
       />
@@ -294,7 +299,7 @@ const homeAlternativesPages = alternativesPages.filter(
         items={providerPages.map((page) => ({
           label: `${page.providerName} API Pricing`,
           href: `/pricing/${page.providerSlug}/`,
-          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Provider Pricing',
+          kicker: 'Provider Pricing',
           archetype: 'provider-pricing' as const,
         }))}
       />
@@ -305,7 +310,7 @@ const homeAlternativesPages = alternativesPages.filter(
         items={homeAlternativesPages.map((page) => ({
           label: `${page.toolName} Alternatives`,
           href: `/alternatives/${page.slug}/`,
-          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Alternatives',
+          kicker: 'Alternatives',
           archetype: 'alternatives' as const,
         }))}
       />
@@ -316,7 +321,7 @@ const homeAlternativesPages = alternativesPages.filter(
         items={comparePages.map((page) => ({
           label: `${page.toolA} vs ${page.toolB}`,
           href: `/compare/${page.slug}/`,
-          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Compare',
+          kicker: 'Compare',
           archetype: 'compare' as const,
         }))}
       />
