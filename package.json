@@ -1,0 +1,32 @@
+{
+  "name": "triss-pseo-astro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Field-agnostic Astro static pSEO skeleton and batch generation scaffold for Triss's Toolbox (Engine A).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "sync:seo": "node ./scripts/altare-seo-sync.mjs",
+    "scaffold:batch": "node ./scripts/batch-scaffold.mjs",
+    "price:diff": "node ./scripts/weekly-price-diff.mjs",
+    "price:hash": "node ./scripts/price-page-hash-diff.mjs",
+    "verify:compliance": "node ./scripts/verify-compliance.mjs",
+    "verify:dist": "node ./scripts/verify-compliance.mjs --check-dist",
+    "pipeline:build": "npm run scaffold:batch && npm run verify:compliance && npm run build && npm run verify:dist",
+    "indexnow:push": "node ./scripts/indexnow-push.mjs",
+    "template:similarity": "node ./scripts/template-similarity.mjs",
+    "benchmark:pairs": "node ./scripts/benchmark-pairs.mjs",
+    "test:benchmark": "node --test ./scripts/benchmark-pairs.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.10"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}
