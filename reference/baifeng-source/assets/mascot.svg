@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" fill="none" stroke="#191622" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>戴耳机的小特电脑</title>
+  <defs>
+    <path id="pop" d="M0-21C2-6 6-3 16 0 5 3 3 6 0 21-3 6-5 3-16 0-5-3-3-6 0-21Z"/>
+    <path id="asterisk" d="M-7-5 7 5M-6 6 6-6M0-9V9"/>
+  </defs>
+  <g fill="#191622" stroke="none">
+    <ellipse cx="254" cy="378" rx="113" ry="9"/>
+    <ellipse cx="118" cy="378" rx="12" ry="3.7"/>
+    <use href="#pop" transform="translate(42 215) rotate(11) scale(.9)"/>
+    <use href="#pop" transform="translate(371 37) rotate(-8) scale(.9)"/>
+    <use href="#pop" transform="translate(306 333) rotate(12) scale(.8)"/>
+    <use href="#pop" transform="translate(472 147) rotate(8) scale(.68)"/>
+    <circle cx="94" cy="38" r="4.4"/><circle cx="496" cy="167" r="4"/>
+  </g>
+  <g stroke-width="4">
+    <path d="m124 64-10-25m21 15-1-28m11 20 7-10M73 235l-22 9m31-1-16 12"/>
+    <use href="#asterisk" transform="translate(28 37) rotate(21)"/>
+  </g>
+  <!-- Looping headphone cable -->
+  <path d="M364 157c53-2 50 103 113 72 38-18 15-60-6-36-14 16-10 48 5 60q26 18 11 45" stroke-width="6"/>
+  <g transform="translate(488 297) rotate(34)">
+    <path d="M-4 7h8v24q-4 5-8 0Z" fill="#ffd948" stroke-width="3.5"/>
+    <path d="M-9-3H9v16q0 5-9 5t-9-5Z" fill="#ff6637" stroke-width="4"/>
+    <path d="M-4 26h8m-12-20H8" stroke-width="3.4"/>
+  </g>
+  <!-- Rubber hose limbs -->
+  <path d="M177 179C165 228 86 220 78 158M340 186c27-28 58-29 72 10M213 231q10 52-45 68M279 245c-8 38 40 65 81 54" stroke-width="25"/>
+  <path d="M158 196q-18 19-47 9m251-28q25-13 41 0M206 257q-6 21-27 29m101-17q19 29 57 33" stroke="#4e4955" stroke-width="4"/>
+  <!-- Back shoe, folding upward -->
+  <g transform="translate(357 293) rotate(26)">
+    <path d="M-18-6c-5-5-11-3-15 1s-4 14 4 15c-6 9 0 17 9 16l36-4 5-33Z" fill="#fffdf3"/>
+    <path d="M-25 3q8 3 17-1" stroke-width="3.4"/>
+    <path d="M-12 23Q-14 8-5-12l11-5C6-53 21-71 47-68 78-64 77-20 70 4L60 40 1 36Q-11 34-12 23Z" fill="#ff5a32"/>
+    <path d="M17-56q25 9 31 29l17 10 8-23q0-35-32-33-15 1-24 17Z" fill="#fffaf0"/>
+    <path d="M14-16q18 3 34 23l-6 23-18-1q0-18-14-26" fill="#c92d25" stroke="none"/>
+    <path d="M12-30Q28-27 30-19M7-17q17 2 19 10" stroke-width="11"/>
+    <path d="M12-30Q28-27 30-19M7-17q17 2 19 10" stroke="#fffdf7" stroke-width="4.2"/>
+    <path d="M46-73c20-4 32 10 33 31 1 18-10 69-14 83-2 9-8 12-20 11L-2 45q-15-3-13-18l3-8q9 7 26 9l29 2 12-52c6-30 3-42-9-51Z" fill="#fff9ed"/>
+    <path d="M58 36q1 5-3 9M41 39l-1 8m-15-9-1 8M9 36l-1 7M66-5l6 1M63 11l6 1" stroke-width="3.3"/>
+  </g>
+  <!-- Leading shoe, foreshortened sole -->
+  <g transform="translate(142 301) rotate(-24)">
+    <path d="M38-18q19-14 31-6 9 4 2 17c6 7 3 19-7 20 4 6-3 17-13 15l-25-5Z" fill="#fffaf3"/>
+    <path d="m66-7-14 2m9 15-9 1" stroke-width="3.5"/>
+    <path d="M-43-54c24-21 51-12 69 10l15 20q17 6 13 28l-8 29q-4 22-36 25c-39 3-88-93-53-112Z" fill="#ff5c31"/>
+    <path d="M-41-55q28-28 58 2L0-31Z" fill="#fffaf1"/>
+    <path d="M27 20q21-10 22-20l-4 28q-10 24-32 21Z" fill="#ce2d26" stroke="none"/>
+    <path d="m13-29 14-8M20-16l17-9" stroke-width="12"/>
+    <path d="m13-29 14-8M20-16l17-9" stroke="#fffef2" stroke-width="4.5"/>
+    <path d="M-23-58C3-53 12-22 20 4c4 16 25 34 12 49C20 68-16 65-32 46-51 24-66-26-51-47q10-14 28-11Z" fill="#fff9ec"/>
+    <path d="M-32-51C-3-44 1-16 9 10q3 11 13 25c8 16-3 24-20 24-30 0-47-32-55-60-9-29-4-55 21-50Z" fill="#ffb52b" stroke-width="4.5"/>
+    <g stroke-width="3.7"><path d="M-43-32q7-8 18-5M-45-18q15-14 31-6M-42-3q16-12 34-7m-29 19Q-25-1-4 2m-21 25q9-9 27-9m-17 19q9-6 23-7M-2 48q5-4 12-5"/></g>
+  </g>
+  <!-- Peace sign -->
+  <g transform="translate(70 130) rotate(-12)">
+    <path d="M-14 18q-16 8-11 19 6 11 31 10t25-12q0-9-15-13Z" fill="#fffcf3"/>
+    <path d="M21 31q1 5 7 6" stroke-width="3"/>
+    <path d="M-18 24C-37 8-44-12-32-18q3-2 6-1L-44-52q-10-20 4-23c10-2 19 13 34 42l5-38q4-23 18-19 12 3 8 24l-7 38q14-1 17 13c13 16 8 33-8 41C11 34-5 33-18 24Z" fill="#fffdf4"/>
+    <path d="M-28-19q16-7 23 7C2 2-9 8-17 2l-7-7M33-15C21-30-4-19-4-9-4-3 2 0 12-2q-10 5-7 17M18-28q-14-6-24 5" stroke-width="4.3"/>
+    <path d="M-11 15q-4 2-10 0" stroke-width="3"/>
+  </g>
+  <!-- Right glove -->
+  <g transform="translate(420 199) rotate(15)">
+    <path d="M-27-20q2-12 18-18 26-10 31 3c3 8-3 15-15 22l-20 9Z" fill="#fffdf4"/>
+    <path d="M-10-24q19-10 34-1C41-14 42 3 31 9q-1 13-12 13c-5 8-18 9-26 3-13 5-23-6-19-18q-13-6-8-17c2-7 13-12 24-14Z" fill="#fffdf4"/>
+    <path d="M-27 7q1-9 13-10-10-5-5-12Q-10-25 6-12q6 5 5 9m-18 27q-7-5-2-14m28 11q-10 1-12-11M32 8q-7 5-12-2" stroke-width="4.2"/>
+  </g>
+  <!-- Case and headset -->
+  <g transform="rotate(9 253 157)">
+    <path d="M141 140C125 34 189 12 254 13c70 1 125 35 125 128l-21 4c-3-79-40-112-106-112-58 0-100 25-92 108Z" fill="#ff6036"/>
+    <path d="M168 53q14-15 36-22m13-3 7-2" stroke="#ffe6b3" stroke-width="4"/>
+    <path d="M175 100q-40-6-48 15-9 22-3 53 6 23 48 14Z" fill="#ff5a32"/>
+    <path d="M144 109q-16 25-4 59" stroke-width="4"/>
+    <path d="M186 81 239 48q10-5 24-5l90 1q18 1 20 23l9 116q2 18-13 27l-47 31-47-26Z" fill="#c5b8ac"/>
+    <path d="M191 69 235 49q9-5 21-5h96q14 0 17 10l-56 31Z" fill="#fffdf3" stroke-width="4.5"/>
+    <path d="M239 48q10-4 23-2l74 2-16 10-104 2Z" fill="#fffdf3" stroke="none"/>
+    <path d="m331 203 36-20m-37 30 35-20m-36 30 24-14" stroke-width="4"/>
+    <path d="M162 68q8-5 28-6l110-1q25 0 29 24l4 131q1 28-24 29l-129 2q-27 0-28-24l-3-130q-1-19 13-25Z" fill="#fff7e2" stroke-width="6.5"/>
+    <path d="M162 230q8 6 21 6l114-1q23 0 26-17l-2-137q3 6 4 13l4 122q1 25-21 25l-126 2q-15 0-20-13Z" fill="#e2d6c4" stroke="none"/>
+    <path d="M175 85q7-7 61-8t68 6q10 6 11 48t-7 55q-10 9-66 9t-67-5q-11-6-11-48t11-57Z" fill="#272632" stroke-width="4.5"/>
+    <path d="M182 95q8-7 55-8 52-1 63 5 8 6 9 41 1 39-8 47-9 7-61 7t-60-5q-9-5-9-41 0-35 11-46Z" fill="#86edc0" stroke-width="3.5"/>
+    <path d="M174 143q1-40 10-46t54-7q49-1 59 4 6 4 8 26-8-24-66-22-34 1-45 11t-20 34Z" fill="#55c6a2" stroke="none"/>
+    <path d="M186 120q2-12 9-15m7-3 4-1" stroke="#fffceb" stroke-width="4"/>
+    <g fill="#191622" stroke="none">
+      <ellipse cx="212" cy="132" rx="9" ry="18"/>
+      <ellipse cx="258" cy="131" rx="9" ry="18"/>
+      <path d="M221 152q13 6 29-1-3 22-15 22t-14-21Z"/>
+    </g>
+    <path d="M228 167q4-6 14-4-6 12-14 4Z" fill="#ff6a5b" stroke="none"/>
+    <g stroke-width="3.6" stroke="#f65c44"><path d="m193 157 4-6m4 6 4-6m62 5 4-6m4 6 4-6"/></g>
+    <path d="M177 214q0-7 7-7h5q7 0 7 7v1q0 7-7 7h-5q-7 0-7-7Z" fill="#ff693e" stroke-width="4"/>
+    <path d="M238 211h67v7h-67Z" fill="#191622" stroke-width="4"/>
+    <circle cx="215" cy="216" r="2.9" fill="#191622" stroke="none"/>
+    <path d="M336 78q23-19 35-7l6 34-27 10Z" fill="#191622"/>
+    <path d="M341 86q3-23 17-28 9-4 14 11l5 33-30 4Z" fill="#ff6135" stroke-width="4.5"/>
+    <path d="M315 110q5-14 23-20t35 2q16 10 16 44t-15 46q-20 13-43 4-15-8-17-40-2-21 1-36Z" fill="#282532"/>
+    <path d="M331 109q10-17 29-17t26 16q7 19 4 43-4 33-30 35-18 1-26-14-11-20-3-63Z" fill="#ff6438" stroke-width="5"/>
+    <path d="M347 112q6-12 21-10m-27 29 1-5" stroke="#fff0c4" stroke-width="4"/>
+    <path d="M372 107q24 58-14 74 25-2 29-35 2-29-15-39Z" fill="#d13824" stroke="none"/>
+    <path d="m366 119-17 23h11l-3 16 17-24-11 1Z" fill="#ffdc4a" stroke-width="3.4"/>
+  </g>
+  <!-- Orbiting star -->
+  <g transform="translate(444 90) rotate(13)">
+    <path d="m0-42 12 24 29 4q5 1 1 6L21 12l5 28q1 5-5 2L0 30l-26 12q-6 2-4-4l6-27-19-20q-4-4 2-5l26-4 11-24q2-4 4 0Z" fill="#ffde3e" stroke-width="5.5"/>
+    <path d="m-10-7-15 2m24-18-3 7" stroke="#fff8bd" stroke-width="4.3"/>
+  </g>
+</svg>
