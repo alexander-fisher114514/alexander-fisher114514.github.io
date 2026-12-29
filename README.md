@@ -253,3 +253,15 @@ node ./scripts/price-page-hash-diff.mjs --out-dir /tmp/pw --state /tmp/pw/state.
 - **第二次运行**：15/15 成功、`changed=0`，`state.json` 与基线逐字节一致（不会产生空提交）。
 - **变化检测**：用伪造旧哈希的 state 跑（`--state /tmp/demo-state.json --out-dir /tmp/price-demo`），2 个页面被标 `CHANGED` 并写入 `CHANGES.md`；`--only deepseek-pricing --dry-run` 同样报 `CHANGED` 且 state 文件 md5 不变。
 - **失败 / 新增**：临时清单加入不可达域名和 OpenRouter 页面，退出码仍为 0，新页面标 `NEW`，不可达页面标 `fetch_failed` 并保留旧哈希。
+
+## GitHub Pages 部署交接（2026-12-29，交 pappy）
+
+仓库已含两份 workflow，推到 GitHub `main` 分支即生效：
+
+1. `.github/workflows/deploy-pages.yml`：push 到 `main` 或手动触发 → `pnpm install --frozen-lockfile` → `SITE_URL=<Pages 域名> pnpm run build` → `verify-compliance --check-dist` → 上传 `dist/` 并发布到 GitHub Pages（Settings → Pages → Source 选 **GitHub Actions**）。
+2. `.github/workflows/price-page-hash-diff.yml`：每日 `23:15 UTC`（北京 07:15）抓 15 个官方定价页做文本哈希 diff，有变化才提交回 `data/price-hashes/` 并在 `price-watch` issue 留痕；可选仓库 secret `NTFY_TOPIC` 推 ntfy。
+
+注意：
+- 站内链接与 `_astro/` 资源是根路径写法，建议仓库命名为 `<owner>.github.io`（用户站，挂在域名根）；若用项目子路径仓库，需要先给 Astro 加 `base` 并全站改链接，否则样式与内链会 404。
+- 本地 `data/` 下除 `price-watch-pages.json`、`price-hashes/` 外均被 `.gitignore` 忽略，但构建必需的 `keyword-seeds.json`、`batch-plan.json`、`author.json`、`manifest.json`、`sitemap-state.json`、`schema/`、`benchmarks/`、`antigravity_verified_20261229/` 等已强制入库，直接 `git clone` 即可构建。
+- 环境变量（`TRISS_HUB_TOKEN`、`NTFY_TOPIC`、`OPENORANGE_API_KEY` 等）只在 `.env.example` 留空占位，仓库与压缩包不含任何密钥。
