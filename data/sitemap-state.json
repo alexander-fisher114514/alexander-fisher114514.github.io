@@ -2,19 +2,19 @@
   "version": "sitemap-state-v2",
   "pages": {
     "/about/": {
-      "contentHash": "311a72443a0bbf77e49e5a0ed51fa3348f6d8baa347d230a85f8799bf376495f",
+      "contentHash": "a894ba92526626fe24e9b11ed89394e70ddb7688a679da96c39fdc9042214247",
       "lastmod": "2026-12-29"
     },
     "/author/triss/": {
-      "contentHash": "b722095feeb028accf755c310ab23a04f3a012bdb0fe122a138d56190c37a29a",
+      "contentHash": "535d36b3ca260ac3be9521bbc060fa578346b8f18b6dbdcfbc188bcf8064b535",
       "lastmod": "2026-12-29"
     },
     "/disclosure/": {
-      "contentHash": "ea3c516cdc316246da745525297fa4c2c15e8963de872178f985b34548739256",
+      "contentHash": "015ccf9b1287911c49008a68299dd714908fefd3a0dabfa5eb3aa59e90d737d7",
       "lastmod": "2026-12-29"
     },
     "/methodology/": {
-      "contentHash": "97dae6ef005def39e0e8d7232a70be51d02622c055542746170a134900f125a1",
+      "contentHash": "505459552ba63a454817861d6b9c8929f601444cc5da91f4c9331e2b2906eac3",
       "lastmod": "2026-12-29"
     }
   }

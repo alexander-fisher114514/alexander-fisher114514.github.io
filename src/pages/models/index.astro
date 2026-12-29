@@ -13,8 +13,10 @@
 import MagazineLayout from '../../layouts/MagazineLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import InternalLinkRail from '../../components/InternalLinkRail.astro';
+import ModelRadar from '../../components/ModelRadar.astro';
 import { buildBreadcrumbSchema } from '../../lib/schema';
 import { BRAND_NAME } from '../../lib/contracts';
+import { RADAR_DEMO_MODELS, RADAR_DEMO_NOTE } from '../../lib/model-radar';
 import {
   getBenchmarkBatch,
   getBenchmarkRows,
@@ -89,6 +91,22 @@ const deadlineRows = deadlines.items.map((d) => ({
       <div class="caution-callout" data-ranking-source-legend="true" role="note">
         <strong>数据来源说明：</strong>“官方目录价”= 2026-12-29 直接读取厂商官方定价页或官方文档并附来源链接的价格行，未核验的保持空白或写“待核验”；“实测数据”= 同一测试密钥、同一套 30 道题、同一时间窗口下测得的首 token 延迟（TTFT）、吞吐与总耗时，只反映这一批测试的条件。两类数据都逐行标注核验日期，不互相替代。
       </div>
+    </section>
+
+    <section class="radar-preview" aria-labelledby="radar-heading" data-radar-demo-section="true">
+      <div class="section-heading" id="radar">
+        <h2 id="radar-heading">模型能力雷达（8 维）</h2>
+        <span class="section-index">组件示意 · 待接入实测</span>
+      </div>
+      <p class="batch-plan-note">
+        下图演示 8 维能力雷达的版式与缺失维度处理：维度顺序固定为推理、代码、数学、多模态、长文本、指令遵循、速度、性价比，最多同时叠加 4 个模型。分值为占位数据，接入实测后逐项替换并标注来源与核验日期；缺失维度以虚线跳过并标出空心圆点，不按 0 分绘制。
+      </p>
+      <ModelRadar
+        id="models-radar"
+        models={RADAR_DEMO_MODELS}
+        title="示例模型能力分布"
+        caption={RADAR_DEMO_NOTE}
+      />
     </section>
 
     <div class="section-heading" id="prices">

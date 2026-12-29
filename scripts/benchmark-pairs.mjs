@@ -530,8 +530,10 @@ export async function streamChatCompletion({
     ok: true,
     degraded: false,
     httpStatus: res.status,
-    ttftMs: Math.round(ttftMs),
-    totalMs: Math.round(totalMs),
+    // Keep sub-millisecond precision: rounding to an integer turned a fast
+    // stub/local response into 0ms and broke the TTFT > 0 contract.
+    ttftMs: round(ttftMs, 2),
+    totalMs: round(totalMs, 2),
     outputTokens,
     tokensEstimated,
     tokensPerSec: round(tokensPerSec, 2),

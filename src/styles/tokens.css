@@ -1,0 +1,63 @@
+/**
+ * 「黑白远峰」 design tokens — t1 (dark) theme.
+ *
+ * Values below are the normalized tokens verified against the approved design
+ * bundle (t1 dark). Do not re-derive them locally: change the bundle first,
+ * then update this file in one place.
+ *
+ * Fonts: the approved stack is Space Grotesk (display), IBM Plex Sans (body)
+ * and Noto Sans SC (CJK). Local woff2 files are pending a manual copy from the
+ * 114 MB design bundle, so the stack currently resolves to the clean system
+ * fallbacks below. Drop the woff2 files into /public/fonts/ and add @font-face
+ * rules here once they are available; no other file needs to change.
+ */
+:root {
+  /* Surfaces */
+  --bg: #070707;
+  --panel: #101010;
+  --soft: #1e1e1e;
+
+  /* Type */
+  --text: #fafafa;
+  --muted: #a5a5a5;
+
+  /* Action */
+  --accent: #fff;
+  --on-accent: #080808;
+
+  /* Lines & shape */
+  --line: #323232;
+  --radius: 6px;
+  --btnrad: 3px;
+
+  color-scheme: dark;
+
+  /* Type stacks (local woff2 pending — see file header) */
+  --font-display: "Space Grotesk", "IBM Plex Sans", "Noto Sans SC", system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Noto Sans SC", "Space Grotesk", system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", monospace;
+
+  /* Radar chart: fixed colorblind-safe slots, assigned by series order */
+  --radar-1: #2563eb;
+  --radar-2: #059669;
+  --radar-3: #d97706;
+  --radar-4: #7c3aed;
+
+  /* Status tones (dark surfaces) */
+  --ok: #34d399;
+  --ok-soft: #0f2a20;
+  --warn: #fbbf24;
+  --warn-soft: #2a2210;
+  --danger: #f87171;
+  --danger-soft: #2a1414;
+  --info: #60a5fa;
+  --info-soft: #0f1d33;
+
+  /* Layout & elevation */
+  --container-max: 1140px;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 3px rgba(255, 255, 255, 0.28);
+}

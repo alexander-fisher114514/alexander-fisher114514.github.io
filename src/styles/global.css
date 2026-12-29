@@ -1,33 +1,31 @@
 :root {
-  /* Approved Triss-Tools minimalist magazine palette */
-  --color-terracotta: #C84B20;
-  --color-terracotta-hover: #A83D18;
-  --color-terracotta-soft: #FDF0EB;
-  --color-cream: #FAF7F2;
-  --color-cream-deep: #F3ECE2;
-  --color-paper: #FFFFFF;
-  --color-border: #E8E0D5;
-  --color-border-strong: #D6CBC0;
-  --color-ink: #18181B;
-  --color-muted: #5E5A54;
-  --color-emerald: #16794F;
-  --color-emerald-soft: #E8F7EF;
-  --color-blue: #1D4ED8;
-  --color-blue-soft: #EEF4FF;
-  --color-crimson: #DC2626;
-  --color-crimson-soft: #FEF2F2;
+  /* Legacy semantic names, normalized onto the 「黑白远峰」 t1 dark tokens.
+     New components should use --bg / --panel / --soft / --text / --muted /
+     --accent / --on-accent / --line directly from tokens.css. */
+  --color-terracotta: var(--accent);
+  --color-terracotta-hover: #e6e6e6;
+  --color-terracotta-soft: var(--soft);
+  --color-cream: var(--bg);
+  --color-cream-deep: var(--soft);
+  --color-paper: var(--panel);
+  --color-border: var(--line);
+  --color-border-strong: #464646;
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-emerald: var(--ok);
+  --color-emerald-soft: var(--ok-soft);
+  --color-blue: var(--info);
+  --color-blue-soft: var(--info-soft);
+  --color-crimson: var(--danger);
+  --color-crimson-soft: var(--danger-soft);
 
-  /* Editorial typography stacks (zero external runtime dependency) */
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
 
   /* Layout rhythm */
-  --container-max: 1140px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-card: 0 10px 28px rgba(24, 24, 27, 0.045);
+  --radius-sm: 4px;
+  --radius-md: var(--radius);
+  --radius-lg: 8px;
 }
 
 *,
@@ -37,12 +35,14 @@
 }
 
 html {
-  background-color: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -50,8 +50,18 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, var(--color-cream) 0%, #F7F2EA 100%);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
 
 main {
@@ -87,13 +97,14 @@ p {
 .container {
   width: 100%;
   max-width: var(--container-max);
+  min-width: 0;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 /* Editorial Masthead */
 .masthead {
-  background: rgba(250, 247, 242, 0.92);
+  background: rgba(7, 7, 7, 0.88);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
   position: sticky;
@@ -127,14 +138,14 @@ p {
   height: 36px;
   border-radius: 10px;
   background: var(--color-terracotta);
-  color: #FFFFFF;
+  color: var(--on-accent);
   font-family: var(--font-serif);
   font-weight: 800;
   font-size: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(200, 75, 32, 0.22);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.18);
   flex-shrink: 0;
 }
 
@@ -159,6 +170,7 @@ p {
 
 .nav-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 24px;
   list-style: none;
@@ -182,8 +194,8 @@ p {
 /* Skeleton preview notice banner */
 .contract-banner {
   background: var(--color-terracotta-soft);
-  border-bottom: 1px solid #F3D1C4;
-  color: #7C2D12;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f3c9b8;
   font-size: 13px;
   padding: 9px 0;
 }
@@ -203,7 +215,7 @@ p {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--color-terracotta);
-  color: #FFFFFF;
+  color: var(--on-accent);
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -314,6 +326,10 @@ p {
   gap: 40px;
   align-items: start;
   padding-bottom: 64px;
+}
+
+.editorial-layout > * {
+  min-width: 0;
 }
 
 .editorial-sidebar {
@@ -463,12 +479,12 @@ p {
 
 .caution-callout {
   background: var(--color-crimson-soft);
-  border: 1px solid #FECACA;
+  border: 1px solid rgba(248, 113, 113, 0.45);
   border-left: 4px solid var(--color-crimson);
   border-radius: var(--radius-sm);
   padding: 12px 16px;
   font-size: 14px;
-  color: #7F1D1D;
+  color: #fecaca;
   margin: 16px 0;
 }
 
@@ -509,7 +525,7 @@ p {
 .tier-card--featured {
   border-color: var(--color-terracotta);
   border-top-width: 5px;
-  background: linear-gradient(180deg, #FFFDFB 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, var(--panel) 0%, #151515 100%);
 }
 
 .tier-price {
@@ -602,7 +618,7 @@ p {
   font-weight: 700;
   border: 1.5px solid var(--color-terracotta);
   background: var(--color-terracotta);
-  color: #FFFFFF;
+  color: var(--on-accent);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
@@ -611,7 +627,7 @@ p {
 .affiliate-btn:hover {
   background: var(--color-terracotta-hover);
   border-color: var(--color-terracotta-hover);
-  color: #FFFFFF;
+  color: var(--on-accent);
   text-decoration: none;
 }
 
@@ -669,7 +685,7 @@ p {
   flex-direction: column;
   gap: 2px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #F3ECE2;
+  border-bottom: 1px solid var(--line);
 }
 
 .link-rail-item:last-child {
@@ -826,7 +842,7 @@ p {
 
 @media (max-width: 960px) {
   .editorial-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .editorial-sidebar {
@@ -843,6 +859,14 @@ p {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+
+  .nav-links {
+    gap: 10px 16px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
   }
 
   .rank-card,
@@ -867,7 +891,7 @@ p {
   max-width: min(430px, calc(100vw - 20px));
   margin: 0;
   padding: 4px 22px 4px 8px;
-  background: rgba(250, 247, 242, 0.9);
+  background: rgba(7, 7, 7, 0.92);
   border: 1px solid var(--color-border);
   border-radius: 6px;
   backdrop-filter: blur(4px);
@@ -893,7 +917,7 @@ p {
 .sponsored-close:hover,
 .sponsored-close:focus-visible {
   color: var(--color-ink);
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.08);
 }
 .sponsored-disclosure p {
   margin: 0;
@@ -961,9 +985,9 @@ p {
   color: var(--color-muted);
 }
 .freshness-badge--review {
-  background: #FEF2F2;
-  border-color: #FECACA;
-  color: #7F1D1D;
+  background: var(--danger-soft);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
 }
 .freshness-pill {
   display: inline-flex;
@@ -978,8 +1002,8 @@ p {
   white-space: nowrap;
 }
 .freshness-pill--review {
-  background: #FEE2E2;
-  color: #B91C1C;
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 .freshness-meta {
   font-family: var(--font-mono);
@@ -1017,7 +1041,7 @@ p {
   flex-direction: column;
   gap: 3px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #F3ECE2;
+  border-bottom: 1px solid var(--line);
 }
 .related-links-anchor {
   font-size: 14px;
@@ -1103,7 +1127,7 @@ p {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
-  background: #FFFFFF;
+  background: var(--soft);
   color: var(--color-ink);
 }
 .calc-output {
@@ -1141,13 +1165,13 @@ p {
 }
 /* Alternatives cards */
 .missing-callout {
-  background: #FFF7F3;
-  border: 1px solid #F3D1C4;
+  background: #1b1210;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-left: 4px solid var(--color-terracotta);
   border-radius: var(--radius-sm);
   padding: 12px 16px;
   font-size: 14px;
-  color: #7C2D12;
+  color: #f3c9b8;
   margin: 14px 0;
 }
 .missing-callout strong {
@@ -1160,8 +1184,8 @@ p {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  background: #FEF3C7;
-  color: #92400E;
+  background: var(--warn-soft);
+  color: var(--warn);
   white-space: nowrap;
 }
 .test-status-line {
@@ -1178,7 +1202,7 @@ p {
   margin-bottom: 44px;
 }
 .verdict-card {
-  background: linear-gradient(180deg, #FFFDFB 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, var(--panel) 0%, #151515 100%);
   border: 1px solid var(--color-terracotta);
   border-top-width: 5px;
   border-radius: var(--radius-lg);
@@ -1245,9 +1269,9 @@ p {
   border: 1px solid var(--color-border);
 }
 .batch-slug--published {
-  background: rgba(200, 75, 32, 0.08);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--color-terracotta);
-  border-color: rgba(200, 75, 32, 0.35);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 .redirect-note {
   padding: 48px 0;
@@ -1272,7 +1296,7 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(180deg, #FFFDFB 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, var(--panel) 0%, #151515 100%);
   border: 1px solid var(--color-terracotta);
   border-top-width: 4px;
   border-radius: var(--radius-lg);
@@ -1331,5 +1355,17 @@ p {
 @media (max-width: 640px) {
   .priority-card {
     padding: 20px;
+  }
+}
+
+/* ================================================================== */
+/* 「黑白远峰」 t1 dark theme integration                              */
+/* ================================================================== */
+.radar-preview {
+  margin-bottom: 44px;
+}
+@media (max-width: 640px) {
+  .radar-preview {
+    margin-bottom: 32px;
   }
 }

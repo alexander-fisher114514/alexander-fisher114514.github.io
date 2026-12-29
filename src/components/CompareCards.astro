@@ -1,0 +1,163 @@
+---
+/**
+ * CompareCards — horizontal, snap-scrolling comparison cards.
+ *
+ * The track scrolls inside its own viewport (`overflow-x: auto`) and each card
+ * is sized with `clamp()` against the viewport width, so the page itself never
+ * gains a horizontal scrollbar at 375px.
+ */
+export interface CompareCardItem {
+  href: string;
+  title: string;
+  summary: string;
+  meta?: string;
+  tag?: string;
+}
+
+interface Props {
+  items: CompareCardItem[];
+  heading?: string;
+  id?: string;
+  hint?: string;
+}
+
+const {
+  items,
+  heading = '对比速览',
+  id = 'compare-cards',
+  hint = '左右滑动查看更多对比',
+} = Astro.props;
+---
+
+<section class="compare-cards" aria-labelledby={`${id}-heading`} data-compare-cards="true">
+  <div class="compare-cards-head">
+    <h3 id={`${id}-heading`}>{heading}</h3>
+    <span class="compare-cards-count">{items.length} 组</span>
+  </div>
+  <div class="compare-cards-viewport">
+    <ul class="compare-cards-track" role="list" tabindex="0" aria-label={`${heading}，可左右滚动`}>
+      {items.map((item) => (
+        <li class="compare-card-item">
+          <a class="compare-card" href={item.href} data-compare-card="true">
+            {item.tag && <span class="compare-card-tag">{item.tag}</span>}
+            <span class="compare-card-title">{item.title}</span>
+            <span class="compare-card-summary">{item.summary}</span>
+            {item.meta && <span class="compare-card-meta">{item.meta}</span>}
+            <span class="compare-card-cta">打开对比 &rarr;</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="compare-cards-hint">{hint}</p>
+</section>
+
+<style>
+  .compare-cards {
+    min-width: 0;
+  }
+  .compare-cards-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .compare-cards-head h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text);
+  }
+  .compare-cards-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .compare-cards-viewport {
+    width: 100%;
+    min-width: 0;
+  }
+  .compare-cards-track {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 2px 2px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .compare-card-item {
+    flex: 0 0 clamp(240px, 78vw, 300px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .compare-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .compare-card:hover,
+  .compare-card:focus-visible {
+    border-color: var(--accent);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .compare-card-tag {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--btnrad);
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .compare-card-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .compare-card-summary {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .compare-card-meta {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .compare-card-cta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .compare-cards-hint {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  @media (min-width: 641px) {
+    .compare-card-item {
+      flex-basis: 300px;
+    }
+  }
+</style>
