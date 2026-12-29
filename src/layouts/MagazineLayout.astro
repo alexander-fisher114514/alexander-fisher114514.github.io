@@ -51,6 +51,10 @@ const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/
 const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
 const canonicalUrl = `${siteBase}${cleanPath}`;
 const fullTitle = title.includes(BRAND_NAME) ? title : `${title} | ${BRAND_NAME}`;
+// Every page's meta description carries the site brand (Triss-Tools) once.
+const fullDescription = description.includes(BRAND_NAME)
+  ? description
+  : `${description.replace(/\s+$/, '')} 来自 ${BRAND_NAME}。`;
 const isIndexable = indexable !== false && !noindex && !isSkeletonPreview;
 ---
 <!doctype html>
@@ -59,17 +63,17 @@ const isIndexable = indexable !== false && !noindex && !isSkeletonPreview;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={fullDescription} />
     <link rel="canonical" href={canonicalUrl} />
     {!isIndexable && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={BRAND_NAME} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={fullDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={fullDescription} />
     {schemas.length > 0 && <JsonLd schemas={schemas} />}
   </head>
   <body>

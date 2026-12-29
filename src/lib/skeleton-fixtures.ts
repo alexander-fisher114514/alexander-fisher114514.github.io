@@ -26,7 +26,7 @@ export const SKELETON_RANKING_PAGES: RankingPageViewModel[] = [
     summarySlot:
       '本页是榜单页型的版式样例：用条目卡片、指标位、速览对照表、常见问题和结构化数据展示一份编辑整理的榜单。所有条目均为占位示例，具体排名、价格与指标待逐项核验后才会发布；页面同时标注核验日期、官方来源链接，并说明推广位与排序无关、每页最多三个推广位。',
     metaDescriptionSlot:
-      'Triss\'s Toolbox 榜单页型样例：条目卡片、速览对照表、常见问题与结构化数据，所有数字待核验，合作推广位与排序无关。',
+      'Triss-Tools 榜单页型样例：条目卡片、速览对照表、常见问题与结构化数据，所有数字待核验，合作推广位与排序无关。',
     updatedAt: UPDATED_AT,
     author: DEFAULT_AUTHOR,
     lastVerifiedAt: UPDATED_AT,
@@ -176,7 +176,7 @@ export const SKELETON_RANKING_PAGES: RankingPageViewModel[] = [
       ],
       categoryHubs: [
         {
-          label: "Triss's Toolbox 首页",
+          label: "Triss-Tools 首页",
           href: '/',
           kicker: '站点首页',
           archetype: 'hub',
@@ -204,7 +204,7 @@ export const SKELETON_PRICING_PAGES: PricingPageViewModel[] = [
     summarySlot:
       '本页是定价页型的版式样例：用档位卡片、并排对照表、常见问题和结构化数据展示一份套餐拆解。所有价格均为占位，待对照厂商官方页面核验后再填入真实数字；每行价格都会标注核验日期与官方来源链接，核验超过 30 天自动标为待复核；推广位与档位排序无关，每页最多三个推广位，并统一使用中文披露说明。',
     metaDescriptionSlot:
-      'Triss\'s Toolbox 定价页型样例：档位卡片、并排对照表、常见问题与结构化数据，价格待核验，推广位与排序无关。',
+      'Triss-Tools 定价页型样例：档位卡片、并排对照表、常见问题与结构化数据，价格待核验，推广位与排序无关。',
     updatedAt: UPDATED_AT,
     author: DEFAULT_AUTHOR,
     lastVerifiedAt: UPDATED_AT,
@@ -344,7 +344,7 @@ export const SKELETON_PRICING_PAGES: PricingPageViewModel[] = [
       ],
       categoryHubs: [
         {
-          label: "Triss's Toolbox 首页",
+          label: "Triss-Tools 首页",
           href: '/',
           kicker: '站点首页',
           archetype: 'hub',

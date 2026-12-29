@@ -794,6 +794,8 @@ function testBuiltStaticDist() {
     'price-watch/index.html',
     'go/aliyun/index.html',
     'go/qiniu/index.html',
+    'rss.xml',
+    'llms.txt',
     '_redirects',
     'redirects.json',
   ];
@@ -818,7 +820,7 @@ function testBuiltStaticDist() {
   assert.equal(rankingHtml.includes('data-affiliate-ref="slot_primary_partner"'), true);
   assert.equal(rankingHtml.includes('data-affiliate-ref="null"'), true);
   assert.equal(rankingHtml.includes('data-internal-link-slot="ranking-to-pricing"'), true);
-  assert.equal(rankingHtml.includes("Triss's Toolbox"), true);
+  assert.equal(rankingHtml.includes("Triss-Tools"), true);
 
   const pricingHtml = fs.readFileSync(
     path.join(distDir, 'pricing/skeleton-pricing-sample/index.html'),
@@ -1614,6 +1616,80 @@ function testBuiltStaticDist() {
   assert.equal(trustPages.length, 4, `Expected 4 trust pages, got ${trustPages.length}`);
   assert.equal(redirectPages.length, 4, `Expected 4 reverse compare redirect pages, got ${redirectPages.length}`);
   assert.ok(hubs.length >= 5, `Expected at least 5 hub pages, got ${hubs.length}`);
+
+  /* ----- 2026-12-30 brand rename: Triss-Tools everywhere on the web, WeChat account name kept ----- */
+  {
+    const OLD_BRAND_PATTERNS = [/Triss(?:'|&#39;|’|‘|＇)s\s*Toolbox/i, /TrissToolbox/i, /Triss\s?效率库/];
+    const wechatAccount = '小特的效率库';
+    let brandedPages = 0;
+    for (const file of htmlFiles) {
+      const rel = path.relative(distDir, file).split(path.sep).join('/');
+      const html = fs.readFileSync(file, 'utf-8');
+      const isRedirect = html.includes('data-redirect-page="true"');
+      for (const pattern of OLD_BRAND_PATTERNS) {
+        assert.equal(
+          pattern.test(html),
+          false,
+          `${rel}: old brand still present (${pattern}) — site brand must be Triss-Tools`
+        );
+      }
+      if (isRedirect) continue;
+      const pageTitle = decodeEntities(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');
+      assert.ok(
+        pageTitle.includes('Triss-Tools'),
+        `${rel}: <title> must carry the Triss-Tools brand, got "${pageTitle}"`
+      );
+      const ogSite = getAttr(html.match(/<meta property="og:site_name"[^>]*>/)?.[0] ?? '', 'content');
+      assert.equal(ogSite, 'Triss-Tools', `${rel}: og:site_name must be Triss-Tools, got ${ogSite}`);
+      const ogTitle = getAttr(html.match(/<meta property="og:title"[^>]*>/)?.[0] ?? '', 'content') ?? '';
+      assert.ok(ogTitle.includes('Triss-Tools'), `${rel}: og:title must carry Triss-Tools`);
+      const twTitle = getAttr(html.match(/<meta name="twitter:title"[^>]*>/)?.[0] ?? '', 'content') ?? '';
+      assert.ok(twTitle.includes('Triss-Tools'), `${rel}: twitter:title must carry Triss-Tools`);
+      const metaDesc = getAttr(html.match(/<meta name="description"[^>]*>/)?.[0] ?? '', 'content') ?? '';
+      assert.ok(metaDesc.includes('Triss-Tools'), `${rel}: meta description must carry Triss-Tools`);
+      const brandTitle = (html.match(/<span class="brand-title">([^<]*)<\/span>/) ?? [])[1] ?? '';
+      assert.equal(decodeEntities(brandTitle).trim(), 'Triss-Tools', `${rel}: nav brand must be Triss-Tools`);
+      const footerBlock = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+      const footerText = stripTags(footerBlock);
+      assert.ok(footerText.includes('Triss-Tools'), `${rel}: footer must show Triss-Tools`);
+      assert.ok(
+        footerText.includes(wechatAccount),
+        `${rel}: footer must keep the WeChat account name ${wechatAccount} for attribution`
+      );
+      brandedPages += 1;
+    }
+    assert.ok(brandedPages >= 35, `Expected at least 35 branded pages, got ${brandedPages}`);
+
+    const rssXml = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf-8');
+    assert.ok(rssXml.includes('<rss version="2.0"'), 'rss.xml must be RSS 2.0');
+    assert.ok(rssXml.includes('<title>Triss-Tools</title>'), 'rss.xml channel title must be Triss-Tools');
+    const rssItems = rssXml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
+    assert.ok(rssItems.length >= 10, `rss.xml needs real items, got ${rssItems.length}`);
+    for (const item of rssItems) {
+      assert.ok(item.includes('<link>https://'), 'rss.xml item needs an https link');
+    }
+    const llmsTxt = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf-8');
+    assert.ok(llmsTxt.startsWith('# Triss-Tools\n'), 'llms.txt must open with the Triss-Tools brand');
+    assert.ok(llmsTxt.includes(wechatAccount), 'llms.txt must note the unchanged WeChat account name');
+    assert.ok(llmsTxt.includes('/rss.xml'), 'llms.txt must point at /rss.xml');
+    for (const [name, text] of [
+      ['rss.xml', rssXml],
+      ['llms.txt', llmsTxt],
+      ['_redirects', fs.readFileSync(path.join(distDir, '_redirects'), 'utf-8')],
+    ]) {
+      for (const pattern of OLD_BRAND_PATTERNS) {
+        assert.equal(pattern.test(text), false, `${name}: old brand still present (${pattern})`);
+      }
+    }
+    const nonRedirectPages = htmlFiles.filter(
+      (file) => !fs.readFileSync(file, 'utf-8').includes('data-redirect-page="true"')
+    );
+    for (const file of nonRedirectPages) {
+      const rel = path.relative(distDir, file).split(path.sep).join('/');
+      const text = stripTags(fs.readFileSync(file, 'utf-8'));
+      assert.ok(text.includes('Triss-Tools'), `${rel}: visible text must show Triss-Tools`);
+    }
+  }
 
   /* ----- v2 template similarity: compare pages must not be near-duplicates ----- */
   const compareTexts = comparePages.map(({ html }) => extractArticleText(html));

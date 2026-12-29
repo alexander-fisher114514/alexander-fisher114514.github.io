@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Field-agnostic Astro static pSEO skeleton and batch generation scaffold for Triss's Toolbox (Engine A).",
+  "description": "Field-agnostic Astro static pSEO skeleton and batch generation scaffold for Triss-Tools (Engine A).",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

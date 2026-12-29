@@ -19,7 +19,7 @@ export const DEFAULT_ALTARE_BASE_URL = 'https://triss-hub.go.altare.global';
 export const SEO_DATA_BUCKET = 'seo_data';
 export const MAX_FILE_BYTES = 2 * 1024 * 1024;
 export const FLAT_JSON_FILENAME_RE = /^[a-zA-Z0-9._-]{1,120}\.json$/;
-const DEFAULT_USER_AGENT = "TrissToolbox-AstroScaffold/0.1 (+https://triss-hub.go.altare.global)";
+const DEFAULT_USER_AGENT = "TrissTools-AstroScaffold/0.1 (+https://triss-hub.go.altare.global)";
 
 export function validateSeoDataFilename(relPath) {
   if (typeof relPath !== 'string' || !relPath) {

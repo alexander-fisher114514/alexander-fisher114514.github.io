@@ -1,5 +1,5 @@
 /**
- * Field-agnostic UI ViewModel contracts for Triss's Toolbox pSEO Astro templates.
+ * Field-agnostic UI ViewModel contracts for Triss-Tools pSEO Astro templates.
  *
  * IMPORTANT CONTRACT BOUNDARY:
  * - These interfaces model *page layout slots* only.
@@ -13,7 +13,7 @@
  * - affiliate slots are capped at 3 per page
  * - FAQ items 3-5, curated internal links 4-6, summary ~160 chars
  */
-export const BRAND_NAME = "Triss's Toolbox";
+export const BRAND_NAME = "Triss-Tools";
 export const BRAND_SUBTITLE = '价格与实测编辑台';
 
 export type PageArchetype =

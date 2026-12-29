@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Batch generation scaffold for Triss's Toolbox Astro pSEO site.
+ * Batch generation scaffold for Triss-Tools Astro pSEO site.
  *
  * Current mode: PENDING_SEO_DATA_V1_CONTRACT.
  * - Reads cached JSON files from ./data/seo_data_cache (if present).

@@ -1,13 +1,13 @@
-# Triss's Toolbox — Astro pSEO Templates (#246)
+# Triss-Tools — Astro pSEO Templates (#246)
 
-Static Astro 5 site for **Triss's Toolbox** overseas pSEO pages, upgraded to template spec **#246**: three template families (C / B / A), a shared compliance contract, and an automated verification suite. Raw `seo_data` v1 field names are never guessed — the mapping boundary stays inside `src/lib/seo-data-adapter.ts`.
+Static Astro 5 site for **Triss-Tools** overseas pSEO pages, upgraded to template spec **#246**: three template families (C / B / A), a shared compliance contract, and an automated verification suite. Raw `seo_data` v1 field names are never guessed — the mapping boundary stays inside `src/lib/seo-data-adapter.ts`.
 
 ## Visual Identity
 
 - Primary accent: Warm Terracotta `#C84B20` (soft tint `#FDF0EB`)
 - Surface canvas: Cream `#FAF7F2` / `#F3ECE2`
 - Style: Minimalist editorial magazine typography and hairlines (`src/styles/global.css`)
-- Brand: `Triss's Toolbox`
+- Brand: `Triss-Tools`
 
 ## Template Families & Routes
 
