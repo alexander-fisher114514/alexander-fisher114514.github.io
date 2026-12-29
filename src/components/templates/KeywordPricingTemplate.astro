@@ -17,8 +17,10 @@ import { DEFAULT_AUTHOR } from '../../lib/site-meta';
 
 interface Props {
   page: KeywordPricingPageViewModel;
+  /** 2026-12-30: 'perks' renders the 福利专区 hub entry block above the page body. */
+  hubIntro?: 'perks' | null;
 }
-const { page } = Astro.props;
+const { page, hubIntro = null } = Astro.props;
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const schemas = buildKeywordPricingSchemas(siteBase, page);
 const provenance = { source_url: page.sourceUrl, checked_at: page.checkedAt };
@@ -41,8 +43,16 @@ const archetypeLabel =
   indexable={page.indexable}
   aiDisclosure={page.aiDisclosure}
 >
-  <div class="container" data-keyword-page={page.id}>
+  <div class="container" data-keyword-page={page.id} data-perks-page={hubIntro === 'perks' ? 'true' : undefined}>
     <Breadcrumbs items={page.breadcrumbs} />
+    {hubIntro === 'perks' && (
+      <section class="caution-callout" data-perks-hub-intro="true" role="note" style="margin-bottom: 18px;">
+        <strong>福利专区 · 免费额度与限流</strong>
+        <p>
+          这里汇总逐条核验过的免费额度、积分计划与速率限制：每条都写明适用地区、有效期、速率上限与官方来源，核验日期与隐藏成本项随页标注；没有核实的额度不补数字。当前已核验 1 条，更多免费额度核验后会陆续加入本栏目。价格与实测数据见<a href="/models/">模型库</a>，各厂商费率见<a href="/pricing/llm-api/">LLM API 价格总表</a>。
+        </p>
+      </section>
+    )}
     <header class="editorial-hero">
       <div class="kicker">{archetypeLabel} · {page.plannedWeek} · 第 {page.phase} 阶段</div>
       <h1>{page.title}</h1>

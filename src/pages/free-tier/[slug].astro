@@ -1,19 +1,26 @@
 ---
-import KeywordPricingTemplate from '../../components/templates/KeywordPricingTemplate.astro';
+/**
+ * Legacy route /free-tier/[slug]/ — static compatibility redirect (2026-12-30).
+ * Free-quota entries now live in the 福利专区 main column at /perks/.
+ */
+import RedirectPage from '../../components/RedirectPage.astro';
 import { getKeywordPricingPages } from '../../lib/keyword-seeds';
-
 export function getStaticPaths() {
   return getKeywordPricingPages()
     .filter((page) => page.pageKind === 'free-tier')
-    .map((page) => ({
-      params: { slug: page.route.split('/').filter(Boolean).pop() as string },
-      props: { page },
-    }));
+    .map((page) => {
+      const slug = page.id;
+      return {
+        params: { slug },
+        props: { fromPath: `/free-tier/${slug}/`, toPath: page.route, title: page.subject },
+      };
+    });
 }
-
 interface Props {
-  page: ReturnType<typeof getKeywordPricingPages>[number];
+  fromPath: string;
+  toPath: string;
+  title: string;
 }
-const { page } = Astro.props;
+const { fromPath, toPath, title } = Astro.props;
 ---
-<KeywordPricingTemplate page={page} />
+<RedirectPage fromPath={fromPath} toPath={toPath} title={title} kind="legacy" reason="免费额度页面已迁入福利专区" />

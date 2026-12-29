@@ -2,19 +2,19 @@
   "version": "sitemap-state-v2",
   "pages": {
     "/about/": {
-      "contentHash": "5060338ed3f1aa76913ab283cb3f0ebfa9cbf5e29a459c008c9691f758ff89bb",
+      "contentHash": "e147c0501c9d9e7d87446a03b5df9a411245e28e8b0bd589a79d328dc7695181",
       "lastmod": "2026-12-29"
     },
     "/author/triss/": {
-      "contentHash": "3e2e5a9974204ce7b44ddd4550db4c2a6845658a2aaea8cf85a0ef2601c1c812",
+      "contentHash": "c59cdc9eed5597e00a8b2a9d6e314b06751b492fc7bac2a33ad294f7f1ce945b",
       "lastmod": "2026-12-29"
     },
     "/disclosure/": {
-      "contentHash": "fd1bef1e6ff204c3e3f1e6c15ab56d12b0466f9814044abd0eb989e8aa2dbdbe",
+      "contentHash": "7aaa54aab48cd3317a29f6deda023e604b952728f4aee4d761e5937681c6f366",
       "lastmod": "2026-12-29"
     },
     "/methodology/": {
-      "contentHash": "7a60f89b41470cdcb0208d48498ab95b7bfc3d0f3f7e537b02f275ccfade432a",
+      "contentHash": "f8212ee03b004d9ea24b3943a6655d5d6e3ee36ec9b7179280cf41ee9b6df647",
       "lastmod": "2026-12-29"
     }
   }

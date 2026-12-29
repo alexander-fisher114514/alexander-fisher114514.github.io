@@ -42,7 +42,7 @@
     "id": "string (stable slug)",
     "keyword": "string (English long-tail)",
     "template": "'C' | 'A' | 'free-tier'",
-    "route": "string starting /pricing/models/ (C) | /compare/ (A) | /free-tier/ (free-tier)",
+    "route": "string starting /models/ (C) | /compare/ (A) | /perks/ (free-tier)",
     "phase": "1 | 2 | 3 (counts must stay 5/3/2)",
     "plannedWeek": "string like W1",
     "status": "'preview' | 'reserved' | 'published'",

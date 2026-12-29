@@ -361,7 +361,7 @@ export function buildKeywordPricingSchemas(
       description: page.metaDescription,
       url: pageUrl,
       dateModified: page.checkedAt,
-      inLanguage: 'en',
+      inLanguage: 'zh-Hans',
       author: {
         '@type': 'Person',
         name: DEFAULT_AUTHOR.name,

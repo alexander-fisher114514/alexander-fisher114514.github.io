@@ -1,0 +1,15 @@
+---
+/**
+ * /perks/ — 福利专区主栏目页（2026-12-30 new-route build per A0 02:17 email）.
+ * Renders the single verified free-tier entry (AMD Token Lab) through the
+ * Template C keyword contract, with a 福利专区 hub intro block on top.
+ * Formerly /free-tier/amd-token-lab/, which now ships as a static compat redirect.
+ */
+import KeywordPricingTemplate from '../../components/templates/KeywordPricingTemplate.astro';
+import { getKeywordPricingPages } from '../../lib/keyword-seeds';
+const page = getKeywordPricingPages().find((p) => p.pageKind === 'free-tier');
+if (!page) {
+  throw new Error('Missing free-tier keyword page for /perks/');
+}
+---
+<KeywordPricingTemplate page={page} hubIntro="perks" />

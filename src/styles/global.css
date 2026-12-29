@@ -854,35 +854,69 @@ p {
 /* ================================================================== */
 /* #246 universal components                                           */
 /* ================================================================== */
+/* 2026-12-30 (boss #452): 推广披露 = quiet corner note, not a banner.
+   Small type, fixed bottom-left, neutral paper tone; still readable and
+   linked to /disclosure/. */
 .sponsored-disclosure {
-  background: #FFF7F3;
-  border-bottom: 1px solid #F3D1C4;
-  padding: 10px 0;
-}
-.sponsored-disclosure-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-}
-.sponsored-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--color-terracotta);
-  color: #FFFFFF;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  position: fixed;
+  left: 10px;
+  bottom: 8px;
+  z-index: 40;
+  max-width: min(430px, calc(100vw - 20px));
+  margin: 0;
+  padding: 4px 8px;
+  background: rgba(250, 247, 242, 0.9);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
 }
 .sponsored-disclosure p {
   margin: 0;
-  font-size: 12.5px;
-  color: #7C2D12;
-  max-width: 100ch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+.sponsored-pill {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.sponsored-corner-text {
+  color: var(--color-muted);
+}
+.sponsored-corner-link {
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.sponsored-corner-link:hover,
+.sponsored-corner-link:focus-visible {
+  color: var(--color-ink);
+}
+@media (max-width: 640px) {
+  .sponsored-disclosure {
+    left: 6px;
+    bottom: 6px;
+    max-width: calc(100vw - 12px);
+  }
+  .sponsored-disclosure p {
+    font-size: 10px;
+  }
+  .sponsored-corner-extra {
+    display: none;
+  }
 }
 .freshness-badge {
   display: inline-flex;

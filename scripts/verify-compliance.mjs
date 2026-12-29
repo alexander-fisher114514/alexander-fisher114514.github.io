@@ -781,6 +781,17 @@ function testBuiltStaticDist() {
     'methodology/index.html',
     'disclosure/index.html',
     'author/triss/index.html',
+    /* 2026-12-30 new-route build: 模型库 /models/ + /models/[slug]/ + 福利专区 /perks/ */
+    'models/index.html',
+    'models/groq-llama-3-3-70b/index.html',
+    'models/llama-3-1-8b-instant/index.html',
+    'models/cerebras-llama-3-3-70b/index.html',
+    'models/together-ai-llama-3-3-70b/index.html',
+    'models/groq-gpt-oss-120b/index.html',
+    'models/tencent-hunyuan-hy4/index.html',
+    'models/vultr-h100/index.html',
+    'perks/index.html',
+    /* legacy routes kept as GitHub Pages static compatibility redirect pages */
     'pricing/models/groq-llama-3-3-70b/index.html',
     'pricing/models/llama-3-1-8b-instant/index.html',
     'pricing/models/cerebras-llama-3-3-70b/index.html',
@@ -798,6 +809,7 @@ function testBuiltStaticDist() {
     'llms.txt',
     '_redirects',
     'redirects.json',
+    'compat-redirects.json',
   ];
 
   for (const rel of requiredPaths) {
@@ -859,19 +871,21 @@ function testBuiltStaticDist() {
   const keywordPages = [];
   const trustPages = [];
   const redirectPages = [];
+  const legacyRedirectPages = [];
   const hubs = [];
 
   for (const file of htmlFiles) {
     const rel = path.relative(distDir, file).split(path.sep).join('/');
     const html = fs.readFileSync(file, 'utf-8');
 
-    /* redirect pages (reverse compare slugs) */
+    /* redirect pages: reverse compare slugs + legacy new-route compatibility redirects */
     if (html.includes('data-redirect-page="true"')) {
       redirectPages.push({ rel, html });
       const to = html.match(/data-redirect-to="([^"]+)"/)?.[1];
       const from = html.match(/data-redirect-from="([^"]+)"/)?.[1];
+      const kind = html.match(/data-redirect-kind="([^"]+)"/)?.[1] ?? 'compare';
       assert.ok(from && to, `${rel}: redirect page needs data-redirect-from and data-redirect-to`);
-      assert.equal(from, `/compare/${rel.replace(/\/index\.html$/, '').replace(/^compare\//, '')}/`);
+      assert.equal(from, `/${rel.replace(/\/index\.html$/, '')}/`, `${rel}: redirect from must equal its own path`);
       assert.equal(
         html.includes(`content="0; url=${to}"`),
         true,
@@ -896,6 +910,11 @@ function testBuiltStaticDist() {
         true,
         `${rel}: redirect page must declare data-redirect-status="301"`
       );
+      assert.equal(html.includes('data-indexable="true"'), false, `${rel}: redirect page must not be indexable`);
+      if (kind === 'legacy') {
+        legacyRedirectPages.push({ rel, html, from, to });
+        continue;
+      }
       const fromSlug = from.replace(/^\/compare\//, '').replace(/\/$/, '');
       const toSlug = to.replace(/^\/compare\//, '').replace(/\/$/, '');
       assert.equal(isCanonicalCompareSlug(fromSlug), false, `${rel}: redirect source must be reversed`);
@@ -935,6 +954,17 @@ function testBuiltStaticDist() {
     assert.ok(
       disclosureText.includes(FTC_DISCLOSURE_CN),
       `${rel}: disclosure must include the FTC Chinese sentence`
+    );
+    /* 2026-12-30 (boss #452): quiet corner note, not a banner, linked to /disclosure/ */
+    assert.equal(
+      disclosureBlock.html.includes('data-disclosure-variant="corner"'),
+      true,
+      `${rel}: disclosure must use the corner variant (data-disclosure-variant="corner")`
+    );
+    assert.equal(
+      /<a\b[^>]*href="\/disclosure\/"[^>]*>/.test(disclosureBlock.html),
+      true,
+      `${rel}: disclosure block must link to /disclosure/`
     );
 
     /* v2 byline + AI disclosure on every page */
@@ -1478,7 +1508,7 @@ function testBuiltStaticDist() {
         true,
         `${rel}: keyword seed pages stay noindex until Google evidence is checked`
       );
-      const expectsDeadline = /tencent-hunyuan-hy4|amd-token-lab/.test(rel);
+      const expectsDeadline = /tencent-hunyuan-hy4|amd-token-lab|^perks\//.test(rel);
       const deadlineLine = html.match(
         /截止：(\d{4}-\d{2}-\d{2})(?:T[^<]*?)? · 距 2026-12-29 核验还有 (\d+) 天/
       );
@@ -1509,8 +1539,11 @@ function testBuiltStaticDist() {
       );
       assert.ok(/\d{4}-\d{2}-\d{2}/.test(row.html), 'every homepage overview row must show its checked date');
     }
-    for (const href of ['/ranking/', '/benchmarks/', '/price-watch/']) {
+    for (const href of ['/models/', '/perks/', '/pricing/llm-api/']) {
       assert.equal(homeHtml.includes(`href="${href}"`), true, `homepage must link ${href}`);
+    }
+    for (const href of ['/ranking/', '/benchmarks/', '/price-watch/', '/pricing/models/', '/free-tier/']) {
+      assert.equal(homeHtml.includes(`href="${href}"`), false, `homepage must not link legacy route ${href}`);
     }
     const homeVisible = stripTags(homeHtml);
     for (const banned of ['SKELETON', 'Skeleton Preview', 'config_key', 'affiliate_ref', 'noindex']) {
@@ -1519,7 +1552,7 @@ function testBuiltStaticDist() {
   }
   {
     /* Hub pages must show the real verified date, never a date derived from sample/skeleton fixtures. */
-    for (const hub of ['index.html', 'pricing/index.html', 'compare/index.html', 'alternatives/index.html', 'rankings/index.html']) {
+    for (const hub of ['index.html', 'pricing/index.html', 'compare/index.html', 'alternatives/index.html', 'rankings/index.html', 'models/index.html']) {
       const html = fs.readFileSync(path.join(distDir, hub), 'utf-8');
       const visible = stripTags(html);
       assert.equal(html.includes('data-updated-at="2026-12-29"'), true, `${hub}: hub data-updated-at must be the verified date 2026-12-29`);
@@ -1528,8 +1561,8 @@ function testBuiltStaticDist() {
     }
   }
   {
-    const rankingPage = fs.readFileSync(path.join(distDir, 'ranking/index.html'), 'utf-8');
-    assert.equal(rankingPage.includes('data-ranking-page="true"'), true, '/ranking/ needs data-ranking-page');
+    const rankingPage = fs.readFileSync(path.join(distDir, 'models/index.html'), 'utf-8');
+    assert.equal(rankingPage.includes('data-ranking-page="true"'), true, '/models/ needs data-ranking-page');
     assert.equal(rankingPage.includes('data-ranking-source-legend="true"'), true, '/ranking/ needs the source legend');
     const rankingText = stripTags(rankingPage);
     assert.ok(rankingText.includes('更新时间'), '/ranking/ must show 更新时间');
@@ -1552,14 +1585,17 @@ function testBuiltStaticDist() {
     for (const needle of ['Gemini 3.8 Flash', 'siliconflow.cn', 'Token Factory', '混元 Hy4']) {
       assert.ok(rankingText.includes(needle), `/ranking/ deadlines must mention ${needle}`);
     }
-    for (const href of ['/benchmarks/', '/price-watch/', '/pricing/llm-api/', '/rankings/']) {
-      assert.equal(rankingPage.includes(`href="${href}"`), true, `/ranking/ must link ${href}`);
+    for (const href of ['/perks/', '/pricing/llm-api/', '/rankings/', '/compare/']) {
+      assert.equal(rankingPage.includes(`href="${href}"`), true, `/models/ must link ${href}`);
+    }
+    for (const href of ['/ranking/', '/benchmarks/', '/price-watch/', '/pricing/models/', '/free-tier/']) {
+      assert.equal(rankingPage.includes(`href="${href}"`), false, `/models/ must not link legacy route ${href}`);
     }
     assert.equal(rankingPage.includes('<meta name="robots" content="noindex, nofollow">'), true, '/ranking/ stays noindex');
     assert.equal(rankingPage.includes('data-indexable="true"'), false, '/ranking/ must not be marked indexable');
   }
   {
-    const bmPage = fs.readFileSync(path.join(distDir, 'benchmarks/index.html'), 'utf-8');
+    const bmPage = fs.readFileSync(path.join(distDir, 'models/index.html'), 'utf-8');
     const pairTables = extractBlocks(bmPage, '<table[^>]*data-benchmark-pair-table="[^"]*"[^>]*>', '</table>');
     assert.equal(pairTables.length, 4, `/benchmarks/ needs 4 pair tables, got ${pairTables.length}`);
     const bmText = stripTags(bmPage);
@@ -1571,7 +1607,7 @@ function testBuiltStaticDist() {
     assert.equal(bmPage.includes('.csv'), false, '/benchmarks/ must not link nonexistent csv artifacts');
   }
   {
-    const pwPage = fs.readFileSync(path.join(distDir, 'price-watch/index.html'), 'utf-8');
+    const pwPage = fs.readFileSync(path.join(distDir, 'models/index.html'), 'utf-8');
     const pwRows = extractBlocks(pwPage, '<tr[^>]*data-price-watch-row="[^"]*"[^>]*>', '</tr>');
     assert.equal(pwRows.length, 15, `/price-watch/ needs 15 watched pages, got ${pwRows.length}`);
     const pwText = stripTags(pwPage);
@@ -1614,7 +1650,11 @@ function testBuiltStaticDist() {
   assert.equal(comparePages.length, 4, `Expected 4 compare pages, got ${comparePages.length}`);
   assert.equal(keywordPages.length, 8, `Expected 8 keyword seed pages, got ${keywordPages.length}`);
   assert.equal(trustPages.length, 4, `Expected 4 trust pages, got ${trustPages.length}`);
-  assert.equal(redirectPages.length, 4, `Expected 4 reverse compare redirect pages, got ${redirectPages.length}`);
+  assert.equal(
+    redirectPages.length - legacyRedirectPages.length,
+    4,
+    `Expected 4 reverse compare redirect pages, got ${redirectPages.length - legacyRedirectPages.length}`
+  );
   assert.ok(hubs.length >= 5, `Expected at least 5 hub pages, got ${hubs.length}`);
 
   /* ----- 2026-12-30 brand rename: Triss-Tools everywhere on the web, WeChat account name kept ----- */
@@ -1733,12 +1773,78 @@ function testBuiltStaticDist() {
       `redirect source page missing for ${rule.from}`
     );
   }
-  for (const { rel } of redirectPages) {
+  for (const { rel, html } of redirectPages) {
     const from = `/${rel.replace(/\/index\.html$/, '')}/`;
+    if (html.includes('data-redirect-kind="legacy"')) continue;
     assert.ok(
       redirectManifest.rules.some((rule) => rule.from === from),
       `redirects.json is missing a rule for ${from}`
     );
+  }
+  /* 2026-12-30 new-route build: legacy routes ship as static compatibility redirects */
+  const compatManifest = JSON.parse(fs.readFileSync(path.join(distDir, 'compat-redirects.json'), 'utf-8'));
+  assert.ok(Array.isArray(compatManifest.rules), 'compat-redirects.json needs a rules array');
+  const EXPECTED_LEGACY_REDIRECTS = [
+    ['/ranking/', '/models/'],
+    ['/benchmarks/', '/models/'],
+    ['/price-watch/', '/models/'],
+    ['/pricing/models/groq-llama-3-3-70b/', '/models/groq-llama-3-3-70b/'],
+    ['/pricing/models/llama-3-1-8b-instant/', '/models/llama-3-1-8b-instant/'],
+    ['/pricing/models/cerebras-llama-3-3-70b/', '/models/cerebras-llama-3-3-70b/'],
+    ['/pricing/models/together-ai-llama-3-3-70b/', '/models/together-ai-llama-3-3-70b/'],
+    ['/pricing/models/groq-gpt-oss-120b/', '/models/groq-gpt-oss-120b/'],
+    ['/pricing/models/tencent-hunyuan-hy4/', '/models/tencent-hunyuan-hy4/'],
+    ['/pricing/models/vultr-h100/', '/models/vultr-h100/'],
+    ['/free-tier/amd-token-lab/', '/perks/'],
+  ];
+  assert.equal(
+    compatManifest.rules.length,
+    EXPECTED_LEGACY_REDIRECTS.length,
+    `compat-redirects.json needs ${EXPECTED_LEGACY_REDIRECTS.length} legacy rules, got ${compatManifest.rules.length}`
+  );
+  for (const [from, to] of EXPECTED_LEGACY_REDIRECTS) {
+    const rule = compatManifest.rules.find((r) => r.from === from);
+    assert.ok(rule, `compat-redirects.json is missing ${from}`);
+    assert.equal(rule.to, to, `compat rule ${from} must target ${to}`);
+    assert.equal(rule.status, 301, `compat rule ${from} must be a 301`);
+    assert.equal(
+      redirectsTxt.includes(`${from} ${to} 301`),
+      true,
+      `_redirects is missing compat rule: ${from} ${to} 301`
+    );
+    const page = legacyRedirectPages.find((p) => p.from === from);
+    assert.ok(page, `legacy redirect page missing for ${from}`);
+    assert.equal(page.to, to, `legacy redirect page ${from} must target ${to}`);
+    assert.equal(
+      fs.existsSync(path.join(distDir, to.replace(/^\//, ''), 'index.html')),
+      true,
+      `legacy redirect target ${to} must be a built page`
+    );
+    const targetHtml = fs.readFileSync(path.join(distDir, to.replace(/^\//, ''), 'index.html'), 'utf-8');
+    assert.equal(
+      targetHtml.includes('data-redirect-page="true"'),
+      false,
+      `legacy redirect target ${to} must be a real page, not another redirect`
+    );
+  }
+  assert.equal(
+    legacyRedirectPages.length,
+    EXPECTED_LEGACY_REDIRECTS.length,
+    `Expected ${EXPECTED_LEGACY_REDIRECTS.length} legacy redirect pages, got ${legacyRedirectPages.length}`
+  );
+  /* No live (non-redirect) page may still link a legacy route. */
+  {
+    const legacyHrefs = ['/ranking/', '/benchmarks/', '/price-watch/', '/pricing/models/', '/free-tier/'];
+    const offenders = [];
+    for (const file of htmlFiles) {
+      const html = fs.readFileSync(file, 'utf-8');
+      if (html.includes('data-redirect-page="true"')) continue;
+      const rel = path.relative(distDir, file).split(path.sep).join('/');
+      for (const href of legacyHrefs) {
+        if (html.includes(`href="${href}`)) offenders.push(`${rel} -> ${href}`);
+      }
+    }
+    assert.deepEqual(offenders, [], `live pages still link legacy routes: ${offenders.slice(0, 10).join(' | ')}`);
   }
 
   /* ----- v2 sitemap: indexable pages only, lastmod from data, no changefreq/priority ----- */

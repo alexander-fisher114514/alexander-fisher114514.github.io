@@ -14,7 +14,7 @@
       "id": "groq-llama-3-3-70b",
       "keyword": "groq llama 3.3 70b price",
       "template": "C",
-      "route": "/pricing/models/groq-llama-3-3-70b/",
+      "route": "/models/groq-llama-3-3-70b/",
       "phase": 1,
       "plannedWeek": "W1",
       "status": "preview",
@@ -117,7 +117,7 @@
         },
         {
           "label": "Groq GPT-OSS 120B 价格",
-          "href": "/pricing/models/groq-gpt-oss-120b/",
+          "href": "/models/groq-gpt-oss-120b/",
           "kicker": "同厂商在售模型",
           "archetype": "model-pricing"
         },
@@ -142,7 +142,7 @@
       "id": "llama-3-1-8b-instant",
       "keyword": "llama 3.1 8b instant price",
       "template": "C",
-      "route": "/pricing/models/llama-3-1-8b-instant/",
+      "route": "/models/llama-3-1-8b-instant/",
       "phase": 1,
       "plannedWeek": "W1",
       "status": "preview",
@@ -262,7 +262,7 @@
         },
         {
           "label": "Groq Llama 3.3 70B 价格",
-          "href": "/pricing/models/groq-llama-3-3-70b/",
+          "href": "/models/groq-llama-3-3-70b/",
           "kicker": "相关下线记录",
           "archetype": "model-pricing"
         },
@@ -287,7 +287,7 @@
       "id": "cerebras-llama-3-3-70b",
       "keyword": "cerebras llama 3.3 70b price",
       "template": "C",
-      "route": "/pricing/models/cerebras-llama-3-3-70b/",
+      "route": "/models/cerebras-llama-3-3-70b/",
       "phase": 1,
       "plannedWeek": "W1",
       "status": "preview",
@@ -374,13 +374,13 @@
         },
         {
           "label": "Groq GPT-OSS 120B 价格",
-          "href": "/pricing/models/groq-gpt-oss-120b/",
+          "href": "/models/groq-gpt-oss-120b/",
           "kicker": "同一替代模型",
           "archetype": "model-pricing"
         },
         {
           "label": "Together AI Llama 3.3 70B 价格",
-          "href": "/pricing/models/together-ai-llama-3-3-70b/",
+          "href": "/models/together-ai-llama-3-3-70b/",
           "kicker": "同模型，其他厂商",
           "archetype": "model-pricing"
         },
@@ -405,7 +405,7 @@
       "id": "together-ai-llama-3-3-70b",
       "keyword": "together ai llama 3.3 70b price",
       "template": "C",
-      "route": "/pricing/models/together-ai-llama-3-3-70b/",
+      "route": "/models/together-ai-llama-3-3-70b/",
       "phase": 1,
       "plannedWeek": "W2",
       "status": "preview",
@@ -498,7 +498,7 @@
         },
         {
           "label": "Cerebras Llama 3.3 70B 价格",
-          "href": "/pricing/models/cerebras-llama-3-3-70b/",
+          "href": "/models/cerebras-llama-3-3-70b/",
           "kicker": "同模型，其他厂商",
           "archetype": "model-pricing"
         },
@@ -523,7 +523,7 @@
       "id": "groq-gpt-oss-120b",
       "keyword": "groq gpt-oss-120b price",
       "template": "C",
-      "route": "/pricing/models/groq-gpt-oss-120b/",
+      "route": "/models/groq-gpt-oss-120b/",
       "phase": 1,
       "plannedWeek": "W2",
       "status": "preview",
@@ -636,7 +636,7 @@
         },
         {
           "label": "Cerebras Llama 3.3 70B 价格",
-          "href": "/pricing/models/cerebras-llama-3-3-70b/",
+          "href": "/models/cerebras-llama-3-3-70b/",
           "kicker": "同一替代模型",
           "archetype": "model-pricing"
         },
@@ -661,7 +661,7 @@
       "id": "tencent-hunyuan-hy4",
       "keyword": "hunyuan hy4 api price",
       "template": "C",
-      "route": "/pricing/models/tencent-hunyuan-hy4/",
+      "route": "/models/tencent-hunyuan-hy4/",
       "phase": 2,
       "plannedWeek": "W3",
       "status": "preview",
@@ -803,7 +803,7 @@
       "id": "vultr-h100",
       "keyword": "vultr h100 price per hour",
       "template": "C",
-      "route": "/pricing/models/vultr-h100/",
+      "route": "/models/vultr-h100/",
       "phase": 2,
       "plannedWeek": "W4",
       "status": "preview",
@@ -923,7 +923,7 @@
       "id": "amd-token-lab",
       "keyword": "amd token lab free api limits",
       "template": "free-tier",
-      "route": "/free-tier/amd-token-lab/",
+      "route": "/perks/",
       "phase": 2,
       "plannedWeek": "W4",
       "status": "preview",
@@ -1024,7 +1024,7 @@
         },
         {
           "label": "Vultr H100 每小时价格",
-          "href": "/pricing/models/vultr-h100/",
+          "href": "/models/vultr-h100/",
           "kicker": "GPU 费率",
           "archetype": "model-pricing"
         },
@@ -1194,7 +1194,7 @@
         },
         {
           "label": "混元 Hy4 API 价格",
-          "href": "/pricing/models/tencent-hunyuan-hy4/",
+          "href": "/models/tencent-hunyuan-hy4/",
           "kicker": "腾讯云费率",
           "archetype": "model-pricing"
         },
@@ -1444,13 +1444,13 @@
         },
         {
           "label": "Vultr H100 每小时价格",
-          "href": "/pricing/models/vultr-h100/",
+          "href": "/models/vultr-h100/",
           "kicker": "Vultr 费率",
           "archetype": "model-pricing"
         },
         {
           "label": "AMD Token Lab 免费 API 限额",
-          "href": "/free-tier/amd-token-lab/",
+          "href": "/perks/",
           "kicker": "免费档",
           "archetype": "free-tier"
         },

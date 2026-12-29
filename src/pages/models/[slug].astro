@@ -1,0 +1,21 @@
+---
+/**
+ * /models/[slug]/ — 模型库 · 模型价格页（Template C, 7 keyword seeds）.
+ * Formerly /pricing/models/[slug]/, which now ships as a static compat redirect.
+ */
+import KeywordPricingTemplate from '../../components/templates/KeywordPricingTemplate.astro';
+import { getKeywordPricingPages } from '../../lib/keyword-seeds';
+export function getStaticPaths() {
+  return getKeywordPricingPages()
+    .filter((page) => page.pageKind === 'model-pricing')
+    .map((page) => ({
+      params: { slug: page.route.split('/').filter(Boolean).pop() as string },
+      props: { page },
+    }));
+}
+interface Props {
+  page: ReturnType<typeof getKeywordPricingPages>[number];
+}
+const { page } = Astro.props;
+---
+<KeywordPricingTemplate page={page} />

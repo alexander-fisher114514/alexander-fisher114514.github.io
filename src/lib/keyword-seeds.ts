@@ -42,7 +42,7 @@ const SEEDS: KeywordSeed[] = SEEDS_FILE.seeds.map((seed) => ({
 
 export const KEYWORD_SEED_EVIDENCE = SEEDS_FILE.evidence;
 
-/** Page view model rendered by /pricing/models/[slug]/ and /free-tier/[slug]/. */
+/** Page view model rendered by /models/[slug]/ and /perks/ (formerly /pricing/models/[slug]/ and /free-tier/[slug]/). */
 export interface KeywordPricingPageViewModel extends KeywordSeed {
   pageKind: 'model-pricing' | 'free-tier';
   breadcrumbs: BreadcrumbItem[];
@@ -81,17 +81,17 @@ export function deadlineDaysRemaining(deadlineIso: string, fromDate: string = V2
 }
 
 export function buildKeywordBreadcrumbs(seed: KeywordSeed): BreadcrumbItem[] {
+  /* 2026-12-30 new-route build: /models/[slug]/ (模型库) and /perks/ (福利专区). */
   if (seed.template === 'free-tier') {
     return [
       { label: '首页', href: '/' },
-      { label: '定价目录', href: '/pricing/' },
-      { label: '免费额度与限流', href: '/pricing/llm-api/' },
+      { label: '福利专区', href: '/perks/' },
       { label: seed.providerName, href: seed.route },
     ];
   }
   return [
     { label: '首页', href: '/' },
-    { label: '定价目录', href: '/pricing/' },
+    { label: '模型库', href: '/models/' },
     { label: 'LLM API 价格总表', href: '/pricing/llm-api/' },
     { label: seed.providerName, href: seed.route },
   ];

@@ -1,19 +1,26 @@
 ---
-import KeywordPricingTemplate from '../../../components/templates/KeywordPricingTemplate.astro';
+/**
+ * Legacy route /pricing/models/[slug]/ — static compatibility redirect (2026-12-30).
+ * Each model pricing page now lives at /models/[slug]/.
+ */
+import RedirectPage from '../../../components/RedirectPage.astro';
 import { getKeywordPricingPages } from '../../../lib/keyword-seeds';
-
 export function getStaticPaths() {
   return getKeywordPricingPages()
     .filter((page) => page.pageKind === 'model-pricing')
-    .map((page) => ({
-      params: { slug: page.route.split('/').filter(Boolean).pop() as string },
-      props: { page },
-    }));
+    .map((page) => {
+      const slug = page.route.split('/').filter(Boolean).pop() as string;
+      return {
+        params: { slug },
+        props: { fromPath: `/pricing/models/${slug}/`, toPath: `/models/${slug}/`, title: page.subject },
+      };
+    });
 }
-
 interface Props {
-  page: ReturnType<typeof getKeywordPricingPages>[number];
+  fromPath: string;
+  toPath: string;
+  title: string;
 }
-const { page } = Astro.props;
+const { fromPath, toPath, title } = Astro.props;
 ---
-<KeywordPricingTemplate page={page} />
+<RedirectPage fromPath={fromPath} toPath={toPath} title={title} kind="legacy" reason="模型价格页已迁入模型库主栏目" />

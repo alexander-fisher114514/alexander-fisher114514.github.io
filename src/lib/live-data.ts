@@ -1,6 +1,7 @@
 /**
- * Build-time readers for the "live desk" hubs: /ranking/, /benchmarks/,
- * /price-watch/, the cross-year deadline list and the /go/ affiliate
+ * Build-time readers for the "live desk" hub /models/ (which since 2026-12-30
+ * absorbs the former /ranking/, /benchmarks/ and /price-watch/ pages), the
+ * cross-year deadline list and the /go/ affiliate
  * placeholder slots. Everything here is derived from files already committed
  * under data/ — no network calls, no invented numbers.
  */

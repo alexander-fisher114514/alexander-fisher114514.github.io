@@ -23,9 +23,9 @@
 
 **90 天发布计划**（`data/batch-plan.json` → `rollout`）：Phase 1（1–14 天）10 页、Phase 2（15–45 天）17 页、Phase 3（46–90 天）17 页，`maxIndexablePages: 35`；每条带 `phase` / `plannedWeek` / `indexable` / `searchDemand`，当前全部 `indexable: false`。
 
-**关键词种子**（`data/keyword-seeds.json`、`src/lib/keyword-seeds.ts`）：10 条（7 个 C、2 个 A、1 个 `/free-tier/`），阶段 5/3/2，全部带 `sourceUrl` + `checkedAt: 2026-12-29`、`evidence.status: pending-google-verification`、标注“待 Google 排名与搜索量复核”、强制 `indexable: false`；AMD d3 退役与腾讯混元 HY4 半价截止（2027-01-01）做成日期倒计时框。
+**关键词种子**（`data/keyword-seeds.json`、`src/lib/keyword-seeds.ts`）：10 条（7 个 C → `/models/<slug>/`、2 个 A、1 个 `/perks/`），阶段 5/3/2，全部带 `sourceUrl` + `checkedAt: 2026-12-29`、`evidence.status: pending-google-verification`、标注“待 Google 排名与搜索量复核”、强制 `indexable: false`；AMD d3 退役与腾讯混元 HY4 半价截止（2027-01-01）做成日期倒计时框。
 
-**新增页面**：`/about/`、`/methodology/`、`/disclosure/`、`/author/triss/`、7 个 `/pricing/models/*/`、`/free-tier/amd-token-lab/`、2 个新 compare 页（alibaba-cloud-vs-tencent-cloud、runpod-vs-vultr）及其反向 301 重定向页。
+**新增页面**：`/about/`、`/methodology/`、`/disclosure/`、`/author/triss/`、7 个 `/models/*/`、`/perks/`（旧 `/pricing/models/*/`、`/free-tier/amd-token-lab/` 保留为兼容 301 跳转页）、2 个新 compare 页（alibaba-cloud-vs-tencent-cloud、runpod-vs-vultr）及其反向 301 重定向页。
 
 **校验脚本**：`scripts/verify-compliance.mjs` 追加 6 组 v2 单元测试（禁词、场景结论、关键词种子、sitemap v2、IndexNow、模板相似度）与 `--check-dist` 的 v2 断言（byline / AI 披露 / FTC 披露 / paid link 标签 / 三模板新字段 / 关键词页证据标注 / 仅 indexable 进 sitemap / 双向一致 / robots 单行 Sitemap / 模板化占比）。
 
@@ -52,7 +52,7 @@ PASS 摘要：`html_pages=39, content_pages=30, hubs=5, provider_pages=9, altern
 1. `seo_data` v1 契约未落地（`data/manifest.json` 为 `pending_v1`），所有骨架页 `isSkeletonPreview: true`；绑定前只有 4 个信任页可索引。
 2. 模板 A 的实测基准（TTFT/tokens/s/错误率/p50/p95）、单任务成本、脱敏账单截图、测试脚本与原始 CSV 链接：字段与占位已就位，值均为 pending（`data-test-gate="pending"`）。
 3. 模板 B 的已测候选当前是样例数据，页面标 “Sample metrics · pending real test”，尚未接入真实实测。
-4. 模板 C 价格变更日志：`/pricing/models/vultr-h100/` 为 pending 占位，其余关键词页为样例行（含日期、旧价、新价与官网链接）。
+4. 模板 C 价格变更日志：`/models/vultr-h100/` 为 pending 占位，其余关键词页为样例行（含日期、旧价、新价与官网链接）。
 5. 作者联系方式：`data/author.json` 中 `contact` 为 pending、`email` 为 null；未编造。
 6. `AFFILIATE_CONFIG_PATH` 未提供，联盟槽位为 placeholder；`INDEXNOW_KEY` 未配置，只能 `--dry-run`；`SITE_URL` 未配置，canonical 与 sitemap 使用 `https://example.invalid`。
 7. 关键词证据为 Hark 近似而非 Google 直抓：全部种子标“待 Google 排名与搜索量复核”并保持 noindex，未宣称排名或流量。

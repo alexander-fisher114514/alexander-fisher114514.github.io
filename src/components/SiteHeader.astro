@@ -7,12 +7,12 @@ interface Props {
 const { currentPath } = Astro.props;
 const navItems = [
   { label: '首页', href: '/' },
-  { label: '排行榜', href: '/ranking/' },
+  { label: '模型库', href: '/models/' },
   { label: '价格表', href: '/pricing/llm-api/' },
+  { label: '福利专区', href: '/perks/' },
   { label: '平替', href: '/alternatives/' },
   { label: '对比', href: '/compare/' },
-  { label: '实测', href: '/benchmarks/' },
-  { label: '价格监控', href: '/price-watch/' },
+  { label: '榜单', href: '/rankings/' },
   { label: '关于', href: '/about/' },
 ];
 function isActive(href: string): boolean {

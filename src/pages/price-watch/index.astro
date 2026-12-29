@@ -1,117 +1,14 @@
 ---
-import MagazineLayout from '../../layouts/MagazineLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { buildBreadcrumbSchema } from '../../lib/schema';
-import { BRAND_NAME } from '../../lib/contracts';
-import { getPriceWatchData } from '../../lib/live-data';
-
-const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
-const updatedAt = '2026-12-29';
-const breadcrumbs = [
-  { label: '首页', href: '/' },
-  { label: '价格监控', href: '/price-watch/' },
-];
-const data = getPriceWatchData();
-const bj = (iso: string | null) => {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return `${new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ')}（北京时间）`;
-};
+/**
+ * Legacy route /price-watch/ — static compatibility redirect (2026-12-30).
+ * The price-page watch content now lives in the 模型库 main column at /models/.
+ */
+import RedirectPage from '../../components/RedirectPage.astro';
 ---
-
-<MagazineLayout
-  title={`定价页每日巡检与变动记录 | ${BRAND_NAME}`}
-  description="Triss-Tools 价格监控：15 个官方定价页每日 07:15（北京时间）自动做文本哈希巡检，记录抓取状态、最近变动时间与首次检测到的页面变化。"
-  canonicalPath="/price-watch/"
-  schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
-  isSkeletonPreview={false}
-  noindex={true}
-  indexable={false}
-  pageKind="hub"
-  updatedAt={updatedAt}
->
-  <div class="container" data-price-watch-page="true" data-price-watch-updated={data.stateUpdatedAt}>
-    <Breadcrumbs items={breadcrumbs} />
-    <section class="editorial-hero">
-      <div class="kicker">价格监控 · 每日巡检</div>
-      <h1>定价页每日巡检与变动记录</h1>
-      <p class="editorial-lead">
-        我们每天 07:15（北京时间）抓取 15 个官方定价页的正文并计算文本哈希。哈希变了只说明页面有改动，不等于涨价或降价——每次变动都会单独打开原页核对后再更新站内价格，这里只如实展示巡检状态与哈希变化。
-      </p>
-      <div class="meta-bar">
-        <div class="meta-items">
-          <span class="meta-tag">巡检页面：{data.totals.watched} 个</span>
-          <span class="meta-tag">最近一次成功抓取：{data.totals.fetched} 个</span>
-          <span class="meta-tag">抓取失败：{data.totals.failed} 个</span>
-          <span class="meta-tag">检测到变动：{data.totals.changed} 个</span>
-          <span class="meta-tag">巡检频率：每日 07:15（北京时间）</span>
-          <span class="meta-tag">状态更新时间：{bj(data.stateUpdatedAt)}</span>
-        </div>
-      </div>
-    </section>
-
-    {data.firstChange && (
-      <>
-        <div class="section-heading">
-          <h2>最近一次检测到的页面变动</h2>
-          <span class="section-index">01 · 变动记录</span>
-        </div>
-        <div class="caution-callout" data-price-watch-change="true" role="note">
-          <strong>{data.firstChange.vendor} · {data.firstChange.label}</strong>
-          <br />文本哈希由 <code>{data.firstChange.previousShort}</code> 变为 <code>{data.firstChange.currentShort}</code>，检测时间 {data.firstChange.detectedAtBeijing}。
-          <br />说明：哈希变化只表示页面文本有改动；具体是价格、条款还是排版变化，需对照官方原页人工核对后才会更新站内价格行。
-        </div>
-      </>
-    )}
-
-    <div class="section-heading">
-      <h2>巡检清单</h2>
-      <span class="section-index">02 · 逐页状态</span>
-    </div>
-    {data.groups.map((group) => (
-      <section data-price-watch-group={group.key}>
-        <h3>{group.label}（{group.rows.length} 个）</h3>
-        <div class="table-wrap">
-          <table class="editorial-table" data-price-watch-table={group.key}>
-            <thead>
-              <tr>
-                <th scope="col">厂商</th>
-                <th scope="col">官方页面</th>
-                <th scope="col">当前哈希（前 12 位）</th>
-                <th scope="col">抓取状态</th>
-                <th scope="col">最近变动</th>
-                <th scope="col">备注</th>
-              </tr>
-            </thead>
-            <tbody>
-              {group.rows.map((r) => (
-                <tr data-price-watch-row={r.id}>
-                  <td>{r.vendor}</td>
-                  <td>
-                    <a href={r.url} rel="nofollow noopener noreferrer" target="_blank">{r.label}</a>
-                  </td>
-                  <td><code>{r.hashShort}</code></td>
-                  <td>{r.lastStatus !== null ? `HTTP ${r.lastStatus}` : '—'}{r.lastError ? `（${r.lastError}）` : ''}</td>
-                  <td>{r.lastChanged ? bj(r.lastChanged) : '尚未检测到变动'}</td>
-                  <td>{r.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    ))}
-
-    <div class="section-heading">
-      <h2>巡检说明</h2>
-      <span class="section-index">03 · 方法</span>
-    </div>
-    <ul class="bullet-list">
-      <li>巡检对象：国内厂商 7 个、海外厂商 5 个、云 GPU 托管 3 个官方定价页，清单与核验日期见上表。</li>
-      <li>巡检方式：每日 07:15（北京时间）自动抓取正文、规范化空白后计算 SHA-256 哈希，与上一次记录对比；有变动时生成一份变动摘要。</li>
-      <li>状态字段：HTTP 200 记为抓取成功，其它状态或超时记为失败并保留错误信息；基线建立之前不报变动。</li>
-      <li>哈希只代表“页面文本变了”，不直接等于价格变动；站内价格以逐行核验过的“官方目录价”为准，见 <a href="/ranking/">排行榜</a>。</li>
-    </ul>
-  </div>
-</MagazineLayout>
+<RedirectPage
+  fromPath="/price-watch/"
+  toPath="/models/"
+  title="模型库 · 定价页巡检"
+  kind="legacy"
+  reason="定价页巡检已并入模型库主栏目"
+/>

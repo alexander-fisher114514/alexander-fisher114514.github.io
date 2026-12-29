@@ -1,17 +1,23 @@
 ---
 /**
- * #246 rule 3: every page carries an explicit top-of-page
- * sponsored disclosure statement. Affiliate buttons are capped at 3
- * per page and all bound links must use rel="sponsored nofollow noopener noreferrer".
+ * #246 rule 3: every page carries an explicit sponsored disclosure statement.
+ * Affiliate buttons are capped at 3 per page and all bound links must use
+ * rel="sponsored nofollow noopener noreferrer".
+ *
+ * 2026-12-30 UI update (boss #452): the disclosure is a quiet corner note
+ * (small type, fixed bottom-left) instead of a full-width banner, and links
+ * to /disclosure/. The text still states 推广披露 and the full FTC sentence
+ * so compliance and readability are kept; on narrow screens the long tail
+ * collapses to the short sentence plus the /disclosure/ link.
  */
 import { FTC_DISCLOSURE_CN } from '../lib/contracts';
 ---
-<aside class="sponsored-disclosure" data-sponsored-disclosure="true" aria-label="推广披露">
-  <div class="container sponsored-disclosure-inner">
+<aside class="sponsored-disclosure" data-sponsored-disclosure="true" data-disclosure-variant="corner" aria-label="推广披露">
+  <p>
     <span class="sponsored-pill">推广披露</span>
-    <p>
-      <span lang="zh-Hans">{FTC_DISCLOSURE_CN}。</span>
-      本页可能包含合作推广链接：每页推广按钮不超过三个，所有推广链接都会标注“推广链接”并设置为不传递权重，且合作与否不影响排序与编辑结论；未绑定合作链接的条目保持中性展示。
-    </p>
-  </div>
+    <span class="sponsored-corner-text">
+      <span lang="zh-Hans">{FTC_DISCLOSURE_CN}。</span><span class="sponsored-corner-extra">本页可能包含合作推广链接：每页推广按钮不超过三个，推广链接均标注“推广链接”且不传递权重，合作与否不影响排序与编辑结论；未绑定合作链接的条目保持中性展示。</span>
+      <a href="/disclosure/" class="sponsored-corner-link">查看完整披露</a>
+    </span>
+  </p>
 </aside>

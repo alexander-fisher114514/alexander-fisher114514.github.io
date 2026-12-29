@@ -1,21 +1,32 @@
 ---
 /**
- * Static 301-equivalent redirect page for reverse compare slugs
- * (e.g. /compare/claude-vs-chatgpt/ -> /compare/chatgpt-vs-claude/).
+ * Static 301-equivalent redirect page.
+ *
+ * Two kinds:
+ *  - kind="compare" (default): reverse compare slugs
+ *    (e.g. /compare/claude-vs-chatgpt/ -> /compare/chatgpt-vs-claude/).
+ *  - kind="legacy": old routes kept as GitHub Pages static compatibility
+ *    redirects after the 2026-12-30 new-route build (/ranking/, /benchmarks/,
+ *    /price-watch/ -> /models/; /pricing/models/<id>/ -> /models/<id>/;
+ *    /free-tier/<id>/ -> /perks/).
  *
  * Emits a meta refresh + canonical link + noindex, and marks itself with
  * `data-redirect-page="true"` / `data-redirect-status="301"` so the compliance
  * suite can verify the redirect target. Host-level 301 rules are written to
- * dist/_redirects and dist/redirects.json by astro.config.mjs.
+ * dist/_redirects, dist/redirects.json (compare) and dist/compat-redirects.json
+ * (legacy) by astro.config.mjs.
  */
 interface Props {
   fromPath: string;
   toPath: string;
   title: string;
+  kind?: 'compare' | 'legacy';
+  reason?: string;
 }
-const { fromPath, toPath, title } = Astro.props;
+const { fromPath, toPath, title, kind = 'compare', reason } = Astro.props;
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const canonicalUrl = `${siteBase}${toPath}`;
+const isLegacy = kind === 'legacy';
 ---
 <!doctype html>
 <html lang="zh-Hans">
@@ -32,15 +43,30 @@ const canonicalUrl = `${siteBase}${toPath}`;
     <main
       class="redirect-note container"
       data-redirect-page="true"
+      data-redirect-kind={isLegacy ? 'legacy' : 'compare'}
       data-redirect-status="301"
       data-redirect-from={fromPath}
       data-redirect-to={toPath}
     >
-      <h1>正在跳转到规范对比网址</h1>
-      <p>
-        此对比网址未按字母序排列，规范页面为
-        <a href={toPath} data-redirect-link="true">{toPath}</a>, ，本路径会以 301 跳转到该页面。
-      </p>
+      {
+        isLegacy ? (
+          <>
+            <h1>页面已迁移到新网址</h1>
+            <p>
+              {reason ?? '本站栏目已升级为新的主栏目网址'}，此旧路径会以 301 跳转到
+              <a href={toPath} data-redirect-link="true">{toPath}</a>。
+            </p>
+          </>
+        ) : (
+          <>
+            <h1>正在跳转到规范对比网址</h1>
+            <p>
+              此对比网址未按字母序排列，规范页面为
+              <a href={toPath} data-redirect-link="true">{toPath}</a>, ，本路径会以 301 跳转到该页面。
+            </p>
+          </>
+        )
+      }
     </main>
   </body>
 </html>

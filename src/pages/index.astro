@@ -31,16 +31,16 @@ const schemas = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase)
  */
 const allVerifiedRows = getVerifiedPriceRows();
 const homePicks: { group: string; href: string; match: RegExp; note: string }[] = [
-  { group: '国内模型', href: '/pricing/models/tencent-hunyuan-hy4/', match: /上线 5 折/, note: '优惠至 2026-12-31 23:59:59（北京时间），之后恢复目录价' },
-  { group: '国内模型', href: '/pricing/models/tencent-hunyuan-hy4/', match: /— 目录价$/, note: '2027-01-01 00:00（北京时间）起适用' },
-  { group: '国内模型', href: '/pricing/models/tencent-hunyuan-hy4/', match: /Hy4\.1 flash/, note: '同一份官方文档的目录价' },
+  { group: '国内模型', href: '/models/tencent-hunyuan-hy4/', match: /上线 5 折/, note: '优惠至 2026-12-31 23:59:59（北京时间），之后恢复目录价' },
+  { group: '国内模型', href: '/models/tencent-hunyuan-hy4/', match: /— 目录价$/, note: '2027-01-01 00:00（北京时间）起适用' },
+  { group: '国内模型', href: '/models/tencent-hunyuan-hy4/', match: /Hy4\.1 flash/, note: '同一份官方文档的目录价' },
   { group: '国内模型', href: '/compare/alibaba-cloud-vs-tencent-cloud/', match: /腾讯云 deepseek-v4-pro-0813 — 高峰时段/, note: '闲时人民币 4.5 / 13.5' },
   { group: '国内模型', href: '/compare/alibaba-cloud-vs-tencent-cloud/', match: /阿里云 deepseek-v4-pro-0813 — 高峰时段/, note: '闲时人民币 4.5 / 13.5' },
-  { group: '海外模型', href: '/pricing/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-120b \(Groq\)$/, note: '缓存输入 $0.17，Batch 5 折' },
-  { group: '海外模型', href: '/pricing/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-20b/, note: '同系列较小模型' },
-  { group: '海外模型', href: '/pricing/models/cerebras-llama-3-3-70b/', match: /^gpt-oss-120b（Cerebras/, note: 'Cerebras 官方指定的替代模型' },
-  { group: '海外模型', href: '/free-tier/amd-token-lab/', match: /国际版免费档/, note: '每密钥 5 积分、有效 30 天、30 RPM' },
-  { group: '云 GPU', href: '/pricing/models/vultr-h100/', match: /^NVIDIA HGX H100 — Cloud GPU/, note: '8 卡整机节点，需联系销售' },
+  { group: '海外模型', href: '/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-120b \(Groq\)$/, note: '缓存输入 $0.17，Batch 5 折' },
+  { group: '海外模型', href: '/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-20b/, note: '同系列较小模型' },
+  { group: '海外模型', href: '/models/cerebras-llama-3-3-70b/', match: /^gpt-oss-120b（Cerebras/, note: 'Cerebras 官方指定的替代模型' },
+  { group: '海外模型', href: '/perks/', match: /国际版免费档/, note: '每密钥 5 积分、有效 30 天、30 RPM' },
+  { group: '云 GPU', href: '/models/vultr-h100/', match: /^NVIDIA HGX H100 — Cloud GPU/, note: '8 卡整机节点，需联系销售' },
   { group: '云 GPU', href: '/compare/runpod-vs-vultr/', match: /^RunPod H100 SXM（Pod）/, note: '按需单卡 Pod' },
 ];
 const homePriceRows = homePicks
@@ -66,7 +66,7 @@ interface PriorityCard {
 
 const priorityCards: PriorityCard[] = [
   {
-    href: '/pricing/models/tencent-hunyuan-hy4/',
+    href: '/models/tencent-hunyuan-hy4/',
     cluster: 'domestic-model',
     kicker: '国内模型 · 腾讯云',
     title: '混元 Hy4 API 价格',
@@ -99,7 +99,7 @@ const priorityCards: PriorityCard[] = [
     archetype: 'compare',
   },
   {
-    href: '/free-tier/amd-token-lab/',
+    href: '/perks/',
     cluster: 'free-tier',
     kicker: '免费额度 · AMD Token Lab',
     title: 'AMD Token Lab 免费 API 限额',
@@ -110,7 +110,7 @@ const priorityCards: PriorityCard[] = [
     archetype: 'free-tier',
   },
   {
-    href: '/pricing/models/vultr-h100/',
+    href: '/models/vultr-h100/',
     cluster: 'cloud-hosting',
     kicker: 'GPU 托管 · Vultr',
     title: 'Vultr H100 每小时价格',
@@ -132,7 +132,7 @@ const priorityCards: PriorityCard[] = [
     archetype: 'provider-pricing',
   },
   {
-    href: '/pricing/models/groq-gpt-oss-120b/',
+    href: '/models/groq-gpt-oss-120b/',
     cluster: 'overseas-model',
     kicker: '开源模型推理 · Groq',
     title: 'Groq GPT-OSS 120B 价格',
@@ -187,7 +187,7 @@ const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
       <span class="section-index">00 · 官方价格</span>
     </div>
     <p class="batch-plan-note">
-      下表只收录 2026-12-29 在厂商官方页面核实过的价格行，按国内模型、海外模型与云 GPU 分组，原样保留厂商单位与状态说明；没有核实过的价格不补数字。完整清单见 <a href="/ranking/">排行榜</a>。
+      下表只收录 2026-12-29 在厂商官方页面核实过的价格行，按国内模型、海外模型与云 GPU 分组，原样保留厂商单位与状态说明；没有核实过的价格不补数字。完整清单与实测数据见 <a href="/models/">模型库</a>。
     </p>
     <div class="table-wrap">
       <table class="editorial-table" data-verified-price-overview="true">
@@ -223,42 +223,41 @@ const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
     </div>
 
     <div class="section-heading">
-      <h2>新栏目：排行榜、实测与价格监控</h2>
+      <h2>主栏目：模型库与福利专区</h2>
       <span class="section-index">01 · 数据栏目</span>
     </div>
     <div class="hub-grid">
-      <a class="hub-card" href="/ranking/">
+      <a class="hub-card" href="/models/">
         <div>
-          <span class="kicker" style="margin-bottom: 6px;">排行榜</span>
-          <h3>模型价格与实测延迟排行榜</h3>
+          <span class="kicker" style="margin-bottom: 6px;">模型库</span>
+          <h3>模型库：官方价格、实测延迟与定价页巡检</h3>
           <p>
-            官方目录价与同题实测延迟分开成表：已核验价格、首 token 延迟 p50/p95、输出速度与总耗时，附跨年截止日与来源说明。
+            已核验官方目录价（国内、海外、云 GPU）、同题双侧实测延迟 p50/p95 与输出速度、4 组对比明细，以及 15 个官方定价页每天 07:15 的哈希巡检，附跨年截止日与来源说明。
           </p>
         </div>
-        <span class="hub-card-cta">打开排行榜 &rarr;</span>
+        <span class="hub-card-cta">打开模型库 &rarr;</span>
       </a>
-      <a class="hub-card" href="/benchmarks/">
+      <a class="hub-card" href="/perks/">
         <div>
-          <span class="kicker" style="margin-bottom: 6px;">实测数据</span>
-          <h3>同题双侧实测：方法与结果</h3>
+          <span class="kicker" style="margin-bottom: 6px;">福利专区</span>
+          <h3>免费额度与限流</h3>
           <p>
-            同一测试密钥、同一套 30 道题、同一时间窗口的 4 组对比结果，含测试条件、指标口径与已知限制。
+            逐条核验的免费额度、积分计划与速率限制：写明适用地区、有效期、速率上限与官方来源，核验日期随页标注。
           </p>
         </div>
-        <span class="hub-card-cta">查看实测数据 &rarr;</span>
+        <span class="hub-card-cta">进入福利专区 &rarr;</span>
       </a>
-      <a class="hub-card" href="/price-watch/">
+      <a class="hub-card hub-card--quiet" href="/pricing/llm-api/">
         <div>
-          <span class="kicker" style="margin-bottom: 6px;">价格监控</span>
-          <h3>15 个官方定价页每日巡检</h3>
+          <span class="kicker" style="margin-bottom: 6px;">价格总表</span>
+          <h3>LLM API 价格总表</h3>
           <p>
-            每天 07:15（北京时间）对国内、海外与云 GPU 官方定价页做文本哈希巡检，记录抓取状态、变动时间与检测到的页面改动。
+            按每百万 token 列出的厂商费率与来源标注，支持排序与用量估算。
           </p>
         </div>
-        <span class="hub-card-cta">查看价格监控 &rarr;</span>
+        <span class="hub-card-cta">打开价格总表 &rarr;</span>
       </a>
     </div>
-
     <div class="section-heading">
       <h2>国内模型与云托管对比</h2>
       <span class="section-index">02 · 优先阅读</span>

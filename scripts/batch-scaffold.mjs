@@ -302,7 +302,8 @@ export function validateKeywordSeeds(data) {
     } else {
       templateCounts[seed.template] += 1;
     }
-    const routePrefix = seed.template === 'C' ? '/pricing/models/' : seed.template === 'A' ? '/compare/' : '/free-tier/';
+    /* 2026-12-30 new-route build: C -> /models/<slug>/, free-tier -> /perks/ */
+    const routePrefix = seed.template === 'C' ? '/models/' : seed.template === 'A' ? '/compare/' : '/perks/';
     if (typeof seed.route !== 'string' || !seed.route.startsWith(routePrefix)) {
       errors.push(`${id}: route ${seed.route} must start with ${routePrefix}`);
     }

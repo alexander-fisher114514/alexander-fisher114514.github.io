@@ -167,9 +167,9 @@ Source material: `/workspace/triss_pseo_redteam_audit_20261229.md` (red-team rev
 
 ### 5. Keyword seeds (`data/keyword-seeds.json` + `src/lib/keyword-seeds.ts`)
 
-- 10 seeds: 7 C (`/pricing/models/…`), 2 A (`/compare/…`), 1 `/free-tier/amd-token-lab/`; phases 5 / 3 / 2.
+- 10 seeds: 7 C (`/models/…`, 模型库), 2 A (`/compare/…`), 1 `/perks/` (福利专区, AMD Token Lab 免费额度); phases 5 / 3 / 2. 旧路由 `/pricing/models/<id>/` 与 `/free-tier/amd-token-lab/` 以静态兼容 301 页保留。
 - Every seed carries `evidence.status: pending-google-verification` and the label 待 Google 排名与搜索量复核; price rows carry `sourceUrl` and `checkedAt: 2026-12-29`; `validateKeywordSeeds()` forces `indexable: false`.
-- Routes: `/pricing/models/groq-llama-3-3-70b/`, `/pricing/models/llama-3-1-8b-instant/`, `/pricing/models/cerebras-llama-3-3-70b/`, `/pricing/models/together-ai-llama-3-3-70b/`, `/pricing/models/groq-gpt-oss-120b/`, `/pricing/models/tencent-hunyuan-hy4/`, `/pricing/models/vultr-h100/`, `/free-tier/amd-token-lab/`, `/compare/alibaba-cloud-vs-tencent-cloud/`, `/compare/runpod-vs-vultr/`.
+- Routes: `/models/groq-llama-3-3-70b/`, `/models/llama-3-1-8b-instant/`, `/models/cerebras-llama-3-3-70b/`, `/models/together-ai-llama-3-3-70b/`, `/models/groq-gpt-oss-120b/`, `/models/tencent-hunyuan-hy4/`, `/models/vultr-h100/`, `/perks/`, `/compare/alibaba-cloud-vs-tencent-cloud/`, `/compare/runpod-vs-vultr/`. 主栏目页：`/models/`（模型库，合并原 /ranking/、/benchmarks/、/price-watch/）与 `/perks/`（福利专区）。
 - Deadline boxes are factual countdowns only (AMD d3 / d3-flash retirement; Tencent Hunyuan HY4 half-price window ends 2027-01-01).
 
 ### 6. Verification
