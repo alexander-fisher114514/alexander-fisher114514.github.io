@@ -1620,7 +1620,8 @@ function testBuiltStaticDist() {
   /* ----- 2026-12-30 brand rename: Triss-Tools everywhere on the web, WeChat account name kept ----- */
   {
     const OLD_BRAND_PATTERNS = [/Triss(?:'|&#39;|’|‘|＇)s\s*Toolbox/i, /TrissToolbox/i, /Triss\s?效率库/];
-    const wechatAccount = '小特的效率库';
+    const wechatAccount = '小特效率库';
+    const WECHAT_WRONG = '小特\u7684效率库';
     let brandedPages = 0;
     for (const file of htmlFiles) {
       const rel = path.relative(distDir, file).split(path.sep).join('/');
@@ -1672,6 +1673,13 @@ function testBuiltStaticDist() {
     assert.ok(llmsTxt.startsWith('# Triss-Tools\n'), 'llms.txt must open with the Triss-Tools brand');
     assert.ok(llmsTxt.includes(wechatAccount), 'llms.txt must note the unchanged WeChat account name');
     assert.ok(llmsTxt.includes('/rss.xml'), 'llms.txt must point at /rss.xml');
+    for (const file of htmlFiles) {
+      const rel = path.relative(distDir, file).split(path.sep).join('/');
+      const html = fs.readFileSync(file, 'utf-8');
+      assert.equal(html.includes(WECHAT_WRONG), false, `${rel}: WeChat account name must be 小特效率库 (no 的)`);
+    }
+    assert.equal(llmsTxt.includes(WECHAT_WRONG), false, 'llms.txt: WeChat account name must be 小特效率库 (no 的)');
+    assert.equal(rssXml.includes(WECHAT_WRONG), false, 'rss.xml: WeChat account name must be 小特效率库 (no 的)');
     for (const [name, text] of [
       ['rss.xml', rssXml],
       ['llms.txt', llmsTxt],
@@ -1809,6 +1817,20 @@ function testBuiltStaticDist() {
     robotsSitemapLines[0],
     `Sitemap: ${siteBase}/sitemap-index.xml`,
     `robots.txt Sitemap line must be the canonical sitemap index URL, got ${robotsSitemapLines[0]}`
+  );
+  /* 2026-12-30: /go/ affiliate redirect placeholders must be disallowed for crawlers too */
+  const robotsDisallowLines = robotsTxt
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^Disallow:/i.test(line));
+  assert.ok(
+    robotsDisallowLines.includes('Disallow: /go/'),
+    `robots.txt must contain "Disallow: /go/" (got ${JSON.stringify(robotsDisallowLines)})`
+  );
+  assert.equal(
+    robotsDisallowLines.includes('Disallow: /'),
+    false,
+    'robots.txt must not disallow the whole site'
   );
 
   return {

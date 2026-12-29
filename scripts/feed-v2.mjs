@@ -139,7 +139,7 @@ export function buildLlmsTxt(siteUrl, pages, brand = BRAND) {
     '',
     `> ${brand} 是一个静态编辑站点，整理大模型 API 价格、云 GPU 按小时报价与开发者工具平替方案。每条价格都标注官方来源链接与核验日期；合作推广链接逐处标注，不影响排序与结论。`,
     '',
-    '网站品牌：Triss-Tools。微信公众号「小特的效率库」保留原名，用于同一编辑内容的引流标注。',
+    '网站品牌：Triss-Tools。微信公众号「小特效率库」保留原名，用于同一编辑内容的引流标注。',
     '',
   ];
   const used = new Set();
