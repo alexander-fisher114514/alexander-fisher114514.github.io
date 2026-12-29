@@ -6,6 +6,7 @@ import FreshnessBadge from '../../components/FreshnessBadge.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import InlineDisclosure from '../../components/InlineDisclosure.astro';
 import InternalLinkRail from '../../components/InternalLinkRail.astro';
 import { planAffiliateBudget, type RankingPageViewModel } from '../../lib/contracts';
 import { buildRankingPageSchemas } from '../../lib/schema';
@@ -166,6 +167,7 @@ const affiliatePlan = planAffiliateBudget(
       </article>
 
       <aside class="editorial-sidebar" aria-label="相关导航与推广位">
+        <InlineDisclosure />
         <AffiliateSlot
           affiliateRef={affiliatePlan[0].ref}
           capped={affiliatePlan[0].capped}

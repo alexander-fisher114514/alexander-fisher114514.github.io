@@ -9,10 +9,17 @@
  * to /disclosure/. The text still states 推广披露 and the full FTC sentence
  * so compliance and readability are kept; on narrow screens the long tail
  * collapses to the short sentence plus the /disclosure/ link.
+ *
+ * 2026-12-30 UI update 2 (boss via pappy #475): the corner note renders on the
+ * homepage only and can be dismissed with the × button (remembered in
+ * localStorage under DISCLOSURE_STORAGE_KEY). Inner pages keep the footer
+ * 推广披露 statement, the /disclosure/ link and the in-page paid-link labels.
  */
 import { FTC_DISCLOSURE_CN } from '../lib/contracts';
+export const DISCLOSURE_STORAGE_KEY = 'triss-disclosure-dismissed';
 ---
-<aside class="sponsored-disclosure" data-sponsored-disclosure="true" data-disclosure-variant="corner" aria-label="推广披露">
+<aside class="sponsored-disclosure" data-sponsored-disclosure="true" data-disclosure-variant="corner" data-disclosure-scope="home" aria-label="推广披露">
+  <button type="button" class="sponsored-close" data-disclosure-close="true" aria-label="关闭推广披露" title="关闭">×</button>
   <p>
     <span class="sponsored-pill">推广披露</span>
     <span class="sponsored-corner-text">
@@ -21,3 +28,19 @@ import { FTC_DISCLOSURE_CN } from '../lib/contracts';
     </span>
   </p>
 </aside>
+<script is:inline>
+  (function () {
+    var key = 'triss-disclosure-dismissed';
+    var bar = document.querySelector('[data-sponsored-disclosure="true"]');
+    if (!bar) return;
+    var dismissed = false;
+    try { dismissed = window.localStorage.getItem(key) === '1'; } catch (e) {}
+    if (dismissed) { bar.hidden = true; return; }
+    var btn = bar.querySelector('[data-disclosure-close="true"]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      bar.hidden = true;
+      try { window.localStorage.setItem(key, '1'); } catch (e) {}
+    });
+  })();
+</script>

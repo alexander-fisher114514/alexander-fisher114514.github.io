@@ -31,6 +31,13 @@
 
 **文档**：`README.md` 新增 “v2 Hardening” 章节；`.env.example` 增加 `INDEXNOW_KEY=`。
 
+## 2026-12-30 补丁：角落披露仅首页 + 可关闭（老板 via pappy #475）
+- `src/components/SponsoredDisclosure.astro`：保留角落小字（`data-disclosure-variant="corner"`、`data-disclosure-scope="home"`、链 `/disclosure/`），新增 `×` 关闭按钮（`data-disclosure-close="true"`）和 `is:inline` 关闭脚本（`triss-disclosure-dismissed` 记入 `localStorage`，已关闭则不再显示）。
+- `src/layouts/MagazineLayout.astro`：仅 `cleanPath === '/'` 渲染该角落浮条；内页不再挂浮条，页脚保留「推广披露」整句与 `/disclosure/` 链接。
+- 含联盟推广位（`data-affiliate-state="placeholder|bound"`）的内页在推广位旁补 `InlineDisclosure`（`/pricing/llm-api/`、旧定价骨架页、旧榜单骨架页），保持就近 FTC 中文整句。
+- `scripts/verify-compliance.mjs`：首页断言角落变体 + `data-disclosure-scope="home"` + `/disclosure/` 链接 + `×` 按钮 + 关闭脚本 token（`triss-disclosure-dismissed`、`localStorage.getItem/setItem`、`data-disclosure-close`、`bar.hidden = true`）；其余活页面断言不渲染角落浮条；所有活页面页脚保留「推广披露」与 `/disclosure/` 链接；含推广位页面正文须含 FTC 中文整句。
+- 校验：build 53 页、`verify-compliance --check-dist` PASS（仅 2 条预期 Cohere WARN）、`pnpm run check` 0 errors / 0 warnings / 1 hint、`test:benchmark` 21/21。
+
 ## 验证结果
 
 | 命令 | 结果 |

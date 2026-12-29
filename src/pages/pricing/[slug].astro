@@ -7,6 +7,7 @@ import FreshnessBadge from '../../components/FreshnessBadge.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import InlineDisclosure from '../../components/InlineDisclosure.astro';
 import InternalLinkRail from '../../components/InternalLinkRail.astro';
 import { planAffiliateBudget, type PricingPageViewModel, type ProviderPricingPageViewModel } from '../../lib/contracts';
 import { buildPricingPageSchemas } from '../../lib/schema';
@@ -136,6 +137,7 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
             <RelatedLinks items={legacyPage.relatedLinks} heading="相关价格与对比页面" />
           </article>
           <aside class="editorial-sidebar" aria-label="相关导航与推广位">
+            <InlineDisclosure />
             <AffiliateSlot
               affiliateRef={planAffiliateBudget([legacyPage.heroAffiliateRef, ...legacyPage.tiers.map((t) => t.affiliate_ref)], 3)[0].ref}
               ctaLabel="查看合作入口"

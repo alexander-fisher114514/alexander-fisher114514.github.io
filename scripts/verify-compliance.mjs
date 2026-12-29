@@ -938,33 +938,84 @@ function testBuiltStaticDist() {
       `${rel}: every page needs exactly one <h1>`
     );
 
-    /* sponsored disclosure at the top of the page */
-    assert.equal(
-      html.includes('data-sponsored-disclosure="true"'),
-      true,
-      `${rel}: missing sponsored disclosure block`
-    );
-    const disclosureBlock = extractBlocks(html, '<aside[^>]*data-sponsored-disclosure="true"[^>]*>', '</aside>')[0];
-    assert.ok(disclosureBlock, `${rel}: disclosure block could not be parsed`);
-    const disclosureText = stripTags(disclosureBlock.html);
+    /* 2026-12-30 (boss #452 + #475): the corner disclosure note renders on the
+       homepage only, is dismissible with the × button (localStorage), and links
+       to /disclosure/. Every other page keeps the footer 推广披露 statement and
+       the /disclosure/ link; pages with affiliate slots keep their in-page
+       paid-link labels (checked below). */
+    if (rel === 'index.html') {
+      assert.equal(
+        html.includes('data-sponsored-disclosure="true"'),
+        true,
+        `${rel}: homepage is missing the sponsored disclosure block`
+      );
+      const disclosureBlock = extractBlocks(html, '<aside[^>]*data-sponsored-disclosure="true"[^>]*>', '</aside>')[0];
+      assert.ok(disclosureBlock, `${rel}: disclosure block could not be parsed`);
+      const disclosureText = stripTags(disclosureBlock.html);
+      assert.ok(
+        disclosureText.includes('推广披露') && disclosureText.includes('推广'),
+        `${rel}: disclosure must state 推广披露`
+      );
+      assert.ok(
+        disclosureText.includes(FTC_DISCLOSURE_CN),
+        `${rel}: disclosure must include the FTC Chinese sentence`
+      );
+      assert.equal(
+        disclosureBlock.html.includes('data-disclosure-variant="corner"'),
+        true,
+        `${rel}: disclosure must use the corner variant (data-disclosure-variant="corner")`
+      );
+      assert.equal(
+        disclosureBlock.html.includes('data-disclosure-scope="home"'),
+        true,
+        `${rel}: corner disclosure must declare data-disclosure-scope="home"`
+      );
+      assert.equal(
+        /<a\b[^>]*href="\/disclosure\/"[^>]*>/.test(disclosureBlock.html),
+        true,
+        `${rel}: disclosure block must link to /disclosure/`
+      );
+      assert.equal(
+        /<button\b[^>]*data-disclosure-close="true"[^>]*>\s*×\s*<\/button>/.test(disclosureBlock.html),
+        true,
+        `${rel}: corner disclosure needs a × close button (data-disclosure-close="true")`
+      );
+      const dismissScript =
+        [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+          .map((m) => m[1])
+          .find((js) => js.includes('data-sponsored-disclosure')) ?? '';
+      assert.ok(
+        dismissScript.length > 0,
+        `${rel}: homepage needs an inline dismiss script for the corner disclosure`
+      );
+      for (const token of [
+        'triss-disclosure-dismissed',
+        'localStorage.getItem',
+        'localStorage.setItem',
+        'data-disclosure-close',
+        'bar.hidden = true',
+      ]) {
+        assert.ok(
+          dismissScript.includes(token),
+          `${rel}: dismiss script must handle ${token}`
+        );
+      }
+    } else {
+      assert.equal(
+        html.includes('data-sponsored-disclosure="true"'),
+        false,
+        `${rel}: corner disclosure note must render on the homepage only`
+      );
+    }
+    const footerDisclosureBlock = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const footerDisclosureText = stripTags(footerDisclosureBlock);
     assert.ok(
-      disclosureText.includes('推广披露') && disclosureText.includes('推广'),
-      `${rel}: disclosure must state 推广披露`
+      footerDisclosureText.includes('推广披露'),
+      `${rel}: footer must keep the 推广披露 statement`
     );
     assert.ok(
-      disclosureText.includes(FTC_DISCLOSURE_CN),
-      `${rel}: disclosure must include the FTC Chinese sentence`
-    );
-    /* 2026-12-30 (boss #452): quiet corner note, not a banner, linked to /disclosure/ */
-    assert.equal(
-      disclosureBlock.html.includes('data-disclosure-variant="corner"'),
-      true,
-      `${rel}: disclosure must use the corner variant (data-disclosure-variant="corner")`
-    );
-    assert.equal(
-      /<a\b[^>]*href="\/disclosure\/"[^>]*>/.test(disclosureBlock.html),
-      true,
-      `${rel}: disclosure block must link to /disclosure/`
+      /<footer[\s\S]*?<a\b[^>]*href="\/disclosure\/"[^>]*>[\s\S]*?<\/footer>/.test(html),
+      `${rel}: footer must keep the /disclosure/ link`
     );
 
     /* v2 byline + AI disclosure on every page */
@@ -985,6 +1036,15 @@ function testBuiltStaticDist() {
       `${rel}: missing data-ai-disclosure="true" block`
     );
 
+    /* 2026-12-30 (boss #475): with the corner note now homepage-only, any page
+       that actually shows an affiliate slot keeps the FTC Chinese sentence in
+       its own body (the footer statement alone is not enough there). */
+    if (/data-affiliate-state="(?:placeholder|bound)"/.test(html)) {
+      assert.ok(
+        stripTags(html).includes(FTC_DISCLOSURE_CN),
+        `${rel}: pages with an affiliate slot must keep the FTC Chinese sentence in the page body`
+      );
+    }
     /* v2 paid link label next to any placeholder partner slot */
     if (html.includes('data-affiliate-state="placeholder"')) {
       assert.equal(

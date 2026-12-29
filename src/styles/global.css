@@ -856,7 +856,9 @@ p {
 /* ================================================================== */
 /* 2026-12-30 (boss #452): 推广披露 = quiet corner note, not a banner.
    Small type, fixed bottom-left, neutral paper tone; still readable and
-   linked to /disclosure/. */
+   linked to /disclosure/.
+   2026-12-30 (boss via pappy #475): homepage only, dismissible with the ×
+   button (hidden state remembered in localStorage). */
 .sponsored-disclosure {
   position: fixed;
   left: 10px;
@@ -864,11 +866,34 @@ p {
   z-index: 40;
   max-width: min(430px, calc(100vw - 20px));
   margin: 0;
-  padding: 4px 8px;
+  padding: 4px 22px 4px 8px;
   background: rgba(250, 247, 242, 0.9);
   border: 1px solid var(--color-border);
   border-radius: 6px;
   backdrop-filter: blur(4px);
+}
+.sponsored-disclosure[hidden] {
+  display: none;
+}
+.sponsored-close {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sponsored-close:hover,
+.sponsored-close:focus-visible {
+  color: var(--color-ink);
+  background: rgba(0, 0, 0, 0.06);
 }
 .sponsored-disclosure p {
   margin: 0;
@@ -910,9 +935,14 @@ p {
     left: 6px;
     bottom: 6px;
     max-width: calc(100vw - 12px);
+    padding-right: 20px;
   }
   .sponsored-disclosure p {
     font-size: 10px;
+  }
+  .sponsored-close {
+    top: 0;
+    right: 1px;
   }
   .sponsored-corner-extra {
     display: none;

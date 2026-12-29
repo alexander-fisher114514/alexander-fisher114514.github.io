@@ -84,7 +84,7 @@ const isIndexable = indexable !== false && !noindex && !isSkeletonPreview;
       data-updated-at={updatedAt}
       data-indexable={isIndexable ? 'true' : 'false'}
     >
-      <SponsoredDisclosure />
+      {cleanPath === '/' && <SponsoredDisclosure />}
       <div class="container">
         <Byline author={author} lastVerifiedAt={lastVerifiedAt} />
       </div>
