@@ -1,0 +1,111 @@
+---
+/** One card per model in a horizontal scroll-snap row; the row scrolls, the page does not. */
+import { RADAR_AXES, type RadarModel } from '../lib/radar';
+
+interface Props {
+  models: RadarModel[];
+  selected: string[];
+}
+const { models, selected } = Astro.props;
+---
+<div class="cards" data-compare-cards="true" tabindex="0" role="group" aria-label="对比卡片，可左右滑动">
+  {
+    models.map((model) => {
+      const slot = selected.indexOf(model.id) + 1;
+      return (
+        <article
+          class="card"
+          data-model={model.id}
+          hidden={slot === 0}
+          style={slot ? `--c: var(--series-${slot}); order: ${slot}` : undefined}
+        >
+          <h3><i aria-hidden="true" />{model.name}</h3>
+          <dl>
+            {RADAR_AXES.map((axis, i) => {
+              const value = model.dims[i];
+              return (
+                <div class:list={{ empty: value === null }}>
+                  <dt>{axis}</dt>
+                  <dd>{value ?? '暂无数据'}</dd>
+                  <span class="meter" aria-hidden="true">
+                    {value !== null && <span style={`width: ${value}%`} />}
+                  </span>
+                </div>
+              );
+            })}
+          </dl>
+        </article>
+      );
+    })
+  }
+</div>
+
+<style>
+  .cards {
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .card {
+    flex: 0 0 min(78%, 250px);
+    scroll-snap-align: start;
+    padding: 16px;
+    border: var(--weight) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+  h3 i {
+    width: 10px;
+    height: 10px;
+    background: var(--c);
+  }
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    padding: 7px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+  }
+  .meter {
+    grid-column: 1 / -1;
+    height: 4px;
+    background: var(--line);
+  }
+  .meter span {
+    display: block;
+    height: 100%;
+    background: var(--c);
+  }
+  .empty dd {
+    color: var(--muted);
+  }
+  .empty .meter {
+    background: none;
+    border-top: 2px dashed var(--line);
+    height: 0;
+  }
+</style>

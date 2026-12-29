@@ -1,0 +1,91 @@
+---
+/**
+ * Native <dialog> drawer: docked to the bottom edge on phones, centred on wider
+ * screens. Open it with any element carrying data-sheet-open="<id>".
+ */
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<dialog class="sheet" id={id} aria-labelledby={`${id}-title`}>
+  <div class="head">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <form method="dialog">
+      <button class="close" aria-label="关闭">×</button>
+    </form>
+  </div>
+  <slot />
+</dialog>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const opener = target.closest<HTMLElement>('[data-sheet-open]');
+    if (opener) {
+      (document.getElementById(opener.dataset.sheetOpen!) as HTMLDialogElement).showModal();
+      return;
+    }
+    // a click whose target is the dialog itself but lands outside its box hit the backdrop
+    if (target instanceof HTMLDialogElement && target.classList.contains('sheet')) {
+      const box = target.getBoundingClientRect();
+      const { clientX: x, clientY: y } = event as MouseEvent;
+      if (x < box.left || x > box.right || y < box.top || y > box.bottom) target.close();
+    }
+  });
+</script>
+
+<style>
+  .sheet {
+    width: min(510px, 92vw);
+    max-height: 82dvh;
+    padding: 26px;
+    border: var(--weight) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--text);
+    scrollbar-width: thin;
+  }
+  .sheet::backdrop {
+    background: #060a1380;
+    backdrop-filter: blur(7px);
+  }
+  :global(body:has(dialog[open])) {
+    overflow: hidden;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 19px;
+  }
+  .close {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .close:hover {
+    background: var(--soft);
+  }
+  @media (max-width: 760px) {
+    .sheet {
+      width: 100%;
+      max-width: 100%;
+      margin: auto 0 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+      border-width: 1px 0 0;
+      border-radius: 14px 14px 0 0;
+    }
+  }
+</style>

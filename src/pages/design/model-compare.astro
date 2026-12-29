@@ -1,0 +1,33 @@
+---
+/** Component preview for the 黑白远峰 port. Sample scores only, so it stays noindex and unlinked. */
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ModelCompare from '../../components/ModelCompare.astro';
+import { SAMPLE_RADAR_MODELS } from '../../lib/radar-samples';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '八维对比预览', href: '/design/model-compare/' },
+];
+---
+<MagazineLayout
+  title="八维能力对比（示例数据）"
+  description="黑白远峰组件预览：八维能力雷达与对比卡片。页面中的分数是原型示例数据，不是实测结果。"
+  canonicalPath="/design/model-compare/"
+  schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
+  isSkeletonPreview={true}
+  updatedAt="2026-12-29"
+>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} />
+    <header class="editorial-hero">
+      <div class="kicker">MODEL INDEX · 组件预览</div>
+      <h1>八维能力画像</h1>
+      <p class="editorial-lead">
+        <strong>以下分数是原型示例数据，不是实测结果，请勿据此选型。</strong>已核验的价格与实测数据见<a href="/models/">模型库</a>。
+      </p>
+    </header>
+    <ModelCompare models={SAMPLE_RADAR_MODELS} initial={['deepseek', 'claude', 'gpt']} />
+  </div>
+</MagazineLayout>

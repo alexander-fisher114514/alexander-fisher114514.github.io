@@ -82,7 +82,7 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
                       </div>
                       <div class="tier-price">{tier.priceDisplaySlot}</div>
                       {tier.billingCadenceSlot && <div class="tier-cadence">{tier.billingCadenceSlot}</div>}
-                      <p style="font-size:14px; color:var(--color-muted);">{tier.summarySlot}</p>
+                      <p style="font-size:14px; color:var(--muted);">{tier.summarySlot}</p>
                       <hr class="tier-divider" />
                       <div class="tier-section-label">包含内容</div>
                       <ul class="bullet-list" style="font-size:14px;">
@@ -91,7 +91,7 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
                       {tier.limitsSlot.length > 0 && (
                         <>
                           <div class="tier-section-label">额度与限制</div>
-                          <ul class="bullet-list" style="font-size:13px; color:var(--color-muted);">
+                          <ul class="bullet-list" style="font-size:13px; color:var(--muted);">
                             {tier.limitsSlot.map((lim) => <li>{lim}</li>)}
                           </ul>
                         </>
@@ -102,7 +102,7 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
                         </div>
                       )}
                     </div>
-                    <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--color-border);">
+                    <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);">
                       <AffiliateSlot
                         affiliateRef={tierSlot.ref}
                         capped={tierSlot.capped}

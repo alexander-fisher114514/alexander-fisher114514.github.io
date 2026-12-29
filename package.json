@@ -20,7 +20,8 @@
     "indexnow:push": "node ./scripts/indexnow-push.mjs",
     "template:similarity": "node ./scripts/template-similarity.mjs",
     "benchmark:pairs": "node ./scripts/benchmark-pairs.mjs",
-    "test:benchmark": "node --test ./scripts/benchmark-pairs.test.mjs"
+    "test:benchmark": "node --test ./scripts/benchmark-pairs.test.mjs",
+    "test:radar": "node --test ./scripts/radar.test.mjs"
   },
   "dependencies": {
     "astro": "^5.7.10"
