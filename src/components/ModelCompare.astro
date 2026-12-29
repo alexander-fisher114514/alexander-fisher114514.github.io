@@ -1,0 +1,154 @@
+---
+/** Model picker (in a BottomSheet) driving one ModelRadar and one CompareCards row. */
+import BottomSheet from './BottomSheet.astro';
+import CompareCards from './CompareCards.astro';
+import ModelRadar from './ModelRadar.astro';
+import { MAX_RADAR_MODELS, MULTIMODAL_AXIS, type RadarModel } from '../lib/radar';
+
+interface Props {
+  models: RadarModel[];
+  initial: string[];
+}
+const { models, initial } = Astro.props;
+---
+<div class="explorer" data-model-compare="true" data-max={MAX_RADAR_MODELS}>
+  <button type="button" class="btn primary" data-sheet-open="model-picker">
+    选择对比模型 <span data-pick-count="true">{initial.length} / {MAX_RADAR_MODELS}</span>
+  </button>
+  <ul class="legend">
+    {
+      models.map((model) => (
+        <li
+          data-model={model.id}
+          hidden={!initial.includes(model.id)}
+          style={initial.includes(model.id) ? `--c: var(--series-${initial.indexOf(model.id) + 1})` : undefined}
+        >
+          <i aria-hidden="true" />{model.name}
+        </li>
+      ))
+    }
+  </ul>
+  <section class="panel">
+    <ModelRadar models={models} selected={initial} />
+  </section>
+  <CompareCards models={models} selected={initial} />
+
+  <BottomSheet id="model-picker" title="选择对比模型">
+    <p class="status" role="status" data-pick-status="true">可选 1 到 {MAX_RADAR_MODELS} 款模型。</p>
+    <div class="picks">
+      {
+        models.map((model) => (
+          <button
+            type="button"
+            class="btn"
+            data-pick={model.id}
+            data-text-only={model.dims[MULTIMODAL_AXIS] === null ? 'true' : 'false'}
+            aria-pressed={initial.includes(model.id) ? 'true' : 'false'}
+          >
+            {model.name}
+            {model.dims[MULTIMODAL_AXIS] === null && <small>纯文本</small>}
+          </button>
+        ))
+      }
+    </div>
+  </BottomSheet>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-model-compare]').forEach((root) => {
+    const max = Number(root.dataset.max);
+    const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const radar = root.querySelector('[data-model-radar]')!;
+    const status = root.querySelector('[data-pick-status]')!;
+    // A model keeps its colour slot until it is removed, so the others never repaint.
+    const slots: (string | null)[] = Array(max).fill(null);
+    root.querySelectorAll<HTMLElement>('li[data-model]:not([hidden])').forEach((item) => {
+      slots[Number(item.style.getPropertyValue('--c').match(/\d+/)![0]) - 1] = item.dataset.model!;
+    });
+
+    function render() {
+      root.querySelectorAll<HTMLElement | SVGElement>('[data-model]').forEach((el) => {
+        const slot = slots.indexOf(el.getAttribute('data-model')) + 1;
+        el.toggleAttribute(el instanceof SVGElement ? 'data-off' : 'hidden', slot === 0);
+        if (slot) {
+          el.style.setProperty('--c', `var(--series-${slot})`);
+          el.style.order = String(slot);
+        }
+      });
+      const chosen = picks.filter((b) => slots.includes(b.dataset.pick!));
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(chosen.includes(b))));
+      root.querySelector('[data-pick-count]')!.textContent = `${chosen.length} / ${max}`;
+
+      const mixed = new Set(chosen.map((b) => b.dataset.textOnly)).size > 1;
+      radar.dispatchEvent(new CustomEvent('radar:mixed', { detail: mixed }));
+    }
+
+    picks.forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.pick!;
+        const at = slots.indexOf(id);
+        const count = slots.filter(Boolean).length;
+        status.textContent = `可选 1 到 ${max} 款模型。`;
+        if (at >= 0 && count === 1) status.textContent = '至少保留一款模型。';
+        else if (at >= 0) slots[at] = null;
+        else if (count === max) status.textContent = `已选 ${max} 款，请先取消一款。`;
+        else slots[slots.indexOf(null)] = id;
+        render();
+      });
+    });
+  });
+</script>
+
+<style>
+  .explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+  .explorer > .btn {
+    justify-self: start;
+    min-height: 44px;
+  }
+  .panel {
+    padding: 18px;
+    border: var(--weight) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .legend li[hidden] {
+    display: none;
+  }
+  .legend i {
+    width: 10px;
+    height: 10px;
+    background: var(--c);
+  }
+  .status {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .picks {
+    display: grid;
+    gap: 8px;
+  }
+  .picks .btn {
+    justify-content: space-between;
+    min-height: 46px;
+  }
+</style>

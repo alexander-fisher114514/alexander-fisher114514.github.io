@@ -4,9 +4,9 @@ Static Astro 5 site for **Triss-Tools** overseas pSEO pages, upgraded to templat
 
 ## Visual Identity
 
-- Primary accent: Warm Terracotta `#C84B20` (soft tint `#FDF0EB`)
-- Surface canvas: Cream `#FAF7F2` / `#F3ECE2`
-- Style: Minimalist editorial magazine typography and hairlines (`src/styles/global.css`)
+- Theme: 黑白远峰 (dark monochrome). Tokens and subset fonts in `src/styles/tokens.css` and `public/baifeng/`
+- Page styles: `src/styles/global.css`
+- Model comparison components: `ModelRadar`, `CompareCards`, `BottomSheet`, `ModelCompare` (preview with sample data at `/design/model-compare/`, noindex; tests: `pnpm run test:radar`)
 - Brand: `Triss-Tools`
 
 ## Template Families & Routes

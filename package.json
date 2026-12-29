@@ -27,7 +27,8 @@
     "data:validate": "node ./scripts/qa-a5.mjs",
     "data:validate:dist": "node ./scripts/qa-a5.mjs --check-dist",
     "test:data": "node --test ./scripts/data-foundation.test.mjs",
-    "data:cards": "node ./scripts/build-model-cards.mjs"
+    "data:cards": "node ./scripts/build-model-cards.mjs",
+    "test:radar": "node --test ./scripts/radar.test.mjs"
   },
   "dependencies": {
     "astro": "^5.7.10"
