@@ -1,0 +1,229 @@
+{
+  "is_fixture_example": false,
+  "canonical_model_id": "anthropic/claude-sonnet-5.6",
+  "slug": "anthropic-claude-sonnet-5-6",
+  "display_name": "Claude Sonnet 5.6",
+  "provider": "Anthropic",
+  "license_type": "proprietary",
+  "release_date": null,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output": [
+      "text"
+    ],
+    "is_text_only": false
+  },
+  "capabilities": {
+    "reasoning": null,
+    "tool_calling": true,
+    "structured_output": true,
+    "prompt_caching": null,
+    "batch_api": null
+  },
+  "avatar": {
+    "image_url": null,
+    "placeholder_code": "AN",
+    "placeholder_palette": [
+      "#2563EB",
+      "#DBEAFE"
+    ],
+    "creator_credit": null,
+    "license_note": null
+  },
+  "positioning": {
+    "summary_one_liner": "Anthropic Claude Sonnet 5.6：medium 档，1000K 上下文。",
+    "tags": [
+      "Anthropic",
+      "medium reasoning",
+      "proprietary",
+      "multimodal"
+    ],
+    "best_tier": "medium"
+  },
+  "variants": [
+    {
+      "variant_id": "anthropic-claude-sonnet-5-6:medium",
+      "thinking_tier": "medium",
+      "snapshot_date": "2026-12-29",
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "composite_score": 58.58,
+      "value_score": null,
+      "est_cost_per_task_usd": null,
+      "ttft_ms": null,
+      "tps": null
+    }
+  ],
+  "dimensions": {
+    "reasoning": {
+      "score": 71.76,
+      "highlights": [
+        "P5–P95 稳健归一化得分 71.76（原始指标：livebench_reasoning）。"
+      ],
+      "pitfalls": [],
+      "best_for": "复杂推理、数学与多步规划",
+      "source_refs": [
+        "livebench"
+      ]
+    },
+    "coding_tools": {
+      "score": 98.6,
+      "highlights": [
+        "P5–P95 稳健归一化得分 98.6（原始指标：livebench_coding）。"
+      ],
+      "pitfalls": [],
+      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "source_refs": [
+        "livebench"
+      ]
+    },
+    "language_instruction": {
+      "score": 46.79,
+      "highlights": [
+        "P5–P95 稳健归一化得分 46.79（原始指标：arena_elo）。"
+      ],
+      "pitfalls": [],
+      "best_for": "中文写作、格式约束与指令遵循",
+      "source_refs": [
+        "arena_ai"
+      ]
+    },
+    "multimodal": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "effective_context": {
+      "score": 10,
+      "highlights": [
+        "P5–P95 稳健归一化得分 10（原始指标：log1p(context_window)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "长文档检索与多轮不遗忘",
+      "source_refs": [
+        "models_dev"
+      ]
+    },
+    "reliability": {
+      "score": 50,
+      "highlights": [
+        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+      ],
+      "pitfalls": [],
+      "best_for": "低幻觉、少误拒答与稳定在线",
+      "source_refs": [
+        "openrouter"
+      ]
+    },
+    "speed": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "缺少商用可用的公开测量，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "value": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "缺少商用可用的公开测量，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    }
+  },
+  "verdict": {
+    "replacement_for": "—",
+    "avoid_when": [],
+    "routing_combo": "默认使用 medium 档；按任务再切换至更低或更高思考档。"
+  },
+  "channels": [
+    {
+      "channel_name": "openrouter",
+      "channel_type": "aggregator",
+      "input_price_per_m": 2,
+      "output_price_per_m": 10,
+      "cached_input_price_per_m": 0.1,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": null,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "github_copilot",
+      "channel_type": "aggregator",
+      "input_price_per_m": 2,
+      "output_price_per_m": 10,
+      "cached_input_price_per_m": 0.1,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": null,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "promo_note": null
+    }
+  ],
+  "external_notes": {
+    "ai_decathlon_score": null,
+    "ai_decathlon_caveat": "偏限时娱乐/实操测试，引用时保留作者定位声明",
+    "swebench_verified_historical": null
+  },
+  "relations": {
+    "alternatives": [],
+    "recommended_tools": [],
+    "changelog_ids": []
+  },
+  "last_verified_at": "2026-12-29",
+  "sources": [
+    {
+      "source_id": "models_dev",
+      "source_url": "https://models.dev/api.json?type=all",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "openrouter",
+      "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "snapshot_date": "2026-12-29",
+      "license": "Public_API_Terms"
+    },
+    {
+      "source_id": "litellm_prices",
+      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "arena_ai",
+      "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "snapshot_date": "2026-12-29",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "livebench",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "snapshot_date": "2026-12-29",
+      "license": "Apache-2.0"
+    }
+  ]
+}

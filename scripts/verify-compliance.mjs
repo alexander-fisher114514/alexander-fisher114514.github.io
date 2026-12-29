@@ -82,6 +82,7 @@ import {
   pushIndexNow,
 } from './indexnow-push.mjs';
 import { extractArticleText, sharedRatio, shingles } from './template-similarity.mjs';
+import { runA5Checks } from './qa-a5.mjs';
 
 const ROOT = process.cwd();
 const checkDist = process.argv.includes('--check-dist');
@@ -2031,13 +2032,19 @@ testSitemapV2();
 await testIndexNow();
 testTemplateSimilarity();
 
+const a5 = await runA5Checks({ checkDist, silent: true });
+assert.ok(
+  a5.ok,
+  `A5 data-foundation gate failed: ${a5.checks.filter((item) => !item.ok).map((item) => `${item.name}: ${item.error}`).join('; ')}`
+);
+
 let distSummary = null;
 if (checkDist) {
   distSummary = testBuiltStaticDist();
 }
 
 console.info(
-  `verify:compliance PASS (affiliate_ref_contract=ok, altare_safety=ok, repo_scan=ok, affiliate_budget_cap=ok, freshness_window=ok, forbidden_copy=ok, compare_canonical=ok, weekly_price_diff=ok, batch_plan=ok, v2_forbidden_copy=ok, v2_scenario_verdict=ok, v2_keyword_seeds=ok, v2_sitemap=ok, v2_indexnow=ok, v2_template_similarity=ok${
+  `verify:compliance PASS (affiliate_ref_contract=ok, altare_safety=ok, repo_scan=ok, affiliate_budget_cap=ok, freshness_window=ok, forbidden_copy=ok, compare_canonical=ok, weekly_price_diff=ok, batch_plan=ok, v2_forbidden_copy=ok, v2_scenario_verdict=ok, v2_keyword_seeds=ok, v2_sitemap=ok, v2_indexnow=ok, v2_template_similarity=ok, a5_data_foundation=ok, a5_sources=${a5.summary.sources}, a5_cards=${a5.summary.model_cards}, a5_null_measurements=${a5.summary.null_measurements}${
     checkDist
       ? `, dist_static_check=ok, html_pages=${distSummary.htmlPages}, content_pages=${distSummary.contentPages}, hubs=${distSummary.hubs}, provider_pages=${distSummary.providerPages}, alternatives_pages=${distSummary.alternativesPages}, compare_pages=${distSummary.comparePages}, keyword_pages=${distSummary.keywordPages}, trust_pages=${distSummary.trustPages}, redirect_pages=${distSummary.redirectPages}`
       : ''

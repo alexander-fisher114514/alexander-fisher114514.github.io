@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaote-ai-hub.local/schemas/perk-item.schema.json",
+  "title": "Perk / Welfare Item (No Crypto)",
+  "type": "object",
+  "required": [
+    "slug",
+    "title",
+    "track",
+    "category",
+    "benefit_headline",
+    "status",
+    "stock_verified",
+    "is_crypto_excluded_checked",
+    "requirements",
+    "is_affiliate",
+    "last_verified_at"
+  ],
+  "properties": {
+    "is_fixture_example": {
+      "type": "boolean",
+      "default": false
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "evergreen",
+        "limited"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "api-credit",
+        "ai-subscriptions",
+        "vps-domain-infra",
+        "dev-edu-packs"
+      ]
+    },
+    "benefit_headline": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "draft_unverified",
+        "expired_archived"
+      ]
+    },
+    "stock_verified": {
+      "type": "boolean"
+    },
+    "is_crypto_excluded_checked": {
+      "type": "boolean",
+      "const": true
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "requirements": {
+      "type": "object",
+      "required": [
+        "credit_card",
+        "new_user_only",
+        "region_note"
+      ],
+      "properties": {
+        "credit_card": {
+          "type": "string",
+          "enum": [
+            "none",
+            "domestic_ok",
+            "foreign_card_required"
+          ]
+        },
+        "new_user_only": {
+          "type": "boolean"
+        },
+        "region_note": {
+          "type": "string"
+        }
+      }
+    },
+    "caveat": {
+      "type": "string"
+    },
+    "is_affiliate": {
+      "type": "boolean"
+    },
+    "go_slug": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "official_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

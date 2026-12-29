@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaote-ai-hub.local/schemas/radar-metrics.schema.json",
+  "title": "Radar Metrics & Weight Presets",
+  "type": "object",
+  "required": [
+    "version",
+    "axes",
+    "presets"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "normalization_method": {
+      "type": "string"
+    },
+    "axes": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label_zh",
+          "direction",
+          "omit_for_text_only",
+          "description"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label_zh": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "higher_is_better"
+            ]
+          },
+          "omit_for_text_only": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label_zh",
+          "weights"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label_zh": {
+            "type": "string"
+          },
+          "weights": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

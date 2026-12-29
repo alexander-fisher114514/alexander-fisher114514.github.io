@@ -1,0 +1,240 @@
+{
+  "is_fixture_example": false,
+  "canonical_model_id": "stepfun/step-5",
+  "slug": "stepfun-step-5",
+  "display_name": "Step 5",
+  "provider": "StepFun",
+  "license_type": "proprietary",
+  "release_date": "2026-12-01",
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ],
+    "is_text_only": false
+  },
+  "capabilities": {
+    "reasoning": true,
+    "tool_calling": true,
+    "structured_output": true,
+    "prompt_caching": null,
+    "batch_api": null
+  },
+  "avatar": {
+    "image_url": null,
+    "placeholder_code": "ST",
+    "placeholder_palette": [
+      "#0891B2",
+      "#CFFAFE"
+    ],
+    "creator_credit": null,
+    "license_note": null
+  },
+  "positioning": {
+    "summary_one_liner": "StepFun Step 5：max 档，1000K 上下文。",
+    "tags": [
+      "StepFun",
+      "max reasoning",
+      "proprietary",
+      "multimodal"
+    ],
+    "best_tier": "max"
+  },
+  "variants": [
+    {
+      "variant_id": "stepfun-step-5:max",
+      "thinking_tier": "max",
+      "snapshot_date": "2026-12-29",
+      "context_window": 1000000,
+      "max_output_tokens": 65536,
+      "composite_score": 32.83,
+      "value_score": 50.97,
+      "est_cost_per_task_usd": 6.530769,
+      "ttft_ms": null,
+      "tps": 75.6
+    }
+  ],
+  "dimensions": {
+    "reasoning": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "缺少商用可用的公开测量，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "coding_tools": {
+      "score": 18.28,
+      "highlights": [
+        "P5–P95 稳健归一化得分 18.28（原始指标：aiarb_total）。"
+      ],
+      "pitfalls": [],
+      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "language_instruction": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "缺少商用可用的公开测量，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "multimodal": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "effective_context": {
+      "score": 10,
+      "highlights": [
+        "P5–P95 稳健归一化得分 10（原始指标：log1p(context_window)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "长文档检索与多轮不遗忘",
+      "source_refs": [
+        "models_dev"
+      ]
+    },
+    "reliability": {
+      "score": 50,
+      "highlights": [
+        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+      ],
+      "pitfalls": [],
+      "best_for": "低幻觉、少误拒答与稳定在线",
+      "source_refs": [
+        "openrouter"
+      ]
+    },
+    "speed": {
+      "score": 43.24,
+      "highlights": [
+        "P5–P95 稳健归一化得分 43.24（原始指标：0.4*ttft_score+0.6*tps_score）。"
+      ],
+      "pitfalls": [],
+      "best_for": "交互式首字延迟与吞吐",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "value": {
+      "score": 50.97,
+      "highlights": [
+        "P5–P95 稳健归一化得分 50.97（原始指标：-ln(cost_per_task_usd)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "完成单次有效任务的总成本",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    }
+  },
+  "verdict": {
+    "replacement_for": "—",
+    "avoid_when": [],
+    "routing_combo": "默认使用 max 档；按任务再切换至更低或更高思考档。"
+  },
+  "channels": [
+    {
+      "channel_name": "stepfun",
+      "channel_type": "official",
+      "input_price_per_m": 1.05043,
+      "output_price_per_m": 3.00124,
+      "cached_input_price_per_m": 0.10504,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 75.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://models.dev/api.json?type=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "openrouter",
+      "channel_type": "aggregator",
+      "input_price_per_m": 1,
+      "output_price_per_m": 2.7,
+      "cached_input_price_per_m": 0.1,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 75.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "empiriolabs",
+      "channel_type": "aggregator",
+      "input_price_per_m": 1,
+      "output_price_per_m": 2.7,
+      "cached_input_price_per_m": 0.1,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 75.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "promo_note": null
+    }
+  ],
+  "external_notes": {
+    "ai_decathlon_score": 28.2,
+    "ai_decathlon_caveat": "偏限时娱乐/实操测试，引用时保留作者定位声明",
+    "swebench_verified_historical": null
+  },
+  "relations": {
+    "alternatives": [],
+    "recommended_tools": [],
+    "changelog_ids": []
+  },
+  "last_verified_at": "2026-12-29",
+  "sources": [
+    {
+      "source_id": "models_dev",
+      "source_url": "https://models.dev/api.json?type=all",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "openrouter",
+      "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "snapshot_date": "2026-12-29",
+      "license": "Public_API_Terms"
+    },
+    {
+      "source_id": "litellm_prices",
+      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "ai_decathlon",
+      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    }
+  ]
+}

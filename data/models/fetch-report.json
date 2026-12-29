@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-29T21:53:05.748Z",
+  "checked_at": "2026-12-29",
+  "commercial_mode": true,
+  "model_count": 28,
+  "measurement_rows": 392,
+  "pricing_rows": 28,
+  "leaderboard_rows": 165,
+  "modeldial_snapshot": {
+    "batch_id": "frontend-owner-1bd4c3cfa9e8090a",
+    "published_at": "2026-09-10T10:03:53.354Z",
+    "latest_path": "archive/evaluation-3341cc23aef23a47f4fab68345dda94009162dc5f5a4e631003cf135e06bdbca.json"
+  },
+  "artificial_analysis": {
+    "skipped": true,
+    "reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
+  },
+  "endpoints": [
+    {
+      "sourceId": "litellm_prices",
+      "endpointId": "prices",
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 6812055,
+      "etag": "W/\"559e9b46b74b959365d3d815fa8faedc493c39b7044e95a7bd8cff7186cc5d90\""
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "models",
+      "url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 1391340,
+      "etag": null,
+      "sha256": "33f208f9face159b64457825d1f37194d248e813885b947eab9d889753111bfd"
+    },
+    {
+      "sourceId": "modeldial_radar",
+      "endpointId": "snapshot_index",
+      "url": "https://modeldial.com/data/benchmark-snapshots/index.json",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 12765,
+      "etag": "W/\"9bf4393f13b62952e56983ecb9a0a566\""
+    },
+    {
+      "sourceId": "ai_decathlon",
+      "endpointId": "scores",
+      "url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 84492,
+      "etag": "W/\"7ddd77bcbfd0af5c5db89fd4c4c167512a5c2705a6a6be95168f622bc382ac53\""
+    },
+    {
+      "sourceId": "ai_decathlon",
+      "endpointId": "models",
+      "url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/models.json",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 12770,
+      "etag": "W/\"89b3e86bcad9928b49eccbaa55adb2b14364ca30e2074e9c45f9b92a7a2a78bf\""
+    },
+    {
+      "sourceId": "models_dev",
+      "endpointId": "full",
+      "url": "https://models.dev/api.json?type=all",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 7607904,
+      "etag": "W/\"472959adb8968eb6896d9e1822caac0a\""
+    },
+    {
+      "sourceId": "livebench",
+      "endpointId": "table",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 1948,
+      "etag": "W/\"6b2ae33e-79c\""
+    },
+    {
+      "sourceId": "modeldial_radar",
+      "endpointId": "latest_snapshot",
+      "url": "https://modeldial.com/data/benchmark-snapshots/latest.json",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 163730,
+      "etag": "W/\"598072ba30871d4596e26cfa3b9cc32a\""
+    },
+    {
+      "sourceId": "epoch_ai",
+      "endpointId": "notable_models",
+      "url": "https://epoch.ai/data/notable_ai_models.csv",
+      "ok": true,
+      "status": 304,
+      "cached": true,
+      "bytes": 2314923,
+      "etag": "W/\"0fec2c9748ad05a53e3b9b7de5518bd2\""
+    },
+    {
+      "sourceId": "arena_ai",
+      "endpointId": "parquet",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 656039,
+      "etag": "\"d95619a69ad7c0589ae3d022030ae55e1d61b189c28e9ea792d0a1c08bd79443\"",
+      "sha256": "679498fa66f4407e73a938380926ac9defb2a6a1db5f7f6a3f1af6fe6c7ae8b9"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "zdr",
+      "url": "https://openrouter.ai/api/v1/endpoints/zdr",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 1276077,
+      "etag": null,
+      "sha256": "c80b3860aca96476fbd9b363ff30fc22749324479215c3e8d1d091b33ed7abe2"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:openai/gpt-6.3-astra",
+      "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 6624,
+      "etag": null,
+      "sha256": "641898096e4a4eec3808b83d6925d241c98b7d43aa66aa1447ad196ae493614d"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:openai/gpt-6.2-astra",
+      "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.2-astra/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 7858,
+      "etag": null,
+      "sha256": "59d86a1c13f209e3de8d57bf509f32887aa243d238fee6b4ed420688a6a7dbbc"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:openai/gpt-6.2-sol",
+      "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.2-sol/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 7789,
+      "etag": null,
+      "sha256": "e3c776b1dd6ebedb585f93b7d9e0aa8255cd7b470714f3cc0906f8d67c46179e"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:anthropic/claude-opus-5.6",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-opus-5.6/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 5299,
+      "etag": null,
+      "sha256": "d93c4c1912610e3261107139293554226f8046a297912074d821407963870e3c"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:anthropic/claude-mythos-5.2",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-mythos-5.2/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 511,
+      "etag": null,
+      "sha256": "f5f655d2509b4cf2ecf0ab4f463c9832d604d55c220ac9e53dd2e2e00822874d"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:anthropic/claude-opus-5.5",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-opus-5.5/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 7677,
+      "etag": null,
+      "sha256": "b1b326da0c0a79adeb63e675f9a0abc25b9f75a5d54f83e455777f442439081f"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:openai/gpt-6.1-terra",
+      "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.1-terra/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 6709,
+      "etag": null,
+      "sha256": "2c55886aa84683a03ee332129e31e4fa591a6613854e38e68e18ebdf044230ea"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:anthropic/claude-sonnet-5.6",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 6429,
+      "etag": null,
+      "sha256": "b1a64506f41e4ca01e96cbd99838e9dd70aed082f3d4e549bd4f9448e22c47ae"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:anthropic/claude-sonnet-5.5",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 6420,
+      "etag": null,
+      "sha256": "a6c2205f6b3f654c28363a57e5ae838ae4cb860a6f8252486669740847eae426"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:google/gemini-4-neon",
+      "url": "https://openrouter.ai/api/v1/models/google/gemini-4-neon/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 6330,
+      "etag": null,
+      "sha256": "12c8ee4df1afe103ed36604c375aba8d6368d8871f8a98c9858519d964847aa1"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:google/gemini-4-carbon",
+      "url": "https://openrouter.ai/api/v1/models/google/gemini-4-carbon/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 6372,
+      "etag": null,
+      "sha256": "3a1b1ace9b855508cbb0f588afcaef6074c4c52addc2f53bbb01267ff3d412fa"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:anthropic/claude-fable-5.2",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-fable-5.2/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 5306,
+      "etag": null,
+      "sha256": "18145f283a43726628deaa9565d208632572e477bbfc6e5c2212726c229407ce"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:google/gemini-4-hydrogen",
+      "url": "https://openrouter.ai/api/v1/models/google/gemini-4-hydrogen/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 6464,
+      "etag": null,
+      "sha256": "51efde30897368b4268d1e697b3b65d1730882909369703c1200aa557c1572e6"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:deepseek/deepseek-v4.1-flash-1214",
+      "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 84089,
+      "etag": null,
+      "sha256": "24580510f2e2192b290c184f94708f1565f686225408319946fdce6402befe0d"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:moonshotai/kimi-k3.2-flash",
+      "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 1552,
+      "etag": null,
+      "sha256": "49438d5c0afda5a50c5d9866601a93bcde59a67a0eff055dca07609059b2f3ec"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:anthropic/claude-haiku-5.5",
+      "url": "https://openrouter.ai/api/v1/models/anthropic/claude-haiku-5.5/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 7386,
+      "etag": null,
+      "sha256": "166c85822ee7cc5e95a62b036816e6ef29136dffa81d8352cc7b7e568780d88b"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:moonshotai/kimi-k3.1-pro",
+      "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 51581,
+      "etag": null,
+      "sha256": "dc2a12242b780fb16c808cfb0921f4c6e16eed62f1b5b40666d682de8d131f68"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:qwen/qwen4-max",
+      "url": "https://openrouter.ai/api/v1/models/qwen/qwen4-max/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 2667,
+      "etag": null,
+      "sha256": "0ede2c5851d275b8aa63d273a22aace8c814ecd10263748ab0c9a071e0b47746"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:minimax/minimax-m4",
+      "url": "https://openrouter.ai/api/v1/models/minimax/minimax-m4/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 3525,
+      "etag": null,
+      "sha256": "03d5e35a2f2328e5f2b211e62459711b4cf7e20c9129a06db711c1f7bc5357a2"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:mistralai/mistral-large-4-0",
+      "url": "https://openrouter.ai/api/v1/models/mistralai/mistral-large-4-0/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 1551,
+      "etag": null,
+      "sha256": "cedac9358fb2aaba2c5aa2dbb839ce197fafddfa705aef2c3b99e674d57c77e9"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:tencent/hy4",
+      "url": "https://openrouter.ai/api/v1/models/tencent/hy4/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 4584,
+      "etag": null,
+      "sha256": "3c15be4a5e4e93aa222209e951b80fdbb923511687f0cc890a3a3607adf789d5"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:stepfun/step-5",
+      "url": "https://openrouter.ai/api/v1/models/stepfun/step-5/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 2541,
+      "etag": null,
+      "sha256": "d1a37800d48bedc30ee1157995a0b1e8f8400d74c465697c96cda8fa186c6582"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:meta/muse-ember-1.1",
+      "url": "https://openrouter.ai/api/v1/models/meta/muse-ember-1.1/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 3466,
+      "etag": null,
+      "sha256": "9de19eaecf88f59aacc99330bad2569d12ffd05f234c5b485e5fd97121c0ba01"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:z-ai/glm-5.4",
+      "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.4/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 31044,
+      "etag": null,
+      "sha256": "47c88659518bd06b6674ba08e551bab9db4ac92ab5d9c0bec3d106e177b3f7dd"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:xiaomi/mimo-v2.6-pro",
+      "url": "https://openrouter.ai/api/v1/models/xiaomi/mimo-v2.6-pro/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 4706,
+      "etag": null,
+      "sha256": "791531c8d7bda493ecde654168283abf808a810efb8966fcf8f35c4ea5c79875"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:x-ai/grok-4.7",
+      "url": "https://openrouter.ai/api/v1/models/x-ai/grok-4.7/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 7404,
+      "etag": null,
+      "sha256": "f1c05ff692e9593417854ccf89c9f1a46ba935fe9e536b0f2e999f0ee1d8c927"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:google/gemini-4-argon",
+      "url": "https://openrouter.ai/api/v1/models/google/gemini-4-argon/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 2867,
+      "etag": null,
+      "sha256": "15506cdeb6ea6b5193b6893546a96e3be0fc4ec8dc8bad4b6d91df4beeeb6215"
+    },
+    {
+      "sourceId": "openrouter",
+      "endpointId": "endpoints:baidu/ernie-5.5-flash-preview",
+      "url": "https://openrouter.ai/api/v1/models/baidu/ernie-5.5-flash-preview/endpoints",
+      "ok": true,
+      "status": 200,
+      "cached": false,
+      "bytes": 1464,
+      "etag": null,
+      "sha256": "318dc5a286be2a435930257adfee26c78cce4c0488b831d183d2929129288427"
+    }
+  ]
+}
