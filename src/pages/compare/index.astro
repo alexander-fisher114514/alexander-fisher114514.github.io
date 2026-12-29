@@ -1,6 +1,7 @@
 ---
 import MagazineLayout from '../../layouts/MagazineLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { V2_CHECKED_AT } from '../../lib/contracts';
 import { buildBreadcrumbSchema } from '../../lib/schema';
 import { loadComparePages } from '../../lib/seo-data-adapter';
 import { getBatchPlan, getBatchPlanSummary } from '../../lib/batch-plan';
@@ -22,7 +23,7 @@ const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
   schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
   isSkeletonPreview={isSkeletonPreview}
   pageKind="hub"
-  updatedAt={pages[0]?.updatedAt}
+  updatedAt={V2_CHECKED_AT}
 >
   <div class="container">
     <Breadcrumbs items={breadcrumbs} />

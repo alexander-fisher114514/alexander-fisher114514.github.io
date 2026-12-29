@@ -1,13 +1,12 @@
 ---
 import MagazineLayout from '../layouts/MagazineLayout.astro';
 import InternalLinkRail from '../components/InternalLinkRail.astro';
-import { BRAND_NAME } from '../lib/contracts';
+import { BRAND_NAME, V2_CHECKED_AT } from '../lib/contracts';
 import type { PageArchetype } from '../lib/contracts';
 import { buildOrganizationSchema, buildWebSiteSchema } from '../lib/schema';
 import {
   loadAlternativesPages,
   loadComparePages,
-  loadPricingPages,
   loadPricingTablePage,
   loadProviderPricingPages,
   loadRankingPages,
@@ -15,15 +14,14 @@ import {
 import { getVerifiedPriceRows } from '../lib/live-data';
 
 const rankingPages = loadRankingPages();
-const pricingPages = loadPricingPages();
 const providerPages = loadProviderPricingPages();
 const alternativesPages = loadAlternativesPages();
 const comparePages = loadComparePages();
 const tablePage = loadPricingTablePage();
 
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
-const allPages = [...rankingPages, ...pricingPages, ...providerPages, ...alternativesPages, ...comparePages];
-const updatedAt = tablePage?.updatedAt ?? allPages[0]?.updatedAt ?? '2026-12-29';
+// Hub pages never take dates from sample/skeleton fixtures: always use the real verified date.
+const updatedAt = V2_CHECKED_AT;
 
 const schemas = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase)];
 

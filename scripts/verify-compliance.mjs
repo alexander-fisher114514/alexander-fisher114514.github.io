@@ -1516,6 +1516,16 @@ function testBuiltStaticDist() {
     }
   }
   {
+    /* Hub pages must show the real verified date, never a date derived from sample/skeleton fixtures. */
+    for (const hub of ['index.html', 'pricing/index.html', 'compare/index.html', 'alternatives/index.html', 'rankings/index.html']) {
+      const html = fs.readFileSync(path.join(distDir, hub), 'utf-8');
+      const visible = stripTags(html);
+      assert.equal(html.includes('data-updated-at="2026-12-29"'), true, `${hub}: hub data-updated-at must be the verified date 2026-12-29`);
+      assert.equal(visible.includes('最后核验 2026-12-29'), true, `${hub}: hub byline must show 最后核验 2026-12-29`);
+      assert.equal(visible.includes('最后核验 2026-12-28'), false, `${hub}: hub byline must not show a fixture-derived date`);
+    }
+  }
+  {
     const rankingPage = fs.readFileSync(path.join(distDir, 'ranking/index.html'), 'utf-8');
     assert.equal(rankingPage.includes('data-ranking-page="true"'), true, '/ranking/ needs data-ranking-page');
     assert.equal(rankingPage.includes('data-ranking-source-legend="true"'), true, '/ranking/ needs the source legend');

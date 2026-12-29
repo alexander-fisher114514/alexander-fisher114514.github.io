@@ -3,6 +3,7 @@ import MagazineLayout from '../../layouts/MagazineLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { buildBreadcrumbSchema } from '../../lib/schema';
 import { loadPricingPages, loadPricingTablePage, loadProviderPricingPages } from '../../lib/seo-data-adapter';
+import { V2_CHECKED_AT } from '../../lib/contracts';
 const pages = loadPricingPages();
 const providerPages = loadProviderPricingPages();
 const tablePage = loadPricingTablePage();
@@ -23,7 +24,7 @@ const isSkeletonPreview =
   schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
   isSkeletonPreview={isSkeletonPreview}
   pageKind="hub"
-  updatedAt={tablePage?.updatedAt ?? pages[0]?.updatedAt}
+  updatedAt={V2_CHECKED_AT}
 >
   <div class="container">
     <Breadcrumbs items={breadcrumbs} />
