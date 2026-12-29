@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaote-ai-hub.local/schemas/tool-item.schema.json",
+  "title": "GitHub Open-Source Tool Item",
+  "type": "object",
+  "required": [
+    "slug",
+    "name",
+    "category_id",
+    "one_liner",
+    "github_url",
+    "license",
+    "deploy_difficulty",
+    "last_verified_at"
+  ],
+  "properties": {
+    "is_fixture_example": {
+      "type": "boolean",
+      "default": false
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category_id": {
+      "type": "string",
+      "enum": [
+        "chat-rag",
+        "coding-agent",
+        "local-inference",
+        "eval-monitoring",
+        "multimodal-create",
+        "productivity-scripts"
+      ]
+    },
+    "subtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "one_liner": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "github_url": {
+      "type": "string"
+    },
+    "stars": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "last_commit_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "maintenance_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "stable_low_freq",
+        "stale_warning",
+        "archived"
+      ]
+    },
+    "license": {
+      "type": "string"
+    },
+    "deploy_difficulty": {
+      "type": "string",
+      "enum": [
+        "web_ready",
+        "desktop_app",
+        "docker_selfhost",
+        "gpu_required"
+      ]
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "companion_affiliate_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "reason",
+          "go_slug"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "go_slug": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "caveat": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

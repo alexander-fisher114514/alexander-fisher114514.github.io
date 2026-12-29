@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "links": [
+    {
+      "slug": "api-agg-partner-a",
+      "partner_name": "待配置：主力 API 聚合渠道 A",
+      "partner_type": "api_aggregator",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": null,
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "上线前由站长填入真实聚合平台推广链接，未填前自动隐藏推广按钮"
+    },
+    {
+      "slug": "cloud-gpu-partner-a",
+      "partner_name": "待配置：云算力 / GPU 租赁渠道 A",
+      "partner_type": "cloud_gpu",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": null,
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "用于挂载在 local-inference 类开源工具与开源权重模型页面"
+    },
+    {
+      "slug": "vps-infra-partner-a",
+      "partner_name": "待配置：经核实 VPS / 建站渠道 A",
+      "partner_type": "vps_infra",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": null,
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "仅配置已核实库存与可用性的合规主机商"
+    }
+  ]
+}

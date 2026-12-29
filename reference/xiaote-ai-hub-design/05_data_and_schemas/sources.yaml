@@ -1,0 +1,193 @@
+registry_version: "2026-12-29"
+commercial_mode_default: true
+notes: >
+  统一整合自原 ai_model_database_sources.md（对应 网站.txt 中所称 ai_agent.md）。
+  当网站挂载返佣链接（COMMERCIAL_MODE=true）时，采集脚本必须跳过 commercial_ok=false 的数据源自动镜像。
+
+sources:
+  # --- P0: 机器直读底座 ---
+  - id: models_dev
+    tier: P0
+    role: [catalog_master, slug_mapping, specs, pricing]
+    access: rest_json
+    endpoints:
+      full: "https://models.dev/api.json?type=all"
+      models_only: "https://models.dev/models.json"
+      combined: "https://models.dev/catalog.json"
+      shard_index: "https://models.dev/experimental/v2.0/index.json"
+    sync_strategy: "conditional_http_etag_304"
+    join_key: "canonical_model_id"
+    license: "MIT"
+    commercial_ok: true
+    attribution_required: true
+
+  - id: openrouter
+    tier: P0
+    role: [provider_endpoints, live_pricing, quantization, zdr]
+    access: rest_json
+    endpoints:
+      models: "https://openrouter.ai/api/v1/models?output_modalities=all"
+      endpoints_tpl: "https://openrouter.ai/api/v1/models/{author}/{slug}/endpoints"
+      zdr: "https://openrouter.ai/api/v1/endpoints/zdr"
+      openapi: "https://openrouter.ai/openapi.json"
+    sync_strategy: "daily_poll"
+    license: "Public_API_Terms"
+    commercial_ok: true
+    attribution_required: true
+    notes: "必须带 ?output_modalities=all；区分目录变体(:free/:batch)与路由后缀(:nitro/:floor/:exacto)"
+
+  - id: litellm_prices
+    tier: P0
+    role: [pricing_crosscheck, context_window]
+    access: raw_github_json
+    endpoints:
+      prices: "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+    sync_strategy: "daily_etag"
+    license: "MIT"
+    commercial_ok: true
+    attribution_required: true
+
+  - id: artificial_analysis
+    tier: P0
+    role: [intelligence_index, speed_cost, efficiency, reliability]
+    access: rest_json_and_mcp
+    endpoints:
+      v2_models: "https://artificialanalysis.ai/api/v2/language/models"
+      mcp: "https://mcp.artificialanalysis.ai/mcp"
+    auth: "header:x-api-key"
+    sync_strategy: "daily_respect_ratelimit_headers"
+    deprecated_do_not_use: "/api/data/v1/*"
+    license: "AA_Free_or_Commercial_Tier"
+    commercial_ok: true
+    commercial_note: "免费层每日限 100 次且仅返回公开子集；全量商用规模化展示前须复核最新条款或升级商业层"
+    attribution_required: true
+
+  - id: modeldial_radar
+    tier: P0
+    role: [real_task_review, token_efficiency]
+    access: llms_txt_and_snapshot
+    endpoints:
+      llms_txt: "https://modeldial.com/llms.txt"
+      agent_guide: "https://modeldial.com/agent"
+      license_info: "https://modeldial.com/data-license"
+      token_efficiency: "https://modeldial.com/token-efficiency"
+    license: "CC-BY-4.0"
+    commercial_ok: true
+    attribution_required: true
+
+  - id: modeldial_live_status
+    tier: P0
+    role: [degradation_status]
+    access: json_api
+    endpoints:
+      live_status: "https://modeldial.com/api/status/summary"
+    license: "NonCommercial_Free"
+    commercial_ok: false
+    attribution_required: true
+    notes: "含返佣商业模式开启时必须禁用自动接入"
+
+  # --- P1: 公开跑分数据集 ---
+  - id: arena_ai
+    tier: P1
+    role: [human_preference_elo, webdev, vision, agent_submetrics]
+    access: huggingface_parquet
+    endpoints:
+      dataset: "lmarena-ai/leaderboard-dataset"
+      web: "https://arena.ai/leaderboard"
+    license: "CC-BY-4.0"
+    commercial_ok: true
+    attribution_required: true
+    compare_constraint: "same_publish_date_only"
+
+  - id: livebench
+    tier: P1
+    role: [contamination_free_scores, radar_axes]
+    access: csv_json_files
+    endpoints:
+      site: "https://livebench.ai"
+      repo: "https://github.com/LiveBench/LiveBench"
+      gh_pages_repo: "https://github.com/LiveBench/livebench.github.io"
+    license: "Apache-2.0"
+    commercial_ok: true
+    attribution_required: true
+
+  - id: epoch_ai
+    tier: P1
+    role: [hard_benchmarks, trend_history]
+    access: zip_csv_download
+    endpoints:
+      download_page: "https://epoch.ai/benchmarks/use-this-data"
+    license: "Citation_Required_BibTeX"
+    commercial_ok: true
+    attribution_required: true
+
+  - id: benchlm
+    tier: P1
+    role: [model_releases, api_retirements, context_research]
+    access: api_mcp_csv
+    endpoints:
+      data_hub: "https://benchlm.ai/data"
+      api_data: "https://benchlm.ai/api/data"
+      changes_csv_page: "https://benchlm.ai/data/ai-model-changes"
+    license: "CC-BY-NC-4.0"
+    commercial_ok: false
+    notes: "非商用协议；商业返佣站禁用自动镜像，仅可在获得书面商业授权后开启"
+
+  - id: ai_decathlon
+    tier: P1
+    role: [coding_agent_timed_test, cost_tps_case, aesthetics]
+    access: github_and_csv_json_export
+    endpoints:
+      leaderboard: "https://octathlon.wendystars.com/decathlon/leaderboard/"
+      repo: "https://github.com/Wendystar0628/AI-All-Round-Bench"
+    license: "MIT"
+    commercial_ok: true
+    attribution_required: true
+    caveat: "偏限时娱乐/实操测试，引用时保留作者定位声明"
+
+  # --- P2: 中文补充与外链展示 ---
+  - id: aiping
+    tier: P2
+    role: [cn_provider_latency_throughput]
+    access: web_reference
+    url: "https://www.aiping.cn/"
+    api_hint: "https://aiping.cn/api/v1"
+    commercial_ok: false
+    attribution_required: true
+    notes: "仅人工核对或摘要注明来源于 aiping.cn，不擅自全量爬取"
+
+  - id: datalearner
+    tier: P2
+    role: [cn_catalog, param_size, alternatives]
+    access: web_reference
+    url: "https://www.datalearner.com/ai-models"
+    commercial_ok: false
+    notes: "仅参考引用与人工核对，禁止擅自全量抓取"
+
+  - id: superclue
+    tier: P2
+    role: [cn_benchmark_reference]
+    access: web_reference
+    url: "https://superclueai.com"
+    commercial_ok: false
+    attribution_required: true
+    notes: "仅人工摘录并注明月份与出处"
+
+  - id: arenagalleri
+    tier: P2
+    role: [frontend_blind_demo_links]
+    access: web_reference
+    url: "https://gallery.arenaofbias.icu/"
+    commercial_ok: true
+    attribution_required: true
+    notes: "外链引用作品展示"
+
+  # --- P3: 警示库 ---
+  - id: swebench
+    tier: P3
+    role: [historical_coding_reference_only]
+    access: github_json
+    endpoints:
+      leaderboards_json: "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
+    commercial_ok: true
+    caveat: "Verified 自 2026-02-26 起无新条目且趋近饱和；Pro 须区分标准化公开榜与厂商自报；禁止混入当前总分"

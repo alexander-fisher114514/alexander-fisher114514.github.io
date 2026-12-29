@@ -1,0 +1,48 @@
+[
+  {
+    "is_fixture_example": true,
+    "slug": "example-api-evergreen-perk",
+    "title": "示例常青福利：合规 API 平台新人免费额度（待填真实项）",
+    "track": "evergreen",
+    "category": "api-credit",
+    "benefit_headline": "待填具体赠额/免费配额",
+    "description": "演示常青福利卡片字段结构。正式环境仅录入已核实库存、非币圈且条款清晰的真实平台。",
+    "status": "draft_unverified",
+    "stock_verified": false,
+    "is_crypto_excluded_checked": true,
+    "expires_at": null,
+    "requirements": {
+      "credit_card": "none",
+      "new_user_only": true,
+      "region_note": "待核验国内直连状况"
+    },
+    "caveat": "未核实状态(draft_unverified)前台不得渲染为可领取项目",
+    "is_affiliate": true,
+    "go_slug": "api-agg-partner-a",
+    "official_url": null,
+    "last_verified_at": "2026-12-29"
+  },
+  {
+    "is_fixture_example": true,
+    "slug": "example-limited-promo-perk",
+    "title": "示例限时福利：合规云服务年终限时折扣（待填真实项）",
+    "track": "limited",
+    "category": "vps-domain-infra",
+    "benefit_headline": "待填限时折扣比例",
+    "description": "演示带到期日倒计时与过期折叠机制的限时福利数据结构。",
+    "status": "draft_unverified",
+    "stock_verified": false,
+    "is_crypto_excluded_checked": true,
+    "expires_at": "2027-01-15",
+    "requirements": {
+      "credit_card": "domestic_ok",
+      "new_user_only": true,
+      "region_note": "待核验具体机房与线路"
+    },
+    "caveat": "注意首年与续费价格差异，按需开启自动续费",
+    "is_affiliate": true,
+    "go_slug": "vps-infra-partner-a",
+    "official_url": null,
+    "last_verified_at": "2026-12-29"
+  }
+]

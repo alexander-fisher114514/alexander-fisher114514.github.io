@@ -1,0 +1,38 @@
+{
+  "is_fixture_example": true,
+  "slug": "example-open-chat-ui",
+  "name": "Example Open Chat UI（结构样例）",
+  "category_id": "chat-rag",
+  "subtags": [
+    "桌面客户端",
+    "多模型聚合",
+    "结构样例"
+  ],
+  "one_liner": "统一接入多家模型 API 与本地知识库的轻量开源桌面工作台（样例条目）。",
+  "highlights": [
+    "支持多厂商 OpenAI 兼容接口统一管理",
+    "本地文件切片检索与提示词模板复用",
+    "可清晰统计每次对话 Token 消耗"
+  ],
+  "github_url": "https://github.com/",
+  "stars": null,
+  "last_commit_at": "2026-12-20",
+  "maintenance_status": "active",
+  "license": "MIT",
+  "deploy_difficulty": "desktop_app",
+  "prerequisites": [
+    "需自备兼容 API Key"
+  ],
+  "recommended_models": [
+    "example-frontier-text-mock"
+  ],
+  "companion_affiliate_slots": [
+    {
+      "label": "高性价比 API 聚合渠道",
+      "reason": "配合此桌面客户端按量计费，免去多平台分别充值的繁琐",
+      "go_slug": "api-agg-partner-a"
+    }
+  ],
+  "caveat": "正式上线前替换为真实 GitHub 项目地址与 Star 快照",
+  "last_verified_at": "2026-12-29"
+}

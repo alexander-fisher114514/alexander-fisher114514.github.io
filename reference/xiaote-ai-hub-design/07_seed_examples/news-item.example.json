@@ -1,0 +1,26 @@
+[
+  {
+    "is_fixture_example": true,
+    "id": "chg-example-001",
+    "title": "示例动态：某开源权重模型发布缓存定价下调公告",
+    "category": "price_change",
+    "impact_level": "S",
+    "publish_date": "2026-12-28",
+    "from_radar_48h": true,
+    "add_to_model_changelog": true,
+    "lifecycle_state": "active_10d",
+    "summary": "此为 schema 演示条目。实际运行中由 48h 雷达晋级脚本填充真实官方公告内容与日期。",
+    "so_what": "演示写作规范：用 1–2 句告诉读者是否值得迁移、能省多少成本以及有哪些兼容性注意事项。",
+    "related_models": [
+      "example-frontier-text-mock"
+    ],
+    "related_tools": [
+      "example-open-chat-ui"
+    ],
+    "related_perks": [
+      "example-api-evergreen-perk"
+    ],
+    "source_name": "示例来源（上线前替换）",
+    "source_url": "https://models.dev/"
+  }
+]

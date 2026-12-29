@@ -1,0 +1,224 @@
+{
+  "is_fixture_example": true,
+  "canonical_model_id": "example/frontier-text-mock",
+  "slug": "example-frontier-text-mock",
+  "display_name": "Example Frontier Text（仅结构样例）",
+  "provider": "ExampleLab",
+  "license_type": "open_weights",
+  "release_date": "2026-12-01",
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ],
+    "is_text_only": true
+  },
+  "capabilities": {
+    "reasoning": true,
+    "tool_calling": true,
+    "structured_output": true,
+    "prompt_caching": true,
+    "batch_api": true
+  },
+  "avatar": {
+    "image_url": null,
+    "placeholder_code": "EX",
+    "placeholder_palette": [
+      "#2563EB",
+      "#DBEAFE"
+    ],
+    "creator_credit": null,
+    "license_note": null
+  },
+  "positioning": {
+    "summary_one_liner": "此记录为 Schema 联调样例，用于验证纯文本 7 维切换、几何徽章占位与缺测 null 处理。",
+    "tags": [
+      "结构样例",
+      "纯文本",
+      "开源权重"
+    ],
+    "best_tier": "standard"
+  },
+  "variants": [
+    {
+      "variant_id": "example-frontier-text-mock:default",
+      "thinking_tier": "default",
+      "snapshot_date": "2026-12-29",
+      "context_window": 131072,
+      "max_output_tokens": 16384,
+      "composite_score": 84.0,
+      "value_score": 86.5,
+      "est_cost_per_task_usd": 0.012,
+      "ttft_ms": 680,
+      "tps": 72.4
+    },
+    {
+      "variant_id": "example-frontier-text-mock:high",
+      "thinking_tier": "high",
+      "snapshot_date": "2026-12-29",
+      "context_window": 131072,
+      "max_output_tokens": 32768,
+      "composite_score": 88.2,
+      "value_score": 71.0,
+      "est_cost_per_task_usd": 0.041,
+      "ttft_ms": 2150,
+      "tps": 58.1
+    }
+  ],
+  "dimensions": {
+    "reasoning": {
+      "score": 86.0,
+      "highlights": [
+        "示意字段：多步逻辑推理稳定（正式数据由 LiveBench/AA 同步填入）"
+      ],
+      "pitfalls": [
+        "示意字段：高思考档消耗思维链 Token 较多"
+      ],
+      "best_for": "复杂算法拆解与方案评审",
+      "source_refs": [
+        "livebench"
+      ]
+    },
+    "coding_tools": {
+      "score": 85.0,
+      "highlights": [
+        "示意字段：函数调用 JSON Schema 合规率高"
+      ],
+      "pitfalls": [
+        "示意字段：跨大仓库重构需配合明确约束"
+      ],
+      "best_for": "脚本生成、Bug 排查、自动化 Agent 节点",
+      "source_refs": [
+        "livebench",
+        "artificial_analysis"
+      ]
+    },
+    "language_instruction": {
+      "score": 81.5,
+      "highlights": [
+        "示意字段：字数与格式约束遵循稳定"
+      ],
+      "pitfalls": [
+        "示意字段：长篇创意散文偶有套话"
+      ],
+      "best_for": "结构化摘要、报告润色",
+      "source_refs": [
+        "arena_ai"
+      ]
+    },
+    "multimodal": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "纯文本模型，不支持图像/音视频输入"
+      ],
+      "best_for": "不适用（界面自动提示切至 7 维雷达）",
+      "source_refs": []
+    },
+    "effective_context": {
+      "score": 82.0,
+      "highlights": [
+        "示意字段：支持 128K 上下文输入"
+      ],
+      "pitfalls": [
+        "示意字段：极限长度下细节召回略衰减"
+      ],
+      "best_for": "中大型代码文件或长篇手册检索",
+      "source_refs": [
+        "models_dev"
+      ]
+    },
+    "reliability": {
+      "score": 80.5,
+      "highlights": [
+        "示意字段：低误拒答率"
+      ],
+      "pitfalls": [
+        "示意字段：冷门事实仍需联网校核"
+      ],
+      "best_for": "配合检索增强（RAG）的企业/个人知识库",
+      "source_refs": [
+        "artificial_analysis"
+      ]
+    },
+    "speed": {
+      "score": 84.0,
+      "highlights": [
+        "示意字段：默认档吞吐与延迟均衡"
+      ],
+      "pitfalls": [
+        "示意字段：开启 high 思考后首字等待明显增加"
+      ],
+      "best_for": "交互式对话与批处理管线",
+      "source_refs": [
+        "artificial_analysis"
+      ]
+    },
+    "value": {
+      "score": 86.5,
+      "highlights": [
+        "示意字段：支持 Prompt Caching 降低重复输入开销"
+      ],
+      "pitfalls": [
+        "示意字段：不同聚合后端缓存命中上报透明度不一"
+      ],
+      "best_for": "高频批量数据清洗与日常主力调用",
+      "source_refs": [
+        "openrouter",
+        "litellm_prices"
+      ]
+    }
+  },
+  "verdict": {
+    "replacement_for": "示意结论：在常规编码与信息提取场景下可平替高价闭源主力档位",
+    "avoid_when": [
+      "需要直接看图识表或多模态分析的任务",
+      "无 RAG 约束且对冷门事实零容错的场景"
+    ],
+    "routing_combo": "示意搭配：常规批处理用 default 档，难点架构审阅切 high 档"
+  },
+  "channels": [
+    {
+      "channel_name": "待配置聚合渠道示例",
+      "channel_type": "aggregator",
+      "input_price_per_m": 0.5,
+      "output_price_per_m": 1.8,
+      "cached_input_price_per_m": 0.1,
+      "currency": "USD",
+      "cn_accessible": "direct",
+      "zdr_supported": true,
+      "quantization": "fp8",
+      "ttft_ms": 680,
+      "tps": 72.4,
+      "is_affiliate": true,
+      "go_slug": "api-agg-partner-a",
+      "official_url": null,
+      "promo_note": "正式上线前替换为真实价格与返佣链接"
+    }
+  ],
+  "external_notes": {
+    "ai_decathlon_score": null,
+    "ai_decathlon_caveat": "偏限时娱乐/实操测试，不代表模型全面能力",
+    "swebench_verified_historical": null
+  },
+  "relations": {
+    "alternatives": [],
+    "recommended_tools": [
+      "example-open-chat-ui"
+    ],
+    "changelog_ids": [
+      "chg-example-001"
+    ]
+  },
+  "last_verified_at": "2026-12-29",
+  "sources": [
+    {
+      "source_id": "models_dev",
+      "source_url": "https://models.dev/api.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    }
+  ]
+}

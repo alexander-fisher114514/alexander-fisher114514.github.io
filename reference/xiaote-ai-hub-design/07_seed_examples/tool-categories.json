@@ -1,0 +1,38 @@
+[
+  {
+    "id": "chat-rag",
+    "label_zh": "对话与知识库工作台",
+    "description": "聚合聊天桌面 UI 与本地知识库 RAG 工具",
+    "default_affiliate_type": "api_aggregator"
+  },
+  {
+    "id": "coding-agent",
+    "label_zh": "编程与 Agent 框架",
+    "description": "AI 编码助手、MCP 扩展与多智能体工作流",
+    "default_affiliate_type": "saas_subscription"
+  },
+  {
+    "id": "local-inference",
+    "label_zh": "本地部署与推理引擎",
+    "description": "量化运行、显存调度、统一模型网关与加速",
+    "default_affiliate_type": "cloud_gpu"
+  },
+  {
+    "id": "eval-monitoring",
+    "label_zh": "评测与成本监控",
+    "description": "API 延迟吞吐测试、Prompt 对比与账单分析",
+    "default_affiliate_type": "api_aggregator"
+  },
+  {
+    "id": "multimodal-create",
+    "label_zh": "多模态与内容创作",
+    "description": "语音合成、OCR 解析、排版与生图工作流",
+    "default_affiliate_type": "vps_infra"
+  },
+  {
+    "id": "productivity-scripts",
+    "label_zh": "效率插件与实用脚本",
+    "description": "浏览器扩展、格式转换与跨端自动化工具",
+    "default_affiliate_type": "storage_productivity"
+  }
+]

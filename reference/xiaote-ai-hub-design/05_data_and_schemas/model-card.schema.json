@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaote-ai-hub.local/schemas/model-card.schema.json",
+  "title": "AI Model Profile Card",
+  "type": "object",
+  "required": [
+    "canonical_model_id",
+    "slug",
+    "display_name",
+    "provider",
+    "license_type",
+    "modalities",
+    "avatar",
+    "positioning",
+    "variants",
+    "dimensions",
+    "verdict",
+    "channels",
+    "last_verified_at",
+    "sources"
+  ],
+  "properties": {
+    "is_fixture_example": {
+      "type": "boolean",
+      "default": false
+    },
+    "canonical_model_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "license_type": {
+      "type": "string",
+      "enum": [
+        "proprietary",
+        "open_weights",
+        "open_source"
+      ]
+    },
+    "release_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "modalities": {
+      "type": "object",
+      "required": [
+        "input",
+        "output",
+        "is_text_only"
+      ],
+      "properties": {
+        "input": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "output": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "is_text_only": {
+          "type": "boolean"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "reasoning": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tool_calling": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "structured_output": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prompt_caching": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "batch_api": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "avatar": {
+      "type": "object",
+      "description": "预留虚拟二创形象字段；image_url 为 null 时前台自动渲染几何徽章",
+      "required": [
+        "image_url",
+        "placeholder_code",
+        "placeholder_palette",
+        "creator_credit",
+        "license_note"
+      ],
+      "properties": {
+        "image_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placeholder_code": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "placeholder_palette": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "creator_credit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "positioning": {
+      "type": "object",
+      "required": [
+        "summary_one_liner",
+        "tags",
+        "best_tier"
+      ],
+      "properties": {
+        "summary_one_liner": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "best_tier": {
+          "type": "string"
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "variant_id",
+          "thinking_tier",
+          "snapshot_date",
+          "context_window",
+          "max_output_tokens",
+          "composite_score",
+          "value_score"
+        ],
+        "properties": {
+          "variant_id": {
+            "type": "string"
+          },
+          "thinking_tier": {
+            "type": "string",
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max",
+              "default"
+            ]
+          },
+          "snapshot_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "context_window": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_output_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "composite_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "value_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "est_cost_per_task_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "ttft_ms": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "tps": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "reasoning",
+        "coding_tools",
+        "language_instruction",
+        "multimodal",
+        "effective_context",
+        "reliability",
+        "speed",
+        "value"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "score",
+          "highlights",
+          "pitfalls",
+          "best_for",
+          "source_refs"
+        ],
+        "properties": {
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pitfalls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "best_for": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "replacement_for",
+        "avoid_when",
+        "routing_combo"
+      ],
+      "properties": {
+        "replacement_for": {
+          "type": "string"
+        },
+        "avoid_when": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "routing_combo": {
+          "type": "string"
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "channel_name",
+          "channel_type",
+          "input_price_per_m",
+          "output_price_per_m",
+          "cn_accessible",
+          "is_affiliate"
+        ],
+        "properties": {
+          "channel_name": {
+            "type": "string"
+          },
+          "channel_type": {
+            "type": "string",
+            "enum": [
+              "official",
+              "aggregator",
+              "cloud_host",
+              "local_selfhost"
+            ]
+          },
+          "input_price_per_m": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "output_price_per_m": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cached_input_price_per_m": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "default": "USD"
+          },
+          "cn_accessible": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "proxy_needed",
+              "limited"
+            ]
+          },
+          "zdr_supported": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "quantization": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ttft_ms": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "is_affiliate": {
+            "type": "boolean"
+          },
+          "go_slug": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "official_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "promo_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "external_notes": {
+      "type": "object",
+      "properties": {
+        "ai_decathlon_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ai_decathlon_caveat": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "swebench_verified_historical": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "relations": {
+      "type": "object",
+      "properties": {
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "changelog_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "source_url",
+          "snapshot_date",
+          "license"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "snapshot_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
