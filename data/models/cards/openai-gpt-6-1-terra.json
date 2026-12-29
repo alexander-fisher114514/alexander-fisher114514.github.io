@@ -1,0 +1,256 @@
+{
+  "is_fixture_example": false,
+  "canonical_model_id": "openai/gpt-6.1-terra",
+  "slug": "openai-gpt-6-1-terra",
+  "display_name": "GPT-6.1 Terra",
+  "provider": "OpenAI",
+  "license_type": "proprietary",
+  "release_date": "2026-10-26",
+  "modalities": {
+    "input": [
+      "file",
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ],
+    "is_text_only": false
+  },
+  "capabilities": {
+    "reasoning": true,
+    "tool_calling": true,
+    "structured_output": true,
+    "prompt_caching": null,
+    "batch_api": null
+  },
+  "avatar": {
+    "image_url": null,
+    "placeholder_code": "OP",
+    "placeholder_palette": [
+      "#D97706",
+      "#FEF3C7"
+    ],
+    "creator_credit": null,
+    "license_note": null
+  },
+  "positioning": {
+    "summary_one_liner": "OpenAI GPT-6.1 Terra：xhigh 档，1050K 上下文。",
+    "tags": [
+      "OpenAI",
+      "xhigh reasoning",
+      "proprietary",
+      "multimodal"
+    ],
+    "best_tier": "xhigh"
+  },
+  "variants": [
+    {
+      "variant_id": "openai-gpt-6-1-terra:xhigh",
+      "thinking_tier": "xhigh",
+      "snapshot_date": "2026-12-29",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "composite_score": 53.17,
+      "value_score": 61.13,
+      "est_cost_per_task_usd": 4.546154,
+      "ttft_ms": null,
+      "tps": 52.4
+    }
+  ],
+  "dimensions": {
+    "reasoning": {
+      "score": 67.21,
+      "highlights": [
+        "P5–P95 稳健归一化得分 67.21（原始指标：livebench_reasoning）。"
+      ],
+      "pitfalls": [],
+      "best_for": "复杂推理、数学与多步规划",
+      "source_refs": [
+        "livebench"
+      ]
+    },
+    "coding_tools": {
+      "score": 40.81,
+      "highlights": [
+        "P5–P95 稳健归一化得分 40.81（原始指标：aiarb_total）。"
+      ],
+      "pitfalls": [],
+      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "language_instruction": {
+      "score": 24.89,
+      "highlights": [
+        "P5–P95 稳健归一化得分 24.89（原始指标：arena_elo）。"
+      ],
+      "pitfalls": [],
+      "best_for": "中文写作、格式约束与指令遵循",
+      "source_refs": [
+        "arena_ai"
+      ]
+    },
+    "multimodal": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "effective_context": {
+      "score": 99,
+      "highlights": [
+        "P5–P95 稳健归一化得分 99（原始指标：log1p(context_window)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "长文档检索与多轮不遗忘",
+      "source_refs": [
+        "models_dev"
+      ]
+    },
+    "reliability": {
+      "score": 50,
+      "highlights": [
+        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+      ],
+      "pitfalls": [],
+      "best_for": "低幻觉、少误拒答与稳定在线",
+      "source_refs": [
+        "openrouter"
+      ]
+    },
+    "speed": {
+      "score": 23.33,
+      "highlights": [
+        "P5–P95 稳健归一化得分 23.33（原始指标：0.4*ttft_score+0.6*tps_score）。"
+      ],
+      "pitfalls": [],
+      "best_for": "交互式首字延迟与吞吐",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "value": {
+      "score": 61.13,
+      "highlights": [
+        "P5–P95 稳健归一化得分 61.13（原始指标：-ln(cost_per_task_usd)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "完成单次有效任务的总成本",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    }
+  },
+  "verdict": {
+    "replacement_for": "—",
+    "avoid_when": [],
+    "routing_combo": "默认使用 xhigh 档；按任务再切换至更低或更高思考档。"
+  },
+  "channels": [
+    {
+      "channel_name": "openai",
+      "channel_type": "official",
+      "input_price_per_m": 1,
+      "output_price_per_m": 5,
+      "cached_input_price_per_m": 0.05,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 52.4,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://models.dev/api.json?type=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "openrouter",
+      "channel_type": "aggregator",
+      "input_price_per_m": 1,
+      "output_price_per_m": 5,
+      "cached_input_price_per_m": 0.05,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 52.4,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "gpt-6.1-terra",
+      "channel_type": "aggregator",
+      "input_price_per_m": 1,
+      "output_price_per_m": 5,
+      "cached_input_price_per_m": 0.05,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 52.4,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "promo_note": null
+    }
+  ],
+  "external_notes": {
+    "ai_decathlon_score": 45,
+    "ai_decathlon_caveat": "偏限时娱乐/实操测试，引用时保留作者定位声明",
+    "swebench_verified_historical": null
+  },
+  "relations": {
+    "alternatives": [],
+    "recommended_tools": [],
+    "changelog_ids": []
+  },
+  "last_verified_at": "2026-12-29",
+  "sources": [
+    {
+      "source_id": "models_dev",
+      "source_url": "https://models.dev/api.json?type=all",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "openrouter",
+      "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "snapshot_date": "2026-12-29",
+      "license": "Public_API_Terms"
+    },
+    {
+      "source_id": "litellm_prices",
+      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "arena_ai",
+      "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "snapshot_date": "2026-12-29",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "livebench",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "snapshot_date": "2026-12-29",
+      "license": "Apache-2.0"
+    },
+    {
+      "source_id": "ai_decathlon",
+      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    }
+  ]
+}

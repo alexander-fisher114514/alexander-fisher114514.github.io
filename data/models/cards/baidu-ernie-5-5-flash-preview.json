@@ -1,0 +1,238 @@
+{
+  "is_fixture_example": false,
+  "canonical_model_id": "baidu/ernie-5.5-flash-preview",
+  "slug": "baidu-ernie-5-5-flash-preview",
+  "display_name": "ERNIE-5.5-Flash-Preview",
+  "provider": "Baidu",
+  "license_type": "open_weights",
+  "release_date": "2026-11-11",
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ],
+    "is_text_only": true
+  },
+  "capabilities": {
+    "reasoning": true,
+    "tool_calling": true,
+    "structured_output": true,
+    "prompt_caching": null,
+    "batch_api": null
+  },
+  "avatar": {
+    "image_url": null,
+    "placeholder_code": "BA",
+    "placeholder_palette": [
+      "#0891B2",
+      "#CFFAFE"
+    ],
+    "creator_credit": null,
+    "license_note": null
+  },
+  "positioning": {
+    "summary_one_liner": "Baidu ERNIE-5.5-Flash-Preview：high 档，1049K 上下文。",
+    "tags": [
+      "Baidu",
+      "high reasoning",
+      "open weights",
+      "text"
+    ],
+    "best_tier": "high"
+  },
+  "variants": [
+    {
+      "variant_id": "baidu-ernie-5-5-flash-preview:high",
+      "thinking_tier": "high",
+      "snapshot_date": "2026-12-29",
+      "context_window": 1048576,
+      "max_output_tokens": 1024000,
+      "composite_score": 61.16,
+      "value_score": 95.09,
+      "est_cost_per_task_usd": 1.353846,
+      "ttft_ms": null,
+      "tps": 131.6
+    }
+  ],
+  "dimensions": {
+    "reasoning": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "缺少商用可用的公开测量，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "coding_tools": {
+      "score": 11.31,
+      "highlights": [
+        "P5–P95 稳健归一化得分 11.31（原始指标：aiarb_total）。"
+      ],
+      "pitfalls": [],
+      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "language_instruction": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "缺少商用可用的公开测量，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "multimodal": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "effective_context": {
+      "score": 96.52,
+      "highlights": [
+        "P5–P95 稳健归一化得分 96.52（原始指标：log1p(context_window)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "长文档检索与多轮不遗忘",
+      "source_refs": [
+        "models_dev"
+      ]
+    },
+    "reliability": {
+      "score": 50,
+      "highlights": [
+        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+      ],
+      "pitfalls": [],
+      "best_for": "低幻觉、少误拒答与稳定在线",
+      "source_refs": [
+        "openrouter"
+      ]
+    },
+    "speed": {
+      "score": 73.63,
+      "highlights": [
+        "P5–P95 稳健归一化得分 73.63（原始指标：0.4*ttft_score+0.6*tps_score）。"
+      ],
+      "pitfalls": [],
+      "best_for": "交互式首字延迟与吞吐",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "value": {
+      "score": 95.09,
+      "highlights": [
+        "P5–P95 稳健归一化得分 95.09（原始指标：-ln(cost_per_task_usd)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "完成单次有效任务的总成本",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    }
+  },
+  "verdict": {
+    "replacement_for": "—",
+    "avoid_when": [],
+    "routing_combo": "默认使用 high 档；按任务再切换至更低或更高思考档。"
+  },
+  "channels": [
+    {
+      "channel_name": "llmgateway",
+      "channel_type": "aggregator",
+      "input_price_per_m": 0.28,
+      "output_price_per_m": 1.13,
+      "cached_input_price_per_m": 0.028,
+      "currency": "USD",
+      "cn_accessible": "direct",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 131.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://models.dev/api.json?type=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "openrouter",
+      "channel_type": "aggregator",
+      "input_price_per_m": 0.28,
+      "output_price_per_m": 1.13,
+      "cached_input_price_per_m": 0.028,
+      "currency": "USD",
+      "cn_accessible": "direct",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 131.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "cysuo",
+      "channel_type": "aggregator",
+      "input_price_per_m": 0.149138,
+      "output_price_per_m": 0.596552,
+      "cached_input_price_per_m": 0.014914,
+      "currency": "USD",
+      "cn_accessible": "direct",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 131.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "promo_note": null
+    }
+  ],
+  "external_notes": {
+    "ai_decathlon_score": 23,
+    "ai_decathlon_caveat": "偏限时娱乐/实操测试，引用时保留作者定位声明",
+    "swebench_verified_historical": null
+  },
+  "relations": {
+    "alternatives": [],
+    "recommended_tools": [],
+    "changelog_ids": []
+  },
+  "last_verified_at": "2026-12-29",
+  "sources": [
+    {
+      "source_id": "models_dev",
+      "source_url": "https://models.dev/api.json?type=all",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "openrouter",
+      "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "snapshot_date": "2026-12-29",
+      "license": "Public_API_Terms"
+    },
+    {
+      "source_id": "litellm_prices",
+      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "ai_decathlon",
+      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    }
+  ]
+}

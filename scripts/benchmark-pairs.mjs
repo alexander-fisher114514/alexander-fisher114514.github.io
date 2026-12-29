@@ -417,6 +417,7 @@ export async function streamChatCompletion({
 }) {
   const url = `${String(baseUrl).replace(/\/+$/, '')}/chat/completions`;
   const started = performance.now();
+  const elapsedMs = () => Math.max(performance.now() - started, 0.001);
   let res;
   try {
     res = await fetchImpl(url, {
@@ -462,8 +463,8 @@ export async function streamChatCompletion({
 
   if (contentType.includes('application/json')) {
     const data = await res.json();
-    totalMs = performance.now() - started;
-    ttftMs = totalMs;
+    ttftMs = elapsedMs();
+    totalMs = ttftMs;
     const choice = data?.choices?.[0];
     const content = choice?.message?.content ?? choice?.delta?.content ?? choice?.text ?? '';
     outputText = typeof content === 'string' ? content : JSON.stringify(content ?? '');
@@ -497,7 +498,7 @@ export async function streamChatCompletion({
       if (typeof delta?.content === 'string') piece = delta.content;
       else if (typeof delta?.reasoning_content === 'string') piece = delta.reasoning_content;
       if (piece) {
-        if (ttftMs === null) ttftMs = performance.now() - started;
+        if (ttftMs === null) ttftMs = elapsedMs();
         outputText += piece;
       }
     };
@@ -513,7 +514,7 @@ export async function streamChatCompletion({
       }
     }
     if (buffer.trim()) handleLine(buffer);
-    totalMs = performance.now() - started;
+    totalMs = Math.max(elapsedMs(), ttftMs + 0.001);
     if (ttftMs === null) ttftMs = totalMs;
     if (outputTokens === null) {
       outputTokens = estimateTokens(outputText);
@@ -530,8 +531,8 @@ export async function streamChatCompletion({
     ok: true,
     degraded: false,
     httpStatus: res.status,
-    ttftMs: Math.round(ttftMs),
-    totalMs: Math.round(totalMs),
+    ttftMs: Math.max(1, Math.round(ttftMs)),
+    totalMs: Math.max(1, Math.round(ttftMs), Math.round(totalMs)),
     outputTokens,
     tokensEstimated,
     tokensPerSec: round(tokensPerSec, 2),

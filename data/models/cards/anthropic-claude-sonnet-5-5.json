@@ -1,0 +1,245 @@
+{
+  "is_fixture_example": false,
+  "canonical_model_id": "anthropic/claude-sonnet-5.5",
+  "slug": "anthropic-claude-sonnet-5-5",
+  "display_name": "Claude Sonnet 5.5",
+  "provider": "Anthropic",
+  "license_type": "proprietary",
+  "release_date": null,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output": [
+      "text"
+    ],
+    "is_text_only": false
+  },
+  "capabilities": {
+    "reasoning": null,
+    "tool_calling": true,
+    "structured_output": true,
+    "prompt_caching": null,
+    "batch_api": null
+  },
+  "avatar": {
+    "image_url": null,
+    "placeholder_code": "AN",
+    "placeholder_palette": [
+      "#2563EB",
+      "#DBEAFE"
+    ],
+    "creator_credit": null,
+    "license_note": null
+  },
+  "positioning": {
+    "summary_one_liner": "Anthropic Claude Sonnet 5.5：xhigh 档，1000K 上下文。",
+    "tags": [
+      "Anthropic",
+      "xhigh reasoning",
+      "proprietary",
+      "multimodal"
+    ],
+    "best_tier": "xhigh"
+  },
+  "variants": [
+    {
+      "variant_id": "anthropic-claude-sonnet-5-5:xhigh",
+      "thinking_tier": "xhigh",
+      "snapshot_date": "2026-12-29",
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "composite_score": 54.16,
+      "value_score": 32.54,
+      "est_cost_per_task_usd": 12.6,
+      "ttft_ms": null,
+      "tps": 136.6
+    }
+  ],
+  "dimensions": {
+    "reasoning": {
+      "score": 93.55,
+      "highlights": [
+        "P5–P95 稳健归一化得分 93.55（原始指标：livebench_reasoning）。"
+      ],
+      "pitfalls": [],
+      "best_for": "复杂推理、数学与多步规划",
+      "source_refs": [
+        "livebench"
+      ]
+    },
+    "coding_tools": {
+      "score": 57.3,
+      "highlights": [
+        "P5–P95 稳健归一化得分 57.3（原始指标：aiarb_total）。"
+      ],
+      "pitfalls": [],
+      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "language_instruction": {
+      "score": 53.18,
+      "highlights": [
+        "P5–P95 稳健归一化得分 53.18（原始指标：arena_elo）。"
+      ],
+      "pitfalls": [],
+      "best_for": "中文写作、格式约束与指令遵循",
+      "source_refs": [
+        "arena_ai"
+      ]
+    },
+    "multimodal": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+      ],
+      "best_for": "待补充",
+      "source_refs": []
+    },
+    "effective_context": {
+      "score": 10,
+      "highlights": [
+        "P5–P95 稳健归一化得分 10（原始指标：log1p(context_window)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "长文档检索与多轮不遗忘",
+      "source_refs": [
+        "models_dev"
+      ]
+    },
+    "reliability": {
+      "score": 50,
+      "highlights": [
+        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+      ],
+      "pitfalls": [],
+      "best_for": "低幻觉、少误拒答与稳定在线",
+      "source_refs": [
+        "openrouter"
+      ]
+    },
+    "speed": {
+      "score": 75.68,
+      "highlights": [
+        "P5–P95 稳健归一化得分 75.68（原始指标：0.4*ttft_score+0.6*tps_score）。"
+      ],
+      "pitfalls": [],
+      "best_for": "交互式首字延迟与吞吐",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    },
+    "value": {
+      "score": 32.54,
+      "highlights": [
+        "P5–P95 稳健归一化得分 32.54（原始指标：-ln(cost_per_task_usd)）。"
+      ],
+      "pitfalls": [],
+      "best_for": "完成单次有效任务的总成本",
+      "source_refs": [
+        "ai_decathlon"
+      ]
+    }
+  },
+  "verdict": {
+    "replacement_for": "—",
+    "avoid_when": [],
+    "routing_combo": "默认使用 xhigh 档；按任务再切换至更低或更高思考档。"
+  },
+  "channels": [
+    {
+      "channel_name": "openrouter",
+      "channel_type": "aggregator",
+      "input_price_per_m": 2,
+      "output_price_per_m": 10,
+      "cached_input_price_per_m": 0.1,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 136.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "promo_note": null
+    },
+    {
+      "channel_name": "github_copilot",
+      "channel_type": "aggregator",
+      "input_price_per_m": 2,
+      "output_price_per_m": 10,
+      "cached_input_price_per_m": 0.1,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 136.6,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "promo_note": null
+    }
+  ],
+  "external_notes": {
+    "ai_decathlon_score": 57.3,
+    "ai_decathlon_caveat": "偏限时娱乐/实操测试，引用时保留作者定位声明",
+    "swebench_verified_historical": null
+  },
+  "relations": {
+    "alternatives": [],
+    "recommended_tools": [],
+    "changelog_ids": []
+  },
+  "last_verified_at": "2026-12-29",
+  "sources": [
+    {
+      "source_id": "models_dev",
+      "source_url": "https://models.dev/api.json?type=all",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "openrouter",
+      "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "snapshot_date": "2026-12-29",
+      "license": "Public_API_Terms"
+    },
+    {
+      "source_id": "litellm_prices",
+      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "arena_ai",
+      "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "snapshot_date": "2026-12-29",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "livebench",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "snapshot_date": "2026-12-29",
+      "license": "Apache-2.0"
+    },
+    {
+      "source_id": "ai_decathlon",
+      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "epoch_ai",
+      "source_url": "https://epoch.ai/data/notable_ai_models.csv",
+      "snapshot_date": "2026-12-29",
+      "license": "Citation_Required_BibTeX"
+    }
+  ]
+}

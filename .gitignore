@@ -15,6 +15,12 @@ data/*
 data/price-hashes/*
 !data/price-hashes/state.json
 !data/price-hashes/CHANGES.md
+!data/models/
+data/models/*
+!data/models/*.json
+!data/models/cards/
+!data/models/cards/*.json
+!data/affiliate-links.json
 config/affiliate.config.local.json
 *.log
 .DS_Store

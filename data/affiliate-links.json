@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "links": [
+    {
+      "slug": "aliyun",
+      "partner_name": "阿里云",
+      "partner_type": "cloud_gpu",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": null,
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "来自现有 /go/aliyun/ 预留位；未绑定真实推广链接前不渲染外链。"
+    },
+    {
+      "slug": "qiniu",
+      "partner_name": "七牛云",
+      "partner_type": "storage_productivity",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": null,
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "来自现有 /go/qiniu/ 预留位；未绑定真实推广链接前不渲染外链。"
+    }
+  ]
+}
