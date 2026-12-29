@@ -1,12 +1,20 @@
-# Pricing page change digest — 2026-12-29T08:58:22.599Z
+# Pricing page change digest — 2026-12-29T12:51:18.428Z
 
-- Run at: `2026-12-29T08:58:22.599Z`
-- Baseline run: yes
-- Summary: 15 watched · 15 fetched · 0 failed · 0 changed · 0 new
+- Run at: `2026-12-29T12:51:18.428Z`
+- Baseline run: no
+- Summary: 15 watched · 15 fetched · 0 failed · 1 changed · 0 new
 
 ## Changed pages
 
-None — every watched page still hashes to its baseline value.
+| Vendor | Page | Previous hash | New hash | Detected at |
+| --- | --- | --- | --- | --- |
+| Tencent Cloud | [腾讯云 TokenHub 大模型服务平台 模型价格](https://cloud.tencent.com/document/product/1823/130055) | `d24343ccfbe9…` | `d0f68bf4b19a…` | 2026-12-29T12:51:18.428Z |
+
+Full hashes:
+
+- **Tencent Cloud — 腾讯云 TokenHub 大模型服务平台 模型价格** (`tencent-tokenhub`)
+  - previous: `d24343ccfbe9bd3d512025d2f6a7ea7f70d70507738bb65316daf2de5bba4f38`
+  - current:  `d0f68bf4b19ac3e10130b176d1a9b5d58e10e84b5db669250a4946efc5518aef`
 
 ---
 
