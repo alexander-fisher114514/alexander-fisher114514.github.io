@@ -3,7 +3,7 @@
  *
  * Every numeric / price / metric datum carries `source_url` + `checked_at`.
  * When `checked_at` is older than 30 days the datum is flagged
- * "Needs Review / 待复核" and the compliance suite warns (or blocks when the
+ * "待复核（超 30 天）" and the compliance suite warns (or blocks when the
  * flag is missing from rendered output).
  *
  * This module is intentionally dependency-free so it can be imported directly
@@ -51,7 +51,7 @@ export function daysBetween(checkedAt: string, now: Date = new Date()): number {
 }
 
 /**
- * Exactly 30 days old is still fresh; day 31 flips to "Needs Review / 待复核".
+ * Exactly 30 days old is still fresh; day 31 flips to "待复核（超 30 天）".
  */
 export function evaluateFreshness(
   checkedAt: string,
@@ -65,9 +65,9 @@ export function evaluateFreshness(
     status: needsReview ? 'needs-review' : 'fresh',
     needsReview,
     label: needsReview
-      ? `Needs Review / 待复核 · checked ${checkedAt} (${ageDays} days old)`
-      : `Fresh · checked ${checkedAt} (${ageDays} days old)`,
-    shortLabel: needsReview ? 'Needs Review / 待复核' : 'Fresh',
+      ? `待复核 · 核验日期 ${checkedAt}（距今 ${ageDays} 天）`
+      : `已核验 · 核验日期 ${checkedAt}（距今 ${ageDays} 天）`,
+    shortLabel: needsReview ? '待复核（超 30 天）' : '已核验',
   };
 }
 

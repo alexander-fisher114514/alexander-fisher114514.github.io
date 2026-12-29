@@ -12,7 +12,7 @@ interface Props {
 }
 const {
   affiliateRef,
-  ctaLabel = 'Visit Partner Slot',
+  ctaLabel = '查看合作入口',
   variant = 'inline',
   slotContext = 'AffiliateSlot',
   capped = false,
@@ -23,7 +23,7 @@ const resolved = capped
       configKey: null,
       href: null,
       rel: SPONSORED_DISCLOSURE_REL,
-      disclosureLabel: 'Partner slot capped at 3 per page · listed neutrally',
+      disclosureLabel: '本页推广位已达上限（最多 3 个），此条以中性收录展示',
     }
   : resolveAffiliateSlot(affiliateRef, slotContext);
 const isAffiliateSlot = resolved.state === 'bound' || resolved.state === 'placeholder';
@@ -52,15 +52,13 @@ const isAffiliateSlot = resolved.state === 'bound' || resolved.state === 'placeh
     ) : resolved.state === 'placeholder' ? (
       <>
         <span class="affiliate-btn affiliate-btn--placeholder" role="note" aria-disabled="true">
-          {ctaLabel} · [{resolved.configKey}]
+          推广位筹备中 · 尚未绑定合作链接
         </span>
         <span class="paid-link-label" data-paid-link-label="true">{PAID_LINK_LABEL}</span>
       </>
     ) : (
       <span class="affiliate-btn affiliate-btn--neutral" role="note" aria-disabled="true">
-        {resolved.state === 'capped'
-          ? 'Editorial Listing · Partner Slot Capped'
-          : 'Editorial Listing · No Partner Slot'}
+        {resolved.state === 'capped' ? '中性收录 · 推广位已达上限' : '中性收录 · 暂无合作入口'}
       </span>
     )
   }

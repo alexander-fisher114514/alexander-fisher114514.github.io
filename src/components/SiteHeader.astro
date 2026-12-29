@@ -4,14 +4,16 @@ interface Props {
   currentPath: string;
   isSkeletonPreview?: boolean;
 }
-const { currentPath, isSkeletonPreview = false } = Astro.props;
+const { currentPath } = Astro.props;
 const navItems = [
-  { label: 'Editorial Hub', href: '/' },
-  { label: 'LLM API Pricing', href: '/pricing/llm-api/' },
-  { label: 'Alternatives', href: '/alternatives/' },
-  { label: 'Compare', href: '/compare/' },
-  { label: 'Rankings', href: '/rankings/' },
-  { label: 'About', href: '/about/' },
+  { label: '首页', href: '/' },
+  { label: '排行榜', href: '/ranking/' },
+  { label: '价格表', href: '/pricing/llm-api/' },
+  { label: '平替', href: '/alternatives/' },
+  { label: '对比', href: '/compare/' },
+  { label: '实测', href: '/benchmarks/' },
+  { label: '价格监控', href: '/price-watch/' },
+  { label: '关于', href: '/about/' },
 ];
 function isActive(href: string): boolean {
   if (href === '/') {
@@ -29,7 +31,7 @@ function isActive(href: string): boolean {
         <span class="brand-sub">{BRAND_SUBTITLE}</span>
       </span>
     </a>
-    <nav aria-label="Primary Navigation">
+    <nav aria-label="主导航">
       <ul class="nav-links">
         {
           navItems.map((item) => (
@@ -43,17 +45,4 @@ function isActive(href: string): boolean {
       </ul>
     </nav>
   </div>
-  {
-    isSkeletonPreview && (
-      <div class="contract-banner" role="status">
-        <div class="container contract-banner-inner">
-          <span>
-            <span class="contract-pill">SKELETON PREVIEW</span>
-            &nbsp;Field-agnostic Astro template — placeholder data for layout verification, awaiting finalized <code>seo_data</code> v1 contract.
-          </span>
-          <span>Affiliate refs strictly restricted to <code>config_key | null</code></span>
-        </div>
-      </div>
-    )
-  }
 </header>

@@ -5,7 +5,7 @@ interface Props {
   heading?: string;
   sectionIndex?: string;
 }
-const { items, heading = 'Related Reading', sectionIndex = 'LINKS' } = Astro.props;
+const { items, heading = '相关阅读', sectionIndex = '延伸阅读' } = Astro.props;
 ---
 <section class="related-links paper-card" data-related-links="true" data-internal-link-count={items.length}>
   <div class="section-heading">

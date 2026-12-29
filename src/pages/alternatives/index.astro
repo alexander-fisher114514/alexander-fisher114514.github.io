@@ -4,21 +4,20 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { buildBreadcrumbSchema } from '../../lib/schema';
 import { loadAlternativesPages } from '../../lib/seo-data-adapter';
 import { getBatchPlan, getBatchPlanSummary, getPublishedAlternatives } from '../../lib/batch-plan';
-
 const pages = loadAlternativesPages();
 const planSummary = getBatchPlanSummary();
 const reserved = getPublishedAlternatives();
 const planSlots = getBatchPlan().templates.B.alternatives;
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Alternatives', href: '/alternatives/' },
+  { label: '首页', href: '/' },
+  { label: '平替指南', href: '/alternatives/' },
 ];
 const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
 ---
 <MagazineLayout
-  title="Alternatives Directory"
-  description="Browse alternatives guides with a mandatory missing-gap note for every entry, verified-first ordering and capped partner slots."
+  title="平替指南目录：带“仍缺什么”说明的工具替代方案"
+  description="浏览 Triss's Toolbox 整理的平替指南：每个候选都写明“仍缺什么”，已实测的排在前面，推广位每页不超过三个。"
   canonicalPath="/alternatives/"
   schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
   isSkeletonPreview={isSkeletonPreview}
@@ -28,54 +27,50 @@ const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
   <div class="container">
     <Breadcrumbs items={breadcrumbs} />
     <section class="editorial-hero">
-      <div class="kicker">TEMPLATE B · ALTERNATIVES DIRECTORY</div>
-      <h1>Alternatives Guides With Documented Gaps</h1>
+      <div class="kicker">平替指南 · 目录</div>
+      <h1>带“仍缺什么”说明的平替指南</h1>
       <p class="editorial-lead">
-        Every alternatives page lists five to ten candidates, gives each one a mandatory missing
-        gap note, and sorts verified entries ahead of untested ones. The batch plan reserves
-        {planSummary.alternatives} slots and {reserved.length} are published as skeleton previews.
+        每篇平替页列出 5 到 10 个候选，每个候选都必须写明“仍缺什么”，已实测的排在未实测之前。
+        规划中共预留 {planSummary.alternatives} 个候选位，目前 {reserved.length} 篇已发布为待核验版本。
       </p>
       <div class="meta-bar">
         <div class="meta-items">
-          <span class="meta-tag">Published Pages: {pages.length}</span>
-          <span class="meta-tag">Reserved Batch Slots: {planSummary.alternatives}</span>
-          <span>Verified-First Ordering</span>
+          <span class="meta-tag">已发布页面：{pages.length}</span>
+          <span class="meta-tag">规划候选位：{planSummary.alternatives}</span>
+          <span>已实测优先排序</span>
         </div>
       </div>
     </section>
-
     <div class="hub-grid" data-internal-link-slot="alternatives-directory-grid">
       {
         pages.map((page) => (
           <a class="hub-card" href={`/alternatives/${page.slug}/`}>
             <div>
               <span class="kicker" style="margin-bottom: 6px;">
-                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Alternatives Guide'}
+                平替指南 · 待核验
               </span>
               <h3>{page.titleSlot}</h3>
               <p>{page.summarySlot}</p>
             </div>
             <span class="hub-card-cta">
-              Inspect {page.alternatives.length} alternatives &rarr;
+              查看 {page.alternatives.length} 个候选 &rarr;
             </span>
           </a>
         ))
       }
     </div>
-
     <div class="section-heading">
-      <h2>Batch Plan Slots</h2>
-      <span class="section-index">02 · RESERVED</span>
+      <h2>规划中的平替主题</h2>
+      <span class="section-index">02 · 规划</span>
     </div>
     <p class="batch-plan-note">
-      Reserved alternatives slugs wait in <code>data/batch-plan.json</code> until the batch
-      generator binds verified data for them.
+      以下主题已列入出稿计划，等逐条核验完价格与实测数据后才会正式发布。
     </p>
     <ul class="batch-slug-list">
       {
         planSlots.map((entry) => (
           <li class:list={['batch-slug', entry.status === 'published' && 'batch-slug--published']}>
-            {entry.slug} · {entry.status}
+            {entry.slug} · {entry.status === 'published' ? '已发布' : '规划中'}
           </li>
         ))
       }

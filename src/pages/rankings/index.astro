@@ -7,15 +7,15 @@ import { loadRankingPages } from '../../lib/seo-data-adapter';
 const pages = loadRankingPages();
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Rankings', href: '/rankings/' },
+  { label: '首页', href: '/' },
+  { label: '榜单目录', href: '/rankings/' },
 ];
 const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
 ---
 
 <MagazineLayout
-  title="Rankings Directory"
-  description="Browse all curated rankings and leaderboards published by Triss's Toolbox."
+  title="榜单目录：Triss's Toolbox 整理的模型与工具榜单"
+  description="浏览 Triss's Toolbox 整理的全部榜单与排行榜页面。"
   canonicalPath="/rankings/"
   schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
   isSkeletonPreview={isSkeletonPreview}
@@ -26,11 +26,10 @@ const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
     <Breadcrumbs items={breadcrumbs} />
 
     <section class="editorial-hero">
-      <div class="kicker">ARCHETYPE A · RANKINGS DIRECTORY</div>
-      <h1>Curated Rankings &amp; Leaderboards</h1>
+      <div class="kicker">榜单目录</div>
+      <h1>榜单与排行榜目录</h1>
       <p class="editorial-lead">
-        Topic-level hub slot aggregating every static ranking page generated from the
-        <code>seo_data</code> pipeline.
+        按主题汇总站内全部榜单页面；需要看模型价格与实测数据的综合排名，请前往<a href="/ranking/">模型排行榜</a>。
       </p>
     </section>
 
@@ -40,13 +39,13 @@ const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
           <a class="hub-card" href={`/rankings/${page.slug}/`}>
             <div>
               <span class="kicker" style="margin-bottom: 6px;">
-                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Ranking'}
+                榜单 · 待核验
               </span>
               <h3>{page.titleSlot}</h3>
               <p>{page.summarySlot}</p>
             </div>
             <span class="hub-card-cta">
-              Inspect {page.entries.length} ranked entries &rarr;
+              查看 {page.entries.length} 个条目 &rarr;
             </span>
           </a>
         ))

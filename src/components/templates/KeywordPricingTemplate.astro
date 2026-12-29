@@ -23,8 +23,10 @@ const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/
 const schemas = buildKeywordPricingSchemas(siteBase, page);
 const provenance = { source_url: page.sourceUrl, checked_at: page.checkedAt };
 const freshness = evaluateFreshness(page.checkedAt);
+const INTENT_LABEL: Record<string, string> = { high: '高', medium: '中', low: '低' };
+const DEMAND_LABEL: Record<string, string> = { 'pending-google': '待 Google 排名与搜索量复核' };
 const archetypeLabel =
-  page.pageKind === 'free-tier' ? 'Keyword Seed · Free Tier' : 'Keyword Seed · Model Pricing';
+  page.pageKind === 'free-tier' ? '免费额度 · 价格页' : '模型价格 · 价格页';
 ---
 <MagazineLayout
   title={page.title}
@@ -42,7 +44,7 @@ const archetypeLabel =
   <div class="container" data-keyword-page={page.id}>
     <Breadcrumbs items={page.breadcrumbs} />
     <header class="editorial-hero">
-      <div class="kicker">{archetypeLabel} · {page.plannedWeek} · PHASE {page.phase}</div>
+      <div class="kicker">{archetypeLabel} · {page.plannedWeek} · 第 {page.phase} 阶段</div>
       <h1>{page.title}</h1>
       <p class="editorial-lead" data-page-summary="true">{page.summary}</p>
       <EditorialMetaBar
@@ -59,61 +61,61 @@ const archetypeLabel =
       <article data-article-body="true">
         <section data-keyword-evidence="true" class="paper-card" style="margin-bottom: 32px;">
           <div class="section-heading" style="margin-bottom: 12px;">
-            <h2>Keyword Evidence</h2>
-            <span class="section-index">01 · EVIDENCE</span>
+            <h2>关键词与核验依据</h2>
+            <span class="section-index">01 · 核验依据</span>
           </div>
           <p data-evidence-label="true"><strong>{page.evidenceLabel}</strong></p>
           <p class="batch-plan-note">{page.evidenceNote}</p>
           <dl class="hidden-cost-list">
-            <dt>Target keyword</dt>
+            <dt>目标关键词</dt>
             <dd data-keyword-value="true">{page.keyword}</dd>
-            <dt>Rollout phase / week</dt>
-            <dd>Phase {page.phase} · {page.plannedWeek}</dd>
-            <dt>Commercial intent</dt>
-            <dd>{page.commercialIntent}</dd>
-            <dt>Search demand status</dt>
-            <dd>{page.searchDemand}</dd>
-            <dt>Status note</dt>
+            <dt>上线阶段 / 周次</dt>
+            <dd>第 {page.phase} 阶段 · {page.plannedWeek}</dd>
+            <dt>商业意图</dt>
+            <dd>{INTENT_LABEL[page.commercialIntent] ?? page.commercialIntent}</dd>
+            <dt>搜索需求状态</dt>
+            <dd>{DEMAND_LABEL[page.searchDemand] ?? page.searchDemand}</dd>
+            <dt>状态说明</dt>
             <dd>{page.statusNote}</dd>
           </dl>
         </section>
 
         <div class="section-heading">
-          <h2>Model &amp; Price Rows</h2>
-          <span class="section-index">02 · RATE ROWS</span>
+          <h2>模型与价格明细</h2>
+          <span class="section-index">02 · 费率明细</span>
         </div>
         <InlineDisclosure />
         <div class="table-wrap">
           <table
             class="editorial-table"
             data-comparison-table="true"
-            aria-label={`${page.subject} price rows`}
+            aria-label={`${page.subject} 价格明细`}
           >
             <thead>
               <tr>
-                <th scope="col">Model</th>
-                <th scope="col">Status</th>
-                <th scope="col">Input</th>
-                <th scope="col">Output</th>
-                <th scope="col">Unit &amp; note</th>
+                <th scope="col">模型</th>
+                <th scope="col">状态</th>
+                <th scope="col">输入价</th>
+                <th scope="col">输出价</th>
+                <th scope="col">单位与备注</th>
               </tr>
             </thead>
             <tbody>
               {
                 page.models.map((row) => (
-                  <tr data-model-row="true" data-checked-at={row.checkedAt} data-verified-on={`核实于 ${row.checkedAt} / Verified on ${row.checkedAt}`}>
+                  <tr data-model-row="true" data-checked-at={row.checkedAt} data-verified-on={`核验日期：${row.checkedAt}`}>
                     <td><strong>{row.model}</strong></td>
                     <td>{row.statusLabel}</td>
                     <td>
                       <span class="cell-num">{row.inputPrice}</span>
-                      <span class="freshness-meta">核实于 {row.checkedAt} / Verified on {row.checkedAt}</span>
+                      <span class="freshness-meta">核验日期：{row.checkedAt}</span>
                     </td>
                     <td><span class="cell-num">{row.outputPrice}</span></td>
                     <td>
                       {row.unit}. {row.priceNote}
-                      <a href={row.sourceUrl} rel="noopener noreferrer" target="_blank">official source</a>
+                      <a href={row.sourceUrl} rel="noopener noreferrer" target="_blank">官方来源</a>
                       {freshness.needsReview && (
-                        <span class="freshness-pill freshness-pill--review" data-freshness="needs-review">Needs Review / 待复核</span>
+                        <span class="freshness-pill freshness-pill--review" data-freshness="needs-review">{freshness.shortLabel}</span>
                       )}
                     </td>
                   </tr>
@@ -122,23 +124,23 @@ const archetypeLabel =
             </tbody>
           </table>
         </div>
-        <ProvenanceLine provenance={provenance} label={`${page.providerName} official pricing source`} />
+        <ProvenanceLine provenance={provenance} label={`${page.providerName} 官方定价来源`} />
 
         <section data-price-change-log="true" data-price-change-status={page.priceChangeLogStatus} style="margin-top: 28px;">
           <div class="section-heading" style="margin-bottom: 12px;">
-            <h2>Price Change Log</h2>
-            <span class="section-index">03 · PRICE HISTORY</span>
+            <h2>价格变更日志</h2>
+            <span class="section-index">03 · 价格历史</span>
           </div>
           {
             page.priceChangeLog.length > 0 ? (
               <div class="table-wrap">
-                <table class="editorial-table" aria-label={`${page.subject} price change log`}>
+                <table class="editorial-table" aria-label={`${page.subject} 价格变更日志`}>
                   <thead>
                     <tr>
-                      <th scope="col">Date</th>
-                      <th scope="col">Old price</th>
-                      <th scope="col">New price</th>
-                      <th scope="col">Official source</th>
+                      <th scope="col">日期</th>
+                      <th scope="col">旧价</th>
+                      <th scope="col">新价</th>
+                      <th scope="col">官方来源</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -148,7 +150,7 @@ const archetypeLabel =
                         <td>{entry.oldPrice}</td>
                         <td>{entry.newPrice}</td>
                         <td>
-                          <a href={entry.sourceUrl} rel="noopener noreferrer" target="_blank">official source</a>
+                          <a href={entry.sourceUrl} rel="noopener noreferrer" target="_blank">官方来源</a>
                           {entry.note && <span class="freshness-meta"> {entry.note}</span>}
                         </td>
                       </tr>
@@ -158,9 +160,7 @@ const archetypeLabel =
               </div>
             ) : (
               <p class="batch-plan-note" data-price-change-pending="true">
-                Price change log pending · 价格变更日志待绑定: no dated old-price / new-price pair with an
-                official source link has been captured for {page.subject} yet, so no back-filled history
-                is shown.
+                价格变更日志待绑定：目前还没有采集到 {page.subject} 带日期的“旧价 → 新价”对照及官方来源链接，因此不回填历史价格。
               </p>
             )
           }
@@ -168,36 +168,36 @@ const archetypeLabel =
 
         <section data-hidden-costs="true" style="margin-top: 28px;">
           <div class="section-heading" style="margin-bottom: 12px;">
-            <h2>Costs the Pricing Page Does Not Print</h2>
-            <span class="section-index">04 · HIDDEN COSTS</span>
+            <h2>定价页没有写明的成本项</h2>
+            <span class="section-index">04 · 隐藏成本</span>
           </div>
           <dl class="hidden-cost-list">
-            <dt>Cache billing / 缓存计费</dt>
+            <dt>缓存计费</dt>
             <dd data-hidden-cost="cacheBilling">{page.hiddenCosts.cacheBilling}</dd>
-            <dt>Batch discount / 批处理折扣</dt>
+            <dt>批处理折扣</dt>
             <dd data-hidden-cost="batchDiscount">{page.hiddenCosts.batchDiscount}</dd>
-            <dt>Minimum spend / 最低消费</dt>
+            <dt>最低消费</dt>
             <dd data-hidden-cost="minimumSpend">{page.hiddenCosts.minimumSpend}</dd>
-            <dt>Currency &amp; tax / 汇率与含税价</dt>
+            <dt>汇率与含税价</dt>
             <dd data-hidden-cost="fxTaxNote">{page.hiddenCosts.fxTaxNote}</dd>
-            <dt>Rate limits / RPM 与 TPM 限流</dt>
+            <dt>速率限制（RPM 与 TPM）</dt>
             <dd data-hidden-cost="rpmTpmLimits">{page.hiddenCosts.rpmTpmLimits}</dd>
           </dl>
         </section>
 
         <section data-monthly-cost-example="true" style="margin-top: 28px;">
           <div class="section-heading" style="margin-bottom: 12px;">
-            <h2>Real Monthly Cost Example</h2>
-            <span class="section-index">05 · BILL EXAMPLE</span>
+            <h2>真实月度账单示例</h2>
+            <span class="section-index">05 · 账单示例</span>
           </div>
           <p>{page.monthlyCostExample.workload}</p>
           <p>
-            <strong>Monthly bill:</strong>
+            <strong>月度账单：</strong>
             {
               page.monthlyCostExample.monthlyUsd === null ? (
-                <span data-monthly-usd="pending">Pending real bill / 待真实账单</span>
+                <span data-monthly-usd="pending">待补真实账单</span>
               ) : (
-                <span data-monthly-usd={page.monthlyCostExample.monthlyUsd}>${page.monthlyCostExample.monthlyUsd.toFixed(2)} / month</span>
+                <span data-monthly-usd={page.monthlyCostExample.monthlyUsd}>${page.monthlyCostExample.monthlyUsd.toFixed(2)} / 月</span>
               )
             }
           </p>
@@ -206,7 +206,7 @@ const archetypeLabel =
             kind="bill"
             slotId={page.monthlyCostExample.billScreenshotSlot}
             status={page.monthlyCostExample.billScreenshotStatus}
-            label="Redacted bill screenshot"
+            label="脱敏账单截图"
           />
         </section>
 
@@ -216,25 +216,25 @@ const archetypeLabel =
               <strong>{page.deadline.label}</strong>
               <p>{page.deadline.note}</p>
               <p data-deadline-line="true">
-                Deadline: {page.deadline.iso} · {page.deadlineDaysLeft} days from the 2026-12-29 check
+                截止：{page.deadline.iso} · 距 2026-12-29 核验还有 {page.deadlineDaysLeft} 天
               </p>
             </section>
           )
         }
 
-        <FaqSection items={page.faq} heading={`${page.subject} FAQ`} sectionIndex="06 · FAQ SCHEMA" />
-        <RelatedLinks items={page.relatedLinks} heading="Related Pricing &amp; Comparison Pages" />
+        <FaqSection items={page.faq} heading={`${page.subject} 常见问题`} sectionIndex="06 · 常见问题" />
+        <RelatedLinks items={page.relatedLinks} heading="相关价格与对比页面" />
       </article>
 
-      <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+      <aside class="editorial-sidebar" aria-label="相关导航与推广位">
         <AffiliateSlot
           affiliateRef={page.affiliateRef}
-          ctaLabel="Primary Partner Slot"
+          ctaLabel="查看合作入口"
           variant="card"
           slotContext={`keyword:${page.id}:sidebar`}
         />
         <InternalLinkRail
-          heading="Pricing Cluster"
+          heading="定价专题"
           slotId="keyword-pricing-links"
           items={page.relatedLinks.slice(0, 4)}
         />

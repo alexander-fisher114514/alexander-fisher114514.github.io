@@ -44,21 +44,21 @@ const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/
 const schemas = buildComparePageSchemas(siteBase, page);
 const gate = page.testedBoth && page.indexable ? 'both-tested' : 'pending';
 const fmt = (value: number | null, suffix = ''): string =>
-  value === null ? 'Pending test' : `${value}${suffix}`;
+  value === null ? '待实测' : `${value}${suffix}`;
 const benchmarkRows = [
-  { key: 'ttftMs', label: 'TTFT (ms)', a: page.benchmarkA.ttftMs, b: page.benchmarkB.ttftMs, suffix: '' },
-  { key: 'tokensPerSec', label: 'Tokens per second', a: page.benchmarkA.tokensPerSec, b: page.benchmarkB.tokensPerSec, suffix: '' },
-  { key: 'errorRatePct', label: 'Error rate (%)', a: page.benchmarkA.errorRatePct, b: page.benchmarkB.errorRatePct, suffix: '' },
-  { key: 'latencyP50Ms', label: 'Latency p50 (ms)', a: page.benchmarkA.latencyP50Ms, b: page.benchmarkB.latencyP50Ms, suffix: '' },
-  { key: 'latencyP95Ms', label: 'Latency p95 (ms)', a: page.benchmarkA.latencyP95Ms, b: page.benchmarkB.latencyP95Ms, suffix: '' },
+  { key: 'ttftMs', label: '首 token 延迟（毫秒）', a: page.benchmarkA.ttftMs, b: page.benchmarkB.ttftMs, suffix: '' },
+  { key: 'tokensPerSec', label: '输出速度（token/秒）', a: page.benchmarkA.tokensPerSec, b: page.benchmarkB.tokensPerSec, suffix: '' },
+  { key: 'errorRatePct', label: '错误率（%）', a: page.benchmarkA.errorRatePct, b: page.benchmarkB.errorRatePct, suffix: '' },
+  { key: 'latencyP50Ms', label: '总耗时 p50（毫秒）', a: page.benchmarkA.latencyP50Ms, b: page.benchmarkB.latencyP50Ms, suffix: '' },
+  { key: 'latencyP95Ms', label: '总耗时 p95（毫秒）', a: page.benchmarkA.latencyP95Ms, b: page.benchmarkB.latencyP95Ms, suffix: '' },
 ];
 const protocolRows = [
-  { label: 'Prompt set id', value: page.protocol.promptSetId, url: page.protocol.promptSetUrl },
-  { label: 'Test script', value: page.protocol.scriptUrl, url: page.protocol.scriptUrl },
-  { label: 'Raw CSV', value: page.protocol.rawCsvUrl, url: page.protocol.rawCsvUrl },
-  { label: 'Same time window', value: page.protocol.windowStart && page.protocol.windowEnd ? `${page.protocol.windowStart} → ${page.protocol.windowEnd}` : null, url: null },
-  { label: 'Runs per side', value: page.protocol.runsPerSide === null ? null : String(page.protocol.runsPerSide), url: null },
-  { label: 'Measured at', value: page.protocol.measuredAt, url: null },
+  { label: '题目集编号', value: page.protocol.promptSetId, url: page.protocol.promptSetUrl },
+  { label: '测试脚本', value: page.protocol.scriptUrl, url: page.protocol.scriptUrl },
+  { label: '原始 CSV', value: page.protocol.rawCsvUrl, url: page.protocol.rawCsvUrl },
+  { label: '同一时间窗口', value: page.protocol.windowStart && page.protocol.windowEnd ? `${page.protocol.windowStart} → ${page.protocol.windowEnd}` : null, url: null },
+  { label: '每边运行次数', value: page.protocol.runsPerSide === null ? null : String(page.protocol.runsPerSide), url: null },
+  { label: '测量时间', value: page.protocol.measuredAt, url: null },
 ];
 ---
 {
@@ -94,9 +94,9 @@ const protocolRows = [
           <h1>{page.titleSlot}</h1>
           <p class="editorial-lead" data-page-summary="true">{page.summarySlot}</p>
           <EditorialMetaBar
-            archetypeLabel="Template A · Head-to-Head"
+            archetypeLabel="同题实测 · 横向对比"
             updatedLabel={page.updatedAt}
-            extraNote={`Canonical: /compare/${page.slug}/`}
+            extraNote={`规范网址：/compare/${page.slug}/`}
           />
           <div style="margin-top: 14px;">
             <FreshnessBadge provenance={page.provenance} />
@@ -107,8 +107,8 @@ const protocolRows = [
           <article data-article-body="true">
             <section class="compare-section" data-compare-section="verdict">
               <div class="section-heading">
-                <h2>Verdict</h2>
-                <span class="section-index">01 · VERDICT</span>
+                <h2>结论</h2>
+                <span class="section-index">01 · 结论</span>
               </div>
               <div
                 class="verdict-card"
@@ -119,39 +119,38 @@ const protocolRows = [
                 {
                   gate !== 'both-tested' && (
                     <p class="batch-plan-note" data-test-gate-note="true">
-                      Test gate: pending. This comparison stays noindex until both sides ran the same
-                      prompt set in the same time window and the raw results are published.
+                      测试门槛：待完成。双方在同一时间窗口内跑完同一套题目并公开原始结果之前，本页保持不收录状态。
                     </p>
                   )
                 }
               </div>
 
               <div data-scenario-verdict="true" style="margin-top: 22px;">
-                <h3>Scenario Verdict · 什么情况选哪一个</h3>
+                <h3>场景结论 · 什么情况选哪一个</h3>
                 <div class="who-grid">
                   <div class="who-card">
-                    <h4>Choose {page.toolA} when</h4>
+                    <h4>选 {page.toolA} 的情形</h4>
                     <ul class="bullet-list" data-choose-a-when="true">
                       {page.scenarioVerdict.chooseAWhen.map((line) => <li>{line}</li>)}
                     </ul>
                   </div>
                   <div class="who-card">
-                    <h4>Choose {page.toolB} when</h4>
+                    <h4>选 {page.toolB} 的情形</h4>
                     <ul class="bullet-list" data-choose-b-when="true">
                       {page.scenarioVerdict.chooseBWhen.map((line) => <li>{line}</li>)}
                     </ul>
                   </div>
                 </div>
-                <p data-verdict-summary="true"><strong>Bottom line:</strong> {page.scenarioVerdict.summary}</p>
+                <p data-verdict-summary="true"><strong>一句话结论：</strong> {page.scenarioVerdict.summary}</p>
               </div>
 
               <div data-benchmark-section="true" style="margin-top: 24px;">
-                <h3>Side-by-Side Benchmark</h3>
+                <h3>同题双模型实测</h3>
                 <div class="table-wrap">
-                  <table class="editorial-table" aria-label={`${page.toolA} vs ${page.toolB} benchmark`}>
+                  <table class="editorial-table" aria-label={`${page.toolA} 与 ${page.toolB} 实测数据`}>
                     <thead>
                       <tr>
-                        <th scope="col">Metric</th>
+                        <th scope="col">指标</th>
                         <th scope="col">{page.toolA}</th>
                         <th scope="col">{page.toolB}</th>
                       </tr>
@@ -173,7 +172,7 @@ const protocolRows = [
               </div>
 
               <div data-protocol-artifacts="true" style="margin-top: 24px;">
-                <h3>Public Test Artifacts</h3>
+                <h3>公开测试材料</h3>
                 <ul class="bullet-list">
                   {
                     protocolRows.map((row) => (
@@ -182,7 +181,7 @@ const protocolRows = [
                         {row.url ? (
                           <a href={row.url} rel="noopener noreferrer" target="_blank">{row.value}</a>
                         ) : (
-                          <span>{row.value ?? 'Pending test'}</span>
+                          <span>{row.value ?? '待实测'}</span>
                         )}
                       </li>
                     ))
@@ -192,48 +191,48 @@ const protocolRows = [
               </div>
 
               <div data-task-cost-section="true" style="margin-top: 24px;">
-                <h3>Real Task Cost</h3>
+                <h3>真实任务成本</h3>
                 <p>
-                  <strong>Task:</strong> {page.taskCost.taskLabel} · {page.taskCost.taskCount} tasks
+                  <strong>任务：</strong>{page.taskCost.taskLabel} · {page.taskCost.taskCount} 个任务
                 </p>
                 <p>
                   <strong>{page.toolA}:</strong>{' '}
                   {page.taskCost.costAUsd === null ? (
-                    <span data-task-cost-a="pending">Pending real bill / 待真实账单</span>
+                    <span data-task-cost-a="pending">待补真实账单</span>
                   ) : (
                     <span data-task-cost-a={page.taskCost.costAUsd}>${page.taskCost.costAUsd.toFixed(2)}</span>
                   )}
                   {' · '}
                   <strong>{page.toolB}:</strong>{' '}
                   {page.taskCost.costBUsd === null ? (
-                    <span data-task-cost-b="pending">Pending real bill / 待真实账单</span>
+                    <span data-task-cost-b="pending">待补真实账单</span>
                   ) : (
                     <span data-task-cost-b={page.taskCost.costBUsd}>${page.taskCost.costBUsd.toFixed(2)}</span>
                   )}
                 </p>
                 <p class="batch-plan-note">
-                  Measured at: {page.taskCost.measuredAt ?? 'Pending test'} · {page.taskCost.note}
+                  测量时间：{page.taskCost.measuredAt ?? '待实测'} · {page.taskCost.note}
                 </p>
                 <ScreenshotSlot
                   kind="bill"
                   slotId={page.taskCost.billScreenshotSlot}
                   status={page.taskCost.billScreenshotStatus}
-                  label="Redacted bill screenshot"
+                  label="脱敏账单截图"
                 />
               </div>
             </section>
 
             <section class="compare-section" data-compare-section="price-table">
               <div class="section-heading">
-                <h2>Price Table</h2>
-                <span class="section-index">02 · PRICING</span>
+                <h2>价格对照</h2>
+                <span class="section-index">02 · 价格</span>
               </div>
               <div class="table-wrap">
                 <table
                   class="editorial-table"
                   data-comparison-table="true"
                   data-compare-table="price"
-                  aria-label={`${page.toolA} vs ${page.toolB} price table`}
+                  aria-label={`${page.toolA} 与 ${page.toolB} 价格对照`}
                 >
                   <thead>
                     <tr>
@@ -248,13 +247,13 @@ const protocolRows = [
                           <td>
                             {row.a}
                             <span class="freshness-meta" data-cell-checked-at={row.aProvenance.checked_at}>
-                              checked {row.aProvenance.checked_at}
+                              核验日期 {row.aProvenance.checked_at}
                             </span>
                           </td>
                           <td>
                             {row.b}
                             <span class="freshness-meta" data-cell-checked-at={row.bProvenance.checked_at}>
-                              checked {row.bProvenance.checked_at}
+                              核验日期 {row.bProvenance.checked_at}
                             </span>
                           </td>
                         </tr>
@@ -263,21 +262,21 @@ const protocolRows = [
                   </tbody>
                 </table>
               </div>
-              <ProvenanceLine provenance={page.priceTable.rows[0].aProvenance} label={`${page.toolA} pricing source`} />
-              <ProvenanceLine provenance={page.priceTable.rows[0].bProvenance} label={`${page.toolB} pricing source`} />
+              <ProvenanceLine provenance={page.priceTable.rows[0].aProvenance} label={`${page.toolA} 定价来源`} />
+              <ProvenanceLine provenance={page.priceTable.rows[0].bProvenance} label={`${page.toolB} 定价来源`} />
             </section>
 
             <section class="compare-section" data-compare-section="feature-matrix">
               <div class="section-heading">
-                <h2>Feature Matrix</h2>
-                <span class="section-index">03 · FEATURES</span>
+                <h2>功能对照</h2>
+                <span class="section-index">03 · 功能</span>
               </div>
               <div class="table-wrap">
                 <table
                   class="editorial-table"
                   data-comparison-table="true"
                   data-compare-table="feature"
-                  aria-label={`${page.toolA} vs ${page.toolB} feature matrix`}
+                  aria-label={`${page.toolA} 与 ${page.toolB} 功能对照`}
                 >
                   <thead>
                     <tr>
@@ -301,22 +300,22 @@ const protocolRows = [
 
             <section class="compare-section" data-compare-section="china-availability">
               <div class="section-heading">
-                <h2>China Availability</h2>
-                <span class="section-index">04 · REGION</span>
+                <h2>国内可用性</h2>
+                <span class="section-index">04 · 地区</span>
               </div>
               <div class="availability-grid">
                 <div class="availability-card">
                   <h3>{page.toolA}</h3>
                   <p>{page.chinaAvailability.a}</p>
                   <span class="freshness-meta" data-cell-checked-at={page.chinaAvailability.aProvenance.checked_at}>
-                    checked {page.chinaAvailability.aProvenance.checked_at}
+                    核验日期 {page.chinaAvailability.aProvenance.checked_at}
                   </span>
                 </div>
                 <div class="availability-card">
                   <h3>{page.toolB}</h3>
                   <p>{page.chinaAvailability.b}</p>
                   <span class="freshness-meta" data-cell-checked-at={page.chinaAvailability.bProvenance.checked_at}>
-                    checked {page.chinaAvailability.bProvenance.checked_at}
+                    核验日期 {page.chinaAvailability.bProvenance.checked_at}
                   </span>
                 </div>
               </div>
@@ -327,8 +326,8 @@ const protocolRows = [
 
             <section class="compare-section" data-compare-section="who-its-for">
               <div class="section-heading">
-                <h2>Who It&apos;s For</h2>
-                <span class="section-index">05 · FIT</span>
+                <h2>适合谁</h2>
+                <span class="section-index">05 · 适用人群</span>
               </div>
               <div class="who-grid">
                 <div class="who-card">
@@ -339,7 +338,7 @@ const protocolRows = [
                   <div style="margin-top: 14px;">
                     <AffiliateSlot
                       affiliateRef={page.aAffiliateRef}
-                      ctaLabel={`${page.toolA} Offer Slot`}
+                      ctaLabel={`查看 ${page.toolA} 合作入口`}
                       variant="compact"
                       slotContext={`compare:${page.slug}:a`}
                     />
@@ -353,7 +352,7 @@ const protocolRows = [
                   <div style="margin-top: 14px;">
                     <AffiliateSlot
                       affiliateRef={page.bAffiliateRef}
-                      ctaLabel={`${page.toolB} Offer Slot`}
+                      ctaLabel={`查看 ${page.toolB} 合作入口`}
                       variant="compact"
                       slotContext={`compare:${page.slug}:b`}
                     />
@@ -364,32 +363,31 @@ const protocolRows = [
 
             <FaqSection
               items={page.faqSlot}
-              heading={`${page.toolA} vs ${page.toolB} FAQ`}
-              sectionIndex="06 · FAQ SCHEMA"
+              heading={`${page.toolA} 与 ${page.toolB} 常见问题`}
+              sectionIndex="06 · 常见问题"
               compareSection="faq"
             />
 
-            <RelatedLinks items={page.relatedLinks} heading="Related Comparisons &amp; Pricing Pages" />
+            <RelatedLinks items={page.relatedLinks} heading="相关对比与价格页面" />
           </article>
 
-          <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+          <aside class="editorial-sidebar" aria-label="相关导航与推广位">
             <AffiliateSlot
               affiliateRef={page.heroAffiliateRef}
-              ctaLabel="Primary Partner Slot"
+              ctaLabel="查看合作入口"
               variant="card"
               slotContext={`compare:${page.slug}:sidebar-hero`}
             />
             <InternalLinkRail
-              heading="Comparison Cluster"
+              heading="对比专题"
               slotId="compare-related"
               items={page.relatedLinks.slice(0, 4)}
             />
             <div class="link-rail" data-redirect-note="true">
-              <h3>Canonical URL Rule</h3>
+              <h3>规范网址规则</h3>
               <p class="affiliate-meta" style="margin:0;">
-                Compare URLs always sort tool names alphabetically. The reverse order
-                <code>/compare/{reverseCompareSlug(page.slug)}/</code> returns a 301 redirect to
-                this page.
+                对比页网址始终按工具名称字母顺序排列；反序网址
+                <code>/compare/{reverseCompareSlug(page.slug)}/</code> 会 301 跳转到本页。
               </p>
             </div>
           </aside>

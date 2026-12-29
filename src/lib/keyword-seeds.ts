@@ -83,20 +83,19 @@ export function deadlineDaysRemaining(deadlineIso: string, fromDate: string = V2
 export function buildKeywordBreadcrumbs(seed: KeywordSeed): BreadcrumbItem[] {
   if (seed.template === 'free-tier') {
     return [
-      { label: 'Home', href: '/' },
-      { label: 'Pricing', href: '/pricing/' },
-      { label: 'Free Tier Notes', href: '/pricing/llm-api/' },
+      { label: '首页', href: '/' },
+      { label: '定价目录', href: '/pricing/' },
+      { label: '免费额度与限流', href: '/pricing/llm-api/' },
       { label: seed.providerName, href: seed.route },
     ];
   }
   return [
-    { label: 'Home', href: '/' },
-    { label: 'Pricing', href: '/pricing/' },
-    { label: 'LLM API Pricing', href: '/pricing/llm-api/' },
+    { label: '首页', href: '/' },
+    { label: '定价目录', href: '/pricing/' },
+    { label: 'LLM API 价格总表', href: '/pricing/llm-api/' },
     { label: seed.providerName, href: seed.route },
   ];
 }
-
 export function getKeywordPricingPages(): KeywordPricingPageViewModel[] {
   return SEEDS
     .filter((seed) => seed.template === 'C' || seed.template === 'free-tier')

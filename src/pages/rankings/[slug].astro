@@ -48,9 +48,9 @@ const affiliatePlan = planAffiliateBudget(
       <h1>{page.titleSlot}</h1>
       <p class="editorial-lead" data-page-summary="true">{page.summarySlot}</p>
       <EditorialMetaBar
-        archetypeLabel="Ranking Archetype"
+        archetypeLabel="排行榜"
         updatedLabel={page.updatedAt}
-        extraNote={`${page.entries.length} Ranked Slots`}
+        extraNote={`共 ${page.entries.length} 个条目`}
       />
       <div style="margin-top: 14px;">
         <FreshnessBadge provenance={page.provenance} />
@@ -60,8 +60,8 @@ const affiliatePlan = planAffiliateBudget(
     <div class="editorial-layout">
       <article>
         <div class="section-heading">
-          <h2>Ranked Entries</h2>
-          <span class="section-index">01 · LEADERBOARD</span>
+          <h2>榜单条目</h2>
+          <span class="section-index">01 · 榜单</span>
         </div>
 
         <div class="ranking-stack">
@@ -102,7 +102,7 @@ const affiliatePlan = planAffiliateBudget(
 
                   {entry.cautionSlot && (
                     <div class="caution-callout" role="note">
-                      <strong>Watchout Slot:</strong> {entry.cautionSlot}
+                      <strong>注意事项：</strong>{entry.cautionSlot}
                     </div>
                   )}
 
@@ -110,7 +110,7 @@ const affiliatePlan = planAffiliateBudget(
                     <AffiliateSlot
                       affiliateRef={slot.ref}
                       capped={slot.capped}
-                      ctaLabel="Check Offer Slot"
+                      ctaLabel="查看合作入口"
                       slotContext={`ranking:${page.slug}:entry:${entry.rank}`}
                     />
 
@@ -127,8 +127,8 @@ const affiliatePlan = planAffiliateBudget(
         </div>
 
         <div class="section-heading">
-          <h2>Quick Comparison Matrix</h2>
-          <span class="section-index">02 · SNAPSHOT</span>
+          <h2>速览对照表</h2>
+          <span class="section-index">02 · 速览</span>
         </div>
 
         <div class="table-wrap">
@@ -155,39 +155,39 @@ const affiliatePlan = planAffiliateBudget(
 
         <section class="paper-card" style="margin-bottom: 44px;">
           <div class="section-heading" style="margin-bottom: 14px;">
-            <h2>Methodology &amp; Verification Slot</h2>
+            <h2>方法与核验说明</h2>
             <span class="section-index">03 · CRITERIA</span>
           </div>
           <p style="margin: 0; color: var(--color-muted);">{page.methodologyNoteSlot}</p>
         </section>
 
-        <FaqSection items={page.faqSlot} heading="Frequently Asked Questions" sectionIndex="04 · FAQ SCHEMA" />
-        <RelatedLinks items={page.relatedLinks} heading="Related Rankings &amp; Pricing Pages" />
+        <FaqSection items={page.faqSlot} heading="常见问题" sectionIndex="04 · 常见问题" />
+        <RelatedLinks items={page.relatedLinks} heading="相关榜单与价格页面" />
       </article>
 
-      <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+      <aside class="editorial-sidebar" aria-label="相关导航与推广位">
         <AffiliateSlot
           affiliateRef={affiliatePlan[0].ref}
           capped={affiliatePlan[0].capped}
-          ctaLabel="Featured Partner Slot"
+          ctaLabel="查看合作入口"
           variant="card"
           slotContext={`ranking:${page.slug}:sidebar-hero`}
         />
 
         <InternalLinkRail
-          heading="Related Pricing Breakdowns"
+          heading="相关价格拆分"
           slotId="ranking-to-pricing"
           items={page.internalLinks.relatedPricing}
         />
 
         <InternalLinkRail
-          heading="Related Rankings"
+          heading="相关榜单"
           slotId="ranking-related"
           items={page.internalLinks.relatedRankings}
         />
 
         <InternalLinkRail
-          heading="Category Hubs"
+          heading="分类目录"
           slotId="ranking-category-hubs"
           items={page.internalLinks.categoryHubs}
         />

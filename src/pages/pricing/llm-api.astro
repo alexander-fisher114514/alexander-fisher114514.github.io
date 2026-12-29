@@ -10,7 +10,6 @@ import AffiliateSlot from '../../components/AffiliateSlot.astro';
 import InternalLinkRail from '../../components/InternalLinkRail.astro';
 import { buildPricingTablePageSchemas } from '../../lib/schema';
 import { loadPricingTablePage } from '../../lib/seo-data-adapter';
-
 const page = loadPricingTablePage();
 if (!page) {
   throw new Error('Template C pricing table page is unavailable (ALLOW_SKELETON_PREVIEW=false without bound data)');
@@ -20,9 +19,9 @@ const schemas = buildPricingTablePageSchemas(siteBase, page);
 const providerLinks = page.rows
   .filter((row, idx, arr) => arr.findIndex((x) => x.providerSlug === row.providerSlug) === idx)
   .map((row) => ({
-    label: `${row.providerName} Pricing (Skeleton)`,
+    label: `${row.providerName} API 价格页`,
     href: `/pricing/${row.providerSlug}/`,
-    kicker: 'Provider Detail',
+    kicker: '厂商详情',
     archetype: 'provider-pricing' as const,
   }));
 ---
@@ -42,7 +41,7 @@ const providerLinks = page.rows
       <h1>{page.titleSlot}</h1>
       <p class="editorial-lead" data-page-summary="true">{page.summarySlot}</p>
       <EditorialMetaBar
-        archetypeLabel="Template C · Pricing Table"
+        archetypeLabel="价格总表 · 大模型 API"
         updatedLabel={page.updatedAt}
         extraNote={page.currencyNoteSlot}
       />
@@ -50,44 +49,41 @@ const providerLinks = page.rows
         <FreshnessBadge provenance={page.provenance} />
       </div>
     </header>
-
     <div class="editorial-layout">
       <article>
         <div class="section-heading">
-          <h2>LLM API Pricing Master Table</h2>
-          <span class="section-index">01 · MASTER TABLE</span>
+          <h2>LLM API 价格总表</h2>
+          <span class="section-index">01 · 价格总表</span>
         </div>
         <p class="batch-plan-note">
-          Click any column header button to sort the table in place. Sorting runs on native
-          JavaScript with no external libraries, no network calls and no popups. All rate cells are
-          skeleton placeholders for layout verification.
+          点击任意列标题按钮即可在原位排序。排序由页面内置脚本完成，不依赖外部库，不发起网络请求，也不弹窗。当前表内费率均为版式占位数据，尚未逐条对照官方页面核验。
         </p>
         <div class="table-wrap">
           <table
             class="editorial-table"
             data-sortable-table="true"
             data-comparison-table="true"
-            aria-label="LLM API pricing master table"
+            aria-label="LLM API 价格总表"
           >
             <thead>
               <tr>
                 <th scope="col">
-                  <button type="button" class="sort-btn" data-sort-trigger="provider" data-sort-type="text" data-sort-dir="none" aria-sort="none">Provider</button>
+                  <button type="button" class="sort-btn" data-sort-trigger="provider" data-sort-type="text" data-sort-dir="none" aria-sort="none">厂商</button>
                 </th>
                 <th scope="col">
-                  <button type="button" class="sort-btn" data-sort-trigger="model" data-sort-type="text" data-sort-dir="none" aria-sort="none">Model slot</button>
+                  <button type="button" class="sort-btn" data-sort-trigger="model" data-sort-type="text" data-sort-dir="none" aria-sort="none">模型</button>
                 </th>
                 <th scope="col">
-                  <button type="button" class="sort-btn" data-sort-trigger="input" data-sort-type="number" data-sort-dir="none" aria-sort="none">Input $ / 1M</button>
+                  <button type="button" class="sort-btn" data-sort-trigger="input" data-sort-type="number" data-sort-dir="none" aria-sort="none">输入 $ / 百万</button>
                 </th>
                 <th scope="col">
-                  <button type="button" class="sort-btn" data-sort-trigger="output" data-sort-type="number" data-sort-dir="none" aria-sort="none">Output $ / 1M</button>
+                  <button type="button" class="sort-btn" data-sort-trigger="output" data-sort-type="number" data-sort-dir="none" aria-sort="none">输出 $ / 百万</button>
                 </th>
                 <th scope="col">
-                  <button type="button" class="sort-btn" data-sort-trigger="context" data-sort-type="text" data-sort-dir="none" aria-sort="none">Context slot</button>
+                  <button type="button" class="sort-btn" data-sort-trigger="context" data-sort-type="text" data-sort-dir="none" aria-sort="none">上下文</button>
                 </th>
                 <th scope="col">
-                  <button type="button" class="sort-btn" data-sort-trigger="checked" data-sort-type="text" data-sort-dir="none" aria-sort="none">Checked</button>
+                  <button type="button" class="sort-btn" data-sort-trigger="checked" data-sort-type="text" data-sort-dir="none" aria-sort="none">核验日期</button>
                 </th>
               </tr>
             </thead>
@@ -114,7 +110,7 @@ const providerLinks = page.rows
                       <time datetime={row.provenance.checked_at}>{row.provenance.checked_at}</time>
                       {row.isNeedsReviewExample && (
                         <span class="freshness-pill freshness-pill--review" data-freshness="needs-review">
-                          Needs Review / 待复核
+                          待复核（超 30 天）
                         </span>
                       )}
                     </td>
@@ -124,16 +120,15 @@ const providerLinks = page.rows
             </tbody>
           </table>
         </div>
-        <ProvenanceLine provenance={page.provenance} label="Master table source" />
-
-        <section class="calculator-card" data-cost-calculator="true" aria-label="Token cost calculator">
+        <ProvenanceLine provenance={page.provenance} label="总表来源" />
+        <section class="calculator-card" data-cost-calculator="true" aria-label="Token 费用计算器">
           <div class="section-heading">
-            <h2>Interactive Token Cost Calculator</h2>
-            <span class="section-index">02 · CALCULATOR</span>
+            <h2>Token 费用计算器</h2>
+            <span class="section-index">02 · 费用计算器</span>
           </div>
           <div class="calculator-grid">
             <div class="calc-field">
-              <label for="calc-model">Provider &amp; model row</label>
+              <label for="calc-model">厂商与模型行</label>
               <select id="calc-model" data-calc-select="true">
                 {
                   page.rows.map((row) => (
@@ -149,7 +144,7 @@ const providerLinks = page.rows
               </select>
             </div>
             <div class="calc-field">
-              <label for="calc-input-tokens">Input tokens / call</label>
+              <label for="calc-input-tokens">单次调用输入 token 数</label>
               <input
                 id="calc-input-tokens"
                 type="number"
@@ -160,7 +155,7 @@ const providerLinks = page.rows
               />
             </div>
             <div class="calc-field">
-              <label for="calc-output-tokens">Output tokens / call</label>
+              <label for="calc-output-tokens">单次调用输出 token 数</label>
               <input
                 id="calc-output-tokens"
                 type="number"
@@ -171,7 +166,7 @@ const providerLinks = page.rows
               />
             </div>
             <div class="calc-field">
-              <label for="calc-calls">Calls / month</label>
+              <label for="calc-calls">每月调用次数</label>
               <input
                 id="calc-calls"
                 type="number"
@@ -184,37 +179,34 @@ const providerLinks = page.rows
           </div>
           <div class="calc-output" aria-live="polite">
             <div class="calc-result">
-              <div class="calc-result-label">Estimated monthly cost</div>
+              <div class="calc-result-label">预计月费用</div>
               <div class="calc-result-value" data-calc-output="monthlyCost">$0.00</div>
             </div>
             <div class="calc-result">
-              <div class="calc-result-label">Estimated cost per call</div>
+              <div class="calc-result-label">预计单次调用费用</div>
               <div class="calc-result-value" data-calc-output="perCallCost">$0.00</div>
             </div>
           </div>
           <p class="calc-note">{page.calculatorNoteSlot}</p>
         </section>
-
-        <FaqSection items={page.faqSlot} heading="LLM API Pricing FAQ" sectionIndex="03 · FAQ SCHEMA" />
-        <RelatedLinks items={page.relatedLinks} heading="Related Pricing &amp; Comparison Pages" />
+        <FaqSection items={page.faqSlot} heading="LLM API 定价常见问题" sectionIndex="03 · 常见问题" />
+        <RelatedLinks items={page.relatedLinks} heading="相关价格与对比页面" />
       </article>
-
-      <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+      <aside class="editorial-sidebar" aria-label="相关导航与推广位">
         <AffiliateSlot
           affiliateRef={page.heroAffiliateRef}
-          ctaLabel="Primary Partner Slot"
+          ctaLabel="查看合作入口"
           variant="card"
           slotContext="pricing-table:llm-api:sidebar"
         />
         <InternalLinkRail
-          heading="Provider Detail Pages"
+          heading="厂商详情页"
           slotId="pricing-table-providers"
           items={providerLinks}
         />
       </aside>
     </div>
   </div>
-
   <script is:inline>
     (function () {
       var table = document.querySelector('[data-sortable-table="true"]');
@@ -250,7 +242,6 @@ const providerLinks = page.rows
         });
       }
     })();
-
     (function () {
       var root = document.querySelector('[data-cost-calculator="true"]');
       if (!root) return;

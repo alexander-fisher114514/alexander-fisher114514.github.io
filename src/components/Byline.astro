@@ -13,7 +13,7 @@ const { author, lastVerifiedAt } = Astro.props;
   data-last-verified={lastVerifiedAt}
   style="font-size: 13px; color: var(--color-muted); margin-top: 10px;"
 >
-  By <a href={author.url} rel="author">{author.name}</a>
-  <span> · {author.role} </span>
-  <span> · Last verified {lastVerifiedAt}</span>
+  作者：<a href={author.url} rel="author">{author.name}</a>
+  <span> · Triss's Toolbox 编辑</span>
+  <span> · 最后核验 {lastVerifiedAt}</span>
 </div>

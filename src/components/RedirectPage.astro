@@ -18,11 +18,11 @@ const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/
 const canonicalUrl = `${siteBase}${toPath}`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Redirecting: {title}</title>
+    <title>正在跳转：{title}</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={canonicalUrl} />
     <meta http-equiv="refresh" content={`0; url=${toPath}`} />
@@ -36,11 +36,10 @@ const canonicalUrl = `${siteBase}${toPath}`;
       data-redirect-from={fromPath}
       data-redirect-to={toPath}
     >
-      <h1>Redirecting to the canonical comparison URL</h1>
+      <h1>正在跳转到规范对比网址</h1>
       <p>
-        This comparison URL is not in alphabetical order. The canonical page is
-        <a href={toPath} data-redirect-link="true">{toPath}</a>, and this path returns a 301
-        redirect to it.
+        此对比网址未按字母序排列，规范页面为
+        <a href={toPath} data-redirect-link="true">{toPath}</a>, ，本路径会以 301 跳转到该页面。
       </p>
     </main>
   </body>

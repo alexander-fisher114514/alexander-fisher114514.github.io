@@ -50,7 +50,6 @@ import {
   BANNED_VERDICT_PHRASES,
   FRESHNESS_WINDOW_DAYS,
   FTC_DISCLOSURE_CN,
-  FTC_DISCLOSURE_EN,
   MAX_AFFILIATE_SLOTS_PER_PAGE,
   MAX_INDEXNOW_URLS_PER_POST,
   MAX_TEMPLATE_SHARED_SHINGLE_RATIO,
@@ -277,8 +276,8 @@ function testFreshnessWindow() {
   assert.equal(stale.ageDays, 31);
   assert.equal(stale.needsReview, true, '31 days old flips to needs-review');
   assert.equal(stale.status, 'needs-review');
-  assert.ok(stale.label.includes('Needs Review / 待复核'));
-  assert.equal(stale.shortLabel, 'Needs Review / 待复核');
+  assert.ok(stale.label.includes('待复核'));
+  assert.equal(stale.shortLabel, '待复核（超 30 天）');
 
   const veryStale = evaluateFreshness(isoDateDaysAgo(45, now), now);
   assert.equal(veryStale.needsReview, true);
@@ -790,6 +789,11 @@ function testBuiltStaticDist() {
     'pricing/models/tencent-hunyuan-hy4/index.html',
     'pricing/models/vultr-h100/index.html',
     'free-tier/amd-token-lab/index.html',
+    'ranking/index.html',
+    'benchmarks/index.html',
+    'price-watch/index.html',
+    'go/aliyun/index.html',
+    'go/qiniu/index.html',
     '_redirects',
     'redirects.json',
   ];
@@ -923,12 +927,8 @@ function testBuiltStaticDist() {
     assert.ok(disclosureBlock, `${rel}: disclosure block could not be parsed`);
     const disclosureText = stripTags(disclosureBlock.html);
     assert.ok(
-      disclosureText.includes('Sponsored Disclosure') && disclosureText.includes('推广'),
-      `${rel}: disclosure must state 推广 / Sponsored Disclosure`
-    );
-    assert.ok(
-      disclosureText.includes(FTC_DISCLOSURE_EN),
-      `${rel}: disclosure must include the FTC English sentence`
+      disclosureText.includes('推广披露') && disclosureText.includes('推广'),
+      `${rel}: disclosure must state 推广披露`
     );
     assert.ok(
       disclosureText.includes(FTC_DISCLOSURE_CN),
@@ -1120,12 +1120,12 @@ function testBuiltStaticDist() {
         `${rel}: stale checked_at (${checkedAt}) must render data-freshness="needs-review"`
       );
       assert.equal(
-        visibleText.includes('Needs Review / 待复核'),
+        visibleText.includes('待复核（超 30 天）'),
         true,
-        `${rel}: stale page must display "Needs Review / 待复核"`
+        `${rel}: stale page must display "待复核（超 30 天）"`
       );
       warn(
-        `freshness: ${rel} page checked_at=${checkedAt} is ${freshness.ageDays} days old (> ${FRESHNESS_WINDOW_DAYS}) -> marked Needs Review / 待复核`
+        `freshness: ${rel} page checked_at=${checkedAt} is ${freshness.ageDays} days old (> ${FRESHNESS_WINDOW_DAYS}) -> marked 待复核（超 30 天）`
       );
     } else {
       assert.equal(
@@ -1142,12 +1142,12 @@ function testBuiltStaticDist() {
     const staleDates = [...new Set(checkedDates)].filter((d) => evaluateFreshness(d).needsReview);
     if (staleDates.length > 0) {
       assert.equal(
-        visibleText.includes('Needs Review / 待复核'),
+        visibleText.includes('待复核（超 30 天）'),
         true,
-        `${rel}: stale row data (${staleDates.join(', ')}) must display "Needs Review / 待复核"`
+        `${rel}: stale row data (${staleDates.join(', ')}) must display "待复核（超 30 天）"`
       );
       warn(
-        `freshness: ${rel} has ${staleDates.length} stale row date(s) (${staleDates.join(', ')}) -> Needs Review / 待复核 shown`
+        `freshness: ${rel} has ${staleDates.length} stale row date(s) (${staleDates.join(', ')}) -> 待复核（超 30 天） shown`
       );
     }
 
@@ -1225,8 +1225,8 @@ function testBuiltStaticDist() {
       assert.equal(html.includes('data-bill-screenshot-slot="true"'), true, `${rel}: missing redacted bill screenshot slot`);
       const verifiedTags = html.match(/data-verified-on="[^"]*"/g) ?? [];
       assert.ok(
-        verifiedTags.length >= 1 && verifiedTags.every((tag) => tag.includes('核实于')),
-        `${rel}: every price row needs a 核实于 YYYY-MM-DD / Verified on stamp`
+        verifiedTags.length >= 1 && verifiedTags.every((tag) => tag.includes('核验日期')),
+        `${rel}: every price row needs a 核验日期：YYYY-MM-DD stamp`
       );
       const changeStatus = html.match(/data-price-change-status="([^"]+)"/)?.[1];
       assert.ok(
@@ -1262,14 +1262,14 @@ function testBuiltStaticDist() {
         if (status === 'verified') {
           assert.equal(seenPending, false, `${rel}: verified item ${name} sorted after a pending item`);
           assert.ok(
-            item.html.includes('Verified / 实测'),
-            `${rel}: verified item ${name} must be labelled "Verified / 实测"`
+            item.html.includes('已实测'),
+            `${rel}: verified item ${name} must be labelled "已实测"`
           );
         } else {
           seenPending = true;
           assert.ok(
-            item.html.includes('Unverified / Pending Test'),
-            `${rel}: pending item ${name} must be labelled "Unverified / Pending Test"`
+            item.html.includes('待实测'),
+            `${rel}: pending item ${name} must be labelled "待实测"`
           );
         }
       }
@@ -1335,10 +1335,10 @@ function testBuiltStaticDist() {
         if (status === 'verified') {
           measuredVerified += 1;
           assert.equal(measured, 'true', `${rel}: verified item ${name} must carry data-measured="true"`);
-          assert.ok(item.html.includes('Sample metrics'), `${rel}: sample measurement must be labelled "Sample metrics"`);
+          assert.ok(item.html.includes('样例数据'), `${rel}: sample measurement must be labelled "样例数据"`);
         } else {
           assert.equal(measured, 'false', `${rel}: pending item ${name} must carry data-measured="false"`);
-          assert.ok(item.html.includes('Not measured yet'), `${rel}: pending item ${name} must say "Not measured yet"`);
+          assert.ok(item.html.includes('尚未实测'), `${rel}: pending item ${name} must say "尚未实测"`);
         }
       }
       assert.ok(
@@ -1424,7 +1424,7 @@ function testBuiltStaticDist() {
       );
       const protocolStart = html.indexOf('data-protocol-artifacts');
       const benchmarkHtml = html.slice(benchmarkStart, protocolStart);
-      for (const label of ['TTFT (ms)', 'Tokens per second', 'Error rate (%)', 'Latency p50 (ms)', 'Latency p95 (ms)']) {
+      for (const label of ['首 token 延迟（毫秒）', '输出速度（token/秒）', '错误率（%）', '总耗时 p50（毫秒）', '总耗时 p95（毫秒）']) {
         assert.ok(benchmarkHtml.includes(label), `${rel}: benchmark table missing "${label}"`);
       }
     }
@@ -1460,7 +1460,7 @@ function testBuiltStaticDist() {
           assert.ok(/href="https:\/\//.test(row), `${rel}: price change row needs an https official source link`);
         }
       } else {
-        assert.ok(html.includes('Price change log pending'), `${rel}: pending change log needs its placeholder text`);
+        assert.ok(html.includes('价格变更日志待绑定'), `${rel}: pending change log needs its placeholder text`);
       }
       assert.equal(html.includes('data-hidden-costs="true"'), true, `${rel}: missing hidden cost fields`);
       assert.equal(countMatches(html, /data-hidden-cost="/g), 5, `${rel}: hidden cost block needs 5 fields`);
@@ -1468,8 +1468,8 @@ function testBuiltStaticDist() {
       assert.equal(html.includes('data-bill-screenshot-slot="true"'), true, `${rel}: missing redacted bill screenshot slot`);
       const verifiedTags = html.match(/data-verified-on="[^"]*"/g) ?? [];
       assert.ok(
-        verifiedTags.length >= 1 && verifiedTags.every((tag) => tag.includes('核实于')),
-        `${rel}: every price row needs a 核实于 YYYY-MM-DD / Verified on stamp`
+        verifiedTags.length >= 1 && verifiedTags.every((tag) => tag.includes('核验日期')),
+        `${rel}: every price row needs a 核验日期：YYYY-MM-DD stamp`
       );
       assert.equal(
         html.includes('<meta name="robots" content="noindex, nofollow">'),
@@ -1478,7 +1478,7 @@ function testBuiltStaticDist() {
       );
       const expectsDeadline = /tencent-hunyuan-hy4|amd-token-lab/.test(rel);
       const deadlineLine = html.match(
-        /Deadline: (\d{4}-\d{2}-\d{2})(?:T[^<]*?)? · (\d+) days from the 2026-12-29 check/
+        /截止：(\d{4}-\d{2}-\d{2})(?:T[^<]*?)? · 距 2026-12-29 核验还有 (\d+) 天/
       );
       if (expectsDeadline) {
         assert.ok(html.includes('data-deadline-box="true"'), `${rel}: expected a deadline countdown box`);
@@ -1489,6 +1489,113 @@ function testBuiltStaticDist() {
     }
   }
 
+  /* ----- 2026-12-29 upgrade: ranking / benchmarks / price-watch / go placeholders ----- */
+  {
+    const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+    assert.equal(
+      homeHtml.includes('data-verified-price-overview="true"'),
+      true,
+      'homepage must carry the verified price overview table'
+    );
+    const overviewRows = extractBlocks(homeHtml, '<tr[^>]*data-verified-price-row="true"[^>]*>', '</tr>');
+    assert.ok(overviewRows.length >= 8, `homepage overview needs >= 8 verified rows, got ${overviewRows.length}`);
+    for (const row of overviewRows) {
+      assert.ok(/data-verified-price-row="true"/.test(row.html), 'overview row marker');
+      assert.ok(
+        /https:\/\//.test(row.html) && /官方来源/.test(row.html),
+        'every homepage overview row must link its official source'
+      );
+      assert.ok(/\d{4}-\d{2}-\d{2}/.test(row.html), 'every homepage overview row must show its checked date');
+    }
+    for (const href of ['/ranking/', '/benchmarks/', '/price-watch/']) {
+      assert.equal(homeHtml.includes(`href="${href}"`), true, `homepage must link ${href}`);
+    }
+    const homeVisible = stripTags(homeHtml);
+    for (const banned of ['SKELETON', 'Skeleton Preview', 'config_key', 'affiliate_ref', 'noindex']) {
+      assert.equal(homeVisible.includes(banned), false, `homepage visible text must not contain dev jargon: ${banned}`);
+    }
+  }
+  {
+    const rankingPage = fs.readFileSync(path.join(distDir, 'ranking/index.html'), 'utf-8');
+    assert.equal(rankingPage.includes('data-ranking-page="true"'), true, '/ranking/ needs data-ranking-page');
+    assert.equal(rankingPage.includes('data-ranking-source-legend="true"'), true, '/ranking/ needs the source legend');
+    const rankingText = stripTags(rankingPage);
+    assert.ok(rankingText.includes('更新时间'), '/ranking/ must show 更新时间');
+    assert.ok(rankingText.includes('更新周期'), '/ranking/ must show 更新周期');
+    assert.ok(rankingText.includes('官方目录价') && rankingText.includes('实测数据'), '/ranking/ legend must name both data sources');
+    const bmRows = extractBlocks(rankingPage, '<tr[^>]*data-benchmark-row="true"[^>]*>', '</tr>');
+    assert.equal(bmRows.length, 8, `/ranking/ needs 8 measured model rows, got ${bmRows.length}`);
+    const kimiRow = bmRows.find((r) => r.html.includes('kimi-k3.1-pro'));
+    assert.ok(kimiRow, '/ranking/ must list moonshot/kimi-k3.1-pro');
+    assert.equal(kimiRow.html.includes('data-tps-suppressed="true"'), true, 'kimi row must flag suppressed tps');
+    assert.equal(kimiRow.html.includes('流式非增量'), true, 'kimi row must be labelled 流式非增量');
+    const kimiTpsCell = kimiRow.html.match(/data-tps-suppressed-label="true"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? '';
+    assert.equal(/\d/.test(stripTags(kimiTpsCell)), false, 'kimi row must not display a numeric tps value');
+    assert.equal(stripTags(kimiRow.html).includes('2,990'), false, 'kimi row must not print the distorted 2990 tps figure');
+    assert.equal(stripTags(kimiRow.html).includes('13671.5') || stripTags(kimiRow.html).includes('13,671.5'), true, 'kimi row keeps total_ms p50');
+    const deadlineRows = extractBlocks(rankingPage, '<tr[^>]*data-deadline-row="[^"]*"[^>]*>', '</tr>');
+    assert.ok(deadlineRows.length >= 3, `/ranking/ needs the cross-year deadline rows, got ${deadlineRows.length}`);
+    assert.equal(rankingPage.includes('data-deadline-row="pending-verification"'), true, '/ranking/ must mark the unverified deadline');
+    assert.ok(rankingText.includes('待核验'), '/ranking/ must show 待核验 for the unverified deadline');
+    for (const needle of ['Gemini 3.8 Flash', 'siliconflow.cn', 'Token Factory', '混元 Hy4']) {
+      assert.ok(rankingText.includes(needle), `/ranking/ deadlines must mention ${needle}`);
+    }
+    for (const href of ['/benchmarks/', '/price-watch/', '/pricing/llm-api/', '/rankings/']) {
+      assert.equal(rankingPage.includes(`href="${href}"`), true, `/ranking/ must link ${href}`);
+    }
+    assert.equal(rankingPage.includes('<meta name="robots" content="noindex, nofollow">'), true, '/ranking/ stays noindex');
+    assert.equal(rankingPage.includes('data-indexable="true"'), false, '/ranking/ must not be marked indexable');
+  }
+  {
+    const bmPage = fs.readFileSync(path.join(distDir, 'benchmarks/index.html'), 'utf-8');
+    const pairTables = extractBlocks(bmPage, '<table[^>]*data-benchmark-pair-table="[^"]*"[^>]*>', '</table>');
+    assert.equal(pairTables.length, 4, `/benchmarks/ needs 4 pair tables, got ${pairTables.length}`);
+    const bmText = stripTags(bmPage);
+    assert.ok(bmText.includes('prompt-set-v1'), '/benchmarks/ must name the prompt set');
+    assert.ok(bmText.includes('$0.80') && bmText.includes('$6.00'), '/benchmarks/ must state batch spend and cap');
+    assert.ok(bmText.includes('流式非增量'), '/benchmarks/ must carry the kimi caveat');
+    assert.equal(bmPage.includes('data-benchmark-caveat="kimi-k3.1-pro"'), true, '/benchmarks/ needs the kimi caveat block');
+    assert.equal(bmText.includes('2,990'), false, '/benchmarks/ must not print the distorted 2990 tps figure');
+    assert.equal(bmPage.includes('.csv'), false, '/benchmarks/ must not link nonexistent csv artifacts');
+  }
+  {
+    const pwPage = fs.readFileSync(path.join(distDir, 'price-watch/index.html'), 'utf-8');
+    const pwRows = extractBlocks(pwPage, '<tr[^>]*data-price-watch-row="[^"]*"[^>]*>', '</tr>');
+    assert.equal(pwRows.length, 15, `/price-watch/ needs 15 watched pages, got ${pwRows.length}`);
+    const pwText = stripTags(pwPage);
+    assert.ok(pwText.includes('07:15'), '/price-watch/ must state the 07:15 CST cadence');
+    assert.ok(pwText.includes('d24343ccfbe9') && pwText.includes('d0f68bf4b19a'), '/price-watch/ must show the first detected hash change');
+    assert.equal(pwPage.includes('data-price-watch-change="true"'), true, '/price-watch/ needs the change callout');
+    for (const group of ['domestic', 'overseas', 'cloud-gpu']) {
+      assert.equal(pwPage.includes(`data-price-watch-group="${group}"`), true, `/price-watch/ missing group ${group}`);
+    }
+  }
+  for (const slot of ['aliyun', 'qiniu']) {
+    const goPage = fs.readFileSync(path.join(distDir, `go/${slot}/index.html`), 'utf-8');
+    assert.equal(goPage.includes(`data-affiliate-go-slot="${slot}"`), true, `/go/${slot}/ needs data-affiliate-go-slot`);
+    assert.equal(goPage.includes('data-go-status="pending"'), true, `/go/${slot}/ must stay pending`);
+    assert.equal(/<meta http-equiv="refresh"/i.test(goPage), false, `/go/${slot}/ must not auto-redirect while pending`);
+    assert.equal(goPage.includes('data-redirect-page="true"'), false, `/go/${slot}/ is not a redirect page`);
+    const mainBlock = goPage.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+    const externalLinks = (mainBlock.match(/href="https?:\/\//g) ?? []).length;
+    assert.equal(externalLinks, 0, `/go/${slot}/ main content must not point at any external site while pending`);
+    const goText = stripTags(mainBlock);
+    assert.ok(goText.includes('不构成') || goText.includes('没有任何返佣承诺'), `/go/${slot}/ must state no commission promise`);
+    assert.ok(goText.includes('推广链接'), `/go/${slot}/ must mention the 推广链接 label`);
+    assert.equal(/[?&](ref|aff|aff_id|partner_id|utm_source)=/.test(goPage), false, `/go/${slot}/ must not carry tracking params`);
+  }
+  {
+    const visibleHits = [];
+    const devJargon = ['SKELETON', 'Skeleton Preview', 'Disclosure Slot', 'config_key', 'affiliate_ref', 'seo_data', 'Verified on', '核实于', 'Pending real bill', '待真实账单', 'Price change log pending', 'Needs Review', 'Sample metrics', 'Not measured yet', 'ARCHETYPE', 'TEMPLATE'];
+    for (const file of htmlFiles) {
+      const rel = path.relative(distDir, file).split(path.sep).join('/');
+      const text = stripTags(fs.readFileSync(file, 'utf-8'));
+      for (const needle of devJargon) {
+        if (text.includes(needle)) visibleHits.push(`${rel}: ${needle}`);
+      }
+    }
+    assert.deepEqual(visibleHits, [], `visible dev jargon left in built pages: ${visibleHits.slice(0, 12).join(' | ')}`);
+  }
   /* ----- aggregate template assertions ----- */
   assert.equal(providerPages.length, 9, `Expected 9 provider pricing pages, got ${providerPages.length}`);
   assert.equal(alternativesPages.length, 2, `Expected 2 alternatives pages, got ${alternativesPages.length}`);

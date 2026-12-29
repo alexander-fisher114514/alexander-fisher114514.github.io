@@ -1,24 +1,19 @@
 /**
- * #246 Template B (alternatives) and Template A (compare) skeleton fixtures,
- * upgraded for v2 red-team hardening (2026-12-29).
+ * #246 模板 B（平替指南）与模板 A（横向对比）样例数据，已按 v2 红队加固（2026-12-29）升级。
  *
- * Template B additions:
- * - explicit replacement reasons with a source link per reason
- * - at least 3 verified candidates per page, each with first-hand measurement
- *   fields (sample numbers inside this noindex preview, flagged `isSample`)
- * - every candidate carries a sourced "fit for purpose" note and at least two
- *   purchase channels (never affiliate-only)
- * - signup and billing flow fields (card required, free quota, CN payment,
- *   invoice) with a redacted screenshot slot
+ * 模板 B 新增：
+ * - 每条更换理由都带官方来源链接
+ * - 每页至少 3 个已实测候选，每个都带实测字段（当前数字为样例数据，标记为 isSample）
+ * - 每个候选都带“适合什么场景”的来源说明，以及至少两个购买渠道（绝非只有推广链接）
+ * - 注册与付费流程字段（是否绑卡、免费额度、国内支付、开票）与脱敏截图位
  *
- * Template A additions:
- * - `testedBoth` gate: a compare page may only leave noindex when both sides
- *   ran the same prompt set in the same window
- * - benchmark protocol, per-side metrics (TTFT, tokens/s, error rate, p50/p95),
- *   task cost with a redacted bill screenshot slot, and a scenario verdict
- *   (no fence-sitting phrases)
- * - every page keeps a distinct article body so the template-similarity gate
- *   stays under MAX_TEMPLATE_SHARED_SHINGLE_RATIO
+ * 模板 A 新增：
+ * - testedBoth 门槛：只有两侧在同一时间窗口跑过同一套题目，对比页才可能解除不收录
+ * - 测试规范、每侧指标（TTFT、每秒 token、错误率、p50/p95）、任务成本与脱敏账单截图位，以及场景结论
+ *   （禁止“各有千秋”式骑墙措辞）
+ * - 每页正文保持互不相同，确保模板相似度检查低于 MAX_TEMPLATE_SHARED_SHINGLE_RATIO
+ *
+ * 所有面向读者的文案均为简体中文，数字位置在未核验时一律标注“待实测/待核验”。
  */
 import {
   type AlternativeItemSlot,
@@ -148,7 +143,7 @@ function assertAlternativesShape(page: AlternativesPageViewModel): void {
 }
 
 /* ------------------------------------------------------------------ */
-/* Template B — Alternatives                                           */
+/* 模板 B —— 平替指南（alternatives）                                   */
 /* ------------------------------------------------------------------ */
 interface AlternativeSeed {
   name: string;
@@ -187,163 +182,163 @@ function sampleMetrics(
 const OPENAI_ALTERNATIVES_SEED: AlternativeSeed[] = [
   {
     name: 'DeepSeek API',
-    tagline: 'Open-weight reasoning models with a compact rate card',
+    tagline: '开放权重推理模型，费率表相对精简',
     missing:
-      'Missing: no native OpenAI-compatible chat endpoint, so existing OpenAI SDK calls need an adapter layer.',
+      '仍缺什么：官方没有原生 OpenAI 兼容对话端点，现有 OpenAI SDK 调用需要加一层适配。',
     testStatus: 'verified',
-    priceNoteSlot: 'Rate slot: see source link (sample)',
+    priceNoteSlot: '费率：见官方来源链接（样例数据）',
     sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
     affiliate_ref: 'slot_secondary_partner',
     replacementReason:
-      'Swap away from OpenAI when the bill is dominated by short reasoning calls and you can tolerate an adapter in front of the client.',
+      '当账单主要来自短推理调用，并且你愿意在客户端前加一层适配时，可以考虑从 OpenAI 换到 DeepSeek。',
     fitForPurpose: {
-      useCase: 'Batch classification and short reasoning prompts behind an internal adapter',
+      useCase: '放在内部适配层后面的批量分类与短推理提示',
       reason:
-        'The vendor documents a per-token rate card for both a chat and a reasoner model, which keeps a high-volume classification job easy to forecast.',
+        '官方为对话模型和推理模型都公开了按 token 计价的费率表，高频分类任务的开销比较容易预估。',
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
     },
     measured: sampleMetrics(410, 62.4, 0.4, 690, 1420),
     purchaseChannels: [
-      official('DeepSeek platform signup', 'https://platform.deepseek.com/'),
-      official('DeepSeek API pricing and docs', 'https://api-docs.deepseek.com/quick_start/pricing'),
+      official('DeepSeek 开放平台注册', 'https://platform.deepseek.com/'),
+      official('DeepSeek API 价格与文档', 'https://api-docs.deepseek.com/quick_start/pricing'),
     ],
   },
   {
     name: 'Anthropic Claude API',
-    tagline: 'Long-document assistant API with a text-first surface',
+    tagline: '以文本为主的长文档助手 API',
     missing:
-      'Missing: no native OpenAI-compatible chat endpoint, so existing OpenAI SDK calls need an adapter layer.',
+      '仍缺什么：官方没有原生 OpenAI 兼容对话端点，现有 OpenAI SDK 调用需要加一层适配。',
     testStatus: 'verified',
-    priceNoteSlot: 'Rate slot: see source link (sample)',
+    priceNoteSlot: '费率：见官方来源链接（样例数据）',
     sourceUrl: 'https://www.anthropic.com/pricing',
     affiliate_ref: 'slot_primary_partner',
     replacementReason:
-      'Swap away from OpenAI when the workload is long-document review and you want a text-first API with a smaller model list to govern.',
+      '当工作负载是长文档审阅，并且你想要一个模型列表更短、以文本为主的 API 时，可以从 OpenAI 换到 Claude。',
     fitForPurpose: {
-      useCase: 'Contract and research-paper review where the whole document stays in one request',
+      useCase: '合同与研究论文审阅，整份文档放在一次请求里',
       reason:
-        'The vendor pricing page lists a separate input and output rate per model with a large context window, so document review can be costed per file.',
+        '官方定价页为每个模型分别列出输入与输出费率，并配有较大的上下文窗口，文档审阅可以按文件估算成本。',
       sourceUrl: 'https://www.anthropic.com/pricing',
     },
     measured: sampleMetrics(520, 54.1, 0.2, 880, 1760),
     purchaseChannels: [
-      official('Anthropic API pricing', 'https://www.anthropic.com/pricing'),
-      marketplace('Amazon Bedrock model catalogue', 'https://aws.amazon.com/marketplace'),
+      official('Anthropic API 定价', 'https://www.anthropic.com/pricing'),
+      marketplace('Amazon Bedrock 模型目录', 'https://aws.amazon.com/marketplace'),
     ],
   },
   {
     name: 'Google Gemini API',
-    tagline: 'Multimodal model API with a generous context slot',
+    tagline: '多模态模型 API，上下文窗口较宽裕',
     missing:
-      'Missing: model naming and quota units differ from OpenAI, so cost forecasts need a separate rate table.',
+      '仍缺什么：模型命名与配额单位都和 OpenAI 不同，做成本预估需要另建一张费率表。',
     testStatus: 'verified',
-    priceNoteSlot: 'Rate slot: see source link (sample)',
+    priceNoteSlot: '费率：见官方来源链接（样例数据）',
     sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
     affiliate_ref: 'slot_secondary_partner',
     replacementReason:
-      'Swap away from OpenAI when prompts mix images or audio with text, because the input rate covers all three modalities on one endpoint.',
+      '当提示里同时混有图片或音频和文字时，Gemini 的输入费率在一个端点上覆盖三种模态，适合从 OpenAI 换过去。',
     fitForPurpose: {
-      useCase: 'Mixed image, audio and text prompts in a support triage flow',
+      useCase: '客服分流流程里图片、音频与文字混合的提示',
       reason:
-        'The official pricing page lists per-modality input rates next to the text rate, which makes a multimodal triage step easier to budget.',
+        '官方定价页在文本费率旁边列出了各模态的输入费率，多模态分流这一步更容易做预算。',
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
     },
     measured: sampleMetrics(360, 78.9, 0.6, 610, 1310),
     purchaseChannels: [
-      official('Google AI Studio and Gemini API pricing', 'https://ai.google.dev/gemini-api/docs/pricing'),
+      official('Google AI Studio 与 Gemini API 定价', 'https://ai.google.dev/gemini-api/docs/pricing'),
       marketplace('Google Cloud Marketplace', 'https://cloud.google.com/marketplace'),
     ],
   },
   {
     name: 'Mistral AI API',
-    tagline: 'European open-weight model API with small and large tiers',
+    tagline: '欧洲开放权重模型 API，分小号和大号两档',
     missing:
-      'Missing (pending test): function-calling parity and fine-tuning availability vary by tier and still need a hands-on check.',
+      '仍缺什么（待实测）：函数调用能力是否与 OpenAI 对齐、微调是否可用因档位而异，还需要实际测试确认。',
     testStatus: 'pending',
-    priceNoteSlot: 'Rate slot: see source link (placeholder)',
+    priceNoteSlot: '费率：见官方来源链接（待核验）',
     sourceUrl: 'https://mistral.ai/pricing',
     affiliate_ref: 'slot_primary_partner',
     replacementReason:
-      'Consider a swap when data residency inside the EU matters more than the size of the hosted model catalogue.',
+      '当数据必须留在欧盟境内，而且托管模型目录的大小不是重点时，可以考虑更换。',
     fitForPurpose: {
-      useCase: 'EU-hosted chat workloads with a small and a large model tier',
+      useCase: '托管在欧盟、只需要小号和大号两档模型的对话负载',
       reason:
-        'The vendor pricing page splits small and large tiers with a per-token rate, which suits teams that only need two sizes.',
+        '官方定价页把小号和大号两档分别按 token 标价，适合只需要两种尺寸的团队。',
       sourceUrl: 'https://mistral.ai/pricing',
     },
     measured: null,
     purchaseChannels: [
-      official('Mistral pricing', 'https://mistral.ai/pricing'),
-      official('Mistral console', 'https://console.mistral.ai/'),
+      official('Mistral 定价', 'https://mistral.ai/pricing'),
+      official('Mistral 控制台', 'https://console.mistral.ai/'),
     ],
   },
   {
     name: 'Groq API',
-    tagline: 'Low-latency inference endpoints for hosted open models',
+    tagline: '面向托管开放模型的低延迟推理端点',
     missing:
-      'Missing (pending test): the hosted model catalogue is narrower and fine-tuning options are limited in this preview.',
+      '仍缺什么（待实测）：托管的模型目录相对较窄，微调选项有限，需要实际测试确认。',
     testStatus: 'pending',
-    priceNoteSlot: 'Rate slot: see source link (placeholder)',
+    priceNoteSlot: '费率：见官方来源链接（待核验）',
     sourceUrl: 'https://groq.com/pricing',
     affiliate_ref: 'slot_secondary_partner',
     replacementReason:
-      'Consider a swap when first-token latency on open-weight models is the bottleneck and the catalogue breadth does not matter.',
+      '当开放权重模型的首 token 延迟是瓶颈、而模型目录的宽度不重要时，可以考虑更换。',
     fitForPurpose: {
-      useCase: 'Interactive chat where the first token must arrive quickly',
+      useCase: '对首 token 到达速度要求高的交互式对话',
       reason:
-        'The vendor markets low-latency inference on hosted open models and publishes a short model list with per-token rates.',
+        '官方主打托管开放模型的低延迟推理，并公开了一份带单价的短模型列表。',
       sourceUrl: 'https://groq.com/pricing',
     },
     measured: null,
     purchaseChannels: [
-      official('Groq pricing', 'https://groq.com/pricing'),
-      official('Groq console', 'https://console.groq.com/'),
+      official('Groq 定价', 'https://groq.com/pricing'),
+      official('Groq 控制台', 'https://console.groq.com/'),
     ],
   },
   {
     name: 'Cohere API',
-    tagline: 'Enterprise search and generation endpoints',
+    tagline: '面向企业搜索与生成的端点',
     missing:
-      'Missing (pending test): no image or audio modality rows in the previewed model list; text-first coverage only.',
+      '仍缺什么（待实测）：已查看的模型列表里没有图像或音频模态，只覆盖文本。',
     testStatus: 'pending',
-    priceNoteSlot: 'Rate slot: see source link (placeholder)',
+    priceNoteSlot: '费率：见官方来源链接（待核验）',
     sourceUrl: 'https://cohere.com/pricing',
     affiliate_ref: null,
     replacementReason:
-      'Consider a swap when retrieval and reranking sit inside the same vendor contract as generation.',
+      '当检索与重排和生成签在同一份厂商合同里时，可以考虑更换。',
     fitForPurpose: {
-      useCase: 'Enterprise search with a rerank step before generation',
+      useCase: '在生成之前先做一步重排的企业搜索',
       reason:
-        'The pricing page lists a rerank model next to the command model, so search and generation can share one vendor agreement.',
+        '定价页把重排模型和 command 模型列在一起，搜索和生成可以共用一份厂商协议。',
       sourceUrl: 'https://cohere.com/pricing',
     },
     measured: null,
     purchaseChannels: [
-      official('Cohere pricing', 'https://cohere.com/pricing'),
-      official('Cohere dashboard', 'https://dashboard.cohere.com/'),
+      official('Cohere 定价', 'https://cohere.com/pricing'),
+      official('Cohere 控制台', 'https://dashboard.cohere.com/'),
     ],
   },
   {
     name: 'Together AI',
-    tagline: 'Open-weight model hosting with serverless endpoints',
+    tagline: '开放权重模型的托管与无服务器端点',
     missing:
-      'Missing (pending test): open-weight hosting means output quality varies by checkpoint and no unified eval sheet is bound yet.',
+      '仍缺什么（待实测）：开放权重托管意味着输出质量因检查点而异，目前还没有统一的评测表。',
     testStatus: 'pending',
-    priceNoteSlot: 'Rate slot: see source link (placeholder)',
+    priceNoteSlot: '费率：见官方来源链接（待核验）',
     sourceUrl: 'https://www.together.ai/pricing',
     affiliate_ref: 'slot_primary_partner',
     replacementReason:
-      'Consider a swap when you want to pick the open-weight checkpoint yourself instead of using a closed flagship model.',
+      '当你想自己挑选开放权重的检查点，而不是使用闭源旗舰模型时，可以考虑更换。',
     fitForPurpose: {
-      useCase: 'Self-selected open-weight checkpoints behind a serverless endpoint',
+      useCase: '在无服务器端点后面自选开放权重检查点',
       reason:
-        'The vendor pricing page lists serverless and dedicated rates side by side, which fits teams that may move a model in-house later.',
+        '官方定价页把无服务器和独享费率并排列出，适合以后可能把模型迁回自建的团队。',
       sourceUrl: 'https://www.together.ai/pricing',
     },
     measured: null,
     purchaseChannels: [
-      official('Together AI pricing', 'https://www.together.ai/pricing'),
-      official('Together AI API console', 'https://api.together.xyz/'),
+      official('Together AI 定价', 'https://www.together.ai/pricing'),
+      official('Together AI API 控制台', 'https://api.together.xyz/'),
     ],
   },
 ];
@@ -351,140 +346,140 @@ const OPENAI_ALTERNATIVES_SEED: AlternativeSeed[] = [
 const JASPER_ALTERNATIVES_SEED: AlternativeSeed[] = [
   {
     name: 'ChatGPT',
-    tagline: 'General assistant with light brand-voice presets',
+    tagline: '通用助手，带轻量品牌语气预设',
     missing:
-      'Missing: brand voice controls are lighter and the review workflow needs external tooling.',
+      '仍缺什么：品牌语气控制较弱，审阅流程需要搭配外部工具。',
     testStatus: 'verified',
-    priceNoteSlot: 'Rate slot: see source link (sample)',
+    priceNoteSlot: '费率：见官方来源链接（样例数据）',
     sourceUrl: 'https://openai.com/chatgpt/pricing/',
     affiliate_ref: 'slot_primary_partner',
     replacementReason:
-      'Swap away from Jasper when the team already drafts in a general assistant and does not need a dedicated campaign calendar.',
+      '当团队本来就在通用助手里起草，也不需要专门的营销活动日历，可以考虑从 Jasper 换到 ChatGPT。',
     fitForPurpose: {
-      useCase: 'Ad-hoc blog drafts and rewrite passes by a small content team',
+      useCase: '小型内容团队的临时博客初稿与改写',
       reason:
-        'The vendor pricing page lists consumer and team plans with a chat surface, which suits teams that draft occasionally instead of daily.',
+        '官方定价页列出了面向个人和团队的套餐并带对话界面，适合偶尔起草而不是每天产出的团队。',
       sourceUrl: 'https://openai.com/chatgpt/pricing/',
     },
     measured: sampleMetrics(640, 71.2, 0.3, 980, 1890),
     purchaseChannels: [
-      official('ChatGPT plans', 'https://openai.com/chatgpt/pricing/'),
-      official('ChatGPT app', 'https://chatgpt.com/'),
+      official('ChatGPT 套餐', 'https://openai.com/chatgpt/pricing/'),
+      official('ChatGPT 应用', 'https://chatgpt.com/'),
     ],
   },
   {
     name: 'Copy.ai',
-    tagline: 'Workflow-first copy generation for marketing teams',
+    tagline: '面向营销团队、以工作流为核心的文案生成',
     missing:
-      'Missing: campaign workflow depth differs from Jasper; long-form SEO briefs need manual templates.',
+      '仍缺什么：营销活动的工作流深度与 Jasper 不同，长篇 SEO 简报需要手工套模板。',
     testStatus: 'verified',
-    priceNoteSlot: 'Rate slot: see source link (sample)',
+    priceNoteSlot: '费率：见官方来源链接（样例数据）',
     sourceUrl: 'https://www.copy.ai/pricing',
     affiliate_ref: 'slot_primary_partner',
     replacementReason:
-      'Swap away from Jasper when the job is short marketing copy inside a repeatable workflow rather than long brand-voiced articles.',
+      '当工作是可重复流程里的短营销文案，而不是带品牌语气的长文时，可以考虑从 Jasper 换到 Copy.ai。',
     fitForPurpose: {
-      useCase: 'Short ad and landing-page copy produced from a fixed brief',
+      useCase: '按固定简报批量产出短广告与落地页文案',
       reason:
-        'The vendor pricing page presents workflow-based plans, which matches teams that run the same short-copy workflow each week.',
+        '官方定价页按工作流划分套餐，适合每周都跑同一套短文案流程的团队。',
       sourceUrl: 'https://www.copy.ai/pricing',
     },
     measured: sampleMetrics(590, 66.8, 0.5, 910, 1710),
     purchaseChannels: [
-      official('Copy.ai pricing', 'https://www.copy.ai/pricing'),
-      official('Copy.ai app', 'https://app.copy.ai/'),
+      official('Copy.ai 定价', 'https://www.copy.ai/pricing'),
+      official('Copy.ai 应用', 'https://app.copy.ai/'),
     ],
   },
   {
     name: 'Claude',
-    tagline: 'Long-document writing assistant with a calm editor surface',
+    tagline: '长文档写作助手，编辑界面安静',
     missing:
-      'Missing: no built-in marketing campaign templates; prompt scaffolding is required before team use.',
+      '仍缺什么：没有内置的营销活动模板，团队使用前需要自行准备提示框架。',
     testStatus: 'verified',
-    priceNoteSlot: 'Rate slot: see source link (sample)',
+    priceNoteSlot: '费率：见官方来源链接（样例数据）',
     sourceUrl: 'https://www.anthropic.com/pricing',
     affiliate_ref: 'slot_secondary_partner',
     replacementReason:
-      'Swap away from Jasper when long-form drafts and editing passes matter more than campaign templates.',
+      '当长篇初稿与多轮修改比营销模板更重要时，可以考虑从 Jasper 换到 Claude。',
     fitForPurpose: {
-      useCase: 'Long-form articles and editing passes with a large reading window',
+      useCase: '需要较大阅读窗口的长文写作与编辑',
       reason:
-        'The vendor pricing page lists consumer plans and a separate API rate card, which fits teams that draft long documents and review them in one thread.',
+        '官方定价页列出了个人套餐和单独的 API 费率表，适合在一个对话里写完并审阅长文档的团队。',
       sourceUrl: 'https://www.anthropic.com/pricing',
     },
     measured: sampleMetrics(560, 58.3, 0.2, 870, 1620),
     purchaseChannels: [
-      official('Claude plans', 'https://claude.ai/upgrade'),
-      official('Anthropic pricing', 'https://www.anthropic.com/pricing'),
+      official('Claude 套餐', 'https://claude.ai/upgrade'),
+      official('Anthropic 定价', 'https://www.anthropic.com/pricing'),
     ],
   },
   {
     name: 'Grammarly',
-    tagline: 'Editing-first assistant with tone and clarity checks',
+    tagline: '以编辑校对为先的助手，检查语气与清晰度',
     missing:
-      'Missing (pending test): editing-first workflow with limited campaign generation coverage in this preview.',
+      '仍缺什么（待实测）：以编辑校对为主，营销活动生成覆盖有限。',
     testStatus: 'pending',
-    priceNoteSlot: 'Rate slot: see source link (placeholder)',
+    priceNoteSlot: '费率：见官方来源链接（待核验）',
     sourceUrl: 'https://www.grammarly.com/plans',
     affiliate_ref: 'slot_secondary_partner',
     replacementReason:
-      'Consider a swap when the bottleneck is proofreading and tone consistency, not first-draft generation.',
+      '当瓶颈是校对和语气一致，而不是生成初稿时，可以考虑更换。',
     fitForPurpose: {
-      useCase: 'Editing and tone checks on drafts written elsewhere',
+      useCase: '对别处写好的草稿做编辑与语气检查',
       reason:
-        'The plans page centres on editing, clarity and tone rather than generation, which fits a review-only workflow.',
+        '套餐页的重点是编辑、清晰度和语气而不是生成，适合只做审阅的流程。',
       sourceUrl: 'https://www.grammarly.com/plans',
     },
     measured: null,
     purchaseChannels: [
-      official('Grammarly plans', 'https://www.grammarly.com/plans'),
-      official('Grammarly account', 'https://account.grammarly.com/'),
+      official('Grammarly 套餐', 'https://www.grammarly.com/plans'),
+      official('Grammarly 账号', 'https://account.grammarly.com/'),
     ],
   },
   {
     name: 'Notion AI',
-    tagline: 'Document-native assistant inside a workspace wiki',
+    tagline: '嵌在工作区 wiki 里的文档助手',
     missing:
-      'Missing (pending test): copy output stays tied to documents, with no standalone campaign calendar.',
+      '仍缺什么（待实测）：文案产出与文档绑定，没有独立的营销活动日历。',
     testStatus: 'pending',
-    priceNoteSlot: 'Rate slot: see source link (placeholder)',
+    priceNoteSlot: '费率：见官方来源链接（待核验）',
     sourceUrl: 'https://www.notion.com/pricing',
     affiliate_ref: null,
     replacementReason:
-      'Consider a swap when the content calendar already lives in a workspace wiki and copy should stay next to the brief.',
+      '当内容日历本来就在工作区 wiki 里，而且希望文案和简报放在一起时，可以考虑更换。',
     fitForPurpose: {
-      useCase: 'Drafting inside the same workspace where the content calendar lives',
+      useCase: '在内容日历所在的工作区里直接起草',
       reason:
-        'The vendor pricing page bundles the assistant with workspace plans, so drafts and briefs stay in one document store.',
+        '官方定价页把助手打包进工作区套餐，草稿和简报留在同一个文档库里。',
       sourceUrl: 'https://www.notion.com/pricing',
     },
     measured: null,
     purchaseChannels: [
-      official('Notion pricing', 'https://www.notion.com/pricing'),
-      official('Notion AI product page', 'https://www.notion.com/product/ai'),
+      official('Notion 定价', 'https://www.notion.com/pricing'),
+      official('Notion AI 产品页', 'https://www.notion.com/product/ai'),
     ],
   },
   {
     name: 'Writesonic',
-    tagline: 'Template-led copy generation across channels',
+    tagline: '按渠道模板驱动的文案生成',
     missing:
-      'Missing (pending test): template quality varies by language and localization review is still pending.',
+      '仍缺什么（待实测）：模板质量因语言而异，本地化效果仍需复核。',
     testStatus: 'pending',
-    priceNoteSlot: 'Rate slot: see source link (placeholder)',
+    priceNoteSlot: '费率：见官方来源链接（待核验）',
     sourceUrl: 'https://writesonic.com/pricing',
     affiliate_ref: 'slot_primary_partner',
     replacementReason:
-      'Consider a swap when a template library per channel matters more than a single brand voice across long documents.',
+      '当按渠道划分的模板库比贯穿长文的统一品牌语气更重要时，可以考虑更换。',
     fitForPurpose: {
-      useCase: 'Channel-specific templates for social, email and product copy',
+      useCase: '社交、邮件与产品文案的渠道专用模板',
       reason:
-        'The pricing page groups plans around template-led generation, which suits teams that produce many short channel-specific pieces.',
+        '定价页围绕模板化生成来划分套餐，适合大量产出短渠道稿件的团队。',
       sourceUrl: 'https://writesonic.com/pricing',
     },
     measured: null,
     purchaseChannels: [
-      official('Writesonic pricing', 'https://writesonic.com/pricing'),
-      official('Writesonic app', 'https://app.writesonic.com/'),
+      official('Writesonic 定价', 'https://writesonic.com/pricing'),
+      official('Writesonic 应用', 'https://app.writesonic.com/'),
     ],
   },
 ];
@@ -520,54 +515,54 @@ function buildAlternativesPage(config: {
   );
   const faqSlot: FaqSlotItem[] = [
     {
-      question: `Why does every ${config.toolName} alternative include a missing field?`,
+      question: `为什么每个 ${config.toolName} 平替候选都要写“仍缺什么”？`,
       answer:
-        'The missing field records the gap or absent capability that stops an alternative from being a like-for-like swap. An entry without a gap note is not allowed on this template.',
+        '“仍缺什么”记录的是让这个候选还不能一比一替换的差距或缺失能力。没有写清差距的条目不会出现在这个页型里。',
     },
     {
-      question: 'How is the alternatives list ordered?',
+      question: '平替候选的顺序是怎么排的？',
       answer:
-        'Verified entries sort first and untested entries follow with an Unverified / Pending Test label. Partner status never changes the order, and entries without a partner key stay listed in place.',
+        '已实测的候选排在前面，未实测的排在后面并标注“待实测”。是否合作从不影响顺序，没有合作链接的条目照样原位展示。',
     },
     {
-      question: `How many ${config.toolName} alternatives carry first-hand measurements?`,
+      question: `有多少个 ${config.toolName} 平替候选带亲手实测数据？`,
       answer:
-        'At least three candidates on this page carry TTFT, tokens per second, error rate and p50/p95 latency fields. The numbers shown here are sample values inside a noindex preview and are labelled as samples until a real test run is bound.',
+        '本页至少三个候选带有首 token 延迟、每秒 token、错误率与 p50/p95 延迟字段。当前显示的是样例数字，在绑定真实测试结果之前会一直标注为“样例数据，待实测”。',
     },
     {
-      question: 'Can I buy a listed alternative somewhere other than a partner link?',
+      question: '可以不通过合作链接购买清单里的平替吗？',
       answer:
-        'Yes. Every candidate lists at least two purchase channels, at least one of which is the vendor official signup or pricing page with no affiliate tracking.',
+        '可以。每个候选至少列出两个购买渠道，其中至少一个是厂商官方注册或定价页，不带任何推广跟踪参数。',
     },
   ];
   const relatedLinks: InternalLinkItem[] = [
-    { label: 'All Alternatives Guides', href: '/alternatives/', kicker: 'Hub', archetype: 'hub' },
+    { label: '全部平替指南', href: '/alternatives/', kicker: '栏目', archetype: 'hub' },
     {
-      label: `${config.otherTool} Alternatives`,
+      label: `${config.otherTool} 平替指南`,
       href: `/alternatives/${config.otherSlug}/`,
-      kicker: 'Sibling Guide',
+      kicker: '同系列',
       archetype: 'alternatives',
     },
     {
-      label: 'LLM API Pricing Master Table',
+      label: 'LLM API 价格总表',
       href: '/pricing/llm-api/',
-      kicker: 'Master Table',
+      kicker: '总表',
       archetype: 'pricing-table',
     },
     {
-      label: 'ChatGPT vs Claude Comparison',
+      label: 'ChatGPT 与 Claude 对比',
       href: '/compare/chatgpt-vs-claude/',
-      kicker: 'Head-to-Head',
+      kicker: '横向对比',
       archetype: 'compare',
     },
-    { label: 'All Pricing Guides', href: '/pricing/', kicker: 'Pricing Hub', archetype: 'hub' },
+    { label: '全部定价目录', href: '/pricing/', kicker: '定价目录', archetype: 'hub' },
   ];
 
   return {
     archetype: 'alternatives',
     slug: config.slug,
     isSkeletonPreview: true,
-    kickerSlot: 'TEMPLATE B · ALTERNATIVES · SKELETON PREVIEW',
+    kickerSlot: '平替指南 · 待核验',
     titleSlot: config.title,
     summarySlot: config.summary,
     metaDescriptionSlot: config.metaDescription,
@@ -577,8 +572,8 @@ function buildAlternativesPage(config: {
     indexable: false,
     aiDisclosure: SITE_AI_DISCLOSURE,
     breadcrumbs: [
-      { label: 'Home', href: '/' },
-      { label: 'Alternatives', href: '/alternatives/' },
+      { label: '首页', href: '/' },
+      { label: '平替指南', href: '/alternatives/' },
       { label: config.toolName, href: `/alternatives/${config.slug}/` },
     ],
     provenance: provenance(config.pageSourceUrl),
@@ -587,8 +582,8 @@ function buildAlternativesPage(config: {
     toolName: config.toolName,
     toolCategory: config.toolCategory,
     methodologyNoteSlot:
-      'Every entry must carry a missing gap note. Verified entries sort first; untested entries are labelled Unverified / Pending Test. Partner slots are capped at three per page and never change the order.',
-    comparisonColumns: ['Alternative', 'Test status', 'Missing gap', 'Price note'],
+      '每个候选都必须写清“仍缺什么”。已实测的候选排在前面，未实测的标注“待实测”。每页推广位最多三个，且从不影响排序。',
+    comparisonColumns: ['平替候选', '实测状态', '仍缺什么', '价格备注'],
     alternatives: items,
     heroAffiliateRef: 'slot_primary_partner',
     replacementReasons: config.replacementReasons,
@@ -600,45 +595,45 @@ export const SKELETON_ALTERNATIVES_PAGES: AlternativesPageViewModel[] = [
   buildAlternativesPage({
     slug: 'openai',
     toolName: 'OpenAI',
-    toolCategory: 'AI API & model access',
-    title: 'OpenAI Alternatives (Skeleton Preview): 7 Options With Documented Gaps',
+    toolCategory: 'AI API 与模型调用',
+    title: 'OpenAI 平替指南：7 个带“仍缺什么”说明的候选',
     summary:
-      'Skeleton alternatives page for OpenAI: seven candidate APIs ranked with a mandatory missing-gap note, verified-first status order, source links and capped partner slots.',
+      'OpenAI 平替指南：列出 7 个候选 API，每个都写明“仍缺什么”的差距、官方来源链接与实测状态。已实测的排在前面，未实测的标注“待实测”；页面同时说明更换理由、注册与付费流程，以及每页最多三个推广位的中性展示规则；所有价格与功能均标注官方来源，未实测项目一律写“待实测”，不按推广位顺序排位。',
     metaDescription:
-      'Skeleton alternatives page for OpenAI with seven entries, a mandatory missing gap field per item, verified-first ordering and capped partner slots.',
+      'OpenAI 平替指南：7 个候选，每个都附“仍缺什么”说明、官方来源链接与实测状态，已实测优先排序，推广位最多三个且不影响顺序。',
     seed: OPENAI_ALTERNATIVES_SEED,
     otherSlug: 'jasper',
     otherTool: 'Jasper',
     pageSourceUrl: 'https://openai.com/api/pricing/',
     replacementReasons: [
       {
-        reason: 'Rate card complexity',
+        reason: '费率表复杂度',
         detail:
-          'OpenAI bills several model families on one account, and teams that only call one small reasoning model end up comparing more rows than they use.',
+          'OpenAI 在一个账号下为多个模型系列计费，只调用一个小推理模型的团队也要对比比自己实际用量更多的行。',
         sourceUrl: 'https://openai.com/api/pricing/',
       },
       {
-        reason: 'Rate limits per tier',
+        reason: '按档位的速率限制',
         detail:
-          'Throughput limits move with the account tier, so a team that hits a cap has to step up a tier rather than buy extra capacity on the same plan.',
+          '吞吐上限随账号档位变化，撞到上限的团队只能升档，而不能在同一档位里单独加购容量。',
         sourceUrl: 'https://platform.openai.com/docs/guides/rate-limits',
       },
       {
-        reason: 'Regional availability and payment',
+        reason: '地区可用性与支付',
         detail:
-          'Direct access, accepted payment methods and invoicing differ by region, which is the first thing to check before migrating a workload.',
+          '直接访问、可用的支付方式和开票选项因地区而异，这是迁移负载前要先确认的事项。',
         sourceUrl: 'https://openai.com/api/pricing/',
       },
     ],
     signupBilling: {
       cardRequired:
-        'Pending a hands-on signup check: the official page does not state whether a card is required before the first API call.',
+        '待实测：官方页面没有说明首次调用 API 之前是否必须绑卡。',
       freeQuota:
-        'Pending a hands-on signup check: free trial credits change over time and are not printed on the pricing page.',
+        '待实测：免费试用额度会变化，定价页上并未印出。',
       cnPayment:
-        'Pending a hands-on signup check: mainland China payment methods are not listed on the official pricing page.',
+        '待实测：官方定价页没有列出中国大陆的支付方式。',
       invoice:
-        'Pending a hands-on signup check: invoice and VAT options are not described on the public pricing page.',
+        '待实测：公开定价页没有说明是否支持开票与增值税发票。',
       screenshotSlot: 'signup-billing-screenshot-pending',
       screenshotStatus: 'pending',
     },
@@ -646,45 +641,45 @@ export const SKELETON_ALTERNATIVES_PAGES: AlternativesPageViewModel[] = [
   buildAlternativesPage({
     slug: 'jasper',
     toolName: 'Jasper',
-    toolCategory: 'AI writing & marketing copy',
-    title: 'Jasper Alternatives (Skeleton Preview): 6 Options With Documented Gaps',
+    toolCategory: 'AI 写作与营销文案',
+    title: 'Jasper 平替指南：6 个带“仍缺什么”说明的候选',
     summary:
-      'Skeleton alternatives page for Jasper: six candidate writing tools ranked with a mandatory missing-gap note, verified-first status order, source links and capped partner slots.',
+      'Jasper 平替指南：列出 6 个写作类候选工具，每个都写明“仍缺什么”的差距、官方来源链接与实测状态。已实测的排在前面，未实测的标注“待实测”；页面同时说明更换理由、注册与付费流程，以及每页最多三个推广位的中性展示规则；所有价格与功能均标注官方来源，未实测项目一律写“待实测”，不按推广位顺序排位。',
     metaDescription:
-      'Skeleton alternatives page for Jasper with six entries, a mandatory missing gap field per item, verified-first ordering and capped partner slots.',
+      'Jasper 平替指南：6 个候选写作工具，每个都附“仍缺什么”说明、官方来源链接与实测状态，已实测优先排序，推广位最多三个且不影响顺序。',
     seed: JASPER_ALTERNATIVES_SEED,
     otherSlug: 'openai',
     otherTool: 'OpenAI',
     pageSourceUrl: 'https://www.jasper.ai/pricing',
     replacementReasons: [
       {
-        reason: 'Seat-based pricing',
+        reason: '按席位计费',
         detail:
-          'Jasper charges per seat on its team plans, so a small team that only needs occasional drafts pays for seats that sit idle most of the week.',
+          'Jasper 的团队套餐按席位收费，只需要偶尔起草的小团队要为大部分时间闲置的席位付费。',
         sourceUrl: 'https://www.jasper.ai/pricing',
       },
       {
-        reason: 'Workflow lock-in',
+        reason: '工作流绑定',
         detail:
-          'Campaign templates and brand voice live inside the product, so moving drafts out means rebuilding the brief structure elsewhere.',
+          '营销模板和品牌语气都放在产品内部，把草稿迁出去意味着要在别处重建简报结构。',
         sourceUrl: 'https://www.jasper.ai/pricing',
       },
       {
-        reason: 'Regional payment and invoicing',
+        reason: '地区支付与开票',
         detail:
-          'Local payment methods and invoice options differ by region and are not listed on the public pricing page.',
+          '本地支付方式和开票选项因地区而异，公开定价页上并未列出。',
         sourceUrl: 'https://www.jasper.ai/pricing',
       },
     ],
     signupBilling: {
       cardRequired:
-        'Pending a hands-on signup check: the trial page does not state whether a card is required up front.',
+        '待实测：试用页没有说明是否必须先绑卡。',
       freeQuota:
-        'Pending a hands-on signup check: trial word limits change and are not printed on the pricing page.',
+        '待实测：试用字数上限会变化，定价页上并未印出。',
       cnPayment:
-        'Pending a hands-on signup check: mainland China payment methods are not listed on the official pricing page.',
+        '待实测：官方定价页没有列出中国大陆的支付方式。',
       invoice:
-        'Pending a hands-on signup check: invoice and VAT options are not described on the public pricing page.',
+        '待实测：公开定价页没有说明是否支持开票与增值税发票。',
       screenshotSlot: 'signup-billing-screenshot-pending',
       screenshotStatus: 'pending',
     },
@@ -692,7 +687,7 @@ export const SKELETON_ALTERNATIVES_PAGES: AlternativesPageViewModel[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Template A — Compare                                                */
+/* 模板 A —— 横向对比（compare）                                        */
 /* ------------------------------------------------------------------ */
 interface CompareSeed {
   toolA: string;
@@ -724,472 +719,472 @@ const COMPARE_SEEDS: CompareSeed[] = [
     toolB: 'Claude',
     aSourceUrl: 'https://openai.com/chatgpt/pricing/',
     bSourceUrl: 'https://www.anthropic.com/pricing',
-    titleLead: 'Verdict, Pricing & China Availability',
+    titleLead: '场景结论、价格与国内可用性',
     summary:
-      'Skeleton comparison of ChatGPT and Claude: scenario verdict, price table, feature matrix, China availability notes, who-it-is-for lists and a short FAQ with source stamps.',
+      'ChatGPT 与 Claude 的横向对比：给出分场景结论、价格对照表、功能对照、国内可用性说明与适用人群清单。两侧尚未在同一时间窗口跑过同一套题目，因此本页不给总体名次，只按买家类型分场景给结论，并逐格标注核验日期与官方来源，未实测的指标一律写“待实测”。',
     verdict:
-      'No side-by-side run exists for ChatGPT against Claude yet, so this page does not name an overall winner. The rows below split the decision by buyer profile instead: one vendor for chat plus API, or a text-first workspace built around long documents.',
+      'ChatGPT 与 Claude 目前还没有同题双侧实测，所以本页不评总体名次。下面的内容按买家类型拆开决策：一类是把对话和 API 放在同一家厂商的人，另一类是围绕长文档搭建文本优先工作区的人。',
     scenarioVerdict: {
       chooseAWhen: [
-        'You want the consumer chat plan and the developer API from one vendor so a single account covers both bills.',
-        'Your team relies on the app directory inside the chat product rather than on a separate stack of tools.',
-        'You are already on a ChatGPT plan and moving would mean rebuilding saved prompts and shared workspaces.',
+        '你想让对话套餐和开发者 API 由同一家厂商提供，一个账号覆盖两份账单。',
+        '团队依赖对话产品内置的应用目录，而不是另外拼一套工具。',
+        '你已经在用 ChatGPT 套餐，迁移意味着重建已保存的提示和共享工作区。',
       ],
       chooseBWhen: [
-        'Your work is long-document review: contracts, papers and code files that need a large reading window.',
-        'You want a text-first assistant without an app marketplace, and a smaller surface for IT to govern.',
-        'Your team writes long drafts and wants an editor surface that stays out of the way of the document.',
+        '你的工作是长文档审阅：合同、论文和代码文件，需要较大的阅读窗口。',
+        '你想要以文本为主的助手，不需要应用市场，IT 需要管的范围也更小。',
+        '团队经常写长稿，希望编辑界面不干扰文档本身。',
       ],
       summary:
-        'Pick ChatGPT when one vendor must cover chat and API plus an app directory; pick Claude when the job is long-document review in a text-first workspace.',
+        '需要一家厂商同时覆盖对话、API 和应用目录时选 ChatGPT；做长文档审阅、偏好文本优先工作区时选 Claude。',
     },
     chinaA:
-      'ChatGPT: direct availability, accepted payment methods and latency from mainland China are pending a regional check; no access claim is made here.',
+      'ChatGPT：从中国大陆直接访问的可用性、可用的支付方式与延迟都待地区核查，本页不做任何可用性断言。',
     chinaB:
-      'Claude: direct availability, accepted payment methods and latency from mainland China are pending a regional check; no access claim is made here.',
+      'Claude：从中国大陆直接访问的可用性、可用的支付方式与延迟都待地区核查，本页不做任何可用性断言。',
     chinaNote:
-      'Both rows stay pending until a regional check is logged with a date. This preview makes no claim that either product can be used from mainland China.',
+      '两行都保持待核验，直到有带日期的地区核查记录。本页不声称这两款产品中的任何一款可以在中国大陆直接使用。',
     whoA: [
-      'Teams that want one account across chat, files and API access',
-      'Buyers who value a broad app and integration directory',
+      '希望一个账号打通对话、文件与 API 的团队',
+      '看重应用与集成目录宽度的买家',
     ],
     whoB: [
-      'Teams that review long documents and code in one thread',
-      'Buyers who prefer a smaller, text-first tool set',
+      '在同一个对话里审阅长文档和代码的团队',
+      '偏好更小、以文本为主的工具集的买家',
     ],
     priceRows: [
       {
-        label: 'Consumer plan, monthly',
-        a: 'ChatGPT Plus price: pending a fresh check on the OpenAI pricing page',
-        b: 'Claude Pro price: pending a fresh check on the Anthropic pricing page',
+        label: '个人套餐（每月）',
+        a: 'ChatGPT Plus 月费：待对照 OpenAI 定价页重新核验',
+        b: 'Claude Pro 月费：待对照 Anthropic 定价页重新核验',
       },
       {
-        label: 'Team plan, per seat / month',
-        a: 'ChatGPT Team seat price: pending a fresh check',
-        b: 'Claude Team seat price: pending a fresh check',
+        label: '团队套餐（每席位 / 月）',
+        a: 'ChatGPT Team 席位价：待重新核验',
+        b: 'Claude Team 席位价：待重新核验',
       },
       {
-        label: 'API input, per 1M tokens',
-        a: 'OpenAI flagship text model input rate: pending a fresh check',
-        b: 'Anthropic flagship text model input rate: pending a fresh check',
+        label: 'API 输入价（每百万 token）',
+        a: 'OpenAI 旗舰文本模型输入价：待重新核验',
+        b: 'Anthropic 旗舰文本模型输入价：待重新核验',
       },
     ],
     featureRows: [
       {
-        feature: 'Free tier',
-        a: 'Free plan listed on the OpenAI pricing page; message cap not tested here',
-        b: 'Free plan listed on the Anthropic pricing page; message cap not tested here',
+        feature: '免费额度',
+        a: 'OpenAI 定价页列出免费方案；消息上限本页未实测',
+        b: 'Anthropic 定价页列出免费方案；消息上限本页未实测',
       },
       {
-        feature: 'Context window',
-        a: 'Flagship text model window not re-checked for this build',
-        b: 'Flagship text model window not re-checked for this build',
+        feature: '上下文窗口',
+        a: '旗舰文本模型的窗口未在本次构建中重新核对',
+        b: '旗舰文本模型的窗口未在本次构建中重新核对',
       },
       {
-        feature: 'File and image input',
-        a: 'File upload and image input listed in the ChatGPT product',
-        b: 'File upload and image input listed in the Claude product',
+        feature: '文件与图片输入',
+        a: 'ChatGPT 产品列出文件上传与图片输入',
+        b: 'Claude 产品列出文件上传与图片输入',
       },
       {
-        feature: 'Team admin controls',
-        a: 'ChatGPT team admin console listed; seat controls pending a check',
-        b: 'Claude team admin console listed; seat controls pending a check',
+        feature: '团队管理控制',
+        a: 'ChatGPT 列出团队管理后台；席位控制待核验',
+        b: 'Claude 列出团队管理后台；席位控制待核验',
       },
       {
-        feature: 'API access',
-        a: 'Separate OpenAI API account billed per token',
-        b: 'Separate Anthropic API account billed per token',
+        feature: 'API 调用',
+        a: '独立的 OpenAI API 账号，按 token 计费',
+        b: '独立的 Anthropic API 账号，按 token 计费',
       },
     ],
     faq: [
       {
-        question: 'Which should I pick, ChatGPT or Claude?',
+        question: 'ChatGPT 和 Claude 应该选哪个？',
         answer:
-          'The scenario verdict above picks sides by buyer profile: ChatGPT for one vendor covering chat and API with an app directory, Claude for long-document review in a text-first workspace. No benchmark run backs an overall ranking yet.',
+          '上面的场景结论按买家类型分边：需要一家厂商覆盖对话、API 和应用目录选 ChatGPT；在文本优先的工作区里做长文档审阅选 Claude。目前还没有实测数据支撑总体排名。',
       },
       {
-        question: 'Is the ChatGPT vs Claude price table verified?',
+        question: '这个 ChatGPT 与 Claude 价格表核验过了吗？',
         answer:
-          'No. Every price row on this preview is a pending slot with source_url and checked_at provenance. Rows older than thirty days flip to Needs Review / 待复核.',
+          '还没有。本页每一行价格都标注了官方来源链接与核验日期，尚未完成同题实测的部分保持待核验。核验日期超过 30 天的行会标记为“待复核（超 30 天）”。',
       },
       {
-        question: 'Can I use ChatGPT or Claude from mainland China?',
+        question: '在中国大陆可以使用 ChatGPT 或 Claude 吗？',
         answer:
-          'The China availability rows for both ChatGPT and Claude are pending a regional check. No direct access, mirror or payment claim is made on this page.',
+          'ChatGPT 与 Claude 的国内可用性两行都待地区核查。本页不给出直接访问、镜像或支付的任何断言。',
       },
       {
-        question: 'Why is the URL /compare/chatgpt-vs-claude/?',
+        question: '为什么网址是 /compare/chatgpt-vs-claude/？',
         answer:
-          'Compare URLs sort tool names alphabetically, so /compare/chatgpt-vs-claude/ is canonical and the reverse order /compare/claude-vs-chatgpt/ returns a 301 redirect here.',
+          '对比页网址按工具名字母序排列，所以 /compare/chatgpt-vs-claude/ 是规范网址，反序的 /compare/claude-vs-chatgpt/ 会 301 跳转到本页。',
       },
       {
-        question: 'Do affiliate slots change this ChatGPT vs Claude verdict?',
+        question: '推广位会影响这个 ChatGPT 与 Claude 的结论吗？',
         answer:
-          'No. The scenario verdict and feature rows stay independent of partner slots. Buttons are capped at three per page with rel="sponsored nofollow noopener noreferrer" and a 推广 / Sponsored Disclosure at the top.',
+          '不会。场景结论和功能对照与推广位无关。每页推广按钮最多三个，都会标注“推广链接”并设置为不传递权重，页首也有明确的推广披露。',
       },
     ],
     benchmarkNote:
-      'A side-by-side run for ChatGPT and Claude has not been executed, so every metric cell reads Pending test rather than a number.',
+      'ChatGPT 与 Claude 还没有做过同题双侧实测，所以每个指标格显示“待实测”，而不是数字。',
     protocolNote:
-      'The prompt set, test script and raw CSV links stay empty until one run covers both ChatGPT and Claude in the same window.',
-    taskLabel: 'One-week chat workload: 400 short support replies per side',
+      '题目集、测试脚本和原始 CSV 链接会一直留空，直到有一次运行在同一时间窗口覆盖 ChatGPT 与 Claude 两侧。',
+    taskLabel: '一周对话负载：每侧 400 条简短客服回复',
     taskNote:
-      'Task cost is pending: no invoice has been collected for this ChatGPT and Claude workload, so the bill screenshot slot stays empty.',
-    sibling: { label: 'Claude vs Gemini Comparison', href: '/compare/claude-vs-gemini/' },
+      '任务成本待补：这个 ChatGPT 与 Claude 负载还没有账单，脱敏账单截图位保持为空。',
+    sibling: { label: 'Claude 与 Gemini 对比', href: '/compare/claude-vs-gemini/' },
   },
   {
     toolA: 'Claude',
     toolB: 'Gemini',
     aSourceUrl: 'https://www.anthropic.com/pricing',
     bSourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-    titleLead: 'Verdict, Pricing & Multimodal Fit',
+    titleLead: '场景结论、价格与多模态适配',
     summary:
-      'Skeleton comparison of Claude and Gemini: scenario verdict, price table, feature matrix, China availability notes, who-it-is-for lists and a short FAQ with source stamps.',
+      'Claude 与 Gemini 的横向对比：给出分场景结论、价格对照表、功能对照、国内可用性说明与适用人群清单。两侧尚未在同一时间窗口跑过同一套题目，因此本页不给总体名次，只按文本优先与多模态两类需求分场景给结论，价格与功能逐格标注核验日期与官方来源。',
     verdict:
-      'Claude against Gemini has no shared test run in this preview, so no overall ranking is issued. What the official pages do settle is the shape of each product: Claude is sold as a text-first assistant, while Gemini is sold with image and audio input next to text.',
+      'Claude 与 Gemini 目前还没有在同一时间窗口跑过同一套题目，所以本页不评总体名次。官方页面能确定的是两款产品的形态：Claude 以文本优先的助手为主，Gemini 则把图像和音频输入与文本并列。',
     scenarioVerdict: {
       chooseAWhen: [
-        'You review long documents and want the reading window to be the main feature rather than a side tab.',
-        'You want a short plan list that can be compared without a sales call.',
-        'You already call the Anthropic API and want the chat product and the API key under one account.',
+        '你要审阅长文档，希望阅读窗口是主打功能而不是侧边标签。',
+        '你想要一份不用打销售电话就能对比的短套餐列表。',
+        '你已经在调用 Anthropic API，希望对话产品和 API 密钥放在一个账号下。',
       ],
       chooseBWhen: [
-        'You mix images, audio and text in one prompt and want the model to accept all three.',
-        'You work inside Google Workspace and want the assistant next to Docs, Sheets and Gmail.',
-        'You want a free consumer entry point to test prompts before paying for a higher tier.',
+        '你在同一个提示里混用图像、音频和文字，希望模型三种都能接收。',
+        '你在 Google Workspace 里工作，希望助手就在 Docs、Sheets 和 Gmail 旁边。',
+        '你想先用免费的消费者入口试提示，再决定是否付费升级。',
       ],
       summary:
-        'Pick Claude for long-document review in a text-first surface; pick Gemini when prompts mix image, audio and text or the team already works inside Google Workspace.',
+        '做长文档审阅、偏好文本优先界面时选 Claude；提示混用图像、音频和文字，或团队已在 Google Workspace 里工作时选 Gemini。',
     },
     chinaA:
-      'Claude: mainland China availability is unverified here; payment methods and latency rows stay empty until a regional check is logged.',
+      'Claude：中国大陆可用性在此未核实；支付方式与延迟两行保持为空，直到有带日期的地区核查记录。',
     chinaB:
-      'Gemini: mainland China availability is unverified here; payment methods and latency rows stay empty until a regional check is logged.',
+      'Gemini：中国大陆可用性在此未核实；支付方式与延迟两行保持为空，直到有带日期的地区核查记录。',
     chinaNote:
-      'Neither row is a regional recommendation. A dated regional check is required before either Claude or Gemini availability can be stated.',
+      '两行都不是地区推荐。在写明 Claude 或 Gemini 的可用性之前，必须先有带日期的地区核查。',
     whoA: [
-      'Teams that need long-document reasoning and review',
-      'Buyers who prefer a text-first assistant surface',
+      '需要长文档推理与审阅的团队',
+      '偏好文本优先助手界面的买家',
     ],
     whoB: [
-      'Teams that mix image, audio and text inputs in one prompt',
-      'Buyers who already pay for Google Workspace seats',
+      '在同一个提示里混用图像、音频与文字输入的团队',
+      '已经在为 Google Workspace 席位付费的买家',
     ],
     priceRows: [
       {
-        label: 'Consumer plan, monthly',
-        a: 'Claude Pro monthly price: pending a fresh check on the Anthropic page',
-        b: 'Google AI Pro monthly price: pending a fresh check on the Gemini page',
+        label: '个人套餐（每月）',
+        a: 'Claude Pro 月费：待对照 Anthropic 页面重新核验',
+        b: 'Google AI Pro 月费：待对照 Gemini 页面重新核验',
       },
       {
-        label: 'Team plan, per seat / month',
-        a: 'Claude Team seat price: pending a fresh check',
-        b: 'Gemini for Workspace seat price: pending a fresh check',
+        label: '团队套餐（每席位 / 月）',
+        a: 'Claude Team 席位价：待重新核验',
+        b: 'Gemini for Workspace 席位价：待重新核验',
       },
       {
-        label: 'API input, per 1M tokens',
-        a: 'Anthropic flagship input rate: pending a fresh check',
-        b: 'Gemini pro tier input rate: pending a fresh check',
+        label: 'API 输入价（每百万 token）',
+        a: 'Anthropic 旗舰模型输入价：待重新核验',
+        b: 'Gemini pro 档输入价：待重新核验',
       },
     ],
     featureRows: [
       {
-        feature: 'Free tier',
-        a: 'Claude free plan listed; daily message cap not tested here',
-        b: 'Gemini free tier listed for the API; quota units differ from Claude',
+        feature: '免费额度',
+        a: 'Claude 列出免费方案；每日消息上限本页未实测',
+        b: 'Gemini 为 API 列出免费额度；配额单位与 Claude 不同',
       },
       {
-        feature: 'Context window',
-        a: 'Long reading window on the Claude flagship; figure not re-checked',
-        b: 'Large context on the Gemini pro tier; figure not re-checked',
+        feature: '上下文窗口',
+        a: 'Claude 旗舰模型有较长阅读窗口；具体数字未重新核对',
+        b: 'Gemini pro 档上下文较大；具体数字未重新核对',
       },
       {
-        feature: 'Image and audio input',
-        a: 'Image upload listed in Claude; audio not listed on the pricing page',
-        b: 'Image, audio and video input listed for Gemini models',
+        feature: '图像与音频输入',
+        a: 'Claude 列出图片上传；定价页未列出音频',
+        b: 'Gemini 模型列出图像、音频与视频输入',
       },
       {
-        feature: 'Workspace integration',
-        a: 'No office suite bundle listed on the Anthropic pricing page',
-        b: 'Workspace add-on listed next to Gemini plans',
+        feature: '办公套件集成',
+        a: 'Anthropic 定价页未列出办公套件捆绑',
+        b: 'Gemini 套餐旁边列出 Workspace 附加项',
       },
       {
-        feature: 'API access',
-        a: 'Anthropic API key separate from the Claude chat plan',
-        b: 'Gemini API key issued through Google AI Studio',
+        feature: 'API 调用',
+        a: 'Anthropic API 密钥与 Claude 对话套餐分开',
+        b: 'Gemini API 密钥通过 Google AI Studio 发放',
       },
     ],
     faq: [
       {
-        question: 'Which should I pick, Claude or Gemini?',
+        question: 'Claude 和 Gemini 应该选哪个？',
         answer:
-          'Claude fits long-document review in a text-first workspace; Gemini fits prompts that mix image, audio and text, or a team already inside Google Workspace. That split comes from the published product pages, not from a benchmark.',
+          'Claude 适合在文本优先的工作区里做长文档审阅；Gemini 适合混用图像、音频和文字的提示，或已经在 Google Workspace 里的团队。这个划分来自已公开的产品页面，而不是实测数据。',
       },
       {
-        question: 'Are the Claude and Gemini prices on this page live?',
+        question: '这个页面上的 Claude 与 Gemini 价格是实时的吗？',
         answer:
-          'No. The Claude vs Gemini price rows are pending slots stamped with source_url and checked_at. A row older than thirty days flips to Needs Review / 待复核.',
+          '不是。Claude 与 Gemini 的价格行都带官方来源链接与核验日期，属于待核验内容。核验日期超过 30 天的行会标记为“待复核（超 30 天）”。',
       },
       {
-        question: 'Can I reach Claude or Gemini from mainland China?',
+        question: '在中国大陆可以访问 Claude 或 Gemini 吗？',
         answer:
-          'Both China availability rows are unverified. This page records no access, mirror or payment claim for Claude or Gemini until a dated regional check exists.',
+          '两行国内可用性都未核实。在有带日期的地区核查之前，本页不记录 Claude 或 Gemini 的任何访问、镜像或支付断言。',
       },
       {
-        question: 'Why is the URL /compare/claude-vs-gemini/?',
+        question: '为什么网址是 /compare/claude-vs-gemini/？',
         answer:
-          'Alphabetical order makes /compare/claude-vs-gemini/ the canonical URL; /compare/gemini-vs-claude/ is a 301 redirect to this page.',
+          '按字母序，/compare/claude-vs-gemini/ 是规范网址；/compare/gemini-vs-claude/ 会 301 跳转到本页。',
       },
       {
-        question: 'Does a partner link decide Claude vs Gemini here?',
+        question: '合作链接会决定这里的 Claude 与 Gemini 结论吗？',
         answer:
-          'No. Partner slots never move a row or rewrite the scenario verdict; at most three buttons render, each with rel="sponsored nofollow noopener noreferrer".',
+          '不会。推广位从不改变行内容，也不会改写场景结论；每页最多三个按钮，每个都标注“推广链接”并设置为不传递权重。',
       },
     ],
     benchmarkNote:
-      'Claude and Gemini have not been run on one prompt set, so TTFT, throughput and latency cells stay Pending test.',
+      'Claude 与 Gemini 还没有在同一套题目上跑过，所以首 token 延迟、吞吐与延迟格保持“待实测”。',
     protocolNote:
-      'Protocol artifacts for the Claude vs Gemini pair are not published yet: prompt set id, script link and raw CSV are all empty.',
-    taskLabel: 'Mixed-modality triage: 250 tickets with one screenshot each',
+      'Claude 与 Gemini 这一对的测试材料尚未公开：题目集编号、脚本链接与原始 CSV 都为空。',
+    taskLabel: '多模态分流：250 条各带一张截图的工单',
     taskNote:
-      'Cost for the Claude vs Gemini triage task is pending; the redacted bill screenshot slot stays empty until an invoice exists.',
-    sibling: { label: 'ChatGPT vs Claude Comparison', href: '/compare/chatgpt-vs-claude/' },
+      'Claude 与 Gemini 分流任务的成本待补；在拿到账单之前，脱敏账单截图位保持为空。',
+    sibling: { label: 'ChatGPT 与 Claude 对比', href: '/compare/chatgpt-vs-claude/' },
   },
   {
     toolA: 'Alibaba Cloud',
     toolB: 'Tencent Cloud',
     aSourceUrl: 'https://www.alibabacloud.com/help/en/model-studio/model-pricing',
     bSourceUrl: 'https://www.tencentcloud.com/document/product/1300/78937',
-    titleLead: 'DeepSeek V4 Pro Price, Peak vs Off-Peak',
+    titleLead: 'DeepSeek V4 Pro 价格：高峰与低谷时段',
     summary:
-      'Both clouds list DeepSeek-V4-Pro-0813 at $1.32 / $3.96 per 1M tokens at peak and $0.66 / $1.98 off-peak. The older undated deepseek-v4-pro costs $2.40 / $4.80 on Alibaba Cloud and $1.74 / $3.48 on Tencent Cloud.',
+      '两家云都把 DeepSeek-V4-Pro-0813 标为高峰每百万 token 输入 1.32 美元、输出 3.96 美元，低谷为 0.66 / 1.98 美元。不带日期的旧版 deepseek-v4-pro 在阿里云为 2.40 / 4.80 美元，在腾讯云为 1.74 / 3.48 美元。本页对照官方费率卡，未做同题实测。',
     verdict:
-      'On the dated DeepSeek-V4-Pro-0813 model the two clouds print the same list price, so the choice turns on the model name and the console. Tencent Cloud is cheaper on the undated deepseek-v4-pro id, and Alibaba Cloud publishes its rate card in USD on the international site.',
+      '在带日期的 DeepSeek-V4-Pro-0813 型号上，两家云列出的目录价相同，选择就落在模型名称和控制台上。不带日期的 deepseek-v4-pro 编号上腾讯云更便宜，而阿里云在国际站以美元公布费率卡。',
     scenarioVerdict: {
       chooseAWhen: [
-        'You bill in USD from outside mainland China and want the international Model Studio console and invoice.',
-        'You call the dated deepseek-v4-pro-0813 id and want the same peak and off-peak list as the other cloud.',
-        'You already run other workloads on Alibaba Cloud and want model billing on one account.',
+        '你在中国大陆以外以美元结算，想用国际版 Model Studio 控制台和发票。',
+        '你调用带日期的 deepseek-v4-pro-0813 编号，两家的高峰与低谷目录价相同。',
+        '你已有其他负载跑在阿里云上，想把模型账单放在同一个账号。',
       ],
       chooseBWhen: [
-        'Your integration still calls the undated deepseek-v4-pro id, listed at $1.74 / $3.48 per 1M tokens on Tencent Cloud.',
-        'You want Tencent Hunyuan Hy4 at $0.834 / $2.501 per 1M tokens while the half-price window runs to 2026-12-31.',
-        'You can schedule batch jobs inside the off-peak window and want the $0.66 / $1.98 rate on the 0813 model.',
+        '你的集成仍在调用不带日期的 deepseek-v4-pro 编号，腾讯云标价为每百万 token 输入 1.74 美元、输出 3.48 美元。',
+        '你想在同一账号上用腾讯混元 Hy4，半价窗口到 2026-12-31 为止，目录价每百万 token 输入 0.834 美元、输出 2.501 美元。',
+        '你能把批处理任务排进低谷时段，想用 0813 型号 0.66 / 1.98 美元的费率。',
       ],
       summary:
-        'Pick Alibaba Cloud for USD billing on the international console and the dated 0813 id; pick Tencent Cloud when the code is pinned to the undated deepseek-v4-pro id at $1.74 / $3.48 per 1M tokens.',
+        '要在国际版控制台用美元结算、并调用带日期的 0813 编号时选阿里云；代码锁定在不带日期的 deepseek-v4-pro 编号（每百万 token 输入 1.74 美元、输出 3.48 美元）时选腾讯云。',
     },
     chinaA:
-      'Alibaba Cloud Model Studio: the international console publishes USD rates for deepseek-v4-pro-0813. Mainland console pricing and payment rows were not checked for this build.',
+      '阿里云百炼：国际版控制台以美元公布 deepseek-v4-pro-0813 的费率。本次构建没有核对国内版控制台的价格与支付信息。',
     chinaB:
-      'Tencent Cloud: the international documentation lists USD rates and a Beijing-time off-peak window. Mainland console pricing and invoicing were not checked for this build.',
+      '腾讯云：国际版文档列出美元费率，并注明北京时间低谷时段。本次构建没有核对国内版控制台的价格与开票信息。',
     chinaNote:
-      'Both clouds sell from mainland China; this page only compares the English-language international rate cards that were opened on 2026-12-29.',
+      '两家云都从中国大陆销售；本页只比较在 2026-12-29 打开的英文国际版费率卡。',
     whoA: [
-      'Teams already running compute or storage on Alibaba Cloud',
-      'Buyers who need a dated model id for a long-lived integration',
+      '已经在阿里云上跑计算或存储的团队',
+      '需要带日期模型编号、做长期集成的买家',
     ],
     whoB: [
-      'Teams with code pinned to the undated deepseek-v4-pro id',
-      'Buyers who also want Tencent Hunyuan Hy4 on the same account',
+      '代码锁定在不带日期 deepseek-v4-pro 编号的团队',
+      '希望同一账号也能用腾讯混元 Hy4 的买家',
     ],
     priceRows: [
       {
-        label: 'DeepSeek-V4-Pro-0813 input, per 1M tokens (peak)',
-        a: '$1.32 on Alibaba Cloud Model Studio',
-        b: '$1.32 on Tencent Cloud',
+        label: 'DeepSeek-V4-Pro-0813 输入价（每百万 token，高峰）',
+        a: '阿里云百炼 1.32 美元',
+        b: '腾讯云 1.32 美元',
       },
       {
-        label: 'DeepSeek-V4-Pro-0813 output, per 1M tokens (peak)',
-        a: '$3.96 on Alibaba Cloud Model Studio',
-        b: '$3.96 on Tencent Cloud',
+        label: 'DeepSeek-V4-Pro-0813 输出价（每百万 token，高峰）',
+        a: '阿里云百炼 3.96 美元',
+        b: '腾讯云 3.96 美元',
       },
       {
-        label: 'Undated deepseek-v4-pro input, per 1M tokens',
-        a: '$2.40 on Alibaba Cloud',
-        b: '$1.74 on Tencent Cloud',
+        label: '不带日期的 deepseek-v4-pro 输入价（每百万 token）',
+        a: '阿里云 2.40 美元',
+        b: '腾讯云 1.74 美元',
       },
     ],
     featureRows: [
       {
-        feature: 'Peak / off-peak pricing',
-        a: 'Alibaba Cloud lists one rate for the dated model in the help page summary',
-        b: 'Tencent Cloud splits peak $1.32 / $3.96 and off-peak $0.66 / $1.98',
+        feature: '高峰 / 低谷计价',
+        a: '阿里云帮助页摘要里对带日期型号只列出一个费率',
+        b: '腾讯云区分高峰 1.32 / 3.96 美元与低谷 0.66 / 1.98 美元',
       },
       {
-        feature: 'Undated model id',
-        a: 'deepseek-v4-pro still listed at $2.40 / $4.80',
-        b: 'deepseek-v4-pro still listed at $1.74 / $3.48',
+        feature: '不带日期的模型编号',
+        a: 'deepseek-v4-pro 仍标为 2.40 / 4.80 美元',
+        b: 'deepseek-v4-pro 仍标为 1.74 / 3.48 美元',
       },
       {
-        feature: 'Promo window',
-        a: 'No dated promo for DeepSeek V4 Pro on the help page opened here',
-        b: 'Hunyuan Hy4 half-price window ends 2026-12-31 23:59:59 Beijing time',
+        feature: '限时优惠窗口',
+        a: '本次打开的帮助页里没有 DeepSeek V4 Pro 的带日期优惠',
+        b: '混元 Hy4 半价窗口到北京时间 2026-12-31 23:59:59 结束',
       },
       {
-        feature: 'Documentation date',
-        a: 'Model Studio pricing help page, summary level, opened 2026-12-29',
-        b: 'Tencent Cloud pricing document updated 2026-12-24, opened 2026-12-29',
+        feature: '文档日期',
+        a: 'Model Studio 定价帮助页，摘要级信息，2026-12-29 打开',
+        b: '腾讯云定价文档更新于 2026-12-24，2026-12-29 打开',
       },
       {
-        feature: 'Billing currency',
-        a: 'USD on the international Model Studio page',
-        b: 'USD on the international Tencent Cloud document',
+        feature: '计费货币',
+        a: '国际版 Model Studio 页面为美元',
+        b: '国际版腾讯云文档为美元',
       },
     ],
     faq: [
       {
-        question: 'Which cloud is cheaper for DeepSeek V4 Pro?',
+        question: 'DeepSeek V4 Pro 用哪家云更便宜？',
         answer:
-          'For the dated deepseek-v4-pro-0813 id both clouds list $1.32 / $3.96 per 1M tokens at peak and $0.66 / $1.98 off-peak. For the undated deepseek-v4-pro id Tencent Cloud lists $1.74 / $3.48 against $2.40 / $4.80 on Alibaba Cloud.',
+          '带日期的 deepseek-v4-pro-0813 编号两家云都标为高峰每百万 token 输入 1.32 美元、输出 3.96 美元，低谷 0.66 / 1.98 美元。不带日期的 deepseek-v4-pro 编号腾讯云标 1.74 / 3.48 美元，阿里云为 2.40 / 4.80 美元。',
       },
       {
-        question: 'Why does a Tencent promo page show $0.435 / $0.87?',
+        question: '为什么某个腾讯活动页显示 0.435 / 0.87 美元？',
         answer:
-          'That figure appears on a Tencent campaign page and conflicts with the pricing document, which lists $1.32 / $3.96 peak. Treat the document as the rate card and confirm the promo in the console before committing a budget.',
+          '这个数字出现在腾讯的营销活动页上，与定价文档列出的高峰 1.32 / 3.96 美元不一致。请以定价文档为准，并在确定预算前到控制台确认优惠。',
       },
       {
-        question: 'Does the model name without a date cost the same?',
+        question: '不带日期的模型名称价格一样吗？',
         answer:
-          'No. The undated deepseek-v4-pro id is priced separately from the 0813 snapshot: $2.40 / $4.80 on Alibaba Cloud and $1.74 / $3.48 on Tencent Cloud per 1M tokens.',
+          '不一样。不带日期的 deepseek-v4-pro 编号与 0813 快照分开定价：阿里云每百万 token 2.40 / 4.80 美元，腾讯云 1.74 / 3.48 美元。',
       },
       {
-        question: 'Have Alibaba Cloud and Tencent Cloud been benchmarked side by side?',
+        question: '阿里云和腾讯云做过同题双侧实测吗？',
         answer:
-          'Not yet. This page compares published rate cards only; latency and throughput cells stay Pending test until one script runs on both clouds in the same window.',
+          '还没有。本页只比较公开费率卡；延迟与吞吐格保持“待实测”，直到同一脚本在同一时间窗口跑过两家云。',
       },
       {
-        question: 'Why is the URL /compare/alibaba-cloud-vs-tencent-cloud/?',
+        question: '为什么网址是 /compare/alibaba-cloud-vs-tencent-cloud/？',
         answer:
-          'Tool names sort alphabetically, so /compare/alibaba-cloud-vs-tencent-cloud/ is canonical and the reversed slug 301 redirects here.',
+          '工具名按字母序排列，所以 /compare/alibaba-cloud-vs-tencent-cloud/ 是规范网址，反序网址会 301 跳转到本页。',
       },
     ],
     benchmarkNote:
-      'Rate cards are compared here, not runtime numbers: TTFT and throughput for Alibaba Cloud against Tencent Cloud remain Pending test.',
+      '这里比较的是费率卡而不是运行数据：阿里云对腾讯云的首 token 延迟与吞吐保持“待实测”。',
     protocolNote:
-      'No prompt set, script or raw CSV is attached yet; the protocol block fills once the DeepSeek V4 Pro run executes on both clouds.',
-    taskLabel: 'Off-peak batch summarisation: 2,000 documents on DeepSeek V4 Pro 0813',
+      '尚未附上题目集、脚本或原始 CSV；等 DeepSeek V4 Pro 在两家云上跑完后，测试材料区才会填入。',
+    taskLabel: '低谷批量摘要：2,000 份文档，用 DeepSeek V4 Pro 0813',
     taskNote:
-      'Task cost for this batch job is pending: both rate cards are known, but no invoice has been issued for the Alibaba Cloud and Tencent Cloud runs.',
-    sibling: { label: 'Runpod vs Vultr Comparison', href: '/compare/runpod-vs-vultr/' },
+      '这批任务的成本待补：两张费率卡已知，但阿里云与腾讯云的运行还没有出账单。',
+    sibling: { label: 'RunPod 与 Vultr 对比', href: '/compare/runpod-vs-vultr/' },
   },
   {
     toolA: 'Runpod',
     toolB: 'Vultr',
     aSourceUrl: 'https://www.runpod.io/pricing',
     bSourceUrl: 'https://www.vultr.com/pricing/gpu',
-    titleLead: 'H100 Per GPU-Hour: Self-Serve vs Contact Sales',
+    titleLead: 'H100 每 GPU·小时：自助下单与联系销售',
     summary:
-      'Runpod lists H100 SXM at $4.39, H100 PCIe at $2.89, B200 at $8.99 and A100 PCIe at $2.09 per GPU-hour. Vultr lists one HGX H100 8-GPU shape at $4.450 per GPU-hour via Contact Sales. Most comparison pages mix shapes.',
+      'RunPod 列出 H100 SXM 每小时 4.39 美元、H100 PCIe 2.89 美元、B200 8.99 美元、A100 PCIe 2.09 美元；Vultr 只列出一种 8 卡 HGX H100 整机形态，每 GPU·小时 4.450 美元且需联系销售。本页先对齐形态再比较，未做同题实测。',
     verdict:
-      'Runpod publishes single-GPU hourly rates you can order without a sales call, while Vultr publishes one eight-GPU HGX H100 shape at $4.450 per GPU-hour through Contact Sales. The two figures are not the same shape, so a per-GPU comparison only works after the shape is matched.',
+      'RunPod 公开了不用打销售电话就能下单的单卡时价，Vultr 则通过联系销售只公布一种 8 卡 HGX H100 整机形态，每 GPU·小时 4.450 美元。两个数字不是同一种形态，只有先对齐形态，按 GPU 比较才有意义。',
     scenarioVerdict: {
       chooseAWhen: [
-        'You want self-serve H100 PCIe at $2.89 per GPU-hour without a sales call.',
-        'You need a B200 at $8.99 or an A100 PCIe at $2.09 per GPU-hour from the same on-demand list.',
-        'You rent single GPUs by the hour and scale down without a contract.',
+        '你想不用打销售电话，按每 GPU·小时 2.89 美元自助开一台 H100 PCIe。',
+        '你需要同一份按需价目表里的 B200（8.99 美元）或 A100 PCIe（2.09 美元）。',
+        '你按小时租单卡，不需要合同就能缩容。',
       ],
       chooseBWhen: [
-        'You need an eight-GPU HGX H100 node rather than single cards, ordered through Contact Sales.',
-        'You want the GPU on the same account as your Vultr cloud instances and block storage.',
-        'You can wait for a quote at the listed $4.450 per GPU-hour on the 8-GPU node.',
+        '你需要的是 8 卡 HGX H100 整机而不是单卡，并接受通过联系销售下单。',
+        '你希望 GPU 与 Vultr 的云主机和块存储放在同一个账号。',
+        '你能接受等报价，按 8 卡整机每 GPU·小时 4.450 美元的标价走。',
       ],
       summary:
-        'Pick Runpod for self-serve single H100 PCIe at $2.89 or B200 at $8.99 per GPU-hour; pick Vultr when you need a whole 8-GPU HGX H100 node at $4.450 per GPU-hour through sales.',
+        '自助租单卡 H100 PCIe（每 GPU·小时 2.89 美元）或 B200（8.99 美元）时选 RunPod；需要整台 8 卡 HGX H100 节点、接受通过销售按每 GPU·小时 4.450 美元下单时选 Vultr。',
     },
     chinaA:
-      'Runpod: payment methods and availability from mainland China are not stated on the pricing page and were not checked for this build.',
+      'RunPod：定价页没有写明支付方式以及能否从中国大陆使用，本次构建也未核对。',
     chinaB:
-      'Vultr: payment methods and availability from mainland China are not stated on the GPU page and were not checked for this build.',
+      'Vultr：GPU 页面没有写明支付方式以及能否从中国大陆使用，本次构建也未核对。',
     chinaNote:
-      'GPU pages rarely print regional payment terms, so both rows stay unverified until a dated regional check is logged.',
+      'GPU 页面很少印出地区支付条款，所以两行都保持未核实，直到有带日期的地区核查记录。',
     whoA: [
-      'Solo developers renting one GPU by the hour',
-      'Teams that need a B200 or A100 PCIe from the same on-demand list',
+      '按小时租一张 GPU 的个人开发者',
+      '需要从同一份按需价目表拿 B200 或 A100 PCIe 的团队',
     ],
     whoB: [
-      'Teams that need a full 8-GPU HGX H100 node',
-      'Buyers who already keep cloud instances and block storage at Vultr',
+      '需要整台 8 卡 HGX H100 节点的团队',
+      '已经在 Vultr 上保有云主机和块存储的买家',
     ],
     priceRows: [
       {
-        label: 'H100 PCIe, per GPU-hour',
-        a: '$2.89 on-demand on Runpod',
-        b: 'Not listed: Vultr publishes only an 8-GPU HGX H100 shape',
+        label: 'H100 PCIe（每 GPU·小时）',
+        a: 'RunPod 按需价 2.89 美元',
+        b: '未列出：Vultr 只公布 8 卡 HGX H100 形态',
       },
       {
-        label: 'H100 SXM, per GPU-hour',
-        a: '$4.39 on-demand on Runpod',
-        b: 'Not listed as a single-GPU rate on the Vultr GPU page',
+        label: 'H100 SXM（每 GPU·小时）',
+        a: 'RunPod 按需价 4.39 美元',
+        b: 'Vultr GPU 页面未列出单卡费率',
       },
       {
-        label: 'HGX H100 8-GPU node, per GPU-hour',
-        a: 'Not listed as an 8-GPU node on the Runpod pricing page',
-        b: '$4.450 per GPU-hour via Contact Sales',
+        label: 'HGX H100 8 卡整机（每 GPU·小时）',
+        a: 'RunPod 定价页未列出 8 卡整机',
+        b: '联系销售，每 GPU·小时 4.450 美元',
       },
     ],
     featureRows: [
       {
-        feature: 'Self-serve checkout',
-        a: 'Runpod lists on-demand hourly rates with a signup flow',
-        b: 'Vultr lists the HGX H100 node as Contact Sales',
+        feature: '自助下单',
+        a: 'RunPod 列出按需时价，注册后即可下单',
+        b: 'Vultr 把 HGX H100 节点标为联系销售',
       },
       {
-        feature: 'B200 rate',
-        a: '$8.99 per GPU-hour on the Runpod pricing page',
-        b: 'Not listed on the Vultr GPU page opened 2026-12-29',
+        feature: 'B200 费率',
+        a: 'RunPod 定价页为每 GPU·小时 8.99 美元',
+        b: '2026-12-29 打开的 Vultr GPU 页面未列出',
       },
       {
-        feature: 'A100 rate',
-        a: '$2.09 per GPU-hour for A100 PCIe on Runpod',
-        b: 'Not listed on the Vultr GPU page opened 2026-12-29',
+        feature: 'A100 费率',
+        a: 'RunPod 的 A100 PCIe 为每 GPU·小时 2.09 美元',
+        b: '2026-12-29 打开的 Vultr GPU 页面未列出',
       },
       {
-        feature: 'Page last updated',
-        a: 'Runpod pricing page updated 2026-12-15',
-        b: 'Vultr GPU page updated 2026-12-10',
+        feature: '页面最近更新',
+        a: 'RunPod 定价页更新于 2026-12-15',
+        b: 'Vultr GPU 页更新于 2026-12-10',
       },
       {
-        feature: 'Billing unit',
-        a: 'Per GPU-hour, USD, on-demand',
-        b: 'Per GPU-hour, USD, 8-GPU node through sales',
+        feature: '计费单位',
+        a: '每 GPU·小时，美元，按需',
+        b: '每 GPU·小时，美元，8 卡整机经销售',
       },
     ],
     faq: [
       {
-        question: 'Which is cheaper for an H100, Runpod or Vultr?',
+        question: 'H100 用 RunPod 还是 Vultr 更便宜？',
         answer:
-          'The shapes differ. Runpod lists single H100 PCIe at $2.89 and H100 SXM at $4.39 per GPU-hour; Vultr lists an 8-GPU HGX H100 node at $4.450 per GPU-hour through Contact Sales. Match the shape before comparing the numbers.',
+          '两者形态不同。RunPod 列出单卡 H100 PCIe 每 GPU·小时 2.89 美元、H100 SXM 4.39 美元；Vultr 通过联系销售列出 8 卡 HGX H100 整机每 GPU·小时 4.450 美元。比较数字前请先对齐形态。',
       },
       {
-        question: 'Are the two H100 prices for the same shape?',
+        question: '这两个 H100 价格是同一种形态吗？',
         answer:
-          'No. Vultr quotes a whole HGX H100 node with eight GPUs, while the Runpod figures are single-card hourly rates. That is why this page shows both rows instead of one blended number.',
+          '不是。Vultr 报的是含 8 张 GPU 的整台 HGX H100 节点，而 RunPod 的数字是单卡时价。所以本页把两行分开列，而不是合成一个数字。',
       },
       {
-        question: 'What does Runpod charge for B200 and A100?',
+        question: 'RunPod 的 B200 和 A100 怎么收费？',
         answer:
-          'Runpod lists B200 at $8.99 and A100 PCIe at $2.09 per GPU-hour on the pricing page updated 2026-12-15. Vultr does not list either card on the GPU page opened 2026-12-29.',
+          'RunPod 在 2026-12-15 更新的定价页上把 B200 标为每 GPU·小时 8.99 美元、A100 PCIe 2.09 美元。Vultr 在 2026-12-29 打开的 GPU 页面上没有列出这两款卡。',
       },
       {
-        question: 'Can I order a Vultr H100 self-serve?',
+        question: 'Vultr 的 H100 可以自助下单吗？',
         answer:
-          'The Vultr GPU page marks the HGX H100 node as Contact Sales, so the order goes through a quote rather than a self-serve checkout.',
+          'Vultr 的 GPU 页面把 HGX H100 节点标为联系销售，所以需要走报价流程，而不是自助结账。',
       },
       {
-        question: 'Why is the URL /compare/runpod-vs-vultr/?',
+        question: '为什么网址是 /compare/runpod-vs-vultr/？',
         answer:
-          'Alphabetical ordering makes /compare/runpod-vs-vultr/ canonical, and /compare/vultr-vs-runpod/ redirects here with a 301.',
+          '按字母序，/compare/runpod-vs-vultr/ 是规范网址，/compare/vultr-vs-runpod/ 会 301 跳转到本页。',
       },
     ],
     benchmarkNote:
-      'Runpod against Vultr has not been benchmarked on one job, so TTFT and tokens per second cells read Pending test.',
+      'RunPod 与 Vultr 还没有在同一任务上实测，所以首 token 延迟与每秒 token 格显示“待实测”。',
     protocolNote:
-      'The GPU test script and raw CSV are not published yet; the prompt set id and window stay empty until the same job runs on both providers.',
-    taskLabel: 'Image generation batch: 5,000 renders on one H100 per side',
+      'GPU 测试脚本与原始 CSV 尚未公开；在同一个任务跑过两家之前，题目集编号与时间窗口保持为空。',
+    taskLabel: '图像生成批处理：每侧在一张 H100 上渲染 5,000 张',
     taskNote:
-      'Task cost is pending: the hourly rates are listed, but no invoice exists for the Runpod and Vultr runs, so the bill screenshot slot stays empty.',
-    sibling: { label: 'Alibaba Cloud vs Tencent Cloud Comparison', href: '/compare/alibaba-cloud-vs-tencent-cloud/' },
+      '任务成本待补：时价已经列出，但 RunPod 与 Vultr 的运行都还没有账单，所以脱敏账单截图位保持为空。',
+    sibling: { label: '阿里云与腾讯云对比', href: '/compare/alibaba-cloud-vs-tencent-cloud/' },
   },
 ];
 
@@ -1200,26 +1195,26 @@ function buildComparePage(seed: CompareSeed): ComparePageViewModel {
   const pageProv = provenance(seed.aSourceUrl);
   const faqSlot: FaqSlotItem[] = seed.faq;
   const relatedLinks: InternalLinkItem[] = [
-    { label: 'All Comparisons', href: '/compare/', kicker: 'Hub', archetype: 'hub' },
+    { label: '全部横向对比', href: '/compare/', kicker: '栏目', archetype: 'hub' },
     {
       label: seed.sibling.label,
       href: seed.sibling.href,
-      kicker: 'Sibling Comparison',
+      kicker: '同系列对比',
       archetype: 'compare',
     },
     {
-      label: 'LLM API Pricing Master Table',
+      label: 'LLM API 价格总表',
       href: '/pricing/llm-api/',
-      kicker: 'Master Table',
+      kicker: '总表',
       archetype: 'pricing-table',
     },
     {
-      label: 'OpenAI Alternatives',
+      label: 'OpenAI 平替指南',
       href: '/alternatives/openai/',
-      kicker: 'Alternatives',
+      kicker: '平替',
       archetype: 'alternatives',
     },
-    { label: 'All Pricing Guides', href: '/pricing/', kicker: 'Pricing Hub', archetype: 'hub' },
+    { label: '全部定价目录', href: '/pricing/', kicker: '定价目录', archetype: 'hub' },
   ];
 
   const priceRows: ComparePriceRow[] = seed.priceRows.map((row) => ({
@@ -1240,19 +1235,19 @@ function buildComparePage(seed: CompareSeed): ComparePageViewModel {
     archetype: 'compare',
     slug,
     isSkeletonPreview: true,
-    kickerSlot: 'TEMPLATE A · HEAD-TO-HEAD · SKELETON PREVIEW',
-    titleSlot: `${seed.toolA} vs ${seed.toolB} (Skeleton Preview): ${seed.titleLead}`,
+    kickerSlot: '横向对比 · 待实测',
+    titleSlot: `${seed.toolA} 与 ${seed.toolB} 对比：${seed.titleLead}`,
     summarySlot: seed.summary,
-    metaDescriptionSlot: `Skeleton comparison of ${seed.toolA} vs ${seed.toolB} with scenario verdict, price table, feature matrix, China availability, who-it-is-for lists and FAQ schema.`,
+    metaDescriptionSlot: `${seed.toolA} 与 ${seed.toolB} 横向对比：分场景结论、价格对照表、功能对照、国内可用性与常见问题，逐格标注核验日期，未实测的指标标为待实测。`,
     updatedAt: TEMPLATE_UPDATED_AT,
     author: DEFAULT_AUTHOR,
     lastVerifiedAt: TEMPLATE_UPDATED_AT,
     indexable: false,
     aiDisclosure: SITE_AI_DISCLOSURE,
     breadcrumbs: [
-      { label: 'Home', href: '/' },
-      { label: 'Compare', href: '/compare/' },
-      { label: `${seed.toolA} vs ${seed.toolB}`, href: `/compare/${slug}/` },
+      { label: '首页', href: '/' },
+      { label: '横向对比', href: '/compare/' },
+      { label: `${seed.toolA} 与 ${seed.toolB}`, href: `/compare/${slug}/` },
     ],
     provenance: pageProv,
     faqSlot,
@@ -1261,11 +1256,11 @@ function buildComparePage(seed: CompareSeed): ComparePageViewModel {
     toolB: seed.toolB,
     verdictSlot: seed.verdict,
     priceTable: {
-      headers: ['Cost item', seed.toolA, seed.toolB],
+      headers: ['费用项', seed.toolA, seed.toolB],
       rows: priceRows,
     },
     featureMatrix: {
-      headers: ['Feature', seed.toolA, seed.toolB],
+      headers: ['功能', seed.toolA, seed.toolB],
       rows: featureRows,
     },
     chinaAvailability: {
@@ -1326,7 +1321,7 @@ function buildComparePage(seed: CompareSeed): ComparePageViewModel {
 export const SKELETON_COMPARE_PAGES: ComparePageViewModel[] = COMPARE_SEEDS.map(buildComparePage);
 
 /* ------------------------------------------------------------------ */
-/* Build-time double insurance                                         */
+/* 构建期双重保险                                                       */
 /* ------------------------------------------------------------------ */
 for (const page of SKELETON_ALTERNATIVES_PAGES) {
   assertPageContract(page, `alternatives:${page.slug}`);

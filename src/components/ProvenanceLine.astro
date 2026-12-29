@@ -5,7 +5,7 @@ interface Props {
   provenance: DataProvenance;
   label?: string;
 }
-const { provenance, label = 'Source' } = Astro.props;
+const { provenance, label = '数据来源' } = Astro.props;
 const freshness = evaluateFreshness(provenance.checked_at);
 let host = provenance.source_url;
 try {
@@ -21,14 +21,14 @@ try {
   data-checked-at={provenance.checked_at}
 >
   <span>
-    {label}:
+    {label}：
     <a href={provenance.source_url} rel="noopener noreferrer" target="_blank">{host}</a>
   </span>
-  <span>Checked: <time datetime={provenance.checked_at}>{provenance.checked_at}</time></span>
+  <span>核验日期：<time datetime={provenance.checked_at}>{provenance.checked_at}</time></span>
   {
     freshness.needsReview && (
       <span class="freshness-pill freshness-pill--review" data-freshness="needs-review">
-        Needs Review / 待复核
+        {freshness.shortLabel}
       </span>
     )
   }

@@ -72,7 +72,7 @@ export function resolveAffiliateSlot(
       configKey: null,
       href: null,
       rel: DEFAULT_REL,
-      disclosureLabel: 'Editorial listing · No affiliate binding',
+      disclosureLabel: '中性收录 · 未绑定合作链接',
     };
   }
 
@@ -85,7 +85,7 @@ export function resolveAffiliateSlot(
       configKey: safeRef,
       href: entry.href,
       rel: entry.rel || DEFAULT_REL,
-      disclosureLabel: entry.disclosure_label || 'Partner link · Editorial independence preserved',
+      disclosureLabel: entry.disclosure_label || '合作推广链接 · 不影响编辑独立性',
     };
   }
 
@@ -94,6 +94,6 @@ export function resolveAffiliateSlot(
     configKey: safeRef,
     href: null,
     rel: DEFAULT_REL,
-    disclosureLabel: entry?.disclosure_label || 'Affiliate slot placeholder (key-bound at deploy)',
+    disclosureLabel: entry?.disclosure_label || '推广位筹备中 · 尚未绑定合作链接',
   };
 }

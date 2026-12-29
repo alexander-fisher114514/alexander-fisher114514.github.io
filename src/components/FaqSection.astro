@@ -6,7 +6,7 @@ interface Props {
   sectionIndex?: string;
   compareSection?: string;
 }
-const { items, heading = 'Frequently Asked Questions', sectionIndex = 'FAQ', compareSection } = Astro.props;
+const { items, heading = '常见问题', sectionIndex = '常见问题', compareSection } = Astro.props;
 ---
 <section data-compare-section={compareSection}>
   <div class="section-heading">

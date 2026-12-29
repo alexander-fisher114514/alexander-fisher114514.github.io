@@ -3,26 +3,26 @@
   "slug": "triss",
   "name": "Triss",
   "isPenName": true,
-  "role": "Editor, Triss's Toolbox",
+  "role": "Triss's Toolbox 编辑",
   "url": "/author/triss/",
   "lastVerifiedAt": "2026-12-29",
   "background": [
-    "Triss is the stable pen name used by the single editor of Triss's Toolbox for every page on this site.",
-    "The desk covers LLM API pricing, cloud GPU hourly rates and developer tool alternatives, and links every price row to the vendor's own pricing page.",
-    "No AI-generated headshot and no invented job history are used. Real name, employer history and a direct contact channel are pending verification and are not published yet."
+    "Triss 是 Triss's Toolbox 固定使用的笔名，站内每篇页面都以此署名。",
+    "本站专注大模型 API 价格、云 GPU 按小时报价与开发者工具平替方案，每条价格都链接到厂商官方定价页。",
+    "不使用 AI 生成头像，也不虚构从业经历。真实姓名、任职经历与直接联系方式仍待补充，暂不公开。"
   ],
   "contact": {
     "status": "pending",
     "email": null,
-    "note": "A direct contact channel is not bound yet. Until it is, corrections are collected by the site owner through the existing project channel."
+    "note": "直接联系渠道尚未绑定。在此之前，更正意见由站长通过现有项目渠道收集。"
   },
   "aiDisclosure": {
     "automated": [
-      "Price rows, rate units and model names are copied from official vendor pricing pages by a scheduled sync script, then stored with a source URL and a checked date.",
-      "Page layout, comparison tables and JSON-LD are generated from data files in this repository by a static site generator."
+      "价格数字、计费单位与模型名称由定时同步脚本从厂商官方定价页抓取并录入，每条记录都附带来源链接与核验日期。",
+      "页面版式、对比表格与结构化数据由静态站点生成器根据数据文件自动生成。"
     ],
     "reviewedBy": "Triss",
     "reviewedAt": "2026-12-29",
-    "note": "A human editor checks every source link, date stamp, scenario verdict and disclosure slot before a page is allowed to leave noindex."
+    "note": "每条来源链接、核验日期、场景结论与披露信息都会经过人工编辑复核后才对外展示；自动生成的内容不会未经复核直接发布。"
   }
 }

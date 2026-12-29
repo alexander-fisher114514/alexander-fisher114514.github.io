@@ -4,11 +4,12 @@ import { assertCleanPageCollection } from './page-contract';
 import { DEFAULT_AUTHOR, SITE_AI_DISCLOSURE } from './site-meta';
 
 /**
- * Structural wireframe fixtures ONLY for the legacy Ranking and Pricing
- * archetypes. Upgraded to the #246 universal page contract: ~160 char summary,
- * 3-5 FAQ items, 4-6 curated internal links, updated date and provenance stamp.
+ * 旧版榜单（ranking）与定价档位（pricing）两个页型的结构样例数据。
+ * 已按 #246 通用页面契约升级：约 160 字摘要、3–5 条常见问题、4–6 条内链、
+ * 更新日期与核验来源标注。
  *
- * Zero guessed domain fields or raw `seo_data` keys live here.
+ * 这里不放任何猜测的领域字段或原始 seo_data 键名；文案全部为面向读者的中文，
+ * 所有数字位置都明确标注“待核验”。
  */
 const NOW = new Date();
 const CHECKED_AT = isoDateDaysAgo(1, NOW);
@@ -20,12 +21,12 @@ export const SKELETON_RANKING_PAGES: RankingPageViewModel[] = [
     archetype: 'ranking',
     slug: 'skeleton-ranking-sample',
     isSkeletonPreview: true,
-    kickerSlot: 'RANKING ARCHETYPE · SKELETON PREVIEW',
-    titleSlot: '[Ranking Title Slot] Curated Leaderboard Template',
+    kickerSlot: '榜单 · 版式样例',
+    titleSlot: '榜单版式样例：编辑整理的模型与工具速览',
     summarySlot:
-      'Skeleton leaderboard layout for ranking pages: ranked entry cards, metric slots, comparison table, FAQ, JSON-LD schema and key-only partner placeholders.',
+      '本页是榜单页型的版式样例：用条目卡片、指标位、速览对照表、常见问题和结构化数据展示一份编辑整理的榜单。所有条目均为占位示例，具体排名、价格与指标待逐项核验后才会发布；页面同时标注核验日期、官方来源链接，并说明推广位与排序无关、每页最多三个推广位。',
     metaDescriptionSlot:
-      "Triss's Toolbox ranking page archetype skeleton with structured JSON-LD, internal link slots, and key-only affiliate placeholders.",
+      'Triss\'s Toolbox 榜单页型样例：条目卡片、速览对照表、常见问题与结构化数据，所有数字待核验，合作推广位与排序无关。',
     updatedAt: UPDATED_AT,
     author: DEFAULT_AUTHOR,
     lastVerifiedAt: UPDATED_AT,
@@ -33,159 +34,159 @@ export const SKELETON_RANKING_PAGES: RankingPageViewModel[] = [
     aiDisclosure: SITE_AI_DISCLOSURE,
     provenance: { source_url: SOURCE_URL, checked_at: CHECKED_AT },
     methodologyNoteSlot:
-      'Slot: methodology_summary — displays verification rules, scoring criteria, and date-stamped notes from seo_data v1.',
+      '方法说明：本页只展示版式结构。核验规则、排序依据与带日期的备注会在数据绑定后逐条写入，未核验前不给出任何评分或名次结论。',
     breadcrumbs: [
-      { label: 'Home', href: '/' },
-      { label: 'Rankings', href: '/rankings/' },
-      { label: 'Skeleton Ranking Sample', href: '/rankings/skeleton-ranking-sample/' },
+      { label: '首页', href: '/' },
+      { label: '榜单目录', href: '/rankings/' },
+      { label: '榜单版式样例', href: '/rankings/skeleton-ranking-sample/' },
     ],
     heroAffiliateRef: 'slot_primary_partner',
     entries: [
       {
         rank: 1,
-        nameSlot: 'Entry #01 [Slot: item_name]',
-        badgeSlot: 'Top Pick Slot',
+        nameSlot: '条目 01 · 名称待填',
+        badgeSlot: '编辑推荐位',
         summarySlot:
-          'Slot: item_summary — concise editorial summary mapped from seo_data v1 without hardcoding unconfirmed field names.',
+          '条目简介：用一两句话说明它适合什么场景、不适合什么场景，以及核验日期。当前为版式占位，不含真实结论。',
         metricsSlot: [
-          { label: 'Metric Slot A', value: '— (v1 pending)' },
-          { label: 'Metric Slot B', value: '— (v1 pending)' },
-          { label: 'Metric Slot C', value: '— (v1 pending)' },
+          { label: '指标位 A', value: '—（待核验）' },
+          { label: '指标位 B', value: '—（待核验）' },
+          { label: '指标位 C', value: '—（待核验）' },
         ],
         highlightsSlot: [
-          'Highlight bullet slot 1 (bound from v1 contract)',
-          'Highlight bullet slot 2 (bound from v1 contract)',
+          '要点 1：绑定数据后显示核验过的价格或额度事实',
+          '要点 2：绑定数据后显示适用场景与已知限制',
         ],
         cautionSlot:
-          'Caution slot — surfaces verified limits, billing rules, or deprecation warnings when present in v1 data.',
+          '注意事项：这里会显示已核验的限制、计费规则或下线提醒；没有核验依据时不填写。',
         affiliate_ref: 'slot_primary_partner',
         detailLinkSlot: {
-          label: 'Inspect Pricing Archetype Skeleton',
+          label: '查看定价档位版式样例',
           href: '/pricing/skeleton-pricing-sample/',
-          kicker: 'Cross-Link · Pricing',
+          kicker: '跨页链接 · 定价',
           archetype: 'pricing',
         },
       },
       {
         rank: 2,
-        nameSlot: 'Entry #02 [Slot: item_name]',
-        badgeSlot: 'Runner-Up Slot',
+        nameSlot: '条目 02 · 名称待填',
+        badgeSlot: '备选位',
         summarySlot:
-          'Slot: item_summary — demonstrates secondary entry card with a separate affiliate config_key placeholder.',
+          '条目简介：展示第二个条目的卡片结构，以及独立推广位的呈现方式；未绑定合作链接时保持中性展示。',
         metricsSlot: [
-          { label: 'Metric Slot A', value: '— (v1 pending)' },
-          { label: 'Metric Slot B', value: '— (v1 pending)' },
-          { label: 'Metric Slot C', value: '— (v1 pending)' },
+          { label: '指标位 A', value: '—（待核验）' },
+          { label: '指标位 B', value: '—（待核验）' },
+          { label: '指标位 C', value: '—（待核验）' },
         ],
         highlightsSlot: [
-          'Highlight bullet slot 1 (bound from v1 contract)',
-          'Highlight bullet slot 2 (bound from v1 contract)',
+          '要点 1：绑定数据后显示核验过的价格或额度事实',
+          '要点 2：绑定数据后显示适用场景与已知限制',
         ],
         affiliate_ref: 'slot_secondary_partner',
       },
       {
         rank: 3,
-        nameSlot: 'Entry #03 [Slot: item_name]',
+        nameSlot: '条目 03 · 名称待填',
         summarySlot:
-          'Slot: item_summary — demonstrates clean non-affiliate fallback when affiliate_ref is explicitly null.',
+          '条目简介：展示没有合作链接时的中性条目样式，排序与是否合作无关。',
         metricsSlot: [
-          { label: 'Metric Slot A', value: '— (v1 pending)' },
-          { label: 'Metric Slot B', value: '— (v1 pending)' },
-          { label: 'Metric Slot C', value: '— (v1 pending)' },
+          { label: '指标位 A', value: '—（待核验）' },
+          { label: '指标位 B', value: '—（待核验）' },
+          { label: '指标位 C', value: '—（待核验）' },
         ],
         highlightsSlot: [
-          'Highlight bullet slot 1 (bound from v1 contract)',
+          '要点 1：绑定数据后显示核验过的价格或额度事实',
         ],
         affiliate_ref: null,
       },
     ],
-    comparisonColumnsSlot: ['Rank', 'Item Slot', 'Metric Slot A', 'Metric Slot B'],
+    comparisonColumnsSlot: ['名次', '条目', '指标 A', '指标 B'],
     faqSlot: [
       {
-        question: '[FAQ Slot 1] How will seo_data v1 fields bind to this ranking template?',
+        question: '这个榜单的排序依据是什么？',
         answer:
-          'Once pappy and muse finalize the seo_data v1 contract in work, src/lib/seo-data-adapter.ts maps raw JSON fields into this view model without altering page markup.',
+          '本页为版式样例，尚未给出任何排序结论。正式页面只按已核验的官方价格、额度或实测数据排序，并逐条标注核验日期与来源；合作与否不影响顺序。',
       },
       {
-        question: '[FAQ Slot 2] How are affiliate links handled safely?',
+        question: '页面里的推广位是怎么处理的？',
         answer:
-          'Only a config_key or null is accepted in affiliate_ref. Plaintext URLs and secrets are blocked at both batch generation and build time, and at most three affiliate buttons render per page.',
+          '每页推广按钮最多三个，只有绑定了合作链接的条目才显示“推广链接”并设置为不传递权重；没有绑定合作链接的条目保持中性展示，不加任何暗示性标记。',
       },
       {
-        question: '[FAQ Slot 3] How is data freshness tracked on this template?',
+        question: '数据多久复核一次？',
         answer:
-          'Every numeric or metric slot carries source_url and checked_at. A checked_at older than thirty days flips the block to Needs Review / 待复核 and the compliance suite raises a warning.',
+          '每个数字都带来源链接与核验日期。核验日期超过 30 天的内容会被标记为“待复核（超 30 天）”，并在下一次巡检时优先重查。',
       },
     ],
     relatedLinks: [
-      { label: 'All Rankings Directory', href: '/rankings/', kicker: 'Hub', archetype: 'hub' },
+      { label: '全部榜单目录', href: '/rankings/', kicker: '栏目', archetype: 'hub' },
       {
-        label: 'Skeleton Pricing Breakdown',
+        label: '定价档位版式样例',
         href: '/pricing/skeleton-pricing-sample/',
-        kicker: 'Pricing Cross-Link',
+        kicker: '定价跨页',
         archetype: 'pricing',
       },
       {
-        label: 'LLM API Pricing Master Table',
+        label: 'LLM API 价格总表',
         href: '/pricing/llm-api/',
-        kicker: 'Master Table',
+        kicker: '总表',
         archetype: 'pricing-table',
       },
       {
-        label: 'OpenAI Alternatives',
+        label: 'OpenAI 平替指南',
         href: '/alternatives/openai/',
-        kicker: 'Alternatives',
+        kicker: '平替',
         archetype: 'alternatives',
       },
       {
-        label: 'ChatGPT vs Claude Comparison',
+        label: 'ChatGPT 与 Claude 对比',
         href: '/compare/chatgpt-vs-claude/',
-        kicker: 'Head-to-Head',
+        kicker: '横向对比',
         archetype: 'compare',
       },
     ],
     internalLinks: {
       relatedRankings: [
         {
-          label: 'All Rankings Directory',
+          label: '全部榜单目录',
           href: '/rankings/',
-          kicker: 'Hub Slot',
+          kicker: '栏目',
           archetype: 'hub',
         },
         {
-          label: 'Skeleton Ranking Sample (Current)',
+          label: '榜单版式样例（当前页）',
           href: '/rankings/skeleton-ranking-sample/',
-          kicker: 'Ranking Slot',
+          kicker: '榜单',
           archetype: 'ranking',
         },
       ],
       relatedPricing: [
         {
-          label: 'Skeleton Pricing Breakdown',
+          label: '定价档位版式样例',
           href: '/pricing/skeleton-pricing-sample/',
-          kicker: 'Pricing Cross-Link',
+          kicker: '定价跨页',
           archetype: 'pricing',
         },
         {
-          label: 'All Pricing Guides Directory',
+          label: '全部定价目录',
           href: '/pricing/',
-          kicker: 'Hub Slot',
+          kicker: '栏目',
           archetype: 'hub',
         },
       ],
       categoryHubs: [
         {
-          label: "Triss's Toolbox Editorial Home",
+          label: "Triss's Toolbox 首页",
           href: '/',
-          kicker: 'Topic Root',
+          kicker: '站点首页',
           archetype: 'hub',
         },
       ],
       siblingComparisons: [
         {
-          label: 'Pricing Tier Comparison Archetype',
+          label: '定价档位版式样例',
           href: '/pricing/skeleton-pricing-sample/',
-          kicker: 'Sibling Archetype',
+          kicker: '关联页型',
           archetype: 'pricing',
         },
       ],
@@ -198,162 +199,162 @@ export const SKELETON_PRICING_PAGES: PricingPageViewModel[] = [
     archetype: 'pricing',
     slug: 'skeleton-pricing-sample',
     isSkeletonPreview: true,
-    kickerSlot: 'PRICING ARCHETYPE · SKELETON PREVIEW',
-    titleSlot: '[Pricing Title Slot] Plan & Tier Breakdown Template',
+    kickerSlot: '定价 · 版式样例',
+    titleSlot: '定价档位版式样例：套餐与档位拆解',
     summarySlot:
-      'Skeleton pricing breakdown layout: tier cards, side-by-side comparison matrix, OfferCatalog schema, FAQ, internal link rails and key-only partner placeholders.',
+      '本页是定价页型的版式样例：用档位卡片、并排对照表、常见问题和结构化数据展示一份套餐拆解。所有价格均为占位，待对照厂商官方页面核验后再填入真实数字；每行价格都会标注核验日期与官方来源链接，核验超过 30 天自动标为待复核；推广位与档位排序无关，每页最多三个推广位，并统一使用中文披露说明。',
     metaDescriptionSlot:
-      "Triss's Toolbox pricing page archetype skeleton with OfferCatalog JSON-LD, tier matrix, internal linking, and config_key affiliate placeholders.",
+      'Triss\'s Toolbox 定价页型样例：档位卡片、并排对照表、常见问题与结构化数据，价格待核验，推广位与排序无关。',
     updatedAt: UPDATED_AT,
     author: DEFAULT_AUTHOR,
     lastVerifiedAt: UPDATED_AT,
     indexable: false,
     aiDisclosure: SITE_AI_DISCLOSURE,
     provenance: { source_url: SOURCE_URL, checked_at: CHECKED_AT },
-    subjectNameSlot: '[Subject Slot]',
-    currencyNoteSlot: 'Slot: billing_currency_and_unit_note (bound via v1 contract)',
+    subjectNameSlot: '示例产品',
+    currencyNoteSlot: '单位与计费周期：待对照官方页面核验后填写',
     breadcrumbs: [
-      { label: 'Home', href: '/' },
-      { label: 'Pricing', href: '/pricing/' },
-      { label: 'Skeleton Pricing Sample', href: '/pricing/skeleton-pricing-sample/' },
+      { label: '首页', href: '/' },
+      { label: '定价目录', href: '/pricing/' },
+      { label: '定价档位版式样例', href: '/pricing/skeleton-pricing-sample/' },
     ],
     heroAffiliateRef: 'slot_primary_partner',
     tiers: [
       {
-        tierLabelSlot: 'Tier A [Slot: entry_plan]',
-        priceDisplaySlot: '[Price Slot]',
-        billingCadenceSlot: 'Slot: billing_unit',
-        summarySlot: 'Slot: tier_summary — baseline tier card demonstrating null affiliate_ref fallback.',
+        tierLabelSlot: '档位 A · 基础版',
+        priceDisplaySlot: '价格待核验',
+        billingCadenceSlot: '计费周期待核验',
+        summarySlot: '档位说明：基础档位卡片，展示没有合作链接时的中性样式。',
         featuresSlot: [
-          'Included feature slot 1',
-          'Included feature slot 2',
+          '包含内容 1（待核验）',
+          '包含内容 2（待核验）',
         ],
         limitsSlot: [
-          'Quota / limit slot 1',
+          '额度 / 限制 1（待核验）',
         ],
         affiliate_ref: null,
       },
       {
-        tierLabelSlot: 'Tier B [Slot: featured_plan]',
-        highlightSlot: 'Recommended Slot',
+        tierLabelSlot: '档位 B · 推荐版',
+        highlightSlot: '编辑推荐',
         isFeatured: true,
-        priceDisplaySlot: '[Price Slot]',
-        billingCadenceSlot: 'Slot: billing_unit',
-        summarySlot: 'Slot: tier_summary — highlighted editorial tier card with config_key affiliate placeholder.',
+        priceDisplaySlot: '价格待核验',
+        billingCadenceSlot: '计费周期待核验',
+        summarySlot: '档位说明：突出显示的档位卡片，展示推广位未绑定合作链接时的状态。',
         featuresSlot: [
-          'Included feature slot 1',
-          'Included feature slot 2',
-          'Included feature slot 3',
+          '包含内容 1（待核验）',
+          '包含内容 2（待核验）',
+          '包含内容 3（待核验）',
         ],
         limitsSlot: [
-          'Quota / limit slot 1',
+          '额度 / 限制 1（待核验）',
         ],
-        cautionSlot: 'Caution slot — notes renewal terms, overage pricing, or contract minimums when present.',
+        cautionSlot: '注意事项：这里会写明续费规则、超额计费或合同最低消费；没有核验依据时不填写。',
         affiliate_ref: 'slot_primary_partner',
       },
       {
-        tierLabelSlot: 'Tier C [Slot: scale_plan]',
-        priceDisplaySlot: '[Price Slot]',
-        billingCadenceSlot: 'Slot: billing_unit',
-        summarySlot: 'Slot: tier_summary — higher-volume tier card with secondary affiliate key slot.',
+        tierLabelSlot: '档位 C · 团队版',
+        priceDisplaySlot: '价格待核验',
+        billingCadenceSlot: '计费周期待核验',
+        summarySlot: '档位说明：更高用量档位卡片，展示第二个推广位的呈现方式。',
         featuresSlot: [
-          'Included feature slot 1',
-          'Included feature slot 2',
+          '包含内容 1（待核验）',
+          '包含内容 2（待核验）',
         ],
         limitsSlot: [
-          'Custom limit / SLA slot',
+          '自定义额度 / SLA 待核验',
         ],
         affiliate_ref: 'slot_secondary_partner',
       },
     ],
     comparisonMatrixSlot: {
-      headers: ['Criterion Slot', 'Tier A', 'Tier B', 'Tier C'],
+      headers: ['对照项', '档位 A', '档位 B', '档位 C'],
       rows: [
-        { criterion: 'Dimension Slot 1', values: ['—', '—', '—'] },
-        { criterion: 'Dimension Slot 2', values: ['—', '—', '—'] },
-        { criterion: 'Dimension Slot 3', values: ['—', '—', '—'] },
+        { criterion: '对照维度 1', values: ['—', '—', '—'] },
+        { criterion: '对照维度 2', values: ['—', '—', '—'] },
+        { criterion: '对照维度 3', values: ['—', '—', '—'] },
       ],
     },
     faqSlot: [
       {
-        question: '[FAQ Slot 1] Why are price cells rendered as placeholders right now?',
+        question: '为什么价格位置现在只显示“待核验”？',
         answer:
-          'Pricing units, billing intervals, and currency fields will be mapped directly from seo_data v1 once the contract is posted, avoiding speculative schema assumptions.',
+          '计价单位、计费周期和货币都要以厂商官方页面为准。在逐项核对官方来源之前，这里不填任何猜测的数字，只保留版式结构。',
       },
       {
-        question: '[FAQ Slot 2] How do Pricing pages cross-link to Ranking pages?',
+        question: '定价页如何与榜单页互相链接？',
         answer:
-          'Every Pricing page reserves dedicated internal link rails for parent Ranking leaderboards, sibling Pricing guides, and category hubs.',
+          '每个定价页都预留了内链区域：指向所属榜单、同系列定价页与分类栏目，方便读者在看价格时回到对应的榜单说明。',
       },
       {
-        question: '[FAQ Slot 3] How many partner slots can a pricing page show?',
+        question: '一个定价页最多能放几个推广位？',
         answer:
-          'At most three affiliate buttons render per page. Extra partner keys degrade to neutral listings in the same editorial position, and every link uses rel="sponsored nofollow noopener noreferrer".',
+          '每页最多三个推广按钮，超出的推广位会退化为同一位置的中性展示；所有已绑定的推广链接都会标注“推广链接”并设置为不传递权重。',
       },
     ],
     relatedLinks: [
-      { label: 'All Pricing Guides Directory', href: '/pricing/', kicker: 'Hub', archetype: 'hub' },
+      { label: '全部定价目录', href: '/pricing/', kicker: '栏目', archetype: 'hub' },
       {
-        label: 'LLM API Pricing Master Table',
+        label: 'LLM API 价格总表',
         href: '/pricing/llm-api/',
-        kicker: 'Master Table',
+        kicker: '总表',
         archetype: 'pricing-table',
       },
       {
-        label: 'Skeleton Ranking Leaderboard',
+        label: '榜单版式样例',
         href: '/rankings/skeleton-ranking-sample/',
-        kicker: 'Parent Ranking',
+        kicker: '榜单',
         archetype: 'ranking',
       },
       {
-        label: 'OpenAI Alternatives',
+        label: 'OpenAI 平替指南',
         href: '/alternatives/openai/',
-        kicker: 'Alternatives',
+        kicker: '平替',
         archetype: 'alternatives',
       },
       {
-        label: 'ChatGPT vs Claude Comparison',
+        label: 'ChatGPT 与 Claude 对比',
         href: '/compare/chatgpt-vs-claude/',
-        kicker: 'Head-to-Head',
+        kicker: '横向对比',
         archetype: 'compare',
       },
     ],
     internalLinks: {
       relatedRankings: [
         {
-          label: 'Skeleton Ranking Leaderboard',
+          label: '榜单版式样例',
           href: '/rankings/skeleton-ranking-sample/',
-          kicker: 'Parent Ranking',
+          kicker: '榜单',
           archetype: 'ranking',
         },
         {
-          label: 'All Rankings Directory',
+          label: '全部榜单目录',
           href: '/rankings/',
-          kicker: 'Hub Slot',
+          kicker: '栏目',
           archetype: 'hub',
         },
       ],
       relatedPricing: [
         {
-          label: 'All Pricing Guides Directory',
+          label: '全部定价目录',
           href: '/pricing/',
-          kicker: 'Hub Slot',
+          kicker: '栏目',
           archetype: 'hub',
         },
       ],
       categoryHubs: [
         {
-          label: "Triss's Toolbox Editorial Home",
+          label: "Triss's Toolbox 首页",
           href: '/',
-          kicker: 'Topic Root',
+          kicker: '站点首页',
           archetype: 'hub',
         },
       ],
       siblingComparisons: [
         {
-          label: 'Curated Ranking Archetype',
+          label: '榜单版式样例',
           href: '/rankings/skeleton-ranking-sample/',
-          kicker: 'Cross-Archetype',
+          kicker: '关联页型',
           archetype: 'ranking',
         },
       ],

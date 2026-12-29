@@ -8,16 +8,16 @@ const { disclosure } = Astro.props;
 <aside
   class="ai-disclosure"
   data-ai-disclosure="true"
-  aria-label="AI and automation disclosure"
+  aria-label="AI 参与说明"
   style="margin: 18px auto 0; max-width: 1180px; padding: 12px 18px; font-size: 13px; color: var(--color-muted);"
 >
-  <strong>AI &amp; automation disclosure / AI 参与说明:</strong>
+  <strong>AI 参与说明：</strong>
   <ul style="margin: 6px 0 6px 18px; padding: 0;">
     {disclosure.automated.map((line) => <li>{line}</li>)}
   </ul>
   <p style="margin: 0;">
-    Reviewed by <span data-ai-reviewed-by="true">{disclosure.reviewedBy}</span> on
-    <span data-ai-reviewed-at="true">{disclosure.reviewedAt}</span>.
+    人工复核：<span data-ai-reviewed-by="true">{disclosure.reviewedBy}</span>，复核日期
+    <span data-ai-reviewed-at="true">{disclosure.reviewedAt}</span>。
     {disclosure.note && <span> {disclosure.note}</span>}
   </p>
 </aside>

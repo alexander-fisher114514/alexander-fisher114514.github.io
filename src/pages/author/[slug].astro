@@ -5,7 +5,6 @@ import EditorialMetaBar from '../../components/EditorialMetaBar.astro';
 import authorRaw from '../../../data/author.json';
 import { DEFAULT_AUTHOR, SITE_AI_DISCLOSURE, TRUST_PAGES } from '../../lib/site-meta';
 import { buildTrustPageSchemas } from '../../lib/schema';
-
 interface AuthorRecord {
   schemaVersion: string;
   slug: string;
@@ -22,14 +21,12 @@ interface AuthorRecord {
   };
 }
 const author = authorRaw as unknown as AuthorRecord;
-
 export function getStaticPaths() {
   return TRUST_PAGES.filter((def) => def.slug.startsWith('author/')).map((def) => ({
     params: { slug: def.slug.replace(/^author\//, '') },
     props: { def },
   }));
 }
-
 interface Props {
   def: (typeof TRUST_PAGES)[number];
 }
@@ -58,59 +55,52 @@ const schemas = buildTrustPageSchemas(siteBase, def, 'author');
       <h1>{def.title}</h1>
       <p class="editorial-lead" data-page-summary="true">{def.summary}</p>
       <EditorialMetaBar
-        archetypeLabel="Trust Page · Author"
+        archetypeLabel="信任页 · 作者"
         updatedLabel={def.updatedAt}
-        extraNote={author.isPenName ? 'Stable pen name · 稳定笔名' : 'Real name'}
+        extraNote={author.isPenName ? '固定笔名' : '真实姓名'}
       />
     </header>
-
     <div class="editorial-layout">
       <article data-article-body="true">
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>Background</h2>
+          <h2>背景</h2>
           <ul class="bullet-list">
             {author.background.map((line) => <li>{line}</li>)}
           </ul>
         </section>
-
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>What the editor does on every page</h2>
+          <h2>编辑在每页上负责的复核</h2>
           <ul class="bullet-list">
-            <li>Checks every source link and the checked date on each price row.</li>
-            <li>Checks that every scenario verdict names which tool wins in which situation.</li>
-            <li>Checks that the commission sentence, the paid link label and the disclosure slots are present.</li>
-            <li>Keeps pages noindex until the evidence behind them is bound.</li>
+            <li>逐条核对来源链接与每个价格行的核验日期。</li>
+            <li>核对每条场景结论是否写明哪种工具适合哪种情形。</li>
+            <li>核对佣金说明、“推广链接”标注与披露信息是否齐全。</li>
+            <li>在证据补齐之前，页面保持不收录状态。</li>
           </ul>
         </section>
-
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>Contact</h2>
+          <h2>联系</h2>
           <p data-contact-status={author.contact.status}>
-            {author.contact.status === 'pending'
-              ? 'Contact channel pending · 联系方式待绑定'
-              : 'Contact channel bound'}
+            {author.contact.status === 'pending' ? '联系方式待补充' : '联系方式已公开'}
           </p>
           <p>{author.contact.note}</p>
         </section>
-
         <section class="paper-card">
-          <h2>Where to read more</h2>
+          <h2>继续阅读</h2>
           <ul class="bullet-list">
-            <li><a href="/about/">About the desk</a></li>
-            <li><a href="/methodology/">Testing methodology</a></li>
-            <li><a href="/disclosure/">Affiliate disclosure</a></li>
+            <li><a href="/about/">关于本站</a></li>
+            <li><a href="/methodology/">核验方法</a></li>
+            <li><a href="/disclosure/">推广披露</a></li>
           </ul>
         </section>
       </article>
-
-      <aside class="editorial-sidebar" aria-label="Trust pages">
+      <aside class="editorial-sidebar" aria-label="信任页">
         <div class="link-rail">
-          <h3>Trust Pages</h3>
+          <h3>关于与披露</h3>
           <ul class="bullet-list">
-            <li><a href="/about/">About</a></li>
-            <li><a href="/methodology/">Methodology</a></li>
-            <li><a href="/disclosure/">Affiliate Disclosure</a></li>
-            <li><a href="/author/triss/">Author · Triss</a></li>
+            <li><a href="/about/">关于本站</a></li>
+            <li><a href="/methodology/">核验方法</a></li>
+            <li><a href="/disclosure/">推广披露</a></li>
+            <li><a href="/author/triss/">作者 · Triss</a></li>
           </ul>
         </div>
       </aside>

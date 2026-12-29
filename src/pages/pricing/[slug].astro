@@ -50,7 +50,7 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
           <h1>{legacyPage.titleSlot}</h1>
           <p class="editorial-lead" data-page-summary="true">{legacyPage.summarySlot}</p>
           <EditorialMetaBar
-            archetypeLabel="Pricing Archetype"
+            archetypeLabel="定价档位"
             updatedLabel={legacyPage.updatedAt}
             extraNote={legacyPage.currencyNoteSlot}
           />
@@ -62,8 +62,8 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
         <div class="editorial-layout">
           <article>
             <div class="section-heading">
-              <h2>Plan &amp; Tier Slots</h2>
-              <span class="section-index">01 · TIERS</span>
+              <h2>套餐与档位</h2>
+              <span class="section-index">01 · 档位</span>
             </div>
             <div class="pricing-grid">
               {legacyPage.tiers.map((tier, idx) => {
@@ -83,13 +83,13 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
                       {tier.billingCadenceSlot && <div class="tier-cadence">{tier.billingCadenceSlot}</div>}
                       <p style="font-size:14px; color:var(--color-muted);">{tier.summarySlot}</p>
                       <hr class="tier-divider" />
-                      <div class="tier-section-label">Included Slots</div>
+                      <div class="tier-section-label">包含内容</div>
                       <ul class="bullet-list" style="font-size:14px;">
                         {tier.featuresSlot.map((feat) => <li>{feat}</li>)}
                       </ul>
                       {tier.limitsSlot.length > 0 && (
                         <>
-                          <div class="tier-section-label">Limits &amp; Quotas</div>
+                          <div class="tier-section-label">额度与限制</div>
                           <ul class="bullet-list" style="font-size:13px; color:var(--color-muted);">
                             {tier.limitsSlot.map((lim) => <li>{lim}</li>)}
                           </ul>
@@ -97,7 +97,7 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
                       )}
                       {tier.cautionSlot && (
                         <div class="caution-callout" style="font-size:13px;" role="note">
-                          <strong>Billing Note:</strong> {tier.cautionSlot}
+                          <strong>计费说明：</strong> {tier.cautionSlot}
                         </div>
                       )}
                     </div>
@@ -105,7 +105,7 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
                       <AffiliateSlot
                         affiliateRef={tierSlot.ref}
                         capped={tierSlot.capped}
-                        ctaLabel="Select Plan Slot"
+                        ctaLabel="查看合作入口"
                         slotContext={`pricing:${legacyPage.slug}:tier:${idx + 1}`}
                       />
                     </div>
@@ -114,8 +114,8 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
               })}
             </div>
             <div class="section-heading">
-              <h2>Side-by-Side Comparison Matrix</h2>
-              <span class="section-index">02 · MATRIX</span>
+              <h2>并排对照表</h2>
+              <span class="section-index">02 · 对照表</span>
             </div>
             <div class="table-wrap">
               <table class="editorial-table" data-comparison-table="true">
@@ -132,19 +132,19 @@ const legacyPage = page.archetype === 'pricing' ? page : null;
                 </tbody>
               </table>
             </div>
-            <FaqSection items={legacyPage.faqSlot} heading="Pricing FAQ" sectionIndex="03 · FAQ SCHEMA" />
-            <RelatedLinks items={legacyPage.relatedLinks} heading="Related Pricing &amp; Comparison Pages" />
+            <FaqSection items={legacyPage.faqSlot} heading="常见问题" sectionIndex="03 · 常见问题" />
+            <RelatedLinks items={legacyPage.relatedLinks} heading="相关价格与对比页面" />
           </article>
-          <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+          <aside class="editorial-sidebar" aria-label="相关导航与推广位">
             <AffiliateSlot
               affiliateRef={planAffiliateBudget([legacyPage.heroAffiliateRef, ...legacyPage.tiers.map((t) => t.affiliate_ref)], 3)[0].ref}
-              ctaLabel="Primary Partner Slot"
+              ctaLabel="查看合作入口"
               variant="card"
               slotContext={`pricing:${legacyPage.slug}:sidebar-hero`}
             />
-            <InternalLinkRail heading="Parent & Related Rankings" slotId="pricing-to-ranking" items={legacyPage.internalLinks.relatedRankings} />
-            <InternalLinkRail heading="Related Pricing Guides" slotId="pricing-related" items={legacyPage.internalLinks.relatedPricing} />
-            <InternalLinkRail heading="Category Hubs" slotId="pricing-category-hubs" items={legacyPage.internalLinks.categoryHubs} />
+            <InternalLinkRail heading="相关榜单" slotId="pricing-to-ranking" items={legacyPage.internalLinks.relatedRankings} />
+            <InternalLinkRail heading="相关定价指南" slotId="pricing-related" items={legacyPage.internalLinks.relatedPricing} />
+            <InternalLinkRail heading="分类栏目" slotId="pricing-category-hubs" items={legacyPage.internalLinks.categoryHubs} />
           </aside>
         </div>
       </div>

@@ -14,7 +14,7 @@
  * - FAQ items 3-5, curated internal links 4-6, summary ~160 chars
  */
 export const BRAND_NAME = "Triss's Toolbox";
-export const BRAND_SUBTITLE = 'Editorial Field Guide & Pricing Desk';
+export const BRAND_SUBTITLE = '价格与实测编辑台';
 
 export type PageArchetype =
   | 'ranking'

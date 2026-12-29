@@ -3,14 +3,13 @@ import MagazineLayout from '../../layouts/MagazineLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { buildBreadcrumbSchema } from '../../lib/schema';
 import { loadPricingPages, loadPricingTablePage, loadProviderPricingPages } from '../../lib/seo-data-adapter';
-
 const pages = loadPricingPages();
 const providerPages = loadProviderPricingPages();
 const tablePage = loadPricingTablePage();
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Pricing', href: '/pricing/' },
+  { label: '首页', href: '/' },
+  { label: '定价目录', href: '/pricing/' },
 ];
 const isSkeletonPreview =
   pages.every((p) => p.isSkeletonPreview) &&
@@ -18,8 +17,8 @@ const isSkeletonPreview =
   (tablePage ? tablePage.isSkeletonPreview : true);
 ---
 <MagazineLayout
-  title="Pricing Guides Directory"
-  description="Browse the LLM API pricing master table, provider pricing pages and structured plan breakdowns published by Triss's Toolbox."
+  title="模型定价目录：API 价格总表与厂商价格页"
+  description="浏览 Triss's Toolbox 整理的 LLM API 价格总表、厂商价格页与套餐档位拆分。"
   canonicalPath="/pricing/"
   schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
   isSkeletonPreview={isSkeletonPreview}
@@ -28,35 +27,30 @@ const isSkeletonPreview =
 >
   <div class="container">
     <Breadcrumbs items={breadcrumbs} />
-
     <section class="editorial-hero">
-      <div class="kicker">TEMPLATE C · PRICING DIRECTORY</div>
-      <h1>LLM API Pricing &amp; Plan Breakdowns</h1>
+      <div class="kicker">定价目录 · 大模型 API</div>
+      <h1>LLM API 价格与套餐档位目录</h1>
       <p class="editorial-lead">
-        The pricing cluster starts with the LLM API master table, then fans out to provider detail
-        pages and plan tier breakdowns. Every rate row carries source_url and checked_at, and rows
-        older than thirty days flip to Needs Review / 待复核.
+        定价专题从 LLM API 价格总表开始，向下展开到各家厂商价格页与套餐档位拆分。每条费率都标注官方来源与核验日期，核验日期超过 30 天会自动标记为“待复核（超 30 天）”。
       </p>
     </section>
-
     {
       tablePage && (
         <a class="hub-card" href="/pricing/llm-api/" style="margin-bottom: 32px;">
           <div>
-            <span class="kicker" style="margin-bottom: 6px;">Template C · Master Table</span>
+            <span class="kicker" style="margin-bottom: 6px;">价格总表</span>
             <h3>{tablePage.titleSlot}</h3>
             <p>{tablePage.summarySlot}</p>
           </div>
           <span class="hub-card-cta">
-            Open master table ({tablePage.rows.length} rate rows) &rarr;
+            打开价格总表（{tablePage.rows.length} 条费率）&rarr;
           </span>
         </a>
       )
     }
-
     <div class="section-heading">
-      <h2>Provider Pricing Pages</h2>
-      <span class="section-index">01 · PROVIDERS</span>
+      <h2>厂商价格页</h2>
+      <span class="section-index">01 · 厂商</span>
     </div>
     <div class="hub-grid" data-internal-link-slot="pricing-directory-providers">
       {
@@ -64,20 +58,19 @@ const isSkeletonPreview =
           <a class="hub-card" href={`/pricing/${page.providerSlug}/`}>
             <div>
               <span class="kicker" style="margin-bottom: 6px;">
-                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Provider Pricing'}
+                厂商定价 · 待核验
               </span>
-              <h3>{page.providerName} API Pricing</h3>
+              <h3>{page.providerName} API 价格页</h3>
               <p>{page.summarySlot}</p>
             </div>
-            <span class="hub-card-cta">Inspect {page.models.length} model slots &rarr;</span>
+            <span class="hub-card-cta">查看 {page.models.length} 个模型位 &rarr;</span>
           </a>
         ))
       }
     </div>
-
     <div class="section-heading">
-      <h2>Plan &amp; Tier Breakdowns</h2>
-      <span class="section-index">02 · TIERS</span>
+      <h2>套餐与档位拆分</h2>
+      <span class="section-index">02 · 档位</span>
     </div>
     <div class="hub-grid" data-internal-link-slot="pricing-directory-grid">
       {
@@ -85,12 +78,12 @@ const isSkeletonPreview =
           <a class="hub-card" href={`/pricing/${page.slug}/`}>
             <div>
               <span class="kicker" style="margin-bottom: 6px;">
-                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Pricing Guide'}
+                套餐档位
               </span>
               <h3>{page.titleSlot}</h3>
               <p>{page.summarySlot}</p>
             </div>
-            <span class="hub-card-cta">Compare {page.tiers.length} tier slots &rarr;</span>
+            <span class="hub-card-cta">对比 {page.tiers.length} 个档位 &rarr;</span>
           </a>
         ))
       }

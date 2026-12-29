@@ -5,7 +5,6 @@ import EditorialMetaBar from '../components/EditorialMetaBar.astro';
 import { FTC_DISCLOSURE_CN, FTC_DISCLOSURE_EN, PAID_LINK_LABEL } from '../lib/contracts';
 import { DEFAULT_AUTHOR, SITE_AI_DISCLOSURE, getTrustPage } from '../lib/site-meta';
 import { buildTrustPageSchemas } from '../lib/schema';
-
 const def = getTrustPage('disclosure');
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const schemas = buildTrustPageSchemas(siteBase, def, 'disclosure');
@@ -30,59 +29,50 @@ const schemas = buildTrustPageSchemas(siteBase, def, 'disclosure');
       <div class="kicker">{def.kicker}</div>
       <h1>{def.title}</h1>
       <p class="editorial-lead" data-page-summary="true">{def.summary}</p>
-      <EditorialMetaBar archetypeLabel="Trust Page · Disclosure" updatedLabel={def.updatedAt} />
+      <EditorialMetaBar archetypeLabel="信任页 · 推广披露" updatedLabel={def.updatedAt} />
     </header>
-
     <div class="editorial-layout">
       <article data-article-body="true">
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>The exact sentence next to recommendations</h2>
-          <p data-ftc-disclosure-en="true">{FTC_DISCLOSURE_EN}</p>
-          <p data-ftc-disclosure-cn="true" lang="zh-Hans">{FTC_DISCLOSURE_CN}</p>
+          <h2>推荐位旁的完整措辞</h2>
+          <p data-ftc-disclosure-cn="true" lang="zh-Hans">{FTC_DISCLOSURE_CN}。</p>
+          <p data-ftc-disclosure-en="true" lang="en">{FTC_DISCLOSURE_EN}</p>
           <p>
-            The same sentence sits at the top of every page and again next to the tables and
-            recommendation blocks where a partner link can appear.
+            这句话固定出现在每页顶部，也会再次出现在可能含合作链接的表格与推荐模块旁边。
           </p>
         </section>
-
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>How partner links are marked</h2>
+          <h2>推广链接如何标注</h2>
           <ul class="bullet-list">
-            <li>Every partner link carries <code>rel="sponsored nofollow noopener noreferrer"</code> and opens in a new tab.</li>
-            <li>Every partner button or placeholder shows the label "{PAID_LINK_LABEL}".</li>
-            <li>Partner slots are capped at three per page. Extra candidates stay listed neutrally without a link.</li>
-            <li>A page with no partner key prints an editorial listing note instead of a button.</li>
+            <li>每个推广链接都标注为“sponsored（推广）、nofollow（不传递权重）、noopener、noreferrer”，并在新标签页打开。</li>
+            <li>每个推广按钮或推广位都显示“{PAID_LINK_LABEL}”字样。</li>
+            <li>每页推广位最多三个，超出上限的候选以中性收录展示，不带链接。</li>
+            <li>没有绑定合作链接的条目显示中性收录说明，而不是按钮。</li>
           </ul>
         </section>
-
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>What a partner key never changes</h2>
+          <h2>合作身份从不影响什么</h2>
           <p>
-            Partner status never changes list order, the scenario verdict, the price rows, the
-            missing gap notes or the benchmark numbers. A comparison page picks a side based on the
-            published test protocol, not on whether a partner key exists for either tool.
+            是否合作从不影响排序、场景结论、价格数据、“仍缺什么”说明与实测数字。
+            对比页依据公开的测试协议决定取舍，而不是看某一方有没有合作链接。
           </p>
         </section>
-
         <section class="paper-card">
-          <h2>Other ways the site may earn</h2>
+          <h2>其他可能的收入来源</h2>
           <p>
-            The site may earn a commission through partner links. No paid placement, no sponsored
-            verdict and no paid removal of a missing gap note is offered. Any future revenue source
-            will be listed on this page before it goes live. See also the
-            <a href="/about/">about page</a> and the <a href="/methodology/">methodology page</a>.
+            本站可能通过推广链接获得佣金。不提供付费排名、不提供付费结论、也不提供付费删除“仍缺什么”说明。
+            未来若有新的收入来源，会在上线前先写到本页。另见<a href="/about/">关于本站</a>与<a href="/methodology/">核验方法</a>。
           </p>
         </section>
       </article>
-
-      <aside class="editorial-sidebar" aria-label="Trust pages">
+      <aside class="editorial-sidebar" aria-label="信任页">
         <div class="link-rail">
-          <h3>Trust Pages</h3>
+          <h3>关于与披露</h3>
           <ul class="bullet-list">
-            <li><a href="/about/">About</a></li>
-            <li><a href="/methodology/">Methodology</a></li>
-            <li><a href="/disclosure/">Affiliate Disclosure</a></li>
-            <li><a href="/author/triss/">Author · Triss</a></li>
+            <li><a href="/about/">关于本站</a></li>
+            <li><a href="/methodology/">核验方法</a></li>
+            <li><a href="/disclosure/">推广披露</a></li>
+            <li><a href="/author/triss/">作者 · Triss</a></li>
           </ul>
         </div>
       </aside>

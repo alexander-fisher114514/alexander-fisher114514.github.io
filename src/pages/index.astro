@@ -12,7 +12,7 @@ import {
   loadProviderPricingPages,
   loadRankingPages,
 } from '../lib/seo-data-adapter';
-import { getBatchPlanSummary } from '../lib/batch-plan';
+import { getVerifiedPriceRows } from '../lib/live-data';
 
 const rankingPages = loadRankingPages();
 const pricingPages = loadPricingPages();
@@ -20,17 +20,40 @@ const providerPages = loadProviderPricingPages();
 const alternativesPages = loadAlternativesPages();
 const comparePages = loadComparePages();
 const tablePage = loadPricingTablePage();
-const planSummary = getBatchPlanSummary();
 
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const allPages = [...rankingPages, ...pricingPages, ...providerPages, ...alternativesPages, ...comparePages];
-const updatedAt = tablePage?.updatedAt ?? allPages[0]?.updatedAt;
+const updatedAt = tablePage?.updatedAt ?? allPages[0]?.updatedAt ?? '2026-12-29';
 
 const schemas = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase)];
 
 /**
- * Homepage priority shelf — domestic model pricing and cloud hosting pages that
- * already exist in the built site. Every href below is a real route in dist/.
+ * 首页已核验价格速览：全部来自 data/keyword-seeds.json 中 2026-12-29 核对过的
+ * 官方价格行，按“国内 / 海外 / 云 GPU”各取代表条目，原样展示价格与状态。
+ */
+const allVerifiedRows = getVerifiedPriceRows();
+const homePicks: { group: string; href: string; match: RegExp; note: string }[] = [
+  { group: '国内模型', href: '/pricing/models/tencent-hunyuan-hy4/', match: /上线 5 折/, note: '优惠至 2026-12-31 23:59:59（北京时间），之后恢复目录价' },
+  { group: '国内模型', href: '/pricing/models/tencent-hunyuan-hy4/', match: /— 目录价$/, note: '2027-01-01 00:00（北京时间）起适用' },
+  { group: '国内模型', href: '/pricing/models/tencent-hunyuan-hy4/', match: /Hy4\.1 flash/, note: '同一份官方文档的目录价' },
+  { group: '国内模型', href: '/compare/alibaba-cloud-vs-tencent-cloud/', match: /腾讯云 deepseek-v4-pro-0813 — 高峰时段/, note: '闲时人民币 4.5 / 13.5' },
+  { group: '国内模型', href: '/compare/alibaba-cloud-vs-tencent-cloud/', match: /阿里云 deepseek-v4-pro-0813 — 高峰时段/, note: '闲时人民币 4.5 / 13.5' },
+  { group: '海外模型', href: '/pricing/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-120b \(Groq\)$/, note: '缓存输入 $0.17，Batch 5 折' },
+  { group: '海外模型', href: '/pricing/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-20b/, note: '同系列较小模型' },
+  { group: '海外模型', href: '/pricing/models/cerebras-llama-3-3-70b/', match: /^gpt-oss-120b（Cerebras/, note: 'Cerebras 官方指定的替代模型' },
+  { group: '海外模型', href: '/free-tier/amd-token-lab/', match: /国际版免费档/, note: '每密钥 5 积分、有效 30 天、30 RPM' },
+  { group: '云 GPU', href: '/pricing/models/vultr-h100/', match: /^NVIDIA HGX H100 — Cloud GPU/, note: '8 卡整机节点，需联系销售' },
+  { group: '云 GPU', href: '/compare/runpod-vs-vultr/', match: /^RunPod H100 SXM（Pod）/, note: '按需单卡 Pod' },
+];
+const homePriceRows = homePicks
+  .map((pick) => {
+    const row = allVerifiedRows.find((r) => r.pageHref === pick.href && pick.match.test(r.item));
+    return row ? { ...row, group: pick.group, shortNote: pick.note } : null;
+  })
+  .filter((r): r is NonNullable<typeof r> => r !== null);
+
+/**
+ * 首页优先位：国内模型价格与云托管对比（均为站内已存在的真实路由）。
  */
 interface PriorityCard {
   href: string;
@@ -47,136 +70,203 @@ const priorityCards: PriorityCard[] = [
   {
     href: '/pricing/models/tencent-hunyuan-hy4/',
     cluster: 'domestic-model',
-    kicker: 'Domestic Model · Tencent',
-    title: 'Hunyuan Hy4 API Price',
+    kicker: '国内模型 · 腾讯云',
+    title: '混元 Hy4 API 价格',
     blurb:
-      'CNY 3 input / 9 output per 1M tokens until 2026-12-31, catalogue CNY 6 / 18 from 2027-01-01, cache CNY 0.3 and Hy4.1 flash CNY 0.5 / 2.',
-    meta: 'Checked 2026-12-29 · CNY rates',
-    cta: 'Open Hunyuan Hy4 price page',
+      '2026-12-31 前每百万 token 人民币 3 / 9，2027-01-01 起目录价人民币 6 / 18，缓存命中 0.3，Hy4.1 flash 人民币 0.5 / 2。',
+    meta: '核验日期 2026-12-29 · 人民币计价',
+    cta: '打开混元 Hy4 价格页',
     archetype: 'model-pricing',
   },
   {
     href: '/compare/alibaba-cloud-vs-tencent-cloud/',
     cluster: 'cloud-hosting',
-    kicker: 'Cloud Hosting · China',
-    title: 'Alibaba Cloud vs Tencent Cloud',
+    kicker: '国内云托管对比',
+    title: '阿里云百炼 vs 腾讯云：DeepSeek V4 Pro 价格',
     blurb:
-      'DeepSeek V4 Pro price across peak and off-peak windows, plus feature matrix, China availability notes and a scenario verdict.',
-    meta: 'Draft comparison · pending verification',
-    cta: 'Open cloud comparison',
+      '高峰与闲时两档价格、缓存命中价、功能对照、国内可用性说明与分场景结论。',
+    meta: '对比页 · 价格逐格标注核验日期',
+    cta: '打开云托管对比',
     archetype: 'compare',
   },
   {
     href: '/compare/runpod-vs-vultr/',
     cluster: 'cloud-hosting',
-    kicker: 'GPU Cloud',
-    title: 'RunPod vs Vultr',
+    kicker: 'GPU 云托管',
+    title: 'RunPod vs Vultr：H100 每 GPU 小时价格',
     blurb:
-      'H100 per GPU-hour side by side: self-serve vs contact sales, with feature matrix, China availability and who-it-is-for lists.',
-    meta: 'Draft comparison · pending verification',
-    cta: 'Open GPU cloud comparison',
+      'H100 按卡小时价并排对照：自助开通与联系销售的区别，附功能对照、国内可用性与适用人群。',
+    meta: '对比页 · 价格逐格标注核验日期',
+    cta: '打开 GPU 云对比',
     archetype: 'compare',
   },
   {
     href: '/free-tier/amd-token-lab/',
     cluster: 'free-tier',
-    kicker: 'Free Tier · AMD Token Lab',
-    title: 'AMD Token Lab Free API Limits',
+    kicker: '免费额度 · AMD Token Lab',
+    title: 'AMD Token Lab 免费 API 限额',
     blurb:
-      '5 points per key valid 30 days, 30 RPM per key with no daily reset; the separate China Token Factory resets daily.',
-    meta: 'Checked 2026-12-29',
-    cta: 'Open free tier limits',
+      '国际版每密钥 5 积分、有效 30 天、30 RPM 不按日重置；中国版 Token Factory 每日积分于北京时间 00:00 重置。',
+    meta: '核验日期 2026-12-29',
+    cta: '打开免费额度页',
     archetype: 'free-tier',
   },
   {
     href: '/pricing/models/vultr-h100/',
     cluster: 'cloud-hosting',
-    kicker: 'GPU Hosting · Vultr',
-    title: 'Vultr H100 Price Per Hour',
+    kicker: 'GPU 托管 · Vultr',
+    title: 'Vultr H100 每小时价格',
     blurb:
-      '$4.450 per GPU-hour on 8-GPU Cloud GPU and Bare Metal nodes ($35.60 per node-hour), contact sales, 1-hour minimum.',
-    meta: 'Checked 2026-12-29 · USD rates',
-    cta: 'Open Vultr H100 price page',
+      '8 卡 Cloud GPU 与裸金属节点每 GPU 小时 $4.450（整机节点 $35.60 / 节点小时），需联系销售，最低 1 小时。',
+    meta: '核验日期 2026-12-29 · 美元计价',
+    cta: '打开 Vultr H100 价格页',
     archetype: 'model-pricing',
   },
   {
     href: '/pricing/deepseek/',
     cluster: 'domestic-model',
-    kicker: 'Domestic Model · DeepSeek',
-    title: 'DeepSeek API Pricing',
+    kicker: '国内模型 · DeepSeek',
+    title: 'DeepSeek API 价格',
     blurb:
-      'Provider rate slots with provenance stamps, hidden-cost fields and a monthly cost example; draft page pending verified vendor rates.',
-    meta: 'Draft provider page · pending verification',
-    cta: 'Open DeepSeek pricing',
+      '按厂商整理的费率位、隐藏成本字段与月度账单示例；厂商费率待逐项核验后填入。',
+    meta: '厂商价格页 · 费率待核验',
+    cta: '打开 DeepSeek 价格页',
     archetype: 'provider-pricing',
   },
   {
     href: '/pricing/models/groq-gpt-oss-120b/',
-    cluster: 'domestic-model',
-    kicker: 'Open-Weight Inference · Groq',
-    title: 'Groq GPT-OSS 120B Price',
+    cluster: 'overseas-model',
+    kicker: '开源模型推理 · Groq',
+    title: 'Groq GPT-OSS 120B 价格',
     blurb:
-      '$0.33 input / $0.71 output per 1M tokens, $0.17 cached input, batch 50% off; up from $0.15 in the 2025-10-21 changelog.',
-    meta: 'Checked 2026-12-29 · USD rates',
-    cta: 'Open GPT-OSS 120B price page',
+      '每百万 token 输入 $0.33 / 输出 $0.71，缓存输入 $0.17，Batch 5 折；2025-10-21 变更日志显示此前为 $0.15。',
+    meta: '核验日期 2026-12-29 · 美元计价',
+    cta: '打开 GPT-OSS 120B 价格页',
     archetype: 'model-pricing',
   },
 ];
 
 /**
- * Main-slot guard: /alternatives/zapier and /alternatives/notion stay off the
- * homepage (hub cards, route rails, hero). The filter keeps them out even if a
- * later batch publishes those pages.
+ * 首页主位屏蔽：/alternatives/zapier 与 /alternatives/notion 不上首页。
  */
 const HIDDEN_HOME_ALTERNATIVE = /(?:^|[^a-z0-9])(?:zapier|notion)(?=$|[^a-z0-9])/i;
 const homeAlternativesPages = alternativesPages.filter(
   (page) => !HIDDEN_HOME_ALTERNATIVE.test(page.slug) && !HIDDEN_HOME_ALTERNATIVE.test(page.toolName)
 );
-/**
- * Homepage rails only list real pages: sample/skeleton ranking stubs stay off
- * the front page (they remain reachable from the /rankings/ hub).
- */
 const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
 ---
 <MagazineLayout
-  title={`${BRAND_NAME} — LLM API Pricing, Domestic Models & Cloud Hosting Comparisons`}
-  description="Editorial field guide for AI tool pricing: domestic model API rates such as Tencent Hunyuan and DeepSeek, cloud hosting and GPU comparisons, an LLM API master table and head-to-head comparisons."
+  title={`${BRAND_NAME} — 大模型 API 价格、国内模型与云托管对比`}
+  description="Triss's Toolbox：大模型 API 价格与云托管对比的编辑台。逐行核验国内模型（腾讯混元、DeepSeek）、海外模型与云 GPU 官方价格，附同题实测延迟数据、定价页每日巡检与跨年截止日。"
   canonicalPath="/"
   schemas={schemas}
   isSkeletonPreview={false}
   noindex={true}
+  indexable={false}
   pageKind="hub"
   updatedAt={updatedAt}
 >
   <div class="container">
     <section class="editorial-hero">
-      <div class="kicker">TRISS'S TOOLBOX · EDITORIAL FIELD GUIDE</div>
-      <h1>LLM API Pricing, Domestic Models &amp; Cloud Hosting Comparisons</h1>
+      <div class="kicker">TRISS'S TOOLBOX · 价格与实测编辑台</div>
+      <h1>大模型 API 价格、国内模型与云托管对比</h1>
       <p class="editorial-lead" data-page-summary="true">
-        A static editorial desk for AI tool pricing. The front shelf tracks domestic model rates
-        and cloud hosting comparisons: Tencent Hunyuan and DeepSeek pricing, Alibaba Cloud vs
-        Tencent Cloud, RunPod vs Vultr, Vultr H100 and the AMD Token Lab free tier. The LLM API
-        master table, provider pages and head-to-head comparisons sit behind it, each with source
-        stamps and documented gaps.
+        一个专注 AI 工具价格的静态编辑站。首页先看已核验的官方价格速览：腾讯混元、DeepSeek、Groq、Cerebras、AMD 免费额度、Vultr 与 RunPod 的 H100 报价；再看同题实测的延迟数据、15 个官方定价页的每日巡检，以及跨年截止日提醒。每一格数字都标注核验日期与官方来源，没核实的留空写“待核验”。
       </p>
       <div class="meta-bar">
         <div class="meta-items">
-          <span class="meta-tag">Priority: Domestic Models &amp; Cloud Hosting</span>
-          <span class="meta-tag">Provider Pages: {providerPages.length}</span>
-          <span class="meta-tag">Comparisons: {comparePages.length}</span>
-          <span>Source-stamped · Partner slots capped at 3</span>
+          <span class="meta-tag">优先：国内模型与云托管</span>
+          <span class="meta-tag">厂商价格页：{providerPages.length}</span>
+          <span class="meta-tag">横向对比：{comparePages.length}</span>
+          <span>逐格标注来源 · 每页推广位最多 3 个</span>
         </div>
-        <a href="/sitemap-index.xml">Inspect Sitemap Index</a>
+        <a href="/sitemap-index.xml">查看站点地图</a>
       </div>
     </section>
 
     <div class="section-heading">
-      <h2>Domestic Models &amp; Cloud Hosting Comparisons</h2>
-      <span class="section-index">01 · PRIORITY</span>
+      <h2>已核验模型价格速览</h2>
+      <span class="section-index">00 · 官方价格</span>
+    </div>
+    <p class="batch-plan-note">
+      下表只收录 2026-12-29 在厂商官方页面核实过的价格行，按国内模型、海外模型与云 GPU 分组，原样保留厂商单位与状态说明；没有核实过的价格不补数字。完整清单见 <a href="/ranking/">排行榜</a>。
+    </p>
+    <div class="table-wrap">
+      <table class="editorial-table" data-verified-price-overview="true">
+        <thead>
+          <tr>
+            <th scope="col">分组</th>
+            <th scope="col">模型 / 条目</th>
+            <th scope="col">官方价格</th>
+            <th scope="col">单位</th>
+            <th scope="col">备注</th>
+            <th scope="col">核验日期</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          {homePriceRows.map((r) => (
+            <tr data-verified-price-row="true">
+              <td>{r.group}</td>
+              <td><strong>{r.item}</strong><br /><span>{r.statusNote}</span></td>
+              <td>{r.price}</td>
+              <td>{r.unit}</td>
+              <td>{r.shortNote}</td>
+              <td><time datetime={r.checkedAt}>{r.checkedAt}</time></td>
+              <td>
+                <a href={r.sourceUrl} rel="nofollow noopener noreferrer" target="_blank">官方来源</a>
+                {' · '}
+                <a href={r.pageHref}>核验记录</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-heading">
+      <h2>新栏目：排行榜、实测与价格监控</h2>
+      <span class="section-index">01 · 数据栏目</span>
+    </div>
+    <div class="hub-grid">
+      <a class="hub-card" href="/ranking/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">排行榜</span>
+          <h3>模型价格与实测延迟排行榜</h3>
+          <p>
+            官方目录价与同题实测延迟分开成表：已核验价格、首 token 延迟 p50/p95、输出速度与总耗时，附跨年截止日与来源说明。
+          </p>
+        </div>
+        <span class="hub-card-cta">打开排行榜 &rarr;</span>
+      </a>
+      <a class="hub-card" href="/benchmarks/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">实测数据</span>
+          <h3>同题双侧实测：方法与结果</h3>
+          <p>
+            同一测试密钥、同一套 30 道题、同一时间窗口的 4 组对比结果，含测试条件、指标口径与已知限制。
+          </p>
+        </div>
+        <span class="hub-card-cta">查看实测数据 &rarr;</span>
+      </a>
+      <a class="hub-card" href="/price-watch/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">价格监控</span>
+          <h3>15 个官方定价页每日巡检</h3>
+          <p>
+            每天 07:15（北京时间）对国内、海外与云 GPU 官方定价页做文本哈希巡检，记录抓取状态、变动时间与检测到的页面改动。
+          </p>
+        </div>
+        <span class="hub-card-cta">查看价格监控 &rarr;</span>
+      </a>
+    </div>
+
+    <div class="section-heading">
+      <h2>国内模型与云托管对比</h2>
+      <span class="section-index">02 · 优先阅读</span>
     </div>
     <p class="priority-lead">
-      国内模型与云托管对比 — the pages readers open first: per-million-token rates for domestic
-      models, China cloud and GPU hosting comparisons, and free-tier limits checked on 2026-12-29.
+      读者最常打开的页面：国内模型每百万 token 报价、国内云与 GPU 托管对比，以及 2026-12-29 核验的免费额度。
     </p>
 
     <div class="priority-grid" data-priority-section="domestic-models-cloud-hosting">
@@ -203,76 +293,69 @@ const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
     </div>
 
     <div class="section-heading">
-      <h2>Template Hubs</h2>
-      <span class="section-index">02 · TEMPLATES</span>
+      <h2>栏目导航</h2>
+      <span class="section-index">03 · 全部栏目</span>
     </div>
 
     <div class="hub-grid">
       <a class="hub-card" href="/pricing/llm-api/">
         <div>
-          <span class="kicker" style="margin-bottom: 6px;">Template C · Master Table</span>
-          <h3>LLM API Pricing Master Table</h3>
+          <span class="kicker" style="margin-bottom: 6px;">价格总表</span>
+          <h3>LLM API 价格总表</h3>
           <p>
-            Sortable per-million-token rate rows from {providerPages.length} providers with a native
-            token-cost calculator, source links and 30-day freshness stamps.
+            来自 {providerPages.length} 家厂商的每百万 token 费率行，附来源链接与 30 天新鲜度标注。
           </p>
         </div>
         <span class="hub-card-cta">
-          Open master table ({tablePage?.rows.length ?? 0} rows) &rarr;
+          打开价格总表（{tablePage?.rows.length ?? 0} 行）&rarr;
         </span>
       </a>
 
       <a class="hub-card" href="/pricing/">
         <div>
-          <span class="kicker" style="margin-bottom: 6px;">Template C · Providers</span>
-          <h3>Provider Pricing Pages</h3>
+          <span class="kicker" style="margin-bottom: 6px;">厂商价格页</span>
+          <h3>厂商定价目录</h3>
           <p>
-            One detail page per provider with rate slots, model parameter rows, provenance stamps,
-            FAQ schema and capped partner slots.
+            每家厂商一页：费率位、模型参数行、来源标注、常见问题与限量的推广位。
           </p>
         </div>
-        <span class="hub-card-cta">Browse Pricing Hub ({providerPages.length}) &rarr;</span>
+        <span class="hub-card-cta">浏览定价目录（{providerPages.length}）&rarr;</span>
       </a>
 
       <a class="hub-card" href="/compare/">
         <div>
-          <span class="kicker" style="margin-bottom: 6px;">Template A · Compare</span>
-          <h3>Head-to-Head Comparisons</h3>
+          <span class="kicker" style="margin-bottom: 6px;">横向对比</span>
+          <h3>模型与工具逐项对比</h3>
           <p>
-            Alphabetical canonical URLs with verdict, price table, feature matrix, China
-            availability, who-it-is-for lists and FAQ. Reverse URLs return a 301 redirect.
+            结论、价格对照表、功能对照、国内可用性、适用人群与常见问题；字母序规范网址，反序网址 301 跳转。
           </p>
         </div>
-        <span class="hub-card-cta">Browse Comparisons ({comparePages.length}) &rarr;</span>
+        <span class="hub-card-cta">浏览横向对比（{comparePages.length}）&rarr;</span>
       </a>
 
       <a class="hub-card hub-card--quiet" href="/alternatives/">
         <div>
-          <span class="kicker" style="margin-bottom: 6px;">Template B · Alternatives · Secondary shelf</span>
-          <h3>Alternatives Guides</h3>
+          <span class="kicker" style="margin-bottom: 6px;">平替指南 · 次要栏目</span>
+          <h3>平替指南</h3>
           <p>
-            Kept on a quieter shelf: five to ten alternatives per page, each with a mandatory
-            missing gap note, verified-first ordering and explicit Unverified / Pending Test labels.
+            每页 5 到 10 个候选，每个都必须写明“仍缺什么”，已实测的排在前面，未实测的明确标注“待实测”。
           </p>
         </div>
-        <span class="hub-card-cta">Browse Alternatives ({homeAlternativesPages.length}) &rarr;</span>
+        <span class="hub-card-cta">浏览平替指南（{homeAlternativesPages.length}）&rarr;</span>
       </a>
     </div>
 
     <div class="section-heading">
-      <h2>Batch Plan &amp; Route Slots</h2>
-      <span class="section-index">03 · TAXONOMY</span>
+      <h2>全部页面入口</h2>
+      <span class="section-index">04 · 站点索引</span>
     </div>
     <p class="batch-plan-note">
-      Rollout order follows the batch plan: Template C master table plus {planSummary.providers}
-      provider pages first, then {planSummary.alternatives} alternatives slots, then
-      {planSummary.compare} comparison slots. Every page below stays noindex, nofollow until its
-      rates are verified against the vendor source.
+      上线顺序按批次计划：先做价格总表与厂商价格页，再做平替指南与横向对比；价格逐项对照厂商官方来源核实之前，页面保持不收录。
     </p>
 
     <div class="hub-grid">
       <InternalLinkRail
-        heading="Domestic Models & Cloud Hosting Routes"
+        heading="国内模型与云托管入口"
         slotId="home-domestic-cloud-index"
         items={priorityCards.map((card) => ({
           label: card.title,
@@ -283,45 +366,45 @@ const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
       />
 
       <InternalLinkRail
-        heading="Active Ranking Routes"
+        heading="榜单入口"
         slotId="home-ranking-index"
         items={homeRankingPages.map((page) => ({
           label: page.titleSlot,
           href: `/rankings/${page.slug}/`,
-          kicker: 'Ranking',
+          kicker: '榜单',
           archetype: 'ranking' as const,
         }))}
       />
 
       <InternalLinkRail
-        heading="Active Provider Routes"
+        heading="厂商价格页入口"
         slotId="home-provider-index"
         items={providerPages.map((page) => ({
-          label: `${page.providerName} API Pricing`,
+          label: `${page.providerName} API 价格`,
           href: `/pricing/${page.providerSlug}/`,
-          kicker: 'Provider Pricing',
+          kicker: '厂商价格页',
           archetype: 'provider-pricing' as const,
         }))}
       />
 
       <InternalLinkRail
-        heading="Active Alternatives Routes"
+        heading="平替指南入口"
         slotId="home-alternatives-index"
         items={homeAlternativesPages.map((page) => ({
-          label: `${page.toolName} Alternatives`,
+          label: `${page.toolName} 平替指南`,
           href: `/alternatives/${page.slug}/`,
-          kicker: 'Alternatives',
+          kicker: '平替指南',
           archetype: 'alternatives' as const,
         }))}
       />
 
       <InternalLinkRail
-        heading="Active Comparison Routes"
+        heading="横向对比入口"
         slotId="home-compare-index"
         items={comparePages.map((page) => ({
           label: `${page.toolA} vs ${page.toolB}`,
           href: `/compare/${page.slug}/`,
-          kicker: 'Compare',
+          kicker: '对比',
           archetype: 'compare' as const,
         }))}
       />

@@ -1,0 +1,320 @@
+---
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import InternalLinkRail from '../../components/InternalLinkRail.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+import { BRAND_NAME } from '../../lib/contracts';
+import { getBenchmarkRows, getDeadlines, getVerifiedPriceRows } from '../../lib/live-data';
+
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const updatedAt = '2026-12-29';
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '排行榜', href: '/ranking/' },
+];
+const verifiedRows = getVerifiedPriceRows();
+const domesticRows = verifiedRows.filter((r) => r.group === 'domestic');
+const overseasRows = verifiedRows.filter((r) => r.group === 'overseas');
+const gpuRows = verifiedRows.filter((r) => r.group === 'cloud-gpu');
+const benchmarkRows = getBenchmarkRows();
+const deadlines = getDeadlines();
+
+const fmtMs = (n: number | null) => (n === null ? '—' : n.toLocaleString('en-US', { maximumFractionDigits: 2 }));
+const fmtTps = (n: number | null) => (n === null ? '不展示' : n.toFixed(2));
+
+const deadlineRows = deadlines.items.map((d) => ({
+  ...d,
+  beijing: new Date(new Date(d.iso).getTime() + 8 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' '),
+}));
+---
+
+<MagazineLayout
+  title={`模型价格与实测延迟排行榜 · 数据说明 | ${BRAND_NAME}`}
+  description="Triss's Toolbox 排行榜：已核验官方目录价（国内模型、海外模型、云 GPU）与同题双侧实测延迟数据，逐行标注核验日期与官方来源，并列出跨年截止日。"
+  canonicalPath="/ranking/"
+  schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
+  isSkeletonPreview={false}
+  noindex={true}
+  indexable={false}
+  pageKind="hub"
+  updatedAt={updatedAt}
+>
+  <div class="container" data-ranking-page="true" data-ranking-updated={updatedAt}>
+    <Breadcrumbs items={breadcrumbs} />
+    <section class="editorial-hero">
+      <div class="kicker">排行榜 · 价格与实测</div>
+      <h1>模型价格与实测延迟排行榜</h1>
+      <p class="editorial-lead">
+        本页把两类数据分开摆：一类是逐行核对官方定价页得到的“官方目录价”，另一类是同一套 30 题、同一时间窗口跑出来的“实测数据”。两类数据各自成表，不混算成一个总分，也不做未经实测支撑的名次结论。
+      </p>
+      <div class="meta-bar">
+        <div class="meta-items">
+          <span class="meta-tag">更新时间：{updatedAt}</span>
+          <span class="meta-tag">更新周期：定价页每日 07:15（北京时间）自动哈希巡检；实测数据按批次运行（本批 {updatedAt}）</span>
+          <span class="meta-tag">已核验价格条目：{verifiedRows.length}</span>
+          <span class="meta-tag">实测模型：{benchmarkRows.length}</span>
+        </div>
+      </div>
+      <div class="caution-callout" data-ranking-source-legend="true" role="note">
+        <strong>数据来源说明：</strong>“官方目录价”= 2026-12-29 直接读取厂商官方定价页或官方文档并附来源链接的价格行，未核验的保持空白或写“待核验”；“实测数据”= 同一测试密钥、同一套 30 道题、同一时间窗口下测得的首 token 延迟（TTFT）、吞吐与总耗时，只反映这一批测试的条件。两类数据都逐行标注核验日期，不互相替代。
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>一、已核验官方价格</h2>
+      <span class="section-index">01 · 官方目录价</span>
+    </div>
+    <p class="batch-plan-note">
+      下表只列 2026-12-29 在官方页面核实过的价格行，原样保留厂商的单位与状态说明（在售、已下架、联系销售、优惠期等）；没有核实过的价格不补数字。点击“官方来源”可回到厂商原页，“价格页”可看该模型的核验记录与隐藏成本项。
+    </p>
+
+    <div class="section-heading">
+      <h3>国内模型</h3>
+      <span class="section-index">1.1 · 人民币计价</span>
+    </div>
+    <div class="table-wrap">
+      <table class="editorial-table" data-verified-price-table="domestic">
+        <thead>
+          <tr>
+            <th scope="col">厂商</th>
+            <th scope="col">模型 / 条目</th>
+            <th scope="col">官方价格</th>
+            <th scope="col">单位</th>
+            <th scope="col">状态说明</th>
+            <th scope="col">核验日期</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          {domesticRows.map((r) => (
+            <tr data-verified-price-row="true">
+              <td>{r.vendor}</td>
+              <td><strong>{r.item}</strong></td>
+              <td>{r.price}</td>
+              <td>{r.unit}</td>
+              <td>{r.statusNote}</td>
+              <td><time datetime={r.checkedAt}>{r.checkedAt}</time></td>
+              <td>
+                <a href={r.sourceUrl} rel="nofollow noopener noreferrer" target="_blank">官方来源</a>
+                {' · '}
+                <a href={r.pageHref}>{r.pageLabel}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-heading">
+      <h3>海外模型与免费额度</h3>
+      <span class="section-index">1.2 · 美元计价 / 积分</span>
+    </div>
+    <div class="table-wrap">
+      <table class="editorial-table" data-verified-price-table="overseas">
+        <thead>
+          <tr>
+            <th scope="col">厂商</th>
+            <th scope="col">模型 / 条目</th>
+            <th scope="col">官方价格</th>
+            <th scope="col">单位</th>
+            <th scope="col">状态说明</th>
+            <th scope="col">核验日期</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          {overseasRows.map((r) => (
+            <tr data-verified-price-row="true">
+              <td>{r.vendor}</td>
+              <td><strong>{r.item}</strong></td>
+              <td>{r.price}</td>
+              <td>{r.unit}</td>
+              <td>{r.statusNote}</td>
+              <td><time datetime={r.checkedAt}>{r.checkedAt}</time></td>
+              <td>
+                <a href={r.sourceUrl} rel="nofollow noopener noreferrer" target="_blank">官方来源</a>
+                {' · '}
+                <a href={r.pageHref}>{r.pageLabel}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-heading">
+      <h3>云 GPU 托管</h3>
+      <span class="section-index">1.3 · 美元 / GPU 小时</span>
+    </div>
+    <div class="table-wrap">
+      <table class="editorial-table" data-verified-price-table="cloud-gpu">
+        <thead>
+          <tr>
+            <th scope="col">厂商</th>
+            <th scope="col">实例 / 条目</th>
+            <th scope="col">官方价格</th>
+            <th scope="col">单位</th>
+            <th scope="col">状态说明</th>
+            <th scope="col">核验日期</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          {gpuRows.map((r) => (
+            <tr data-verified-price-row="true">
+              <td>{r.vendor}</td>
+              <td><strong>{r.item}</strong></td>
+              <td>{r.price}</td>
+              <td>{r.unit}</td>
+              <td>{r.statusNote}</td>
+              <td><time datetime={r.checkedAt}>{r.checkedAt}</time></td>
+              <td>
+                <a href={r.sourceUrl} rel="nofollow noopener noreferrer" target="_blank">官方来源</a>
+                {' · '}
+                <a href={r.pageHref}>{r.pageLabel}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-heading">
+      <h2>二、实测延迟数据</h2>
+      <span class="section-index">02 · 同题双侧实测</span>
+    </div>
+    <p class="batch-plan-note">
+      本批实测使用同一测试密钥、同一套 30 道题（摘要 8、代码 8、长文 7、结构化输出 7），每个模型 30 题全部成功、错误率 0%。下表按首 token 延迟（TTFT p50）从低到高排列，只展示测得的原始指标，不做综合评分。
+    </p>
+    <div class="table-wrap">
+      <table class="editorial-table" data-benchmark-table="ranking">
+        <thead>
+          <tr>
+            <th scope="col">模型</th>
+            <th scope="col">所属对比</th>
+            <th scope="col">首 token 延迟 p50（毫秒）</th>
+            <th scope="col">首 token 延迟 p95（毫秒）</th>
+            <th scope="col">输出速度均值（token/秒）</th>
+            <th scope="col">总耗时 p50（毫秒）</th>
+            <th scope="col">成功 / 错误</th>
+            <th scope="col">实测时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {benchmarkRows.map((r) => (
+            <tr data-benchmark-row="true" data-tps-suppressed={r.tpsSuppressed ? 'true' : 'false'}>
+              <td><strong>{r.model}</strong></td>
+              <td>{r.pairTitle}</td>
+              <td>{fmtMs(r.ttft_ms_p50)}</td>
+              <td>{fmtMs(r.ttft_ms_p95)}</td>
+              <td>
+                {r.tpsSuppressed ? (
+                  <span data-tps-suppressed-label="true">流式非增量（不展示 tps）</span>
+                ) : (
+                  fmtTps(r.tokens_per_sec_mean)
+                )}
+              </td>
+              <td>{fmtMs(r.total_ms_p50)}</td>
+              <td>{r.ok} / {r.error}</td>
+              <td>{r.generatedAtBeijing}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="batch-plan-note">
+      说明：Kimi K3.1 Pro 这一侧的流式返回不是逐 token 增量推送，按增量口径算出的输出速度会失真，因此不展示它的每秒 token 数，只保留总耗时 p50 与首 token 延迟；其余模型的输出速度均为原始均值。更完整的批次说明见 <a href="/benchmarks/">实测数据</a>。
+    </p>
+
+    <div class="section-heading">
+      <h2>三、跨年截止日</h2>
+      <span class="section-index">03 · 截止日与价格切换</span>
+    </div>
+    <p class="batch-plan-note">{deadlines.note}</p>
+    <div class="table-wrap">
+      <table class="editorial-table" data-deadlines-table="true">
+        <thead>
+          <tr>
+            <th scope="col">截止时间（北京时间）</th>
+            <th scope="col">事项</th>
+            <th scope="col">截止后变化</th>
+            <th scope="col">适用对象</th>
+            <th scope="col">核验状态</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          {deadlineRows.map((d) => (
+            <tr data-deadline-row={d.status}>
+              <td><time datetime={d.iso}>{d.beijing}</time></td>
+              <td><strong>{d.title}</strong><br />{d.summary}</td>
+              <td>{d.after}</td>
+              <td>{d.appliesTo}</td>
+              <td>
+                <span data-deadline-status={d.status}>{d.statusLabel}</span>
+                {d.status !== 'verified' && <><br /><span>官方文档未载明整体截止日，仅来自巡检口径与第三方说法</span></>}
+              </td>
+              <td>
+                <a href={d.sourceUrl} rel="nofollow noopener noreferrer" target="_blank">{d.sourceLabel}</a>
+                <br />核验日期：<time datetime={d.checkedAt}>{d.checkedAt}</time>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="batch-plan-note">每条截止日的备注：{deadlineRows.map((d) => `${d.title}——${d.note}`).join('；')}。</p>
+
+    <div class="section-heading">
+      <h2>四、继续查看</h2>
+      <span class="section-index">04 · 相关栏目</span>
+    </div>
+    <div class="hub-grid">
+      <a class="hub-card" href="/benchmarks/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">实测</span>
+          <h3>实测数据与测试方法</h3>
+          <p>本批 4 组对比的完整指标、测试条件、样本构成与已知限制。</p>
+        </div>
+        <span class="hub-card-cta">查看实测数据 &rarr;</span>
+      </a>
+      <a class="hub-card" href="/price-watch/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">价格监控</span>
+          <h3>定价页每日巡检</h3>
+          <p>15 个官方定价页的哈希巡检状态与首次检测到的页面变动。</p>
+        </div>
+        <span class="hub-card-cta">查看价格监控 &rarr;</span>
+      </a>
+      <a class="hub-card" href="/pricing/llm-api/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">价格总表</span>
+          <h3>LLM API 价格总表</h3>
+          <p>按每百万 token 列出的厂商费率与来源标注。</p>
+        </div>
+        <span class="hub-card-cta">打开价格总表 &rarr;</span>
+      </a>
+      <a class="hub-card hub-card--quiet" href="/rankings/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">榜单</span>
+          <h3>榜单栏目</h3>
+          <p>编辑整理的榜单页型与核验规则。</p>
+        </div>
+        <span class="hub-card-cta">打开榜单栏目 &rarr;</span>
+      </a>
+    </div>
+    <div class="hub-grid">
+      <InternalLinkRail
+        heading="定价专题"
+        slotId="ranking-related-pricing"
+        items={[
+          { label: 'LLM API 价格总表', href: '/pricing/llm-api/', kicker: '价格总表', archetype: 'pricing-table' as const },
+          { label: '定价目录', href: '/pricing/', kicker: '厂商价格页', archetype: 'provider-pricing' as const },
+          { label: '混元 Hy4 价格页', href: '/pricing/models/tencent-hunyuan-hy4/', kicker: '国内模型', archetype: 'model-pricing' as const },
+          { label: 'AMD Token Lab 免费额度', href: '/free-tier/amd-token-lab/', kicker: '免费额度', archetype: 'free-tier' as const },
+          { label: '横向对比', href: '/compare/', kicker: '对比', archetype: 'compare' as const },
+        ]}
+      />
+    </div>
+  </div>
+</MagazineLayout>

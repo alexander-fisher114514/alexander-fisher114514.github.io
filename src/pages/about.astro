@@ -4,7 +4,6 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import EditorialMetaBar from '../components/EditorialMetaBar.astro';
 import { DEFAULT_AUTHOR, SITE_AI_DISCLOSURE, getTrustPage } from '../lib/site-meta';
 import { buildTrustPageSchemas } from '../lib/schema';
-
 const def = getTrustPage('about');
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const schemas = buildTrustPageSchemas(siteBase, def, 'about');
@@ -29,79 +28,62 @@ const schemas = buildTrustPageSchemas(siteBase, def, 'about');
       <div class="kicker">{def.kicker}</div>
       <h1>{def.title}</h1>
       <p class="editorial-lead" data-page-summary="true">{def.summary}</p>
-      <EditorialMetaBar archetypeLabel="Trust Page · About" updatedLabel={def.updatedAt} />
+      <EditorialMetaBar archetypeLabel="信任页 · 关于" updatedLabel={def.updatedAt} />
     </header>
-
     <div class="editorial-layout">
       <article data-article-body="true">
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>What this desk publishes</h2>
+          <h2>本站发布什么</h2>
           <p>
-            Triss's Toolbox is a small static editorial site about LLM API pricing, cloud GPU hourly
-            rates and developer tool alternatives. Every price row carries a source URL and a checked
-            date. Every comparison page names the situation where each tool is the pick instead of
-            ending on a tie.
+            Triss's Toolbox 是一个小型静态编辑站点，内容聚焦大模型 API 价格、云 GPU 按小时报价与开发者工具平替方案。
+            每条价格都附带官方来源链接与核验日期；每篇对比都会直接写明各自适合的场景，而不是含糊地以“打平”收尾。
           </p>
           <p>
-            The site is generated from data files in a public repository layout. Pages stay marked
-            noindex, nofollow until a human editor has checked the source links, the date stamps and
-            the disclosure slots.
+            站内页面由数据文件经静态生成器产出。每条来源链接、核验日期与披露信息都经人工编辑逐项复核后才对外展示。
           </p>
         </section>
-
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>Who edits it</h2>
+          <h2>谁在编辑</h2>
           <p>
-            One editor writes and checks every page under the stable pen name Triss. The pen name,
-            the scope of the desk and the parts that are still pending are listed on the
-            <a href="/author/triss/">author page</a>. No invented job history and no AI-generated
-            headshot are used.
+            所有页面由同一位编辑以固定笔名 Triss 撰写与核对。笔名说明、工作范围与仍待补充的信息都列在
+            <a href="/author/triss/">作者页</a>。不虚构履历，也不使用 AI 生成头像。
           </p>
         </section>
-
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>How the site makes money</h2>
+          <h2>收入方式</h2>
           <p>
-            Some links are partner links. They carry a visible paid link label, a sponsored rel
-            attribute and a plain-language commission sentence next to the recommendation. Partner
-            slots are capped at three per page, and a partner key never changes list order or a
-            verdict. The full wording lives on the <a href="/disclosure/">disclosure page</a>.
+            部分链接为合作推广链接：旁边会标注“推广链接”，并在推荐位附近用大白话写明可能获得佣金。
+            每页推广位最多三个，合作关系从不影响排序与结论。完整措辞见<a href="/disclosure/">推广披露页</a>。
           </p>
         </section>
-
         <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>What is automated</h2>
+          <h2>哪些环节自动化</h2>
           <p>
-            A scheduled sync copies prices, rate units and model names from official vendor pages.
-            The static generator builds the tables, the comparison layouts and the JSON-LD from data
-            files. A human editor checks every source link and every date stamp before publish. The
-            rules are written out on the <a href="/methodology/">methodology page</a>.
+            定时同步脚本从厂商官方页面抓取价格、计费单位与模型名称；静态生成器根据数据文件生成表格、对比版式与结构化数据。
+            每条来源链接与核验日期在发布前都经人工编辑复核。规则详见<a href="/methodology/">核验方法页</a>。
           </p>
         </section>
-
         <section class="paper-card">
-          <h2>What is still pending</h2>
+          <h2>仍待补充</h2>
           <ul class="bullet-list">
-            <li>A direct contact email and a verified real-name identity for the editor.</li>
-            <li>First-hand benchmark runs and redacted billing screenshots for comparison pages.</li>
-            <li>Search demand and ranking checks against Google for the keyword seed pages.</li>
-            <li>Affiliate registry bindings and an IndexNow key for faster Bing discovery.</li>
+            <li>编辑的直接联系邮箱与实名信息。</li>
+            <li>对比页的亲手实测数据与脱敏账单截图。</li>
+            <li>关键词页对应的 Google 搜索量与排名复核。</li>
+            <li>合作推广位的正式链接绑定与搜索引擎快速收录配置。</li>
           </ul>
           <p>
-            Until those items are bound, the affected pages stay noindex and the related blocks say
-            pending in plain text rather than showing a placeholder figure.
+            这些内容补齐之前，相关数据块会以“待核验”“待实测”等字样如实标注，不会用示意数字冒充真实数据。
           </p>
         </section>
       </article>
-
-      <aside class="editorial-sidebar" aria-label="Trust pages">
+      <aside class="editorial-sidebar" aria-label="信任页">
         <div class="link-rail">
-          <h3>Trust Pages</h3>
+          <h3>关于与披露</h3>
           <ul class="bullet-list">
-            <li><a href="/about/">About</a></li>
-            <li><a href="/methodology/">Methodology</a></li>
-            <li><a href="/disclosure/">Affiliate Disclosure</a></li>
-            <li><a href="/author/triss/">Author · Triss</a></li>
+            <li><a href="/about/">关于本站</a></li>
+            <li><a href="/methodology/">核验方法</a></li>
+            <li><a href="/disclosure/">推广披露</a></li>
+            <li><a href="/author/triss/">作者 · Triss</a></li>
           </ul>
         </div>
       </aside>

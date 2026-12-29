@@ -1,13 +1,12 @@
 /**
  * #246 Template C — LLM API pricing master table + provider detail fixtures.
  *
- * All values are SKELETON PLACEHOLDERS for layout verification only:
+ * 页面为版式占位数据（尚未逐条绑定已核验的厂商报价），保持 noindex：
  * - `isSkeletonPreview: true` on every page (rendered noindex, nofollow)
  * - every numeric row carries `source_url` + `checked_at` provenance
- * - 8 of 9 providers are stamped fresh (yesterday); Cohere is a deliberate
- *   stale sample (45 days old) that must render "Needs Review / 待复核".
- *
- * Real pricing data binds through `seo-data-adapter.ts` once `seo_data` v1 lands.
+ * - 8 of 9 providers are stamped fresh; Cohere is a deliberate stale sample
+ *   (> 30 days) that must render the stale-review pill.
+ * 真实价格通过 `seo-data-adapter.ts` 在核验后绑定。
  */
 import {
   FRESHNESS_WINDOW_DAYS,
@@ -36,25 +35,19 @@ export const SAMPLE_UPDATED_AT = isoDateDaysAgo(1, NOW);
  * bound for the skeleton preview, so every field states what is missing.
  */
 export const PENDING_HIDDEN_COSTS: HiddenCostFields = {
-  cacheBilling:
-    'Pending observation from a live account: the preview does not state whether cached input tokens are billed at a lower rate.',
-  batchDiscount:
-    'Pending observation from a live account: no batch processing discount is printed on the previewed vendor page.',
-  minimumSpend:
-    'Pending observation from a live account: no minimum monthly spend or prepaid top-up floor is printed on the previewed page.',
-  fxTaxNote:
-    'Pending observation from a live account: listed rates are USD before tax; local currency, VAT and invoicing terms are not stated.',
-  rpmTpmLimits:
-    'Pending observation from a live account: requests-per-minute and tokens-per-minute limits per key are not printed on the pricing page.',
+  cacheBilling: '待核验：定价页未写明缓存命中的输入 token 是否按更低费率计费，需用实测账号账单确认。',
+  batchDiscount: '待核验：定价页未列出批处理（异步批量）折扣，需用实测账号确认。',
+  minimumSpend: '待核验：定价页未写明最低月消费或预充值门槛，需用实测账号确认。',
+  fxTaxNote: '待核验：页面报价为税前美元价，人民币结算汇率、税费与开票方式尚未核实。',
+  rpmTpmLimits: '待核验：定价页未列出每个密钥的每分钟请求数（RPM）与每分钟 token 数（TPM）上限。',
 };
 
 export const PENDING_MONTHLY_COST_EXAMPLE: MonthlyCostExample = {
-  workload:
-    'Not bound yet: a real monthly bill example is published only after a live account has run one workload for a full month.',
+  workload: '尚未绑定：真实月度账单示例需要用一个实测账号完整跑满一个月后再公开。',
   monthlyUsd: null,
   billScreenshotSlot: 'bill-screenshot-pending',
   billScreenshotStatus: 'pending',
-  note: 'No invoice figure or bill screenshot is shown until a redacted billing screenshot exists.',
+  note: '在拿到可公开的脱敏账单截图之前，不展示任何发票金额或账单截图。',
 };
 
 interface ProviderModelSeed {
@@ -78,199 +71,199 @@ const PROVIDER_SEEDS: ProviderSeed[] = [
   {
     slug: 'openai',
     name: 'OpenAI',
-    categorySlot: 'General-purpose text and reasoning API',
+    categorySlot: '通用文本与推理 API',
     sourceUrl: 'https://openai.com/api/pricing/',
     models: [
       {
-        modelSlot: 'Model Slot A (text)',
+        modelSlot: '模型位 A（文本）',
         input: 1.0,
         output: 2.0,
-        contextSlot: '128K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '128K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (reasoning)',
+        modelSlot: '模型位 B（推理）',
         input: 2.5,
         output: 8.0,
-        contextSlot: '200K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '200K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
   {
     slug: 'anthropic',
     name: 'Anthropic',
-    categorySlot: 'Long-context assistant API',
+    categorySlot: '长上下文助手 API',
     sourceUrl: 'https://www.anthropic.com/pricing',
     models: [
       {
-        modelSlot: 'Model Slot A (text)',
+        modelSlot: '模型位 A（文本）',
         input: 1.5,
         output: 5.0,
-        contextSlot: '200K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '200K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (extended thinking)',
+        modelSlot: '模型位 B（深度思考）',
         input: 3.0,
         output: 12.0,
-        contextSlot: '200K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '200K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
   {
     slug: 'google-gemini',
     name: 'Google Gemini',
-    categorySlot: 'Multimodal model API',
+    categorySlot: '多模态模型 API',
     sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
     models: [
       {
-        modelSlot: 'Model Slot A (flash tier)',
+        modelSlot: '模型位 A（轻量档）',
         input: 0.5,
         output: 1.5,
-        contextSlot: '1M context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '1M 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (pro tier)',
+        modelSlot: '模型位 B（专业档）',
         input: 1.25,
         output: 4.0,
-        contextSlot: '1M context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '1M 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
   {
     slug: 'deepseek',
     name: 'DeepSeek',
-    categorySlot: 'Open-weight reasoning API',
+    categorySlot: '开源权重推理 API',
     sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
     models: [
       {
-        modelSlot: 'Model Slot A (chat)',
+        modelSlot: '模型位 A（对话）',
         input: 0.2,
         output: 0.6,
-        contextSlot: '64K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '64K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (reasoner)',
+        modelSlot: '模型位 B（推理）',
         input: 0.4,
         output: 1.2,
-        contextSlot: '64K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '64K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
   {
     slug: 'mistral',
     name: 'Mistral AI',
-    categorySlot: 'European open-weight model API',
+    categorySlot: '欧洲开源权重模型 API',
     sourceUrl: 'https://mistral.ai/pricing',
     models: [
       {
-        modelSlot: 'Model Slot A (small)',
+        modelSlot: '模型位 A（小杯）',
         input: 0.3,
         output: 0.9,
-        contextSlot: '128K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '128K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (large)',
+        modelSlot: '模型位 B（大杯）',
         input: 0.8,
         output: 2.4,
-        contextSlot: '128K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '128K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
   {
     slug: 'xai',
     name: 'xAI',
-    categorySlot: 'Realtime and reasoning API',
+    categorySlot: '实时与推理 API',
     sourceUrl: 'https://docs.x.ai/docs/models',
     models: [
       {
-        modelSlot: 'Model Slot A (standard)',
+        modelSlot: '模型位 A（标准）',
         input: 1.0,
         output: 3.0,
-        contextSlot: '128K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '128K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (heavy)',
+        modelSlot: '模型位 B（旗舰）',
         input: 2.0,
         output: 6.0,
-        contextSlot: '128K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '128K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
   {
     slug: 'groq',
     name: 'Groq',
-    categorySlot: 'Low-latency inference API',
+    categorySlot: '低延迟推理 API',
     sourceUrl: 'https://groq.com/pricing',
     models: [
       {
-        modelSlot: 'Model Slot A (fast tier)',
+        modelSlot: '模型位 A（高速档）',
         input: 0.15,
         output: 0.45,
-        contextSlot: '32K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '32K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (wide tier)',
+        modelSlot: '模型位 B（宽档）',
         input: 0.35,
         output: 0.9,
-        contextSlot: '128K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '128K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
   {
     slug: 'cohere',
     name: 'Cohere',
-    categorySlot: 'Enterprise search and generation API',
+    categorySlot: '企业搜索与生成 API',
     sourceUrl: 'https://cohere.com/pricing',
     needsReviewExample: true,
     models: [
       {
-        modelSlot: 'Model Slot A (command)',
+        modelSlot: '模型位 A（对话）',
         input: 0.6,
         output: 1.8,
-        contextSlot: '128K context slot',
-        noteSlot: 'Stale checked_at sample — needs review',
+        contextSlot: '128K 上下文',
+        noteSlot: '核验日期已超 30 天，待复核',
       },
       {
-        modelSlot: 'Model Slot B (rerank)',
+        modelSlot: '模型位 B（重排）',
         input: 1.2,
         output: 3.6,
-        contextSlot: '128K context slot',
-        noteSlot: 'Stale checked_at sample — needs review',
+        contextSlot: '128K 上下文',
+        noteSlot: '核验日期已超 30 天，待复核',
       },
     ],
   },
   {
     slug: 'together-ai',
     name: 'Together AI',
-    categorySlot: 'Open-weight model hosting API',
+    categorySlot: '开源权重模型托管 API',
     sourceUrl: 'https://www.together.ai/pricing',
     models: [
       {
-        modelSlot: 'Model Slot A (hosted)',
+        modelSlot: '模型位 A（托管）',
         input: 0.25,
         output: 0.75,
-        contextSlot: '64K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '64K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
       {
-        modelSlot: 'Model Slot B (serverless)',
+        modelSlot: '模型位 B（无服务器）',
         input: 0.7,
         output: 2.1,
-        contextSlot: '128K context slot',
-        noteSlot: 'Placeholder rate — verify against source',
+        contextSlot: '128K 上下文',
+        noteSlot: '占位费率，待对照官方页核验',
       },
     ],
   },
@@ -284,29 +277,29 @@ function providerProvenance(seed: ProviderSeed): DataProvenance {
 }
 
 function providerSummary(name: string): string {
-  return `Skeleton preview of the ${name} API pricing structure: per-million-token input and output slots, model parameter rows, source link and checked date for review.`;
+  return `${name} API 定价结构页：整理每百万 token 的输入与输出费率位、模型参数行、官方来源链接与核验日期，并列出隐藏成本项、月度账单示例与常见问题。当前页面尚未逐条绑定已核验的官方报价，数字仅供版式参考，请以官方定价页为准；核验日期超过 30 天的行会自动标为“待复核（超 30 天）”。`;
 }
 
 function providerFaq(name: string) {
   return [
     {
-      question: `Is this ${name} pricing page showing verified live rates?`,
+      question: `这页的 ${name} 价格是已经核验的实时报价吗？`,
       answer:
-        'No. This is a skeleton preview with placeholder numbers for layout verification. Every rate row is marked as skeleton preview and the page ships noindex, nofollow until verified pricing is bound.',
+        '不是。当前页面仍是版式占位数据，数字为示意值；页面保持不收录状态，直到每条费率都对照官方定价页完成核验。',
     },
     {
-      question: `Where do the ${name} numbers come from?`,
-      answer: `Each numeric row carries source_url and checked_at provenance. The source link points to the official ${name} pricing page and checked_at records the last verification date.`,
+      question: `这些 ${name} 数字从哪里来？`,
+      answer: `每个数字行都附带来源链接与核验日期。来源链接指向 ${name} 官方定价页，核验日期记录最近一次对照官方页面的日期。`,
     },
     {
-      question: 'What happens when checked_at is older than 30 days?',
+      question: '核验日期超过 30 天会怎样？',
       answer:
-        'The row is flagged Needs Review / 待复核 and the compliance suite raises a warning. A stale row cannot ship without that visible flag.',
+        '该行会被自动标记为“待复核（超 30 天）”，合规检查也会给出警告；没有这个可见标记的陈旧数据不允许发布。',
     },
     {
-      question: 'How are partner links handled on this page?',
+      question: '这页的推广链接怎么处理？',
       answer:
-        'Affiliate buttons are capped at three per page, every link uses rel="sponsored nofollow noopener noreferrer", and a 推广 / Sponsored Disclosure sits at the top of the page. Listings stay neutral when no partner key is bound.',
+        '每页推广按钮不超过三个，所有推广链接都设置为 sponsored、nofollow、noopener、noreferrer，并在页首给出推广披露；没有绑定合作链接的条目保持中性展示。',
     },
   ];
 }
@@ -321,10 +314,10 @@ function buildProviderPage(seed: ProviderSeed, index: number): ProviderPricingPa
   const compareHref =
     index % 2 === 0 ? '/compare/chatgpt-vs-claude/' : '/compare/claude-vs-gemini/';
   const compareLabel =
-    index % 2 === 0 ? 'ChatGPT vs Claude Comparison' : 'Claude vs Gemini Comparison';
+    index % 2 === 0 ? 'ChatGPT 与 Claude 对比' : 'Claude 与 Gemini 对比';
   const alternativesHref = index % 2 === 0 ? '/alternatives/openai/' : '/alternatives/jasper/';
   const alternativesLabel =
-    index % 2 === 0 ? 'OpenAI Alternatives' : 'Jasper Alternatives';
+    index % 2 === 0 ? 'OpenAI 平替指南' : 'Jasper 平替指南';
 
   const models: ProviderModelRow[] = seed.models.map((model) => ({
     modelSlot: model.modelSlot,
@@ -344,54 +337,54 @@ function buildProviderPage(seed: ProviderSeed, index: number): ProviderPricingPa
     providerCategorySlot: seed.categorySlot,
     isSkeletonPreview: true,
     isNeedsReviewExample: seed.needsReviewExample === true,
-    kickerSlot: 'TEMPLATE C · PROVIDER PRICING · SKELETON PREVIEW',
-    titleSlot: `${seed.name} API Pricing (Skeleton Preview): Rate Slots & Source Stamps`,
+    kickerSlot: '厂商定价 · 价格页',
+    titleSlot: `${seed.name} API 价格页：输入输出费率与核验日期`,
     summarySlot: providerSummary(seed.name),
-    metaDescriptionSlot: `${seed.name} API pricing skeleton page with per-million-token rate slots, provenance stamps, FAQ, JSON-LD schema and capped partner slots.`,
+    metaDescriptionSlot: `${seed.name} API 定价页：每百万 token 输入输出费率、官方来源与核验日期、常见问题，以及每页最多三个的推广位说明。`,
     updatedAt: SAMPLE_UPDATED_AT,
     author: DEFAULT_AUTHOR,
     lastVerifiedAt: SAMPLE_UPDATED_AT,
     indexable: false,
     aiDisclosure: SITE_AI_DISCLOSURE,
-    currencyNoteSlot: 'USD per 1M tokens · placeholder values for layout verification',
+    currencyNoteSlot: '单位：美元 / 百万 token · 当前为版式占位数据，待核验',
     breadcrumbs: [
-      { label: 'Home', href: '/' },
-      { label: 'Pricing', href: '/pricing/' },
-      { label: 'LLM API Pricing', href: '/pricing/llm-api/' },
+      { label: '首页', href: '/' },
+      { label: '定价目录', href: '/pricing/' },
+      { label: 'LLM API 价格总表', href: '/pricing/llm-api/' },
       { label: seed.name, href: `/pricing/${seed.slug}/` },
     ],
     provenance,
     faqSlot: providerFaq(seed.name),
     relatedLinks: [
       {
-        label: 'LLM API Pricing Master Table',
+        label: 'LLM API 价格总表',
         href: '/pricing/llm-api/',
-        kicker: 'Master Table',
+        kicker: '价格总表',
         archetype: 'pricing-table',
       },
-      { label: 'All Pricing Guides', href: '/pricing/', kicker: 'Pricing Hub', archetype: 'hub' },
+      { label: '全部定价目录', href: '/pricing/', kicker: '定价目录', archetype: 'hub' },
       {
-        label: `${next.name} API Pricing (Skeleton)`,
+        label: `${next.name} API 价格页`,
         href: `/pricing/${next.slug}/`,
-        kicker: 'Next Provider',
+        kicker: '下一个厂商',
         archetype: 'provider-pricing',
       },
-      { label: compareLabel, href: compareHref, kicker: 'Head-to-Head', archetype: 'compare' },
+      { label: compareLabel, href: compareHref, kicker: '横向对比', archetype: 'compare' },
       {
         label: alternativesLabel,
         href: alternativesHref,
-        kicker: 'Alternatives',
+        kicker: '平替指南',
         archetype: 'alternatives',
       },
     ],
     models,
     highlightsSlot: [
-      'Per-million-token input and output rate slots with placeholder USD values',
-      'Model parameter rows for context window, tier notes and rate cadence',
-      'source_url and checked_at provenance with a 30-day Needs Review / 待复核 window',
+      '按每百万 token 列出输入与输出费率（当前为版式占位数值，待核验）',
+      '模型参数行覆盖上下文窗口、档位说明与计费节奏',
+      '每行附带官方来源链接与核验日期，超过 30 天自动标记为待复核',
     ],
     cautionSlot:
-      'Skeleton preview: every numeric cell is a placeholder sample for layout verification, not a verified vendor quote. Bind verified pricing through seo_data v1 before removing noindex.',
+      '当前页面为版式占位数据，表内数字为示意值，尚未逐条对照官方定价页核验，请以厂商官方页面为准；完成核验前页面保持不收录状态。',
     heroAffiliateRef: 'slot_primary_partner',
     secondaryAffiliateRef: 'slot_secondary_partner',
     priceChangeLog: [],
@@ -430,29 +423,29 @@ export const SKELETON_PRICING_TABLE_PAGE: PricingTablePageViewModel = {
   archetype: 'pricing-table',
   slug: 'llm-api',
   isSkeletonPreview: true,
-  kickerSlot: 'TEMPLATE C · LLM API PRICING · SKELETON PREVIEW',
-  titleSlot: 'LLM API Pricing Master Table (Skeleton Preview)',
+  kickerSlot: '价格总表 · 大模型 API',
+  titleSlot: 'LLM API 价格总表：九家厂商费率与费用计算器',
   summarySlot:
-    'LLM API price master table skeleton: sortable per-million-token rate rows from nine providers, a token-cost calculator, source links and 30-day freshness stamps.',
+    'LLM API 价格总表：汇总九家厂商每百万 token 的输入与输出费率，支持按列排序、内置费用计算器，每行标注官方来源链接与核验日期，并说明隐藏成本项与每页最多三个推广位的规则；当前数字为待核验的样例数据，待逐条对照官方定价页核实后更新。',
   metaDescriptionSlot:
-    'Sortable LLM API pricing master table skeleton with a native token-cost calculator, source links, checked dates, FAQ and JSON-LD schema.',
+    '可排序的 LLM API 价格总表，内置费用计算器，每行附带官方来源链接与核验日期，并附常见问题说明。',
   updatedAt: SAMPLE_UPDATED_AT,
   author: DEFAULT_AUTHOR,
   lastVerifiedAt: SAMPLE_UPDATED_AT,
   indexable: false,
   aiDisclosure: SITE_AI_DISCLOSURE,
-  currencyNoteSlot: 'USD per 1M tokens · placeholder values for layout verification',
+  currencyNoteSlot: '单位：美元 / 百万 token · 当前为版式占位数据，待核验',
   calculatorNoteSlot:
-    'Calculator uses the same placeholder rate rows shown in the table. Monthly estimate = calls × (input tokens ÷ 1M × input rate + output tokens ÷ 1M × output rate).',
+    '计算器使用与上表相同的费率行（当前为占位数值）。月费用估算 = 每月调用次数 ×（输入 token 数 ÷ 100 万 × 输入单价 + 输出 token 数 ÷ 100 万 × 输出单价）。',
   calculatorDefaults: {
     inputTokens: 1200,
     outputTokens: 400,
     callsPerMonth: 10000,
   },
   breadcrumbs: [
-    { label: 'Home', href: '/' },
-    { label: 'Pricing', href: '/pricing/' },
-    { label: 'LLM API Pricing', href: '/pricing/llm-api/' },
+    { label: '首页', href: '/' },
+    { label: '定价目录', href: '/pricing/' },
+    { label: 'LLM API 价格总表', href: '/pricing/llm-api/' },
   ],
   provenance: {
     source_url: 'https://openai.com/api/pricing/',
@@ -460,36 +453,36 @@ export const SKELETON_PRICING_TABLE_PAGE: PricingTablePageViewModel = {
   },
   faqSlot: [
     {
-      question: 'How do I sort the LLM API price table?',
+      question: '如何对 LLM API 价格表排序？',
       answer:
-        'Click any column header button to sort ascending or descending. The sort runs in native JavaScript with no external libraries, no network calls and no popups.',
+        '点击任意列标题按钮即可升序或降序排序。排序由页面内置脚本完成，不依赖外部库，不发起网络请求，也不弹窗。',
     },
     {
-      question: 'How does the token cost calculator estimate monthly spend?',
+      question: '费用计算器怎么估算月支出？',
       answer:
-        'Pick a provider row, enter input tokens, output tokens and calls per month. The calculator multiplies each call by the selected input and output rates per million tokens, then scales by monthly call volume.',
+        '选择一家厂商的费率行，填入输入 token 数、输出 token 数与每月调用次数，计算器会按每百万 token 单价算出单次费用，再乘以月调用量。',
     },
     {
-      question: 'Are these LLM API prices verified?',
+      question: '表里的 LLM API 价格已经核验了吗？',
       answer:
-        'No. This is a skeleton preview with placeholder rates for layout verification. Every row carries source_url and checked_at; rows older than 30 days flip to Needs Review / 待复核 and the page stays noindex, nofollow.',
+        '还没有。当前为版式占位数据，数字仅作示意。每行都附带来源链接与核验日期，超过 30 天会标记为待复核，页面保持不收录状态。',
     },
     {
-      question: 'Do affiliate slots change the table order?',
+      question: '推广位会改变表格排序吗？',
       answer:
-        'No. Rows keep their editorial order. Affiliate buttons are capped at three per page, every link uses rel="sponsored nofollow noopener noreferrer", and listings without a partner key stay neutral.',
+        '不会。各行保持编辑排序；每页推广按钮不超过三个，所有推广链接都设置为 sponsored、nofollow、noopener、noreferrer，未绑定合作链接的条目保持中性展示。',
     },
   ],
   relatedLinks: [
-    { label: 'All Pricing Guides', href: '/pricing/', kicker: 'Pricing Hub', archetype: 'hub' },
+    { label: '全部定价目录', href: '/pricing/', kicker: '定价目录', archetype: 'hub' },
     {
-      label: 'OpenAI API Pricing (Skeleton)',
+      label: 'OpenAI API 价格页',
       href: '/pricing/openai/',
       kicker: 'Provider Detail',
       archetype: 'provider-pricing',
     },
     {
-      label: 'Anthropic API Pricing (Skeleton)',
+      label: 'Anthropic API 价格页',
       href: '/pricing/anthropic/',
       kicker: 'Provider Detail',
       archetype: 'provider-pricing',

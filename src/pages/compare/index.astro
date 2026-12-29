@@ -10,14 +10,14 @@ const planSummary = getBatchPlanSummary();
 const planSlots = getBatchPlan().templates.A.compare;
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Compare', href: '/compare/' },
+  { label: '首页', href: '/' },
+  { label: '横向对比', href: '/compare/' },
 ];
 const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
 ---
 <MagazineLayout
-  title="Head-to-Head Comparisons"
-  description="Browse alphabetical head-to-head comparisons with verdict, price table, feature matrix, China availability, who-it-is-for lists and FAQ."
+  title="横向对比：模型与工具逐项对照"
+  description="浏览 Triss's Toolbox 的横向对比：结论、价格对照、功能对照、国内可用性、适用人群与常见问题。"
   canonicalPath="/compare/"
   schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
   isSkeletonPreview={isSkeletonPreview}
@@ -27,18 +27,16 @@ const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
   <div class="container">
     <Breadcrumbs items={breadcrumbs} />
     <section class="editorial-hero">
-      <div class="kicker">TEMPLATE A · COMPARISON DIRECTORY</div>
-      <h1>Head-to-Head Tool Comparisons</h1>
+      <div class="kicker">横向对比 · 目录</div>
+      <h1>模型与工具横向对比</h1>
       <p class="editorial-lead">
-        Every comparison keeps an alphabetical canonical URL, covers a verdict, price table,
-        feature matrix, China availability, who-it-is-for lists and a short FAQ. The reverse URL
-        order returns a 301 redirect to the canonical path.
+        每篇对比都使用按字母顺序排列的规范网址，内容覆盖结论、价格对照、功能对照、国内可用性、适用人群与常见问题；反序网址会 301 跳转到规范网址。
       </p>
       <div class="meta-bar">
         <div class="meta-items">
-          <span class="meta-tag">Published Pages: {pages.length}</span>
-          <span class="meta-tag">Reserved Batch Slots: {planSummary.compare}</span>
-          <span>Alphabetical Canonical Slugs</span>
+          <span class="meta-tag">已发布页面：{pages.length}</span>
+          <span class="meta-tag">规划对比位：{planSummary.compare}</span>
+          <span>字母序规范网址</span>
         </div>
       </div>
     </section>
@@ -49,7 +47,7 @@ const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
           <a class="hub-card" href={`/compare/${page.slug}/`}>
             <div>
               <span class="kicker" style="margin-bottom: 6px;">
-                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Comparison'}
+                横向对比 · 待实测
               </span>
               <h3>{page.toolA} vs {page.toolB}</h3>
               <p>{page.summarySlot}</p>
@@ -61,18 +59,17 @@ const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
     </div>
 
     <div class="section-heading">
-      <h2>Batch Plan Slots</h2>
-      <span class="section-index">02 · RESERVED</span>
+      <h2>规划中的对比主题</h2>
+      <span class="section-index">02 · 规划</span>
     </div>
     <p class="batch-plan-note">
-      All {planSummary.compare} comparison slugs are reserved in <code>data/batch-plan.json</code>
-      and every slug is alphabetical canonical. Published pages are marked below.
+      规划中共 {planSummary.compare} 个对比主题，全部采用字母序规范网址，已发布的标记如下。
     </p>
     <ul class="batch-slug-list">
       {
         planSlots.map((entry) => (
           <li class:list={['batch-slug', entry.status === 'published' && 'batch-slug--published']}>
-            {entry.slug} · {entry.status}
+            {entry.slug} · {entry.status === 'published' ? '已发布' : '规划中'}
           </li>
         ))
       }
