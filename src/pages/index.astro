@@ -1,0 +1,325 @@
+---
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+import InternalLinkRail from '../components/InternalLinkRail.astro';
+import { BRAND_NAME } from '../lib/contracts';
+import type { PageArchetype } from '../lib/contracts';
+import { buildOrganizationSchema, buildWebSiteSchema } from '../lib/schema';
+import {
+  loadAlternativesPages,
+  loadComparePages,
+  loadPricingPages,
+  loadPricingTablePage,
+  loadProviderPricingPages,
+  loadRankingPages,
+} from '../lib/seo-data-adapter';
+import { getBatchPlanSummary } from '../lib/batch-plan';
+
+const rankingPages = loadRankingPages();
+const pricingPages = loadPricingPages();
+const providerPages = loadProviderPricingPages();
+const alternativesPages = loadAlternativesPages();
+const comparePages = loadComparePages();
+const tablePage = loadPricingTablePage();
+const planSummary = getBatchPlanSummary();
+
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const allPages = [...rankingPages, ...pricingPages, ...providerPages, ...alternativesPages, ...comparePages];
+const isSkeletonPreview = allPages.every((p) => p.isSkeletonPreview);
+const updatedAt = tablePage?.updatedAt ?? allPages[0]?.updatedAt;
+
+const schemas = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase)];
+
+/**
+ * Homepage priority shelf — domestic model pricing and cloud hosting pages that
+ * already exist in the built site. Every href below is a real route in dist/.
+ */
+interface PriorityCard {
+  href: string;
+  cluster: string;
+  kicker: string;
+  title: string;
+  blurb: string;
+  meta: string;
+  cta: string;
+  archetype: PageArchetype;
+}
+
+const priorityCards: PriorityCard[] = [
+  {
+    href: '/pricing/models/tencent-hunyuan-hy4/',
+    cluster: 'domestic-model',
+    kicker: 'Domestic Model · Tencent',
+    title: 'Hunyuan Hy4 API Price',
+    blurb:
+      'CNY 3 input / 9 output per 1M tokens until 2026-12-31, catalogue CNY 6 / 18 from 2027-01-01, cache CNY 0.3 and Hy4.1 flash CNY 0.5 / 2.',
+    meta: 'Checked 2026-12-29 · CNY rates',
+    cta: 'Open Hunyuan Hy4 price page',
+    archetype: 'model-pricing',
+  },
+  {
+    href: '/compare/alibaba-cloud-vs-tencent-cloud/',
+    cluster: 'cloud-hosting',
+    kicker: 'Cloud Hosting · China',
+    title: 'Alibaba Cloud vs Tencent Cloud',
+    blurb:
+      'DeepSeek V4 Pro price across peak and off-peak windows, plus feature matrix, China availability notes and a scenario verdict.',
+    meta: 'Skeleton Preview',
+    cta: 'Open cloud comparison',
+    archetype: 'compare',
+  },
+  {
+    href: '/compare/runpod-vs-vultr/',
+    cluster: 'cloud-hosting',
+    kicker: 'GPU Cloud',
+    title: 'RunPod vs Vultr',
+    blurb:
+      'H100 per GPU-hour side by side: self-serve vs contact sales, with feature matrix, China availability and who-it-is-for lists.',
+    meta: 'Skeleton Preview',
+    cta: 'Open GPU cloud comparison',
+    archetype: 'compare',
+  },
+  {
+    href: '/free-tier/amd-token-lab/',
+    cluster: 'free-tier',
+    kicker: 'Free Tier · AMD Token Lab',
+    title: 'AMD Token Lab Free API Limits',
+    blurb:
+      '5 points per key valid 30 days, 30 RPM per key with no daily reset; the separate China Token Factory resets daily.',
+    meta: 'Checked 2026-12-29',
+    cta: 'Open free tier limits',
+    archetype: 'free-tier',
+  },
+  {
+    href: '/pricing/models/vultr-h100/',
+    cluster: 'cloud-hosting',
+    kicker: 'GPU Hosting · Vultr',
+    title: 'Vultr H100 Price Per Hour',
+    blurb:
+      '$4.450 per GPU-hour on 8-GPU Cloud GPU and Bare Metal nodes ($35.60 per node-hour), contact sales, 1-hour minimum.',
+    meta: 'Checked 2026-12-29 · USD rates',
+    cta: 'Open Vultr H100 price page',
+    archetype: 'model-pricing',
+  },
+  {
+    href: '/pricing/deepseek/',
+    cluster: 'domestic-model',
+    kicker: 'Domestic Model · DeepSeek',
+    title: 'DeepSeek API Pricing',
+    blurb:
+      'Provider rate slots with provenance stamps, hidden-cost fields and a monthly cost example, kept as a skeleton preview until verified rates are bound.',
+    meta: 'Skeleton Preview',
+    cta: 'Open DeepSeek pricing',
+    archetype: 'provider-pricing',
+  },
+  {
+    href: '/pricing/models/groq-gpt-oss-120b/',
+    cluster: 'domestic-model',
+    kicker: 'Open-Weight Inference · Groq',
+    title: 'Groq GPT-OSS 120B Price',
+    blurb:
+      '$0.33 input / $0.71 output per 1M tokens, $0.17 cached input, batch 50% off; up from $0.15 in the 2025-10-21 changelog.',
+    meta: 'Checked 2026-12-29 · USD rates',
+    cta: 'Open GPT-OSS 120B price page',
+    archetype: 'model-pricing',
+  },
+];
+
+/**
+ * Main-slot guard: /alternatives/zapier and /alternatives/notion stay off the
+ * homepage (hub cards, route rails, hero). The filter keeps them out even if a
+ * later batch publishes those pages.
+ */
+const HIDDEN_HOME_ALTERNATIVE = /(?:^|[^a-z0-9])(?:zapier|notion)(?=$|[^a-z0-9])/i;
+const homeAlternativesPages = alternativesPages.filter(
+  (page) => !HIDDEN_HOME_ALTERNATIVE.test(page.slug) && !HIDDEN_HOME_ALTERNATIVE.test(page.toolName)
+);
+---
+<MagazineLayout
+  title={`${BRAND_NAME} — LLM API Pricing, Domestic Models & Cloud Hosting Comparisons`}
+  description="Editorial field guide for AI tool pricing: domestic model API rates such as Tencent Hunyuan and DeepSeek, cloud hosting and GPU comparisons, an LLM API master table and head-to-head comparisons."
+  canonicalPath="/"
+  schemas={schemas}
+  isSkeletonPreview={isSkeletonPreview}
+  pageKind="hub"
+  updatedAt={updatedAt}
+>
+  <div class="container">
+    <section class="editorial-hero">
+      <div class="kicker">TRISS'S TOOLBOX · EDITORIAL FIELD GUIDE</div>
+      <h1>LLM API Pricing, Domestic Models &amp; Cloud Hosting Comparisons</h1>
+      <p class="editorial-lead" data-page-summary="true">
+        A static editorial desk for AI tool pricing. The front shelf tracks domestic model rates
+        and cloud hosting comparisons: Tencent Hunyuan and DeepSeek pricing, Alibaba Cloud vs
+        Tencent Cloud, RunPod vs Vultr, Vultr H100 and the AMD Token Lab free tier. The LLM API
+        master table, provider pages and head-to-head comparisons sit behind it, each with source
+        stamps and documented gaps.
+      </p>
+      <div class="meta-bar">
+        <div class="meta-items">
+          <span class="meta-tag">Priority: Domestic Models &amp; Cloud Hosting</span>
+          <span class="meta-tag">Provider Pages: {providerPages.length}</span>
+          <span class="meta-tag">Comparisons: {comparePages.length}</span>
+          <span>Source-stamped · Partner slots capped at 3</span>
+        </div>
+        <a href="/sitemap-index.xml">Inspect Sitemap Index</a>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Domestic Models &amp; Cloud Hosting Comparisons</h2>
+      <span class="section-index">01 · PRIORITY</span>
+    </div>
+    <p class="priority-lead">
+      国内模型与云托管对比 — the pages readers open first: per-million-token rates for domestic
+      models, China cloud and GPU hosting comparisons, and free-tier limits checked on 2026-12-29.
+    </p>
+
+    <div class="priority-grid" data-priority-section="domestic-models-cloud-hosting">
+      {
+        priorityCards.map((card) => (
+          <a
+            class="priority-card"
+            href={card.href}
+            data-priority-card="true"
+            data-priority-cluster={card.cluster}
+          >
+            <div>
+              <span class="kicker" style="margin-bottom: 6px;">{card.kicker}</span>
+              <h3>{card.title}</h3>
+              <p>{card.blurb}</p>
+            </div>
+            <div class="priority-card-foot">
+              <span class="priority-card-meta">{card.meta}</span>
+              <span class="priority-card-cta">{card.cta} &rarr;</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="section-heading">
+      <h2>Template Hubs</h2>
+      <span class="section-index">02 · TEMPLATES</span>
+    </div>
+
+    <div class="hub-grid">
+      <a class="hub-card" href="/pricing/llm-api/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">Template C · Master Table</span>
+          <h3>LLM API Pricing Master Table</h3>
+          <p>
+            Sortable per-million-token rate rows from {providerPages.length} providers with a native
+            token-cost calculator, source links and 30-day freshness stamps.
+          </p>
+        </div>
+        <span class="hub-card-cta">
+          Open master table ({tablePage?.rows.length ?? 0} rows) &rarr;
+        </span>
+      </a>
+
+      <a class="hub-card" href="/pricing/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">Template C · Providers</span>
+          <h3>Provider Pricing Pages</h3>
+          <p>
+            One detail page per provider with rate slots, model parameter rows, provenance stamps,
+            FAQ schema and capped partner slots.
+          </p>
+        </div>
+        <span class="hub-card-cta">Browse Pricing Hub ({providerPages.length}) &rarr;</span>
+      </a>
+
+      <a class="hub-card" href="/compare/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">Template A · Compare</span>
+          <h3>Head-to-Head Comparisons</h3>
+          <p>
+            Alphabetical canonical URLs with verdict, price table, feature matrix, China
+            availability, who-it-is-for lists and FAQ. Reverse URLs return a 301 redirect.
+          </p>
+        </div>
+        <span class="hub-card-cta">Browse Comparisons ({comparePages.length}) &rarr;</span>
+      </a>
+
+      <a class="hub-card hub-card--quiet" href="/alternatives/">
+        <div>
+          <span class="kicker" style="margin-bottom: 6px;">Template B · Alternatives · Secondary shelf</span>
+          <h3>Alternatives Guides</h3>
+          <p>
+            Kept on a quieter shelf: five to ten alternatives per page, each with a mandatory
+            missing gap note, verified-first ordering and explicit Unverified / Pending Test labels.
+          </p>
+        </div>
+        <span class="hub-card-cta">Browse Alternatives ({homeAlternativesPages.length}) &rarr;</span>
+      </a>
+    </div>
+
+    <div class="section-heading">
+      <h2>Batch Plan &amp; Route Slots</h2>
+      <span class="section-index">03 · TAXONOMY</span>
+    </div>
+    <p class="batch-plan-note">
+      Rollout order follows the batch plan: Template C master table plus {planSummary.providers}
+      provider pages first, then {planSummary.alternatives} alternatives slots, then
+      {planSummary.compare} comparison slots. Every published page below is a skeleton preview
+      marked noindex, nofollow until verified data is bound.
+    </p>
+
+    <div class="hub-grid">
+      <InternalLinkRail
+        heading="Domestic Models & Cloud Hosting Routes"
+        slotId="home-domestic-cloud-index"
+        items={priorityCards.map((card) => ({
+          label: card.title,
+          href: card.href,
+          kicker: card.kicker,
+          archetype: card.archetype,
+        }))}
+      />
+
+      <InternalLinkRail
+        heading="Active Ranking Routes"
+        slotId="home-ranking-index"
+        items={rankingPages.map((page) => ({
+          label: page.titleSlot,
+          href: `/rankings/${page.slug}/`,
+          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Ranking',
+          archetype: 'ranking' as const,
+        }))}
+      />
+
+      <InternalLinkRail
+        heading="Active Provider Routes"
+        slotId="home-provider-index"
+        items={providerPages.map((page) => ({
+          label: `${page.providerName} API Pricing`,
+          href: `/pricing/${page.providerSlug}/`,
+          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Provider Pricing',
+          archetype: 'provider-pricing' as const,
+        }))}
+      />
+
+      <InternalLinkRail
+        heading="Active Alternatives Routes"
+        slotId="home-alternatives-index"
+        items={homeAlternativesPages.map((page) => ({
+          label: `${page.toolName} Alternatives`,
+          href: `/alternatives/${page.slug}/`,
+          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Alternatives',
+          archetype: 'alternatives' as const,
+        }))}
+      />
+
+      <InternalLinkRail
+        heading="Active Comparison Routes"
+        slotId="home-compare-index"
+        items={comparePages.map((page) => ({
+          label: `${page.toolA} vs ${page.toolB}`,
+          href: `/compare/${page.slug}/`,
+          kicker: page.isSkeletonPreview ? 'Skeleton Preview' : 'Compare',
+          archetype: 'compare' as const,
+        }))}
+      />
+    </div>
+  </div>
+</MagazineLayout>

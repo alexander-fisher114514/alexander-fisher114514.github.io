@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pseo-author-v1",
+  "slug": "triss",
+  "name": "Triss",
+  "isPenName": true,
+  "role": "Editor, Triss's Toolbox",
+  "url": "/author/triss/",
+  "lastVerifiedAt": "2026-12-29",
+  "background": [
+    "Triss is the stable pen name used by the single editor of Triss's Toolbox for every page on this site.",
+    "The desk covers LLM API pricing, cloud GPU hourly rates and developer tool alternatives, and links every price row to the vendor's own pricing page.",
+    "No AI-generated headshot and no invented job history are used. Real name, employer history and a direct contact channel are pending verification and are not published yet."
+  ],
+  "contact": {
+    "status": "pending",
+    "email": null,
+    "note": "A direct contact channel is not bound yet. Until it is, corrections are collected by the site owner through the existing project channel."
+  },
+  "aiDisclosure": {
+    "automated": [
+      "Price rows, rate units and model names are copied from official vendor pricing pages by a scheduled sync script, then stored with a source URL and a checked date.",
+      "Page layout, comparison tables and JSON-LD are generated from data files in this repository by a static site generator."
+    ],
+    "reviewedBy": "Triss",
+    "reviewedAt": "2026-12-29",
+    "note": "A human editor checks every source link, date stamp, scenario verdict and disclosure slot before a page is allowed to leave noindex."
+  }
+}

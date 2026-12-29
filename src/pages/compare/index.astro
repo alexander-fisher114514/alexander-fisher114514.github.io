@@ -1,0 +1,81 @@
+---
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+import { loadComparePages } from '../../lib/seo-data-adapter';
+import { getBatchPlan, getBatchPlanSummary } from '../../lib/batch-plan';
+
+const pages = loadComparePages();
+const planSummary = getBatchPlanSummary();
+const planSlots = getBatchPlan().templates.A.compare;
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Compare', href: '/compare/' },
+];
+const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
+---
+<MagazineLayout
+  title="Head-to-Head Comparisons"
+  description="Browse alphabetical head-to-head comparisons with verdict, price table, feature matrix, China availability, who-it-is-for lists and FAQ."
+  canonicalPath="/compare/"
+  schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
+  isSkeletonPreview={isSkeletonPreview}
+  pageKind="hub"
+  updatedAt={pages[0]?.updatedAt}
+>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} />
+    <section class="editorial-hero">
+      <div class="kicker">TEMPLATE A · COMPARISON DIRECTORY</div>
+      <h1>Head-to-Head Tool Comparisons</h1>
+      <p class="editorial-lead">
+        Every comparison keeps an alphabetical canonical URL, covers a verdict, price table,
+        feature matrix, China availability, who-it-is-for lists and a short FAQ. The reverse URL
+        order returns a 301 redirect to the canonical path.
+      </p>
+      <div class="meta-bar">
+        <div class="meta-items">
+          <span class="meta-tag">Published Pages: {pages.length}</span>
+          <span class="meta-tag">Reserved Batch Slots: {planSummary.compare}</span>
+          <span>Alphabetical Canonical Slugs</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="hub-grid" data-internal-link-slot="compare-directory-grid">
+      {
+        pages.map((page) => (
+          <a class="hub-card" href={`/compare/${page.slug}/`}>
+            <div>
+              <span class="kicker" style="margin-bottom: 6px;">
+                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Comparison'}
+              </span>
+              <h3>{page.toolA} vs {page.toolB}</h3>
+              <p>{page.summarySlot}</p>
+            </div>
+            <span class="hub-card-cta">/compare/{page.slug}/ &rarr;</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="section-heading">
+      <h2>Batch Plan Slots</h2>
+      <span class="section-index">02 · RESERVED</span>
+    </div>
+    <p class="batch-plan-note">
+      All {planSummary.compare} comparison slugs are reserved in <code>data/batch-plan.json</code>
+      and every slug is alphabetical canonical. Published pages are marked below.
+    </p>
+    <ul class="batch-slug-list">
+      {
+        planSlots.map((entry) => (
+          <li class:list={['batch-slug', entry.status === 'published' && 'batch-slug--published']}>
+            {entry.slug} · {entry.status}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</MagazineLayout>

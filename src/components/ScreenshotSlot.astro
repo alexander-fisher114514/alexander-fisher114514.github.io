@@ -1,0 +1,29 @@
+---
+interface Props {
+  slotId: string;
+  status: 'pending' | 'bound';
+  label?: string;
+  /** 'bill' renders the data-bill-screenshot-slot marker used by compliance checks. */
+  kind?: 'bill' | 'signup' | 'generic';
+}
+const { slotId, status, label = 'Redacted screenshot slot', kind = 'generic' } = Astro.props;
+---
+<div
+  class="screenshot-slot"
+  data-screenshot-slot="true"
+  data-bill-screenshot-slot={kind === 'bill' ? 'true' : undefined}
+  data-screenshot-status={status}
+  data-screenshot-id={slotId}
+  data-screenshot-kind={kind}
+  role="note"
+  style="border: 1px dashed var(--color-border, #d8c9b8); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--color-muted); margin: 10px 0;"
+>
+  <strong>{label}:</strong>
+  {
+    status === 'bound' ? (
+      <span>Bound redacted screenshot · 已绑定脱敏截图</span>
+    ) : (
+      <span>Screenshot slot pending · 截图位待绑定 ({slotId})</span>
+    )
+  }
+</div>

@@ -1,0 +1,91 @@
+---
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EditorialMetaBar from '../components/EditorialMetaBar.astro';
+import { FTC_DISCLOSURE_CN, FTC_DISCLOSURE_EN, PAID_LINK_LABEL } from '../lib/contracts';
+import { DEFAULT_AUTHOR, SITE_AI_DISCLOSURE, getTrustPage } from '../lib/site-meta';
+import { buildTrustPageSchemas } from '../lib/schema';
+
+const def = getTrustPage('disclosure');
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const schemas = buildTrustPageSchemas(siteBase, def, 'disclosure');
+---
+<MagazineLayout
+  title={def.title}
+  description={def.description}
+  canonicalPath={def.path}
+  schemas={schemas}
+  isSkeletonPreview={false}
+  noindex={false}
+  pageKind="trust"
+  updatedAt={def.updatedAt}
+  author={DEFAULT_AUTHOR}
+  lastVerifiedAt={def.updatedAt}
+  indexable={true}
+  aiDisclosure={SITE_AI_DISCLOSURE}
+>
+  <div class="container">
+    <Breadcrumbs items={def.breadcrumbs} />
+    <header class="editorial-hero">
+      <div class="kicker">{def.kicker}</div>
+      <h1>{def.title}</h1>
+      <p class="editorial-lead" data-page-summary="true">{def.summary}</p>
+      <EditorialMetaBar archetypeLabel="Trust Page · Disclosure" updatedLabel={def.updatedAt} />
+    </header>
+
+    <div class="editorial-layout">
+      <article data-article-body="true">
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>The exact sentence next to recommendations</h2>
+          <p data-ftc-disclosure-en="true">{FTC_DISCLOSURE_EN}</p>
+          <p data-ftc-disclosure-cn="true" lang="zh-Hans">{FTC_DISCLOSURE_CN}</p>
+          <p>
+            The same sentence sits at the top of every page and again next to the tables and
+            recommendation blocks where a partner link can appear.
+          </p>
+        </section>
+
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>How partner links are marked</h2>
+          <ul class="bullet-list">
+            <li>Every partner link carries <code>rel="sponsored nofollow noopener noreferrer"</code> and opens in a new tab.</li>
+            <li>Every partner button or placeholder shows the label "{PAID_LINK_LABEL}".</li>
+            <li>Partner slots are capped at three per page. Extra candidates stay listed neutrally without a link.</li>
+            <li>A page with no partner key prints an editorial listing note instead of a button.</li>
+          </ul>
+        </section>
+
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>What a partner key never changes</h2>
+          <p>
+            Partner status never changes list order, the scenario verdict, the price rows, the
+            missing gap notes or the benchmark numbers. A comparison page picks a side based on the
+            published test protocol, not on whether a partner key exists for either tool.
+          </p>
+        </section>
+
+        <section class="paper-card">
+          <h2>Other ways the site may earn</h2>
+          <p>
+            The site may earn a commission through partner links. No paid placement, no sponsored
+            verdict and no paid removal of a missing gap note is offered. Any future revenue source
+            will be listed on this page before it goes live. See also the
+            <a href="/about/">about page</a> and the <a href="/methodology/">methodology page</a>.
+          </p>
+        </section>
+      </article>
+
+      <aside class="editorial-sidebar" aria-label="Trust pages">
+        <div class="link-rail">
+          <h3>Trust Pages</h3>
+          <ul class="bullet-list">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/methodology/">Methodology</a></li>
+            <li><a href="/disclosure/">Affiliate Disclosure</a></li>
+            <li><a href="/author/triss/">Author · Triss</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</MagazineLayout>

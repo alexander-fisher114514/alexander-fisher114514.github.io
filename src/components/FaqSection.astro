@@ -1,0 +1,26 @@
+---
+import type { FaqSlotItem } from '../lib/contracts';
+interface Props {
+  items: FaqSlotItem[];
+  heading?: string;
+  sectionIndex?: string;
+  compareSection?: string;
+}
+const { items, heading = 'Frequently Asked Questions', sectionIndex = 'FAQ', compareSection } = Astro.props;
+---
+<section data-compare-section={compareSection}>
+  <div class="section-heading">
+    <h2>{heading}</h2>
+    <span class="section-index">{sectionIndex}</span>
+  </div>
+  <div class="faq-list">
+    {
+      items.map((item) => (
+        <details class="faq-item" data-faq-item="true">
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

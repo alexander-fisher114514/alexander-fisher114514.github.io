@@ -1,0 +1,84 @@
+---
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+import { loadAlternativesPages } from '../../lib/seo-data-adapter';
+import { getBatchPlan, getBatchPlanSummary, getPublishedAlternatives } from '../../lib/batch-plan';
+
+const pages = loadAlternativesPages();
+const planSummary = getBatchPlanSummary();
+const reserved = getPublishedAlternatives();
+const planSlots = getBatchPlan().templates.B.alternatives;
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Alternatives', href: '/alternatives/' },
+];
+const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
+---
+<MagazineLayout
+  title="Alternatives Directory"
+  description="Browse alternatives guides with a mandatory missing-gap note for every entry, verified-first ordering and capped partner slots."
+  canonicalPath="/alternatives/"
+  schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
+  isSkeletonPreview={isSkeletonPreview}
+  pageKind="hub"
+  updatedAt={pages[0]?.updatedAt}
+>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} />
+    <section class="editorial-hero">
+      <div class="kicker">TEMPLATE B · ALTERNATIVES DIRECTORY</div>
+      <h1>Alternatives Guides With Documented Gaps</h1>
+      <p class="editorial-lead">
+        Every alternatives page lists five to ten candidates, gives each one a mandatory missing
+        gap note, and sorts verified entries ahead of untested ones. The batch plan reserves
+        {planSummary.alternatives} slots and {reserved.length} are published as skeleton previews.
+      </p>
+      <div class="meta-bar">
+        <div class="meta-items">
+          <span class="meta-tag">Published Pages: {pages.length}</span>
+          <span class="meta-tag">Reserved Batch Slots: {planSummary.alternatives}</span>
+          <span>Verified-First Ordering</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="hub-grid" data-internal-link-slot="alternatives-directory-grid">
+      {
+        pages.map((page) => (
+          <a class="hub-card" href={`/alternatives/${page.slug}/`}>
+            <div>
+              <span class="kicker" style="margin-bottom: 6px;">
+                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Alternatives Guide'}
+              </span>
+              <h3>{page.titleSlot}</h3>
+              <p>{page.summarySlot}</p>
+            </div>
+            <span class="hub-card-cta">
+              Inspect {page.alternatives.length} alternatives &rarr;
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="section-heading">
+      <h2>Batch Plan Slots</h2>
+      <span class="section-index">02 · RESERVED</span>
+    </div>
+    <p class="batch-plan-note">
+      Reserved alternatives slugs wait in <code>data/batch-plan.json</code> until the batch
+      generator binds verified data for them.
+    </p>
+    <ul class="batch-slug-list">
+      {
+        planSlots.map((entry) => (
+          <li class:list={['batch-slug', entry.status === 'published' && 'batch-slug--published']}>
+            {entry.slug} · {entry.status}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</MagazineLayout>

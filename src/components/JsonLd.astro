@@ -1,0 +1,19 @@
+---
+import type { JsonLdNode } from '../lib/schema';
+
+interface Props {
+  schemas: JsonLdNode[];
+}
+
+const { schemas } = Astro.props;
+
+function serializeJsonLd(node: JsonLdNode): string {
+  return JSON.stringify(node).replace(/</g, '\\u003c');
+}
+---
+
+{
+  schemas.map((schema) => (
+    <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
+  ))
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "template-b-candidates-v1",
+  "checkedAt": "2026-12-29",
+  "source": "data/antigravity_verified_20261229/antigravity-verified-20261229.json",
+  "status": "candidate-not-bound",
+  "note": "Template B 候选（Bitwarden / Make / n8n）四个核验字段，来自 antigravity 2026-12-29 公开官网核验（Hub work id 324-329）。本轮不新建 Template B 页面，仅保存候选数据供后续绑定；绑定成页面文案前需按内容守卫改写措辞（例如 永久免费 这类字样会被构建期禁词扫描拦下）。",
+  "candidates": [
+    {
+      "name": "Bitwarden",
+      "target_slug": "/alternatives/1password",
+      "status": "verified",
+      "card_required": "否（Free 个人版永久免费注册无需绑卡）",
+      "free_tier": "永久免费：无限密码/无限设备/Passkey/Bitwarden Send/2 人免费共享库；Premium $1.65/月（年付 $19.80，不含税）",
+      "cn_payment_and_invoicing": "支持国际信用卡(Stripe)、PayPal、加密货币(BitPay 充余额)；年付 Teams/Enterprise 可申请电汇+Invoice(Net 30)，付费订阅自动生成 PDF Invoice/Receipt；官网支付方式页未列支付宝/微信及国内增值税专票",
+      "official_url": "https://bitwarden.com/pricing/",
+      "alternate_channels": [
+        "https://github.com/bitwarden/server",
+        "https://bitwarden.com/download/"
+      ],
+      "missing_vs_target": "缺少 1Password Travel Mode 与同级原生客户端细腻体验；企业 SSO/策略需付费 Teams/Enterprise",
+      "source_url": "https://bitwarden.com/help/payment-methods/",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Make",
+      "target_slug": "/alternatives/zapier",
+      "status": "verified",
+      "card_required": "否（Free 档 $0/月免绑卡；Core/Pro/Teams 需绑支付方式）",
+      "free_tier": "永久免费 1,000 credits/月、最多 2 个活跃 Scenario、最短 15 分钟调度间隔、512MB 流量、7 天日志；Core $12/月起（10,000 credits）",
+      "cn_payment_and_invoicing": "Core/Pro/Teams 支持主流国际信用卡、ACH 直连、Google Pay；Enterprise 支持对公 Invoice+电汇；官网未列支付宝/微信及国内增值税专票",
+      "official_url": "https://www.make.com/pricing",
+      "alternate_channels": [
+        "https://www.make.com/en/partners-directory"
+      ],
+      "missing_vs_target": "现成应用生态（3,500+）少于 Zapier；每个模块动作均扣 credit（仅 Router/Error Handler 免扣），高频轮询易消耗额度",
+      "source_url": "https://www.make.com/pricing",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "n8n",
+      "target_slug": "/alternatives/zapier",
+      "status": "verified",
+      "card_required": "否（n8n Cloud 14 天试用免绑卡，开源自托管 Community Edition 永久免绑卡；仅 Business 自托管试用需绑卡）",
+      "free_tier": "Cloud 14 天试用（1,000 次执行、5 并发、800 Assistant + 100 AI credits；付费 Starter €20/月年付起）；GitHub 自托管 Community Edition 永久免费无执行次数上限（BYOK）",
+      "cn_payment_and_invoicing": "Cloud Starter/Pro 仅支持在线自动扣款（不支持对公 Invoice，邮件发收据/账单并按账单国征税）；年付 Business 与 Enterprise 支持 Pay by invoice（Net 15，欧元结算）；官网未列支付宝/微信及国内增值税专票",
+      "official_url": "https://n8n.io/pricing/",
+      "alternate_channels": [
+        "https://github.com/n8n-io/n8n"
+      ],
+      "missing_vs_target": "Cloud 无永久免费档（仅 14 天试用）；自托管需自行运维服务器、升级与备份，且高级协作/Git 版本控制需 Business/Enterprise 许可",
+      "source_url": "https://n8n.io/pricing/",
+      "checked_at": "2026-12-29"
+    }
+  ]
+}

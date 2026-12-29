@@ -1,0 +1,68 @@
+---
+import type { AffiliateRef } from '../lib/contracts';
+import { PAID_LINK_LABEL, SPONSORED_DISCLOSURE_REL } from '../lib/contracts';
+import { resolveAffiliateSlot } from '../lib/affiliate';
+interface Props {
+  affiliateRef: AffiliateRef;
+  ctaLabel?: string;
+  variant?: 'inline' | 'card' | 'compact';
+  slotContext?: string;
+  /** Set true when the page-level 3-slot affiliate budget is exhausted. */
+  capped?: boolean;
+}
+const {
+  affiliateRef,
+  ctaLabel = 'Visit Partner Slot',
+  variant = 'inline',
+  slotContext = 'AffiliateSlot',
+  capped = false,
+} = Astro.props;
+const resolved = capped
+  ? {
+      state: 'capped' as const,
+      configKey: null,
+      href: null,
+      rel: SPONSORED_DISCLOSURE_REL,
+      disclosureLabel: 'Partner slot capped at 3 per page · listed neutrally',
+    }
+  : resolveAffiliateSlot(affiliateRef, slotContext);
+const isAffiliateSlot = resolved.state === 'bound' || resolved.state === 'placeholder';
+---
+<div
+  class:list={['affiliate-slot', variant === 'card' && 'affiliate-slot--card']}
+  data-affiliate-slot={isAffiliateSlot ? 'true' : 'false'}
+  data-affiliate-state={resolved.state}
+  data-affiliate-ref={resolved.configKey ?? 'null'}
+  data-affiliate-rel={resolved.rel}
+>
+  {
+    resolved.state === 'bound' && resolved.href ? (
+      <>
+        <a
+          href={resolved.href}
+          rel={resolved.rel}
+          target="_blank"
+          class="affiliate-btn"
+          data-affiliate-link="true"
+        >
+          {ctaLabel}
+        </a>
+        <span class="paid-link-label" data-paid-link-label="true">{PAID_LINK_LABEL}</span>
+      </>
+    ) : resolved.state === 'placeholder' ? (
+      <>
+        <span class="affiliate-btn affiliate-btn--placeholder" role="note" aria-disabled="true">
+          {ctaLabel} · [{resolved.configKey}]
+        </span>
+        <span class="paid-link-label" data-paid-link-label="true">{PAID_LINK_LABEL}</span>
+      </>
+    ) : (
+      <span class="affiliate-btn affiliate-btn--neutral" role="note" aria-disabled="true">
+        {resolved.state === 'capped'
+          ? 'Editorial Listing · Partner Slot Capped'
+          : 'Editorial Listing · No Partner Slot'}
+      </span>
+    )
+  }
+  {variant !== 'compact' && <span class="affiliate-meta">{resolved.disclosureLabel}</span>}
+</div>

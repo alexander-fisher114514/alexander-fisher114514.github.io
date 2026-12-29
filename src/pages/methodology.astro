@@ -1,0 +1,121 @@
+---
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EditorialMetaBar from '../components/EditorialMetaBar.astro';
+import { DEFAULT_AUTHOR, SITE_AI_DISCLOSURE, getTrustPage } from '../lib/site-meta';
+import { buildTrustPageSchemas } from '../lib/schema';
+
+const def = getTrustPage('methodology');
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const schemas = buildTrustPageSchemas(siteBase, def, 'methodology');
+---
+<MagazineLayout
+  title={def.title}
+  description={def.description}
+  canonicalPath={def.path}
+  schemas={schemas}
+  isSkeletonPreview={false}
+  noindex={false}
+  pageKind="trust"
+  updatedAt={def.updatedAt}
+  author={DEFAULT_AUTHOR}
+  lastVerifiedAt={def.updatedAt}
+  indexable={true}
+  aiDisclosure={SITE_AI_DISCLOSURE}
+>
+  <div class="container">
+    <Breadcrumbs items={def.breadcrumbs} />
+    <header class="editorial-hero">
+      <div class="kicker">{def.kicker}</div>
+      <h1>{def.title}</h1>
+      <p class="editorial-lead" data-page-summary="true">{def.summary}</p>
+      <EditorialMetaBar archetypeLabel="Trust Page · Methodology" updatedLabel={def.updatedAt} />
+    </header>
+
+    <div class="editorial-layout">
+      <article data-article-body="true">
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>1. Price checks</h2>
+          <ul class="bullet-list">
+            <li>Every rate is copied from the vendor's own pricing or model list page and stored with a source URL and a checked date.</li>
+            <li>Each row shows a visible "核实于 YYYY-MM-DD / Verified on YYYY-MM-DD" stamp next to the price.</li>
+            <li>A checked date older than 30 days flips the row to "Needs Review / 待复核" automatically.</li>
+            <li>Price changes are logged as date, old price, new price and the official source link. When no dated pair exists, the block says pending instead of back-filling history.</li>
+            <li>Cost details a pricing page usually omits are listed as separate fields: cache billing, batch discount, minimum spend, currency and tax, and rate limits.</li>
+          </ul>
+        </section>
+
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>2. Side-by-side benchmark protocol</h2>
+          <p>
+            A comparison page only leaves noindex when both sides ran the same prompt set in the same
+            time window. The protocol fields are published with the page:
+          </p>
+          <ul class="bullet-list">
+            <li>Prompt set id and a link to the prompt set file.</li>
+            <li>Test script link and the raw CSV result link.</li>
+            <li>Window start, window end, runs per side and the measurement date.</li>
+            <li>Metrics per side: time to first token (ms), tokens per second, error rate, p50 latency and p95 latency.</li>
+            <li>Task cost from a real bill, with a redacted billing screenshot slot.</li>
+          </ul>
+          <p>
+            When a field has no measurement yet, the page prints "Pending test" rather than a sample
+            number, and the test gate stays pending.
+          </p>
+        </section>
+
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>3. Scenario verdict rule</h2>
+          <p>
+            Every comparison ends with a scenario verdict: a list of concrete situations where tool A
+            is the pick, a list where tool B is the pick, and a one-line bottom line. Fence-sitting
+            phrases such as "it depends" or "both are good choices" are rejected by the content guard
+            before the page can build.
+          </p>
+        </section>
+
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>4. Alternatives evidence rule</h2>
+          <ul class="bullet-list">
+            <li>Each alternatives page states why people replace the original tool, with a source link per reason.</li>
+            <li>At least three candidates carry first-hand measurements; untested candidates are labelled "Unverified / Pending Test" and print "Not measured yet / 未实测".</li>
+            <li>Every candidate has a sourced fit-for-purpose note and at least two purchase channels, never a partner link alone.</li>
+            <li>Signup and billing flow notes cover card requirement, free quota, China payment and invoice, with a screenshot slot.</li>
+            <li>Every candidate keeps a mandatory missing gap field.</li>
+          </ul>
+        </section>
+
+        <section class="paper-card" style="margin-bottom: 28px;">
+          <h2>5. Indexing gate and low-template check</h2>
+          <ul class="bullet-list">
+            <li>A page is indexable only when its evidence is bound; untested or unverified pages carry a noindex meta tag and stay out of the sitemap.</li>
+            <li>Compare pages are checked for shared eight-word shingles; a page may not share more than half of its shingles with its sibling pages.</li>
+            <li>The sitemap lists only indexable canonical URLs, without changefreq or priority, and updates lastmod only when the page content hash changes.</li>
+            <li>Publishing follows a 90-day, three-phase rollout instead of putting every page live at once.</li>
+          </ul>
+        </section>
+
+        <section class="paper-card">
+          <h2>6. Corrections</h2>
+          <p>
+            A direct contact channel is not bound yet; the author page lists what is pending. Until a
+            mailbox is published, corrections go through the site owner's existing project channel.
+            See the <a href="/about/">about page</a> and the <a href="/disclosure/">disclosure page</a>.
+          </p>
+        </section>
+      </article>
+
+      <aside class="editorial-sidebar" aria-label="Trust pages">
+        <div class="link-rail">
+          <h3>Trust Pages</h3>
+          <ul class="bullet-list">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/methodology/">Methodology</a></li>
+            <li><a href="/disclosure/">Affiliate Disclosure</a></li>
+            <li><a href="/author/triss/">Author · Triss</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</MagazineLayout>

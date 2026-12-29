@@ -1,0 +1,278 @@
+---
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EditorialMetaBar from '../../components/EditorialMetaBar.astro';
+import FreshnessBadge from '../../components/FreshnessBadge.astro';
+import ProvenanceLine from '../../components/ProvenanceLine.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import InternalLinkRail from '../../components/InternalLinkRail.astro';
+import InlineDisclosure from '../../components/InlineDisclosure.astro';
+import ScreenshotSlot from '../../components/ScreenshotSlot.astro';
+import { planAffiliateBudget, type AlternativesPageViewModel } from '../../lib/contracts';
+import { sortAlternativesByTestStatus } from '../../lib/template-fixtures';
+import { buildAlternativesPageSchemas } from '../../lib/schema';
+import { loadAlternativesPages } from '../../lib/seo-data-adapter';
+
+export function getStaticPaths() {
+  return loadAlternativesPages().map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: AlternativesPageViewModel;
+}
+const { page } = Astro.props;
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const schemas = buildAlternativesPageSchemas(siteBase, page);
+const sortedAlternatives = sortAlternativesByTestStatus(page.alternatives);
+const affiliatePlan = planAffiliateBudget(
+  [page.heroAffiliateRef, ...sortedAlternatives.map((item) => item.affiliate_ref)],
+  3
+);
+const verifiedCount = sortedAlternatives.filter((item) => item.testStatus === 'verified').length;
+const pendingCount = sortedAlternatives.length - verifiedCount;
+---
+<MagazineLayout
+  title={page.titleSlot}
+  description={page.metaDescriptionSlot}
+  canonicalPath={`/alternatives/${page.slug}/`}
+  schemas={schemas}
+  isSkeletonPreview={page.isSkeletonPreview}
+  pageKind="alternatives"
+  updatedAt={page.updatedAt}
+  author={page.author}
+  lastVerifiedAt={page.lastVerifiedAt}
+  indexable={page.indexable}
+  aiDisclosure={page.aiDisclosure}
+>
+  <div class="container">
+    <Breadcrumbs items={page.breadcrumbs} />
+    <header class="editorial-hero">
+      <div class="kicker">{page.kickerSlot}</div>
+      <h1>{page.titleSlot}</h1>
+      <p class="editorial-lead" data-page-summary="true">{page.summarySlot}</p>
+      <EditorialMetaBar
+        archetypeLabel="Template B · Alternatives"
+        updatedLabel={page.updatedAt}
+        extraNote={`${sortedAlternatives.length} alternatives · ${verifiedCount} verified · ${pendingCount} pending test`}
+      />
+      <div style="margin-top: 14px;">
+        <FreshnessBadge provenance={page.provenance} />
+      </div>
+    </header>
+
+    <div class="editorial-layout">
+      <article data-article-body="true">
+        <section data-replacement-reasons="true" class="paper-card" style="margin-bottom: 28px;">
+          <div class="section-heading" style="margin-bottom: 12px;">
+            <h2>Why People Replace {page.toolName}</h2>
+            <span class="section-index">00 · SWITCH REASONS</span>
+          </div>
+          {
+            page.replacementReasons.map((entry) => (
+              <div data-replacement-reason="true" style="margin-bottom: 12px;">
+                <strong>{entry.reason}</strong>
+                <p style="margin: 4px 0;">{entry.detail}</p>
+                <a href={entry.sourceUrl} rel="noopener noreferrer" target="_blank">source</a>
+              </div>
+            ))
+          }
+        </section>
+
+        <section data-signup-billing="true" class="paper-card" style="margin-bottom: 28px;">
+          <div class="section-heading" style="margin-bottom: 12px;">
+            <h2>Signup &amp; Billing Flow</h2>
+            <span class="section-index">00 · SIGNUP CHECK</span>
+          </div>
+          <dl class="hidden-cost-list">
+            <dt>Card required / 是否绑卡</dt>
+            <dd data-signup-field="cardRequired">{page.signupBilling.cardRequired}</dd>
+            <dt>Free quota / 免费额度</dt>
+            <dd data-signup-field="freeQuota">{page.signupBilling.freeQuota}</dd>
+            <dt>China payment / 国内支付</dt>
+            <dd data-signup-field="cnPayment">{page.signupBilling.cnPayment}</dd>
+            <dt>Invoice / 开票</dt>
+            <dd data-signup-field="invoice">{page.signupBilling.invoice}</dd>
+          </dl>
+          <ScreenshotSlot
+            kind="signup"
+            slotId={page.signupBilling.screenshotSlot}
+            status={page.signupBilling.screenshotStatus}
+            label="Signup and billing screenshot"
+          />
+        </section>
+
+        <div class="section-heading">
+          <h2>{page.toolName} Alternatives</h2>
+          <span class="section-index">01 · CANDIDATES</span>
+        </div>
+        <p class="batch-plan-note">{page.methodologyNoteSlot}</p>
+        <InlineDisclosure />
+
+        <div class="ranking-stack">
+          {
+            sortedAlternatives.map((item, index) => {
+              const slot = affiliatePlan[index + 1];
+              return (
+                <section
+                  class="rank-card"
+                  data-alternative-item="true"
+                  data-test-status={item.testStatus}
+                  data-alternative-name={item.name}
+                  data-measured={item.measured ? 'true' : 'false'}
+                >
+                  <div class="rank-card-head">
+                    <div class="rank-title-wrap">
+                      <span class="rank-num">#{String(index + 1).padStart(2, '0')}</span>
+                      <h3>{item.name}</h3>
+                    </div>
+                    {item.testStatus === 'verified' ? (
+                      <span class="freshness-pill" data-test-badge="verified">Verified / 实测</span>
+                    ) : (
+                      <span class="badge-warning" data-test-badge="pending">Unverified / Pending Test</span>
+                    )}
+                  </div>
+
+                  <div class="test-status-line">
+                    <span>Category: {page.toolCategory}</span>
+                    <span>·</span>
+                    <span>{item.priceNoteSlot}</span>
+                  </div>
+                  <p>{item.tagline}</p>
+
+                  <div data-replacement-reason-item="true">
+                    <strong>Why switch:</strong> {item.replacementReason}
+                  </div>
+
+                  <div data-fit-for-purpose="true" style="margin-top: 8px;">
+                    <strong>Fit for purpose:</strong> {item.fitForPurpose.useCase} — {item.fitForPurpose.reason}{' '}
+                    <a href={item.fitForPurpose.sourceUrl} rel="noopener noreferrer" target="_blank">source</a>
+                  </div>
+
+                  <div data-measured-block="true" style="margin-top: 8px;">
+                    {
+                      item.measured ? (
+                        <>
+                          <strong>First-hand measurement:</strong>
+                          <span>
+                            {' '}TTFT {item.measured.ttftMs} ms · {item.measured.tokensPerSec} tokens/s ·
+                            {' '}error rate {item.measured.errorRatePct}% · p50 {item.measured.latencyP50Ms} ms ·
+                            {' '}p95 {item.measured.latencyP95Ms} ms · prompt set {item.measured.promptSetId} ·
+                            {' '}window {item.measured.windowStart} → {item.measured.windowEnd}
+                          </span>
+                          {item.measured.isSample && (
+                            <span class="badge-warning" data-measurement-sample="true">
+                              {' '}Sample metrics · pending real test / 样例数据待实测
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span data-measurement-pending="true">Not measured yet / 未实测</span>
+                      )
+                    }
+                  </div>
+
+                  <div data-purchase-channels="true" style="margin-top: 8px;">
+                    <strong>Purchase channels:</strong>
+                    <ul class="bullet-list">
+                      {item.purchaseChannels.map((channel) => (
+                        <li>
+                          <a
+                            href={channel.url}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                            data-channel-kind={channel.kind}
+                          >
+                            {channel.label}
+                          </a>
+                          <span class="freshness-meta"> ({channel.kind})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="missing-callout" data-missing-field="true">
+                    <strong>Missing gap:</strong> {item.missing}
+                  </div>
+
+                  <ProvenanceLine provenance={item.provenance} label={`${item.name} price source`} />
+
+                  <div class="card-actions">
+                    <AffiliateSlot
+                      affiliateRef={slot.ref}
+                      capped={slot.capped}
+                      ctaLabel="Check Offer Slot"
+                      slotContext={`alternatives:${page.slug}:item:${index + 1}`}
+                    />
+                  </div>
+                </section>
+              );
+            })
+          }
+        </div>
+
+        <div class="section-heading">
+          <h2>Alternatives Comparison Matrix</h2>
+          <span class="section-index">02 · MATRIX</span>
+        </div>
+        <div class="table-wrap">
+          <table
+            class="editorial-table"
+            data-comparison-table="true"
+            aria-label={`${page.toolName} alternatives comparison matrix`}
+          >
+            <thead>
+              <tr>
+                {page.comparisonColumns.map((column) => <th scope="col">{column}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                sortedAlternatives.map((item) => (
+                  <tr data-alternative-row="true" data-test-status={item.testStatus}>
+                    <td><strong>{item.name}</strong></td>
+                    <td>
+                      {item.testStatus === 'verified' ? (
+                        <span class="freshness-pill">Verified / 实测</span>
+                      ) : (
+                        <span class="badge-warning">Unverified / Pending Test</span>
+                      )}
+                    </td>
+                    <td>{item.missing}</td>
+                    <td>{item.priceNoteSlot}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <FaqSection
+          items={page.faqSlot}
+          heading={`${page.toolName} Alternatives FAQ`}
+          sectionIndex="03 · FAQ SCHEMA"
+        />
+        <RelatedLinks items={page.relatedLinks} heading="Related Alternatives &amp; Pricing Pages" />
+      </article>
+
+      <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+        <AffiliateSlot
+          affiliateRef={affiliatePlan[0].ref}
+          capped={affiliatePlan[0].capped}
+          ctaLabel="Primary Partner Slot"
+          variant="card"
+          slotContext={`alternatives:${page.slug}:sidebar-hero`}
+        />
+        <InternalLinkRail
+          heading="Alternatives Cluster"
+          slotId="alternatives-related"
+          items={page.relatedLinks.slice(0, 4)}
+        />
+      </aside>
+    </div>
+  </div>
+</MagazineLayout>

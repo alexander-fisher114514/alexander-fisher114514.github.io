@@ -1,0 +1,21 @@
+{
+  "version": "sitemap-state-v2",
+  "pages": {
+    "/about/": {
+      "contentHash": "97efef6597a4a8d34c30620ecca69f3b5949b4b332f0a90cbbb2c828a63c8e26",
+      "lastmod": "2026-12-29"
+    },
+    "/author/triss/": {
+      "contentHash": "dc129045c3f3287be8b902ecddb32e914e94199eeb0244d41f7187a405af4d9c",
+      "lastmod": "2026-12-29"
+    },
+    "/disclosure/": {
+      "contentHash": "f22d6f06a75bb291f46601b45580409fdf89cde9e8c0d602db1c7263611820a5",
+      "lastmod": "2026-12-29"
+    },
+    "/methodology/": {
+      "contentHash": "0e18f013ba7a3bfa014a4e7a21b6f373423ad7777c7b5dc4b0228f2221936fa7",
+      "lastmod": "2026-12-29"
+    }
+  }
+}

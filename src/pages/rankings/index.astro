@@ -1,0 +1,56 @@
+---
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+import { loadRankingPages } from '../../lib/seo-data-adapter';
+
+const pages = loadRankingPages();
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Rankings', href: '/rankings/' },
+];
+const isSkeletonPreview = pages.every((p) => p.isSkeletonPreview);
+---
+
+<MagazineLayout
+  title="Rankings Directory"
+  description="Browse all curated rankings and leaderboards published by Triss's Toolbox."
+  canonicalPath="/rankings/"
+  schemas={[buildBreadcrumbSchema(siteBase, breadcrumbs)]}
+  isSkeletonPreview={isSkeletonPreview}
+  pageKind="hub"
+  updatedAt={pages[0]?.updatedAt}
+>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <section class="editorial-hero">
+      <div class="kicker">ARCHETYPE A · RANKINGS DIRECTORY</div>
+      <h1>Curated Rankings &amp; Leaderboards</h1>
+      <p class="editorial-lead">
+        Topic-level hub slot aggregating every static ranking page generated from the
+        <code>seo_data</code> pipeline.
+      </p>
+    </section>
+
+    <div class="hub-grid" data-internal-link-slot="rankings-directory-grid">
+      {
+        pages.map((page) => (
+          <a class="hub-card" href={`/rankings/${page.slug}/`}>
+            <div>
+              <span class="kicker" style="margin-bottom: 6px;">
+                {page.isSkeletonPreview ? 'Skeleton Preview' : 'Ranking'}
+              </span>
+              <h3>{page.titleSlot}</h3>
+              <p>{page.summarySlot}</p>
+            </div>
+            <span class="hub-card-cta">
+              Inspect {page.entries.length} ranked entries &rarr;
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</MagazineLayout>

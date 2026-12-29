@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "price-change-watch-v1",
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+  "status": "verified-public-page",
+  "timezoneNote": "Official page states 'starting January 1, 2027' without a timezone; effective instant to be confirmed by Google notice.",
+  "changes": [
+    {
+      "provider": "google-gemini",
+      "model": "Gemini 3.8 Flash / 3.7 Flash / 3.6 Flash (standard)",
+      "effectiveDate": "2027-01-01",
+      "fields": [
+        {
+          "name": "input_per_million_usd",
+          "old": 0.75,
+          "new": 1.5
+        },
+        {
+          "name": "output_per_million_usd_incl_thinking",
+          "old": 3.75,
+          "new": 7.5
+        },
+        {
+          "name": "cached_input_per_million_usd",
+          "old": 0.075,
+          "new": 0.15
+        },
+        {
+          "name": "cache_storage_per_million_tokens_hour_usd",
+          "old": 0.5,
+          "new": 1.0
+        }
+      ]
+    },
+    {
+      "provider": "google-gemini",
+      "model": "Gemini 3.8 Flash / 3.7 Flash / 3.6 Flash (Batch & Flex)",
+      "effectiveDate": "2027-01-01",
+      "fields": [
+        {
+          "name": "input_per_million_usd",
+          "old": 0.375,
+          "new": 0.75
+        },
+        {
+          "name": "output_per_million_usd",
+          "old": 1.875,
+          "new": 3.75
+        },
+        {
+          "name": "cached_input_per_million_usd",
+          "old": 0.0375,
+          "new": 0.075
+        }
+      ]
+    },
+    {
+      "provider": "google-gemini",
+      "model": "Gemini 3.8 Flash / 3.7 Flash / 3.6 Flash (Priority)",
+      "effectiveDate": "2027-01-01",
+      "fields": [
+        {
+          "name": "input_per_million_usd",
+          "old": 1.35,
+          "new": 2.7
+        },
+        {
+          "name": "output_per_million_usd",
+          "old": 6.75,
+          "new": 13.5
+        }
+      ]
+    },
+    {
+      "provider": "google-gemini",
+      "model": "Gemini 3.8 Flash TTS",
+      "effectiveDate": "2027-01-01",
+      "fields": [
+        {
+          "name": "input_text_per_million_usd",
+          "old": 0.5,
+          "new": 1.0
+        },
+        {
+          "name": "output_per_million_usd",
+          "old": 5.0,
+          "new": 10.0
+        }
+      ]
+    },
+    {
+      "provider": "google-gemini",
+      "model": "Unlabeled tier on same page (name not captured)",
+      "effectiveDate": "2027-01-01",
+      "fields": [
+        {
+          "name": "input_per_million_usd",
+          "old": 1.0,
+          "new": 2.0
+        },
+        {
+          "name": "output_per_million_usd",
+          "old": 5.0,
+          "new": 10.0
+        },
+        {
+          "name": "cached_input_per_million_usd",
+          "old": 0.05,
+          "new": 0.1
+        }
+      ]
+    }
+  ],
+  "usage": "Candidate entry for Template C priceChangeLog on /pricing/google-gemini/ and for weekly-price-diff / ntfy alert. Not yet bound into built pages; provider page stays skeleton/noindex until seo_data v1 lands."
+}

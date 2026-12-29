@@ -1,0 +1,153 @@
+---
+import ProviderPricingTemplate from '../../components/templates/ProviderPricingTemplate.astro';
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EditorialMetaBar from '../../components/EditorialMetaBar.astro';
+import FreshnessBadge from '../../components/FreshnessBadge.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import InternalLinkRail from '../../components/InternalLinkRail.astro';
+import { planAffiliateBudget, type PricingPageViewModel, type ProviderPricingPageViewModel } from '../../lib/contracts';
+import { buildPricingPageSchemas } from '../../lib/schema';
+import { loadPricingPages, loadProviderPricingPages } from '../../lib/seo-data-adapter';
+
+export function getStaticPaths() {
+  const legacyPages = loadPricingPages().map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+  const providerPages = loadProviderPricingPages().map((page) => ({
+    params: { slug: page.providerSlug },
+    props: { page },
+  }));
+  return [...legacyPages, ...providerPages];
+}
+
+type Props = { page: PricingPageViewModel } | { page: ProviderPricingPageViewModel };
+
+const { page } = Astro.props;
+const providerPage = page.archetype === 'provider-pricing' ? page : null;
+const legacyPage = page.archetype === 'pricing' ? page : null;
+---
+{
+  providerPage ? (
+    <ProviderPricingTemplate page={providerPage} />
+  ) : legacyPage ? (
+    <MagazineLayout
+      title={legacyPage.titleSlot}
+      description={legacyPage.metaDescriptionSlot}
+      canonicalPath={`/pricing/${legacyPage.slug}/`}
+      schemas={buildPricingPageSchemas((Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, ''), legacyPage)}
+      isSkeletonPreview={legacyPage.isSkeletonPreview}
+      pageKind="pricing"
+      updatedAt={legacyPage.updatedAt}
+    >
+      <div class="container">
+        <Breadcrumbs items={legacyPage.breadcrumbs} />
+        <header class="editorial-hero">
+          <div class="kicker">{legacyPage.kickerSlot}</div>
+          <h1>{legacyPage.titleSlot}</h1>
+          <p class="editorial-lead" data-page-summary="true">{legacyPage.summarySlot}</p>
+          <EditorialMetaBar
+            archetypeLabel="Pricing Archetype"
+            updatedLabel={legacyPage.updatedAt}
+            extraNote={legacyPage.currencyNoteSlot}
+          />
+          <div style="margin-top: 14px;">
+            <FreshnessBadge provenance={legacyPage.provenance} />
+          </div>
+        </header>
+
+        <div class="editorial-layout">
+          <article>
+            <div class="section-heading">
+              <h2>Plan &amp; Tier Slots</h2>
+              <span class="section-index">01 · TIERS</span>
+            </div>
+            <div class="pricing-grid">
+              {legacyPage.tiers.map((tier, idx) => {
+                const budget = planAffiliateBudget(
+                  [legacyPage.heroAffiliateRef, ...legacyPage.tiers.map((t) => t.affiliate_ref)],
+                  3
+                );
+                const tierSlot = budget[idx + 1];
+                return (
+                  <section class:list={['tier-card', tier.isFeatured && 'tier-card--featured']}>
+                    <div>
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <h3 style="margin:0; font-size:21px;">{tier.tierLabelSlot}</h3>
+                        {tier.highlightSlot && <span class="badge-editorial">{tier.highlightSlot}</span>}
+                      </div>
+                      <div class="tier-price">{tier.priceDisplaySlot}</div>
+                      {tier.billingCadenceSlot && <div class="tier-cadence">{tier.billingCadenceSlot}</div>}
+                      <p style="font-size:14px; color:var(--color-muted);">{tier.summarySlot}</p>
+                      <hr class="tier-divider" />
+                      <div class="tier-section-label">Included Slots</div>
+                      <ul class="bullet-list" style="font-size:14px;">
+                        {tier.featuresSlot.map((feat) => <li>{feat}</li>)}
+                      </ul>
+                      {tier.limitsSlot.length > 0 && (
+                        <>
+                          <div class="tier-section-label">Limits &amp; Quotas</div>
+                          <ul class="bullet-list" style="font-size:13px; color:var(--color-muted);">
+                            {tier.limitsSlot.map((lim) => <li>{lim}</li>)}
+                          </ul>
+                        </>
+                      )}
+                      {tier.cautionSlot && (
+                        <div class="caution-callout" style="font-size:13px;" role="note">
+                          <strong>Billing Note:</strong> {tier.cautionSlot}
+                        </div>
+                      )}
+                    </div>
+                    <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--color-border);">
+                      <AffiliateSlot
+                        affiliateRef={tierSlot.ref}
+                        capped={tierSlot.capped}
+                        ctaLabel="Select Plan Slot"
+                        slotContext={`pricing:${legacyPage.slug}:tier:${idx + 1}`}
+                      />
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+            <div class="section-heading">
+              <h2>Side-by-Side Comparison Matrix</h2>
+              <span class="section-index">02 · MATRIX</span>
+            </div>
+            <div class="table-wrap">
+              <table class="editorial-table" data-comparison-table="true">
+                <thead>
+                  <tr>{legacyPage.comparisonMatrixSlot.headers.map((header) => <th scope="col">{header}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {legacyPage.comparisonMatrixSlot.rows.map((row) => (
+                    <tr>
+                      <td><strong>{row.criterion}</strong></td>
+                      {row.values.map((val) => <td>{val}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <FaqSection items={legacyPage.faqSlot} heading="Pricing FAQ" sectionIndex="03 · FAQ SCHEMA" />
+            <RelatedLinks items={legacyPage.relatedLinks} heading="Related Pricing &amp; Comparison Pages" />
+          </article>
+          <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+            <AffiliateSlot
+              affiliateRef={planAffiliateBudget([legacyPage.heroAffiliateRef, ...legacyPage.tiers.map((t) => t.affiliate_ref)], 3)[0].ref}
+              ctaLabel="Primary Partner Slot"
+              variant="card"
+              slotContext={`pricing:${legacyPage.slug}:sidebar-hero`}
+            />
+            <InternalLinkRail heading="Parent & Related Rankings" slotId="pricing-to-ranking" items={legacyPage.internalLinks.relatedRankings} />
+            <InternalLinkRail heading="Related Pricing Guides" slotId="pricing-related" items={legacyPage.internalLinks.relatedPricing} />
+            <InternalLinkRail heading="Category Hubs" slotId="pricing-category-hubs" items={legacyPage.internalLinks.categoryHubs} />
+          </aside>
+        </div>
+      </div>
+    </MagazineLayout>
+  ) : null
+}

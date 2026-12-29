@@ -1,0 +1,19 @@
+---
+import type { AuthorRef } from '../lib/contracts';
+interface Props {
+  author: AuthorRef;
+  lastVerifiedAt: string;
+}
+const { author, lastVerifiedAt } = Astro.props;
+---
+<div
+  class="byline"
+  data-byline="true"
+  data-author-slug={author.slug}
+  data-last-verified={lastVerifiedAt}
+  style="font-size: 13px; color: var(--color-muted); margin-top: 10px;"
+>
+  By <a href={author.url} rel="author">{author.name}</a>
+  <span> · {author.role} </span>
+  <span> · Last verified {lastVerifiedAt}</span>
+</div>

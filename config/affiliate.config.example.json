@@ -1,0 +1,18 @@
+{
+  "_comment": "Schema template only. Store real key-to-URL bindings outside git and point AFFILIATE_CONFIG_PATH to that file at deploy/build time. Never commit plaintext affiliate links or tokens.",
+  "schema_version": "affiliate-registry-v1",
+  "entries": {
+    "slot_primary_partner": {
+      "enabled": false,
+      "rel": "sponsored nofollow noopener noreferrer",
+      "disclosure_label": "Partner link placeholder",
+      "target_env_note": "Injected via external runtime/build secret store only"
+    },
+    "slot_secondary_partner": {
+      "enabled": false,
+      "rel": "sponsored nofollow noopener noreferrer",
+      "disclosure_label": "Partner link placeholder",
+      "target_env_note": "Injected via external runtime/build secret store only"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+---
+import type { DataProvenance } from '../lib/contracts';
+import { evaluateFreshness } from '../lib/freshness';
+interface Props {
+  provenance: DataProvenance;
+  label?: string;
+}
+const { provenance, label = 'Source' } = Astro.props;
+const freshness = evaluateFreshness(provenance.checked_at);
+let host = provenance.source_url;
+try {
+  host = new URL(provenance.source_url).hostname.replace(/^www\./, '');
+} catch {
+  host = provenance.source_url;
+}
+---
+<p
+  class="provenance-line"
+  data-provenance="true"
+  data-source-url={provenance.source_url}
+  data-checked-at={provenance.checked_at}
+>
+  <span>
+    {label}:
+    <a href={provenance.source_url} rel="noopener noreferrer" target="_blank">{host}</a>
+  </span>
+  <span>Checked: <time datetime={provenance.checked_at}>{provenance.checked_at}</time></span>
+  {
+    freshness.needsReview && (
+      <span class="freshness-pill freshness-pill--review" data-freshness="needs-review">
+        Needs Review / 待复核
+      </span>
+    )
+  }
+</p>

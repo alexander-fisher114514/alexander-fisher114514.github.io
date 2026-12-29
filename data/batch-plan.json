@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "pseo-template-batch-v2",
+  "spec": "#246 + v2 red-team hardening (2026-12-29)",
+  "checkedAt": "2026-12-29",
+  "rollout": {
+    "totalDays": 90,
+    "checkedAt": "2026-12-29",
+    "maxIndexablePages": 35,
+    "phases": [
+      {
+        "phase": 1,
+        "days": "1-14",
+        "weeks": "W1-W2",
+        "targetPages": {
+          "min": 8,
+          "max": 10
+        },
+        "plannedPages": 10,
+        "weeklyPace": "4-5 pages/week",
+        "scope": "Total LLM API price table, testing methodology page, About + author page, affiliate disclosure page, and the first 5 model-pricing keyword pages (C) that already carry source-stamped prices.",
+        "completeWhen": "Trust pages are live and indexable; the 5 Phase 1 keyword pages pass the page contract, stay noindex until Google rank and volume are re-checked, and every price row shows a verified date."
+      },
+      {
+        "phase": 2,
+        "days": "15-45",
+        "weeks": "W3-W6",
+        "targetPages": {
+          "min": 15,
+          "max": 18
+        },
+        "plannedPages": 17,
+        "weeklyPace": "3-4 pages/week",
+        "scope": "Nine provider pricing detail pages (C), 3-5 measured alternatives pages (B), and 3 more keyword pages: Tencent Hunyuan Hy4, Vultr H100 and the AMD Token Lab free-tier note.",
+        "completeWhen": "Each provider page ships a price change log, hidden-cost fields and a monthly bill example slot; at least 3 alternatives per page carry first-hand measurements."
+      },
+      {
+        "phase": 3,
+        "days": "46-90",
+        "weeks": "W7-W13",
+        "targetPages": {
+          "min": 15,
+          "max": 20
+        },
+        "plannedPages": 17,
+        "weeklyPace": "2-3 pages/week",
+        "scope": "8-12 compare pages only where both sides were tested in the same window, plus 5 more alternatives pages to reach 8-10. Untested pairs stay reserved and noindex.",
+        "completeWhen": "Every published compare page has a both-tested gate, a scenario verdict and published test artifacts; alternatives pages reach 8-10 with verified-first ordering."
+      }
+    ],
+    "rules": [
+      "Never publish the whole batch at once: each page is built in its planned phase and stays noindex until its evidence is bound.",
+      "indexable is false for every batch entry; only a page that passes its template gate (both-tested for A, 3+ measured candidates for B, verified date for C) may flip to indexable in a later release.",
+      "Entries with phase null are reserved: no page is built for them in the first 90 days.",
+      "Cumulative indexable pages are capped at maxIndexablePages (35) for the first 90 days; everything else stays noindex."
+    ]
+  },
+  "keywordSeeds": {
+    "file": "data/keyword-seeds.json",
+    "schemaVersion": "pseo-keyword-seeds-v1",
+    "count": 10,
+    "phases": {
+      "1": 5,
+      "2": 3,
+      "3": 2
+    },
+    "templates": {
+      "C": 7,
+      "A": 2,
+      "free-tier": 1
+    },
+    "evidenceStatus": "pending-google-verification",
+    "evidenceLabel": "待 Google 排名与搜索量复核"
+  },
+  "templates": {
+    "C": {
+      "priority": 1,
+      "name": "LLM API pricing master table + provider detail pages",
+      "capacity": {
+        "min": 8,
+        "max": 10
+      },
+      "providers": [
+        {
+          "slug": "openai",
+          "name": "OpenAI",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W3",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "anthropic",
+          "name": "Anthropic",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W3",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "google-gemini",
+          "name": "Google Gemini",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W3",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "deepseek",
+          "name": "DeepSeek",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W4",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "mistral",
+          "name": "Mistral AI",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W4",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "xai",
+          "name": "xAI",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W4",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "groq",
+          "name": "Groq",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W4",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "cohere",
+          "name": "Cohere",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W4",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "together-ai",
+          "name": "Together AI",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W4",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        }
+      ]
+    },
+    "B": {
+      "priority": 2,
+      "name": "Alternatives pages (5-10 alternatives, mandatory missing field)",
+      "capacity": {
+        "min": 15,
+        "max": 20
+      },
+      "alternatives": [
+        {
+          "slug": "openai",
+          "tool": "OpenAI",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W3",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "jasper",
+          "tool": "Jasper",
+          "status": "published",
+          "phase": 2,
+          "plannedWeek": "W4",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "notion",
+          "tool": "Notion",
+          "status": "reserved",
+          "phase": 2,
+          "plannedWeek": "W5",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "figma",
+          "tool": "Figma",
+          "status": "reserved",
+          "phase": 2,
+          "plannedWeek": "W5",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "canva",
+          "tool": "Canva",
+          "status": "reserved",
+          "phase": 2,
+          "plannedWeek": "W6",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "zapier",
+          "tool": "Zapier",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W7",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "make",
+          "tool": "Make",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W7",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "airtable",
+          "tool": "Airtable",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W8",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "copy-ai",
+          "tool": "Copy.ai",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W8",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "midjourney",
+          "tool": "Midjourney",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W9",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "chatgpt",
+          "tool": "ChatGPT",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "claude",
+          "tool": "Claude",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "gemini",
+          "tool": "Gemini",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "grammarly",
+          "tool": "Grammarly",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "hubspot",
+          "tool": "HubSpot",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "shopify",
+          "tool": "Shopify",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "webflow",
+          "tool": "Webflow",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "semrush",
+          "tool": "Semrush",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        }
+      ]
+    },
+    "A": {
+      "priority": 3,
+      "name": "Compare pages (canonical alphabetical /compare/a-vs-b)",
+      "capacity": {
+        "min": 20,
+        "max": 30
+      },
+      "compare": [
+        {
+          "slug": "chatgpt-vs-claude",
+          "toolA": "ChatGPT",
+          "toolB": "Claude",
+          "status": "published",
+          "phase": 3,
+          "plannedWeek": "W7",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "claude-vs-gemini",
+          "toolA": "Claude",
+          "toolB": "Gemini",
+          "status": "published",
+          "phase": 3,
+          "plannedWeek": "W8",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "chatgpt-vs-gemini",
+          "toolA": "ChatGPT",
+          "toolB": "Gemini",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W9",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "claude-vs-deepseek",
+          "toolA": "Claude",
+          "toolB": "DeepSeek",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W9",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "deepseek-vs-mistral",
+          "toolA": "DeepSeek",
+          "toolB": "Mistral",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W10",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "chatgpt-vs-mistral",
+          "toolA": "ChatGPT",
+          "toolB": "Mistral",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W10",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "groq-vs-together-ai",
+          "toolA": "Groq",
+          "toolB": "Together AI",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W11",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "cohere-vs-openai",
+          "toolA": "Cohere",
+          "toolB": "OpenAI",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W11",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "anthropic-vs-openai",
+          "toolA": "Anthropic",
+          "toolB": "OpenAI",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W12",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "gemini-vs-mistral",
+          "toolA": "Gemini",
+          "toolB": "Mistral",
+          "status": "reserved",
+          "phase": 3,
+          "plannedWeek": "W12",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "chatgpt-vs-perplexity",
+          "toolA": "ChatGPT",
+          "toolB": "Perplexity",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "claude-vs-perplexity",
+          "toolA": "Claude",
+          "toolB": "Perplexity",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "cursor-vs-windsurf",
+          "toolA": "Cursor",
+          "toolB": "Windsurf",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "copilot-vs-cursor",
+          "toolA": "Copilot",
+          "toolB": "Cursor",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "notion-ai-vs-obsidian",
+          "toolA": "Notion AI",
+          "toolB": "Obsidian",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "copy-ai-vs-jasper",
+          "toolA": "Copy.ai",
+          "toolB": "Jasper",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "grammarly-vs-notion-ai",
+          "toolA": "Grammarly",
+          "toolB": "Notion AI",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "dall-e-vs-midjourney",
+          "toolA": "DALL-E",
+          "toolB": "Midjourney",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "canva-vs-figma",
+          "toolA": "Canva",
+          "toolB": "Figma",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "make-vs-zapier",
+          "toolA": "Make",
+          "toolB": "Zapier",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "airtable-vs-notion",
+          "toolA": "Airtable",
+          "toolB": "Notion",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "framer-vs-webflow",
+          "toolA": "Framer",
+          "toolB": "Webflow",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "ahrefs-vs-semrush",
+          "toolA": "Ahrefs",
+          "toolB": "Semrush",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "shopify-vs-woocommerce",
+          "toolA": "Shopify",
+          "toolB": "WooCommerce",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "jira-vs-linear",
+          "toolA": "Jira",
+          "toolB": "Linear",
+          "status": "reserved",
+          "phase": null,
+          "plannedWeek": null,
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "unknown"
+        },
+        {
+          "slug": "alibaba-cloud-vs-tencent-cloud",
+          "toolA": "Alibaba Cloud",
+          "toolB": "Tencent Cloud",
+          "status": "published",
+          "phase": 3,
+          "plannedWeek": "W9",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        },
+        {
+          "slug": "runpod-vs-vultr",
+          "toolA": "Runpod",
+          "toolB": "Vultr",
+          "status": "published",
+          "phase": 3,
+          "plannedWeek": "W10",
+          "indexable": false,
+          "tested": false,
+          "searchDemand": "pending-google"
+        }
+      ]
+    }
+  }
+}

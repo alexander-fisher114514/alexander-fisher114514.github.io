@@ -1,0 +1,19 @@
+---
+import KeywordPricingTemplate from '../../components/templates/KeywordPricingTemplate.astro';
+import { getKeywordPricingPages } from '../../lib/keyword-seeds';
+
+export function getStaticPaths() {
+  return getKeywordPricingPages()
+    .filter((page) => page.pageKind === 'free-tier')
+    .map((page) => ({
+      params: { slug: page.route.split('/').filter(Boolean).pop() as string },
+      props: { page },
+    }));
+}
+
+interface Props {
+  page: ReturnType<typeof getKeywordPricingPages>[number];
+}
+const { page } = Astro.props;
+---
+<KeywordPricingTemplate page={page} />

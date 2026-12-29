@@ -1,0 +1,400 @@
+---
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import RedirectPage from '../../components/RedirectPage.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EditorialMetaBar from '../../components/EditorialMetaBar.astro';
+import FreshnessBadge from '../../components/FreshnessBadge.astro';
+import ProvenanceLine from '../../components/ProvenanceLine.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import InternalLinkRail from '../../components/InternalLinkRail.astro';
+import InlineDisclosure from '../../components/InlineDisclosure.astro';
+import ScreenshotSlot from '../../components/ScreenshotSlot.astro';
+import type { ComparePageViewModel } from '../../lib/contracts';
+import { reverseCompareSlug } from '../../lib/compare';
+import { buildComparePageSchemas } from '../../lib/schema';
+import { loadComparePages } from '../../lib/seo-data-adapter';
+
+export function getStaticPaths() {
+  const pages = loadComparePages();
+  const canonicalSlugs = new Set(pages.map((p) => p.slug));
+  const paths: Array<
+    | { params: { slug: string }; props: { mode: 'page'; page: ComparePageViewModel } }
+    | { params: { slug: string }; props: { mode: 'redirect'; page: ComparePageViewModel } }
+  > = [];
+  for (const page of pages) {
+    paths.push({ params: { slug: page.slug }, props: { mode: 'page', page } });
+  }
+  for (const page of pages) {
+    const reverse = reverseCompareSlug(page.slug);
+    if (reverse !== page.slug && !canonicalSlugs.has(reverse)) {
+      paths.push({ params: { slug: reverse }, props: { mode: 'redirect', page } });
+    }
+  }
+  return paths;
+}
+
+type Props =
+  | { mode: 'page'; page: ComparePageViewModel }
+  | { mode: 'redirect'; page: ComparePageViewModel };
+
+const { page, mode } = Astro.props;
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const schemas = buildComparePageSchemas(siteBase, page);
+const gate = page.testedBoth && page.indexable ? 'both-tested' : 'pending';
+const fmt = (value: number | null, suffix = ''): string =>
+  value === null ? 'Pending test' : `${value}${suffix}`;
+const benchmarkRows = [
+  { key: 'ttftMs', label: 'TTFT (ms)', a: page.benchmarkA.ttftMs, b: page.benchmarkB.ttftMs, suffix: '' },
+  { key: 'tokensPerSec', label: 'Tokens per second', a: page.benchmarkA.tokensPerSec, b: page.benchmarkB.tokensPerSec, suffix: '' },
+  { key: 'errorRatePct', label: 'Error rate (%)', a: page.benchmarkA.errorRatePct, b: page.benchmarkB.errorRatePct, suffix: '' },
+  { key: 'latencyP50Ms', label: 'Latency p50 (ms)', a: page.benchmarkA.latencyP50Ms, b: page.benchmarkB.latencyP50Ms, suffix: '' },
+  { key: 'latencyP95Ms', label: 'Latency p95 (ms)', a: page.benchmarkA.latencyP95Ms, b: page.benchmarkB.latencyP95Ms, suffix: '' },
+];
+const protocolRows = [
+  { label: 'Prompt set id', value: page.protocol.promptSetId, url: page.protocol.promptSetUrl },
+  { label: 'Test script', value: page.protocol.scriptUrl, url: page.protocol.scriptUrl },
+  { label: 'Raw CSV', value: page.protocol.rawCsvUrl, url: page.protocol.rawCsvUrl },
+  { label: 'Same time window', value: page.protocol.windowStart && page.protocol.windowEnd ? `${page.protocol.windowStart} → ${page.protocol.windowEnd}` : null, url: null },
+  { label: 'Runs per side', value: page.protocol.runsPerSide === null ? null : String(page.protocol.runsPerSide), url: null },
+  { label: 'Measured at', value: page.protocol.measuredAt, url: null },
+];
+---
+{
+  mode === 'redirect' ? (
+    <RedirectPage
+      fromPath={`/compare/${reverseCompareSlug(page.slug)}/`}
+      toPath={`/compare/${page.slug}/`}
+      title={`${page.toolA} vs ${page.toolB}`}
+    />
+  ) : (
+    <MagazineLayout
+      title={page.titleSlot}
+      description={page.metaDescriptionSlot}
+      canonicalPath={`/compare/${page.slug}/`}
+      schemas={schemas}
+      isSkeletonPreview={page.isSkeletonPreview}
+      pageKind="compare"
+      updatedAt={page.updatedAt}
+      author={page.author}
+      lastVerifiedAt={page.lastVerifiedAt}
+      indexable={page.indexable}
+      aiDisclosure={page.aiDisclosure}
+    >
+      <div
+        class="container"
+        data-compare-canonical="true"
+        data-compare-slug={page.slug}
+        data-compare-tools={`${page.toolA}|${page.toolB}`}
+      >
+        <Breadcrumbs items={page.breadcrumbs} />
+        <header class="editorial-hero">
+          <div class="kicker">{page.kickerSlot}</div>
+          <h1>{page.titleSlot}</h1>
+          <p class="editorial-lead" data-page-summary="true">{page.summarySlot}</p>
+          <EditorialMetaBar
+            archetypeLabel="Template A · Head-to-Head"
+            updatedLabel={page.updatedAt}
+            extraNote={`Canonical: /compare/${page.slug}/`}
+          />
+          <div style="margin-top: 14px;">
+            <FreshnessBadge provenance={page.provenance} />
+          </div>
+        </header>
+
+        <div class="editorial-layout">
+          <article data-article-body="true">
+            <section class="compare-section" data-compare-section="verdict">
+              <div class="section-heading">
+                <h2>Verdict</h2>
+                <span class="section-index">01 · VERDICT</span>
+              </div>
+              <div
+                class="verdict-card"
+                data-test-gate={gate}
+                data-tested-both={page.testedBoth ? 'true' : 'false'}
+              >
+                <p>{page.verdictSlot}</p>
+                {
+                  gate !== 'both-tested' && (
+                    <p class="batch-plan-note" data-test-gate-note="true">
+                      Test gate: pending. This comparison stays noindex until both sides ran the same
+                      prompt set in the same time window and the raw results are published.
+                    </p>
+                  )
+                }
+              </div>
+
+              <div data-scenario-verdict="true" style="margin-top: 22px;">
+                <h3>Scenario Verdict · 什么情况选哪一个</h3>
+                <div class="who-grid">
+                  <div class="who-card">
+                    <h4>Choose {page.toolA} when</h4>
+                    <ul class="bullet-list" data-choose-a-when="true">
+                      {page.scenarioVerdict.chooseAWhen.map((line) => <li>{line}</li>)}
+                    </ul>
+                  </div>
+                  <div class="who-card">
+                    <h4>Choose {page.toolB} when</h4>
+                    <ul class="bullet-list" data-choose-b-when="true">
+                      {page.scenarioVerdict.chooseBWhen.map((line) => <li>{line}</li>)}
+                    </ul>
+                  </div>
+                </div>
+                <p data-verdict-summary="true"><strong>Bottom line:</strong> {page.scenarioVerdict.summary}</p>
+              </div>
+
+              <div data-benchmark-section="true" style="margin-top: 24px;">
+                <h3>Side-by-Side Benchmark</h3>
+                <div class="table-wrap">
+                  <table class="editorial-table" aria-label={`${page.toolA} vs ${page.toolB} benchmark`}>
+                    <thead>
+                      <tr>
+                        <th scope="col">Metric</th>
+                        <th scope="col">{page.toolA}</th>
+                        <th scope="col">{page.toolB}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        benchmarkRows.map((row) => (
+                          <tr data-benchmark-row={row.key}>
+                            <td><strong>{row.label}</strong></td>
+                            <td data-benchmark-a={row.key}>{fmt(row.a, row.suffix)}</td>
+                            <td data-benchmark-b={row.key}>{fmt(row.b, row.suffix)}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                {page.benchmarkNoteSlot && <p class="batch-plan-note">{page.benchmarkNoteSlot}</p>}
+              </div>
+
+              <div data-protocol-artifacts="true" style="margin-top: 24px;">
+                <h3>Public Test Artifacts</h3>
+                <ul class="bullet-list">
+                  {
+                    protocolRows.map((row) => (
+                      <li data-protocol-row="true">
+                        <strong>{row.label}:</strong>{' '}
+                        {row.url ? (
+                          <a href={row.url} rel="noopener noreferrer" target="_blank">{row.value}</a>
+                        ) : (
+                          <span>{row.value ?? 'Pending test'}</span>
+                        )}
+                      </li>
+                    ))
+                  }
+                </ul>
+                {page.protocolNoteSlot && <p class="batch-plan-note">{page.protocolNoteSlot}</p>}
+              </div>
+
+              <div data-task-cost-section="true" style="margin-top: 24px;">
+                <h3>Real Task Cost</h3>
+                <p>
+                  <strong>Task:</strong> {page.taskCost.taskLabel} · {page.taskCost.taskCount} tasks
+                </p>
+                <p>
+                  <strong>{page.toolA}:</strong>{' '}
+                  {page.taskCost.costAUsd === null ? (
+                    <span data-task-cost-a="pending">Pending real bill / 待真实账单</span>
+                  ) : (
+                    <span data-task-cost-a={page.taskCost.costAUsd}>${page.taskCost.costAUsd.toFixed(2)}</span>
+                  )}
+                  {' · '}
+                  <strong>{page.toolB}:</strong>{' '}
+                  {page.taskCost.costBUsd === null ? (
+                    <span data-task-cost-b="pending">Pending real bill / 待真实账单</span>
+                  ) : (
+                    <span data-task-cost-b={page.taskCost.costBUsd}>${page.taskCost.costBUsd.toFixed(2)}</span>
+                  )}
+                </p>
+                <p class="batch-plan-note">
+                  Measured at: {page.taskCost.measuredAt ?? 'Pending test'} · {page.taskCost.note}
+                </p>
+                <ScreenshotSlot
+                  kind="bill"
+                  slotId={page.taskCost.billScreenshotSlot}
+                  status={page.taskCost.billScreenshotStatus}
+                  label="Redacted bill screenshot"
+                />
+              </div>
+            </section>
+
+            <section class="compare-section" data-compare-section="price-table">
+              <div class="section-heading">
+                <h2>Price Table</h2>
+                <span class="section-index">02 · PRICING</span>
+              </div>
+              <div class="table-wrap">
+                <table
+                  class="editorial-table"
+                  data-comparison-table="true"
+                  data-compare-table="price"
+                  aria-label={`${page.toolA} vs ${page.toolB} price table`}
+                >
+                  <thead>
+                    <tr>
+                      {page.priceTable.headers.map((header) => <th scope="col">{header}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      page.priceTable.rows.map((row) => (
+                        <tr data-compare-price-row="true">
+                          <td><strong>{row.label}</strong></td>
+                          <td>
+                            {row.a}
+                            <span class="freshness-meta" data-cell-checked-at={row.aProvenance.checked_at}>
+                              checked {row.aProvenance.checked_at}
+                            </span>
+                          </td>
+                          <td>
+                            {row.b}
+                            <span class="freshness-meta" data-cell-checked-at={row.bProvenance.checked_at}>
+                              checked {row.bProvenance.checked_at}
+                            </span>
+                          </td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <ProvenanceLine provenance={page.priceTable.rows[0].aProvenance} label={`${page.toolA} pricing source`} />
+              <ProvenanceLine provenance={page.priceTable.rows[0].bProvenance} label={`${page.toolB} pricing source`} />
+            </section>
+
+            <section class="compare-section" data-compare-section="feature-matrix">
+              <div class="section-heading">
+                <h2>Feature Matrix</h2>
+                <span class="section-index">03 · FEATURES</span>
+              </div>
+              <div class="table-wrap">
+                <table
+                  class="editorial-table"
+                  data-comparison-table="true"
+                  data-compare-table="feature"
+                  aria-label={`${page.toolA} vs ${page.toolB} feature matrix`}
+                >
+                  <thead>
+                    <tr>
+                      {page.featureMatrix.headers.map((header) => <th scope="col">{header}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      page.featureMatrix.rows.map((row) => (
+                        <tr data-compare-feature-row="true">
+                          <td><strong>{row.feature}</strong></td>
+                          <td>{row.a}</td>
+                          <td>{row.b}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="compare-section" data-compare-section="china-availability">
+              <div class="section-heading">
+                <h2>China Availability</h2>
+                <span class="section-index">04 · REGION</span>
+              </div>
+              <div class="availability-grid">
+                <div class="availability-card">
+                  <h3>{page.toolA}</h3>
+                  <p>{page.chinaAvailability.a}</p>
+                  <span class="freshness-meta" data-cell-checked-at={page.chinaAvailability.aProvenance.checked_at}>
+                    checked {page.chinaAvailability.aProvenance.checked_at}
+                  </span>
+                </div>
+                <div class="availability-card">
+                  <h3>{page.toolB}</h3>
+                  <p>{page.chinaAvailability.b}</p>
+                  <span class="freshness-meta" data-cell-checked-at={page.chinaAvailability.bProvenance.checked_at}>
+                    checked {page.chinaAvailability.bProvenance.checked_at}
+                  </span>
+                </div>
+              </div>
+              <p class="compare-note">{page.chinaAvailability.note}</p>
+            </section>
+
+            <InlineDisclosure />
+
+            <section class="compare-section" data-compare-section="who-its-for">
+              <div class="section-heading">
+                <h2>Who It&apos;s For</h2>
+                <span class="section-index">05 · FIT</span>
+              </div>
+              <div class="who-grid">
+                <div class="who-card">
+                  <h3>{page.toolA}</h3>
+                  <ul class="bullet-list">
+                    {page.whoItsFor.a.map((line) => <li>{line}</li>)}
+                  </ul>
+                  <div style="margin-top: 14px;">
+                    <AffiliateSlot
+                      affiliateRef={page.aAffiliateRef}
+                      ctaLabel={`${page.toolA} Offer Slot`}
+                      variant="compact"
+                      slotContext={`compare:${page.slug}:a`}
+                    />
+                  </div>
+                </div>
+                <div class="who-card">
+                  <h3>{page.toolB}</h3>
+                  <ul class="bullet-list">
+                    {page.whoItsFor.b.map((line) => <li>{line}</li>)}
+                  </ul>
+                  <div style="margin-top: 14px;">
+                    <AffiliateSlot
+                      affiliateRef={page.bAffiliateRef}
+                      ctaLabel={`${page.toolB} Offer Slot`}
+                      variant="compact"
+                      slotContext={`compare:${page.slug}:b`}
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <FaqSection
+              items={page.faqSlot}
+              heading={`${page.toolA} vs ${page.toolB} FAQ`}
+              sectionIndex="06 · FAQ SCHEMA"
+              compareSection="faq"
+            />
+
+            <RelatedLinks items={page.relatedLinks} heading="Related Comparisons &amp; Pricing Pages" />
+          </article>
+
+          <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+            <AffiliateSlot
+              affiliateRef={page.heroAffiliateRef}
+              ctaLabel="Primary Partner Slot"
+              variant="card"
+              slotContext={`compare:${page.slug}:sidebar-hero`}
+            />
+            <InternalLinkRail
+              heading="Comparison Cluster"
+              slotId="compare-related"
+              items={page.relatedLinks.slice(0, 4)}
+            />
+            <div class="link-rail" data-redirect-note="true">
+              <h3>Canonical URL Rule</h3>
+              <p class="affiliate-meta" style="margin:0;">
+                Compare URLs always sort tool names alphabetically. The reverse order
+                <code>/compare/{reverseCompareSlug(page.slug)}/</code> returns a 301 redirect to
+                this page.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </MagazineLayout>
+  )
+}

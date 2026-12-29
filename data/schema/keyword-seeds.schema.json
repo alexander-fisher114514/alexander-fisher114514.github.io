@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "pseo-keyword-seeds-schema-v1",
+  "sourceRepo": "/workspace/triss_pseo_astro (Astro 5 + pnpm v2, single source of truth per work #340)",
+  "checkedAt": "2026-12-29",
+  "topLevelKeys": [
+    "schemaVersion",
+    "spec",
+    "checkedAt",
+    "evidence",
+    "seeds"
+  ],
+  "seedRequiredKeys": [
+    "id",
+    "keyword",
+    "template",
+    "route",
+    "phase",
+    "plannedWeek",
+    "status",
+    "indexable",
+    "searchDemand",
+    "commercialIntent",
+    "providerName",
+    "subject",
+    "title",
+    "summary",
+    "metaDescription",
+    "statusNote",
+    "models",
+    "priceChangeLog",
+    "priceChangeLogStatus",
+    "hiddenCosts",
+    "monthlyCostExample",
+    "deadline",
+    "faq",
+    "relatedLinks",
+    "sourceUrl",
+    "checkedAt",
+    "affiliateRef"
+  ],
+  "seedFieldTypes": {
+    "id": "string (stable slug)",
+    "keyword": "string (English long-tail)",
+    "template": "'C' | 'A' | 'free-tier'",
+    "route": "string starting /pricing/models/ (C) | /compare/ (A) | /free-tier/ (free-tier)",
+    "phase": "1 | 2 | 3 (counts must stay 5/3/2)",
+    "plannedWeek": "string like W1",
+    "status": "'preview' | 'reserved' | 'published'",
+    "indexable": "boolean, must stay false until Google evidence is checked",
+    "searchDemand": "must be 'pending-google'",
+    "commercialIntent": "'high' | 'medium' | 'low'",
+    "providerName": "string",
+    "subject": "string",
+    "title": "string",
+    "summary": "string, 120-220 chars",
+    "metaDescription": "string",
+    "statusNote": "string",
+    "models": "array (>=2) of {model,statusLabel,inputPrice,outputPrice,unit,priceNote,sourceUrl(https),checkedAt(YYYY-MM-DD)}",
+    "priceChangeLog": "array of {date(YYYY-MM-DD),oldPrice,newPrice,sourceUrl(https),note}",
+    "priceChangeLogStatus": "'pending' | 'bound' (bound needs >=1 log entry)",
+    "hiddenCosts": "{cacheBilling,batchDiscount,minimumSpend,fxTaxNote,rpmTpmLimits} each >=10 chars",
+    "monthlyCostExample": "{workload,monthlyUsd,billScreenshotSlot,billScreenshotStatus:'pending',note}",
+    "deadline": "null or {label,iso,note}",
+    "faq": "array (3-5) of {question,answer}",
+    "relatedLinks": "array (4-6) of {label,href,kicker,archetype}",
+    "sourceUrl": "https URL",
+    "checkedAt": "YYYY-MM-DD",
+    "affiliateRef": "null or config_key"
+  },
+  "forbiddenCopyRules": "src/lib/content-guard.ts FORBIDDEN_RULES: best,#1,no.1,number one,top-rated,100%,guaranteed,绝对,第一,最好,最强,唯一,完美,永久,最佳,顶级,crack,keygen,pirated,warez,破解,注册机,盗版,ranked #1,get rich,make money fast,排名第一,流量大,月入,必见钱,稳赚,躺赚,包赚,快速致富",
+  "validationCommands": [
+    "node ./scripts/verify-compliance.mjs",
+    "pnpm run build",
+    "node ./scripts/verify-compliance.mjs --check-dist"
+  ],
+  "counts": {
+    "seeds": 10,
+    "templates": {
+      "C": 7,
+      "A": 2,
+      "free-tier": 1
+    },
+    "phases": {
+      "1": 5,
+      "2": 3,
+      "3": 2
+    }
+  },
+  "deliverableForAntigravity": "seo_data/antigravity/<YYYY-MM-DD>-<slug>.json (max 2MB); work 1-card summary"
+}

@@ -1,0 +1,244 @@
+---
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EditorialMetaBar from '../../components/EditorialMetaBar.astro';
+import FreshnessBadge from '../../components/FreshnessBadge.astro';
+import ProvenanceLine from '../../components/ProvenanceLine.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import InternalLinkRail from '../../components/InternalLinkRail.astro';
+import InlineDisclosure from '../../components/InlineDisclosure.astro';
+import ScreenshotSlot from '../../components/ScreenshotSlot.astro';
+import type { KeywordPricingPageViewModel } from '../../lib/keyword-seeds';
+import { evaluateFreshness } from '../../lib/freshness';
+import { buildKeywordPricingSchemas } from '../../lib/schema';
+import { DEFAULT_AUTHOR } from '../../lib/site-meta';
+
+interface Props {
+  page: KeywordPricingPageViewModel;
+}
+const { page } = Astro.props;
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const schemas = buildKeywordPricingSchemas(siteBase, page);
+const provenance = { source_url: page.sourceUrl, checked_at: page.checkedAt };
+const freshness = evaluateFreshness(page.checkedAt);
+const archetypeLabel =
+  page.pageKind === 'free-tier' ? 'Keyword Seed · Free Tier' : 'Keyword Seed · Model Pricing';
+---
+<MagazineLayout
+  title={page.title}
+  description={page.metaDescription}
+  canonicalPath={page.route}
+  schemas={schemas}
+  isSkeletonPreview={false}
+  pageKind={page.pageKind}
+  updatedAt={page.checkedAt}
+  author={DEFAULT_AUTHOR}
+  lastVerifiedAt={page.checkedAt}
+  indexable={page.indexable}
+  aiDisclosure={page.aiDisclosure}
+>
+  <div class="container" data-keyword-page={page.id}>
+    <Breadcrumbs items={page.breadcrumbs} />
+    <header class="editorial-hero">
+      <div class="kicker">{archetypeLabel} · {page.plannedWeek} · PHASE {page.phase}</div>
+      <h1>{page.title}</h1>
+      <p class="editorial-lead" data-page-summary="true">{page.summary}</p>
+      <EditorialMetaBar
+        archetypeLabel={archetypeLabel}
+        updatedLabel={page.checkedAt}
+        extraNote={page.statusNote}
+      />
+      <div style="margin-top: 14px;">
+        <FreshnessBadge provenance={provenance} />
+      </div>
+    </header>
+
+    <div class="editorial-layout">
+      <article data-article-body="true">
+        <section data-keyword-evidence="true" class="paper-card" style="margin-bottom: 32px;">
+          <div class="section-heading" style="margin-bottom: 12px;">
+            <h2>Keyword Evidence</h2>
+            <span class="section-index">01 · EVIDENCE</span>
+          </div>
+          <p data-evidence-label="true"><strong>{page.evidenceLabel}</strong></p>
+          <p class="batch-plan-note">{page.evidenceNote}</p>
+          <dl class="hidden-cost-list">
+            <dt>Target keyword</dt>
+            <dd data-keyword-value="true">{page.keyword}</dd>
+            <dt>Rollout phase / week</dt>
+            <dd>Phase {page.phase} · {page.plannedWeek}</dd>
+            <dt>Commercial intent</dt>
+            <dd>{page.commercialIntent}</dd>
+            <dt>Search demand status</dt>
+            <dd>{page.searchDemand}</dd>
+            <dt>Status note</dt>
+            <dd>{page.statusNote}</dd>
+          </dl>
+        </section>
+
+        <div class="section-heading">
+          <h2>Model &amp; Price Rows</h2>
+          <span class="section-index">02 · RATE ROWS</span>
+        </div>
+        <InlineDisclosure />
+        <div class="table-wrap">
+          <table
+            class="editorial-table"
+            data-comparison-table="true"
+            aria-label={`${page.subject} price rows`}
+          >
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Status</th>
+                <th scope="col">Input</th>
+                <th scope="col">Output</th>
+                <th scope="col">Unit &amp; note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                page.models.map((row) => (
+                  <tr data-model-row="true" data-checked-at={row.checkedAt} data-verified-on={`核实于 ${row.checkedAt} / Verified on ${row.checkedAt}`}>
+                    <td><strong>{row.model}</strong></td>
+                    <td>{row.statusLabel}</td>
+                    <td>
+                      <span class="cell-num">{row.inputPrice}</span>
+                      <span class="freshness-meta">核实于 {row.checkedAt} / Verified on {row.checkedAt}</span>
+                    </td>
+                    <td><span class="cell-num">{row.outputPrice}</span></td>
+                    <td>
+                      {row.unit}. {row.priceNote}
+                      <a href={row.sourceUrl} rel="noopener noreferrer" target="_blank">official source</a>
+                      {freshness.needsReview && (
+                        <span class="freshness-pill freshness-pill--review" data-freshness="needs-review">Needs Review / 待复核</span>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <ProvenanceLine provenance={provenance} label={`${page.providerName} official pricing source`} />
+
+        <section data-price-change-log="true" data-price-change-status={page.priceChangeLogStatus} style="margin-top: 28px;">
+          <div class="section-heading" style="margin-bottom: 12px;">
+            <h2>Price Change Log</h2>
+            <span class="section-index">03 · PRICE HISTORY</span>
+          </div>
+          {
+            page.priceChangeLog.length > 0 ? (
+              <div class="table-wrap">
+                <table class="editorial-table" aria-label={`${page.subject} price change log`}>
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">Old price</th>
+                      <th scope="col">New price</th>
+                      <th scope="col">Official source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {page.priceChangeLog.map((entry) => (
+                      <tr data-price-change-row="true" data-change-date={entry.date} data-old-price={entry.oldPrice} data-new-price={entry.newPrice}>
+                        <td>{entry.date}</td>
+                        <td>{entry.oldPrice}</td>
+                        <td>{entry.newPrice}</td>
+                        <td>
+                          <a href={entry.sourceUrl} rel="noopener noreferrer" target="_blank">official source</a>
+                          {entry.note && <span class="freshness-meta"> {entry.note}</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p class="batch-plan-note" data-price-change-pending="true">
+                Price change log pending · 价格变更日志待绑定: no dated old-price / new-price pair with an
+                official source link has been captured for {page.subject} yet, so no back-filled history
+                is shown.
+              </p>
+            )
+          }
+        </section>
+
+        <section data-hidden-costs="true" style="margin-top: 28px;">
+          <div class="section-heading" style="margin-bottom: 12px;">
+            <h2>Costs the Pricing Page Does Not Print</h2>
+            <span class="section-index">04 · HIDDEN COSTS</span>
+          </div>
+          <dl class="hidden-cost-list">
+            <dt>Cache billing / 缓存计费</dt>
+            <dd data-hidden-cost="cacheBilling">{page.hiddenCosts.cacheBilling}</dd>
+            <dt>Batch discount / 批处理折扣</dt>
+            <dd data-hidden-cost="batchDiscount">{page.hiddenCosts.batchDiscount}</dd>
+            <dt>Minimum spend / 最低消费</dt>
+            <dd data-hidden-cost="minimumSpend">{page.hiddenCosts.minimumSpend}</dd>
+            <dt>Currency &amp; tax / 汇率与含税价</dt>
+            <dd data-hidden-cost="fxTaxNote">{page.hiddenCosts.fxTaxNote}</dd>
+            <dt>Rate limits / RPM 与 TPM 限流</dt>
+            <dd data-hidden-cost="rpmTpmLimits">{page.hiddenCosts.rpmTpmLimits}</dd>
+          </dl>
+        </section>
+
+        <section data-monthly-cost-example="true" style="margin-top: 28px;">
+          <div class="section-heading" style="margin-bottom: 12px;">
+            <h2>Real Monthly Cost Example</h2>
+            <span class="section-index">05 · BILL EXAMPLE</span>
+          </div>
+          <p>{page.monthlyCostExample.workload}</p>
+          <p>
+            <strong>Monthly bill:</strong>
+            {
+              page.monthlyCostExample.monthlyUsd === null ? (
+                <span data-monthly-usd="pending">Pending real bill / 待真实账单</span>
+              ) : (
+                <span data-monthly-usd={page.monthlyCostExample.monthlyUsd}>${page.monthlyCostExample.monthlyUsd.toFixed(2)} / month</span>
+              )
+            }
+          </p>
+          <p class="batch-plan-note">{page.monthlyCostExample.note}</p>
+          <ScreenshotSlot
+            kind="bill"
+            slotId={page.monthlyCostExample.billScreenshotSlot}
+            status={page.monthlyCostExample.billScreenshotStatus}
+            label="Redacted bill screenshot"
+          />
+        </section>
+
+        {
+          page.deadline && (
+            <section data-deadline-box="true" class="caution-callout" role="note" style="margin-top: 28px;">
+              <strong>{page.deadline.label}</strong>
+              <p>{page.deadline.note}</p>
+              <p data-deadline-line="true">
+                Deadline: {page.deadline.iso} · {page.deadlineDaysLeft} days from the 2026-12-29 check
+              </p>
+            </section>
+          )
+        }
+
+        <FaqSection items={page.faq} heading={`${page.subject} FAQ`} sectionIndex="06 · FAQ SCHEMA" />
+        <RelatedLinks items={page.relatedLinks} heading="Related Pricing &amp; Comparison Pages" />
+      </article>
+
+      <aside class="editorial-sidebar" aria-label="Related Navigation and Partner Slot">
+        <AffiliateSlot
+          affiliateRef={page.affiliateRef}
+          ctaLabel="Primary Partner Slot"
+          variant="card"
+          slotContext={`keyword:${page.id}:sidebar`}
+        />
+        <InternalLinkRail
+          heading="Pricing Cluster"
+          slotId="keyword-pricing-links"
+          items={page.relatedLinks.slice(0, 4)}
+        />
+      </aside>
+    </div>
+  </div>
+</MagazineLayout>

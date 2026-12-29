@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "price-changelog-candidates-v1",
+  "checkedAt": "2026-12-29",
+  "source": "data/antigravity_verified_20261229/antigravity-verified-20261229.json",
+  "status": "candidate-not-bound",
+  "note": "候选价格变更条目，来自 antigravity 2026-12-29 公开官网核验（Hub work id 324-329）。尚未绑定到 data/keyword-seeds.json 的 priceChangeLog；绑定时需按对应 seed 的币种与口径（元/百万 tokens 或 USD/百万 tokens）改写，并把日期规整为 YYYY-MM-DD。",
+  "candidates": [
+    {
+      "effective_date": "2026-02-16",
+      "provider": "Cerebras",
+      "model": "llama-3.3-70b",
+      "old_to_new": "Shared Inference 可用 → 已弃用下线（推荐迁移 gpt-oss-120b $0.35/$0.75/1M）",
+      "source_url": "https://inference-docs.cerebras.ai/support/deprecation",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2026-05-27",
+      "provider": "Cerebras",
+      "model": "llama3.1-8b",
+      "old_to_new": "Shared Inference 可用 → 已弃用下线（推荐迁移 gpt-oss-120b $0.35/$0.75/1M）",
+      "source_url": "https://inference-docs.cerebras.ai/support/deprecation",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2026-08-16",
+      "provider": "Groq",
+      "model": "llama-3.1-8b-instant & llama-3.3-70b-versatile",
+      "old_to_new": "Free/Developer 自助按量 → 仅限 Enterprise 合约 (Contact Sales)",
+      "source_url": "https://console.groq.com/docs/deprecations",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2026-10-22",
+      "provider": "Together AI",
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "old_to_new": "Serverless 按量 → 已从 Serverless 下架（仅保留 Dedicated Endpoints）",
+      "source_url": "https://docs.together.ai/docs/deprecations",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "未披露具体涨价日（2025-10-21 后至 2026-12-29 前）",
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b",
+      "old_to_new": "输入 $0.15/M（缓存 $0.075/M）→ 输入 $0.33/M（缓存 $0.17/M），现输出 $0.71/M",
+      "source_url": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2027-01-01 00:00:00 CST",
+      "provider": "Tencent Cloud TokenHub",
+      "model": "Hy4 (hy4)",
+      "old_to_new": "首发 5 折（输入 3 / 输出 9 / 缓存 0.15 元/M，至 2026-12-31 23:59:59 CST）→ 恢复目录价（6 / 18 / 0.3 元/M）",
+      "source_url": "https://cloud.tencent.com/document/product/1823/130055",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2027-01-01 00:00:00 CST",
+      "provider": "AMD Token Factory (CN)",
+      "model": "d3 & d3-flash",
+      "old_to_new": "免费在役 → 退役（注：国际版 notebooks.amd.com/tokenlab 暂未见退役公告）",
+      "source_url": "https://developer.amd.com.cn/radeon/tokenfactory",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2027-01-04",
+      "provider": "Together AI",
+      "model": "Qwen/Qwen4-Max 等多款 Serverless 模型",
+      "old_to_new": "Serverless 在役 → 计划移除（不支持 on-demand dedicated）",
+      "source_url": "https://docs.together.ai/docs/deprecations",
+      "checked_at": "2026-12-29"
+    }
+  ]
+}

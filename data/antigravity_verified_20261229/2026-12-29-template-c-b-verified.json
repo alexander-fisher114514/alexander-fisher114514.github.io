@@ -1,0 +1,351 @@
+{
+  "source_tag": "antigravity外包专供",
+  "task_ref": "work#320",
+  "checked_at": "2026-12-29",
+  "verified_by": "antigravity",
+  "policy": "public-official-pages-only; no-guessing; undisclosed-marked-explicitly",
+  "seeds": {
+    "groq-llama-3-3-70b-price": {
+      "category": "C",
+      "keyword": "groq llama 3.3 70b price",
+      "status": "verified",
+      "availability": "enterprise_only_deprecated_for_free_dev_2026-08-16",
+      "model_or_spec": "llama-3.3-70b-versatile (131,072 ctx, 32,768 max output, ~280 t/s); Free/Developer 档已于 2026-08-16 停服，推荐迁移 openai/gpt-oss-120b 或 qwen/qwen3.8-27b",
+      "input_price": "Contact Sales（Enterprise 定制，公开价未披露）",
+      "output_price": "Contact Sales（Enterprise 定制，公开价未披露）",
+      "cache_price": "未披露（Enterprise 合约）",
+      "batch_price": "Batch 文档列出该模型并享同步价 50% 折扣（不与缓存叠加），但需 Enterprise 权限",
+      "min_spend_or_prepay": "Enterprise 需 committed-spend 合约（金额未披露）；Developer 档按月后付+阶梯扣款门槛 $1/$10/$100/$500/$1000（起扣 $0.50）",
+      "currency_and_tax": "USD，不含税（适用政府税费由客户承担）",
+      "rate_limits_rpm_tpm": "Contact Sales（Free/Developer 已关闭）",
+      "checked_at": "2026-12-29",
+      "source_url": "https://console.groq.com/docs/models",
+      "source_urls": [
+        "https://console.groq.com/docs/models",
+        "https://console.groq.com/docs/deprecations",
+        "https://console.groq.com/docs/batch",
+        "https://console.groq.com/docs/billing-faqs",
+        "https://console.groq.com/docs/legal/services-agreement"
+      ]
+    },
+    "llama-3-1-8b-instant-price": {
+      "category": "C",
+      "keyword": "llama 3.1 8b instant price (Groq/Cerebras)",
+      "status": "verified",
+      "availability": "groq_enterprise_only_2026-08-16; cerebras_deprecated_2026-05-27",
+      "model_or_spec": "Groq: llama-3.1-8b-instant (131K ctx, ~560 t/s，2026-08-16 起 Free/Dev 停服仅限 Enterprise，推荐迁移 openai/gpt-oss-20b $0.17/$0.36)；Cerebras: llama3.1-8b (2026-05-27 弃用下线，推荐迁移 gpt-oss-120b $0.35/$0.75)",
+      "input_price": "Groq: Contact Sales（替代 gpt-oss-20b $0.17/1M）；Cerebras: 已弃用（替代 gpt-oss-120b $0.35/1M）",
+      "output_price": "Groq: Contact Sales（替代 gpt-oss-20b $0.36/1M）；Cerebras: 已弃用（替代 gpt-oss-120b $0.75/1M）",
+      "cache_price": "Groq: Contact Sales（未披露）；Cerebras: 已弃用（平台支持自动 Prompt Caching，具体折扣未披露）",
+      "batch_price": "Groq: Batch 文档支持且 50% 折扣（需 Enterprise 权限）；Cerebras: Batch 处于 Preview（已弃用模型不适用）",
+      "min_spend_or_prepay": "Groq: Enterprise 需 committed-spend 合约；Cerebras: 绑支付方式赠 $5/30 天试用，无永久免费档，后续 PayGo 预付",
+      "currency_and_tax": "USD；Groq 不含税；Cerebras 税费规则定价页未披露",
+      "rate_limits_rpm_tpm": "Groq: Contact Sales（替代 gpt-oss-20b: Free 10 RPM/8K TPM, Dev 1K RPM/250K TPM）；Cerebras: 已下线",
+      "checked_at": "2026-12-29",
+      "source_url": "https://console.groq.com/docs/deprecations",
+      "source_urls": [
+        "https://console.groq.com/docs/models",
+        "https://console.groq.com/docs/deprecations",
+        "https://console.groq.com/docs/rate-limits",
+        "https://inference-docs.cerebras.ai/support/deprecation",
+        "https://www.cerebras.ai/pricing"
+      ]
+    },
+    "cerebras-llama-3-3-70b-price": {
+      "category": "C",
+      "keyword": "cerebras llama 3.3 70b price",
+      "status": "verified",
+      "availability": "deprecated_2026-02-16",
+      "model_or_spec": "llama-3.3-70b — 已于 2026-02-16 弃用下线；官方推荐迁移至 GPT OSS 120B (gpt-oss-120b, ~3,000 t/s)",
+      "input_price": "已弃用下线（替代 gpt-oss-120b 为 $0.35/1M tokens）",
+      "output_price": "已弃用下线（替代 gpt-oss-120b 为 $0.75/1M tokens）",
+      "cache_price": "已弃用；平台采用 Uncached/Total TPM 双桶缓存架构，定价页未披露缓存单价折扣",
+      "batch_price": "未披露（Batch 功能目前标为 Preview，旧模型已下线）",
+      "min_spend_or_prepay": "新账号绑有效支付方式赠 $5 试用额度（30 天有效，无永久免费档）；用完需买 PayGo 预付额度；Enterprise 联系销售",
+      "currency_and_tax": "USD；税费说明定价页未披露",
+      "rate_limits_rpm_tpm": "原模型已下线；替代 gpt-oss-120b: Free Trial 5 RPM / 30K uncached TPM / 90K total TPM / 1M TPH / 1M TPD；Dev(PayGo) 1K RPM / 500K uncached TPM / 1.5M total TPM（无小时/日上限）",
+      "checked_at": "2026-12-29",
+      "source_url": "https://inference-docs.cerebras.ai/support/deprecation",
+      "source_urls": [
+        "https://inference-docs.cerebras.ai/support/deprecation",
+        "https://www.cerebras.ai/pricing",
+        "https://inference-docs.cerebras.ai/support/rate-limits"
+      ]
+    },
+    "together-ai-llama-3-3-70b-price": {
+      "category": "C",
+      "keyword": "together ai llama 3.3 70b price",
+      "status": "verified",
+      "availability": "serverless_removed_2026-10-22; dedicated_endpoints_available",
+      "model_or_spec": "meta-llama/Llama-3.3-70B-Instruct-Turbo 已于 2026-10-22 从 Serverless 下架（-Free 版于 2025-11-13 下架）；仅保留 Dedicated Endpoints (meta-llama/Llama-3.3-70B-Instruct) 与 LoRA 微调",
+      "input_price": "Serverless 已下架；Dedicated 按副本 GPU 分钟计费（官网示例单卡 H100 replica $5.49/hr，该模型具体 GPU 规格价未在公开表单独列明）",
+      "output_price": "同上（Dedicated 按 GPU 运行时长计费，非按 token）",
+      "cache_price": "Serverless 已下架不适用（现役 Serverless 模型支持 Cached Input，Dedicated 不适用）",
+      "batch_price": "Batch API 仅对 whisper-large-v3 与 parakeet-tdt-0.6b-v3 享 50% 折扣；Dedicated 跑 Batch 不享折扣",
+      "min_spend_or_prepay": "新组织首充至少 $15 预付额度方可解锁推理/API Key（赠金不算首充）；后续单次充值 $5–$50,000，积分不过期，余额归零返 402",
+      "currency_and_tax": "USD（美区专享 us-api.together.ai 另加 25%）；账单支持填 Tax ID，具体税率官网未披露",
+      "rate_limits_rpm_tpm": "Serverless 官方未公开固定数值（Best-effort，高峰返 429/503）；Batch 独立池：≤50K 请求/批、≤100MB/文件、≤30B tokens 排队、24h 目标窗口",
+      "checked_at": "2026-12-29",
+      "source_url": "https://docs.together.ai/docs/deprecations",
+      "source_urls": [
+        "https://docs.together.ai/docs/deprecations",
+        "https://docs.together.ai/docs/serverless/models",
+        "https://docs.together.ai/docs/dedicated-endpoints/models",
+        "https://docs.together.ai/docs/dedicated-endpoints/pricing",
+        "https://docs.together.ai/docs/administration/billing",
+        "https://docs.together.ai/docs/serverless/rate-limits",
+        "https://docs.together.ai/docs/inference/batch/overview"
+      ]
+    },
+    "groq-gpt-oss-120b-price": {
+      "category": "C",
+      "keyword": "groq gpt-oss-120b price",
+      "status": "verified",
+      "availability": "active_ga",
+      "model_or_spec": "openai/gpt-oss-120b（120B MoE / 5.1B active，131,072 ctx，65,536 max output，~500 t/s）",
+      "input_price": "$0.33 / 1M tokens",
+      "output_price": "$0.71 / 1M tokens",
+      "cache_price": "$0.17 / 1M tokens（自动前缀缓存命中约 50% 折，缓存 token 不计入限流；较 2025-10-21 Changelog $0.15/$0.075 已涨价）",
+      "batch_price": "同步价 50% 折扣（约 $0.165 输入 / $0.355 输出 / 1M；不与 Prompt Caching 叠加；需 Developer 档）",
+      "min_spend_or_prepay": "Free 档 $0；Developer 档需绑卡/US 银行/SEPA，无预付门槛，后付月结 + 阶梯扣款门槛 $1/$10/$100/$500/$1000（印度为 $1/$10/每 $100；低于 $0.50 不扣款）",
+      "currency_and_tax": "USD，不含税（适用政府税费由客户承担）",
+      "rate_limits_rpm_tpm": "Free: 10 RPM / 100 RPD / 8K TPM / 200K TPD；Developer: 1K RPM / 250K TPM（部分账号另含 ITPM/OTPM）",
+      "checked_at": "2026-12-29",
+      "source_url": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "source_urls": [
+        "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+        "https://console.groq.com/docs/models",
+        "https://console.groq.com/docs/rate-limits",
+        "https://console.groq.com/docs/batch",
+        "https://console.groq.com/docs/prompt-caching",
+        "https://console.groq.com/docs/billing-faqs",
+        "https://console.groq.com/docs/changelog"
+      ]
+    },
+    "hunyuan-hy4-api-price": {
+      "category": "C",
+      "keyword": "hunyuan hy4 api price (腾讯云)",
+      "status": "verified",
+      "availability": "active_promo_ends_2026-12-31_235959_CST",
+      "model_or_spec": "腾讯云 TokenHub Hy4 (model=hy4，广州/新加坡同价)；另 Hy4.1 flash (hy4-flash) 目录价 0.5/2/0.02 元/M",
+      "input_price": "目录价 6 元/百万 tokens；2026-12-31 23:59:59 CST 前限时 5 折 = 3 元/百万 tokens",
+      "output_price": "目录价 18 元/百万 tokens；2026-12-31 23:59:59 CST 前限时 5 折 = 9 元/百万 tokens",
+      "cache_price": "缓存命中目录价 0.3 元/百万 tokens（5 折期 = 0.15 元/M；无缓存写入费）",
+      "batch_price": "未披露（文档目录含批量推理场景，但正文未列 hy4 批处理单价）",
+      "min_spend_or_prepay": "按 Token 后付费无最低消费门槛；另有 Token Plan 预付套餐（注：Token Plan 严禁直接 API 调用，仅限指定 AI 工具）",
+      "currency_and_tax": "CNY（人民币元）；模型价格页未明示含税/未税字样（未披露）",
+      "rate_limits_rpm_tpm": "未披露默认按量 RPM/TPM 数值（操作指南支持按套餐包上限或自定义单 Key TPM 限额）",
+      "extra_note": "海外参考：Together AI Serverless 上 tencent/Hy4 为 $0.834 输入 / $2.501 输出 / $0.042 缓存 / 1M tokens",
+      "checked_at": "2026-12-29",
+      "source_url": "https://cloud.tencent.com/document/product/1823/130055",
+      "source_urls": [
+        "https://cloud.tencent.com/document/product/1823/130055",
+        "https://cloud.tencent.com/document/product/1823/140042",
+        "https://cloud.tencent.com/document/product/1823/130661",
+        "https://docs.together.ai/docs/serverless/models"
+      ]
+    },
+    "vultr-h100-price-per-hour": {
+      "category": "C",
+      "keyword": "vultr h100 price per hour",
+      "status": "verified",
+      "availability": "contact_sales_8gpu_only",
+      "model_or_spec": "NVIDIA HGX H100 — Cloud GPU (vcg-h100-216c-1914gb-640vram, 8×H100 640GB VRAM, 216 vCPU, 1914GB RAM, 13TB NVMe, 15TB BW) & Bare Metal (vbm-112c-2048gb-8-h100-gpu, 8×H100 80GB SXM)，均仅 8 卡整机且标 Contact Sales",
+      "input_price": "$4.450 / GPU / hr（8 卡整机 = $35.60 / hr；GPU 产品按 730h 月制实际日历小时计费）",
+      "output_price": "不适用（按 GPU 小时计费，非按 token）",
+      "cache_price": "不适用",
+      "batch_price": "不适用",
+      "min_spend_or_prepay": "最低计费单位 1 小时；8×H100 需 Contact Sales；注意停机(Stop)不销毁仍持续计费；每月 1 日出账",
+      "currency_and_tax": "USD，不含税（按账单地址对美国多州、欧盟、加拿大等地区加收 Sales Tax / VAT）",
+      "rate_limits_rpm_tpm": "不适用（GPU 配额由销售审批，官网未披露自助上限）",
+      "checked_at": "2026-12-29",
+      "source_url": "https://www.vultr.com/pricing/gpu/",
+      "source_urls": [
+        "https://www.vultr.com/pricing/gpu/",
+        "https://www.vultr.com/pricing/bare-metal/",
+        "https://docs.vultr.com/support/platform/billing/how-am-i-billed-for-my-servers",
+        "https://www.vultr.com/resources/faq/"
+      ]
+    },
+    "amd-token-lab-free-api-limits": {
+      "category": "free-tier",
+      "keyword": "amd token lab free api limits",
+      "status": "verified_with_cn_split_note",
+      "availability": "active_beta_free_tier",
+      "model_or_spec": "注意区分两套 AMD 服务：(1) 国际版 AMD Token Lab Beta (api.tokenlab.amd.com/v1，13 款免费开源模型含 DeepSeek-V4.1-Flash/Qwen4-35B-A3B/Gemma-4-31B-IT/GLM-5.3-Flash/d3/d3-flash，兼容 OpenAI+Anthropic+/v1/systemone)；(2) 中国区 AMD Token Factory (developer.amd.com.cn/radeon/tokenfactory，需登录，参考 Hub 已核 verified/2026-12-28-amd-token-factory.json)",
+      "input_price": "$0（免费）；国际版 Token Lab 按相对点数扣减：DeepSeek-V4.1-Flash 0.28 pts/1M，DeepSeek-V4-Flash/GLM-5.3-Flash 0.14 pts/1M，其余 10 款含 d3/d3-flash 为 0.035 pts/1M",
+      "output_price": "$0（免费）；国际版 Token Lab：DeepSeek-V4.1-Flash 0.56 pts/1M，DeepSeek-V4-Flash/GLM-5.3-Flash 0.28 pts/1M，其余文本/视觉模型 0.07 pts/1M（决策模型仅计输入）",
+      "cache_price": "未披露",
+      "batch_price": "未披露",
+      "min_spend_or_prepay": "国际版 Token Lab：新账号 5 points / Key 有效 30 天（不按日重置；到期前 5 天可申请延一次 15 天，点数用尽返 429 可申请加点，过期返 403，无需付费）；中国区 Token Factory：常驻免费、每日 pts 北京时间 0:00 重置（d3/d3-flash 2027-01-01 00:00 CST 退役，公开未登录页不可见完整条款，交叉引用 Hub verified 文件）",
+      "currency_and_tax": "免费（无货币/税费）",
+      "rate_limits_rpm_tpm": "国际版 Token Lab：30 RPM / key（超限返 429 + Retry-After，TPM 未披露）；中国区 Token Factory：30 RPM/key、20 RPM/账号、最大 8 并发（来源 Hub verified JSON）",
+      "checked_at": "2026-12-29",
+      "source_url": "https://notebooks.amd.com/tokenlab",
+      "source_urls": [
+        "https://notebooks.amd.com/tokenlab",
+        "https://developer.amd.com.cn/radeon/tokenfactory"
+      ]
+    },
+    "deepseek-v4-pro-price-tencent-cloud-vs-alibaba-cloud": {
+      "category": "A",
+      "keyword": "deepseek v4 pro price tencent cloud vs alibaba cloud",
+      "status": "verified",
+      "availability": "both_active_ga",
+      "model_or_spec": "腾讯云 TokenHub (deepseek-v4-pro-0813 / 原厂直供 deepseek/deepseek-v4-pro-0813 及旧版 deepseek-v4-pro) vs 阿里云百炼 (deepseek-v4-pro-0813 快照版及常规 deepseek-v4-pro，1M ctx / 393,216 max output)",
+      "input_price": "0813 峰谷版(北京/广州/全球): 两家完全同价 — 闲时 4.5 元/M、忙时 9 元/M（阿里云新加坡国际/美东美国范围 4.813/9.625 元/M）；非峰谷常规版 deepseek-v4-pro: 两家国内均 12 元/M（阿里云国际/美/日 17.986 元/M）",
+      "output_price": "0813 峰谷版(国内/全球): 两家完全同价 — 闲时 13.5 元/M、忙时 27 元/M（阿里云国际/美国范围 14.438/28.875 元/M）；常规版 deepseek-v4-pro: 两家国内均 24 元/M（阿里云国际/美/日 35.972 元/M）",
+      "cache_price": "关键价差(0813)：腾讯云缓存命中 0.15 元/M(闲时) / 0.3 元/M(高峰)；阿里云缓存命中 0.45 元/M(闲时) / 0.9 元/M(忙时)（国际 0.481/0.963 元/M）——腾讯缓存价仅阿里的 1/3！常规版两家国内均 1 元/M（阿里国际 1.499 元/M）",
+      "batch_price": "阿里云明确「不支持」批量推理；腾讯云该模型未披露批处理价",
+      "min_spend_or_prepay": "两家按量调用均无最低消费门槛（阿里另供吞吐预留，腾讯另供 Token Plan 套餐）",
+      "currency_and_tax": "CNY（人民币元）；两家模型价格页均未明示含税/未税字样（未披露）。峰谷口径差异：两家忙时均 UTC+8 工作日 9:00–12:00、14:00–18:00，但阿里云明确把中国法定节假日与调休补班周末计入全天闲时",
+      "rate_limits_rpm_tpm": "阿里云：常规版北京/全球 15,000 RPM & 1,200,000 TPM（新加坡/日本 10,000 RPM）；0813 北京/国际采用按月消费动态限流，全球部署 10,000–15,000 RPM & 1,200,000 TPM。腾讯云：按量默认 RPM/TPM 未披露",
+      "checked_at": "2026-12-29",
+      "source_url": "https://help.aliyun.com/zh/model-studio/deepseek-v4-pro",
+      "source_urls": [
+        "https://cloud.tencent.com/document/product/1823/130055",
+        "https://help.aliyun.com/zh/model-studio/deepseek-v4-pro"
+      ]
+    },
+    "runpod-vs-vultr-gpu-pricing": {
+      "category": "A",
+      "keyword": "runpod vs vultr gpu pricing",
+      "status": "verified",
+      "availability": "both_active_ga",
+      "model_or_spec": "RunPod (Pods 按秒单卡起 / Serverless / Clusters) vs Vultr (Cloud GPU 按小时 730h 月制 / Bare Metal 裸金属)",
+      "input_price": "代表 GPU 对比(USD/GPU/hr)：H100 — RunPod Pods PCIe $2.89 / NVL $3.19 / SXM $4.39（Serverless $5.89，Clusters $5.27）vs Vultr 仅 8×HGX H100 $4.450/GPU/hr（Contact Sales）；A100 80GB — RunPod PCIe $2.09 / SXM $2.19 vs Vultr Cloud PCIe $2.397 / Bare Metal 8×SXM $1.490；L40S — RunPod $1.09 vs Vultr $1.671；A40 — RunPod $0.59 vs Vultr $1.712；B200 — RunPod $8.99 vs Vultr 8×B200 $8.490",
+      "output_price": "附加存储/带宽：RunPod 无流量费，Volume Running $0.10/GB/mo、Stopped $0.20/GB/mo，Network Volume $0.07/GB/mo（>1TB $0.05）；Vultr 含 2TB 免费月流量+实例带宽（10–60TB），停机不销毁继续全额计费",
+      "cache_price": "不适用",
+      "batch_price": "不适用",
+      "min_spend_or_prepay": "RunPod：预付积分制，最低约 $10 起充（预付卡单笔≥$100），起 Pod 余额需 ≥1 小时费用，积分不可退；Vultr：最低计费 1 小时、每月 1 日出账，8 卡高端 GPU 需 Contact Sales",
+      "currency_and_tax": "均 USD 不含税；两家均按账单地址/支付方式在适用税区加收 Sales Tax / VAT（RunPod 明确在积分之外另收且支持 Tax ID 豁免）",
+      "rate_limits_rpm_tpm": "RunPod $0 档默认 $80/hr 消费上限、8 GPU 并发（$250 档 16 GPU / $100/hr 并发并解锁 Instant Clusters）；Vultr GPU 并发配额未公开披露",
+      "checked_at": "2026-12-29",
+      "source_url": "https://www.runpod.io/pricing",
+      "source_urls": [
+        "https://www.runpod.io/pricing",
+        "https://docs.runpod.io/accounts-billing/billing",
+        "https://docs.runpod.io/accounts-billing/sales-tax",
+        "https://docs.runpod.io/accounts-billing/usage-tiers",
+        "https://www.vultr.com/pricing/gpu/",
+        "https://www.vultr.com/pricing/bare-metal/",
+        "https://docs.vultr.com/support/platform/billing/how-am-i-billed-for-my-servers",
+        "https://www.vultr.com/resources/faq/"
+      ]
+    }
+  },
+  "price_changelog_candidates": [
+    {
+      "effective_date": "2026-02-16",
+      "provider": "Cerebras",
+      "model": "llama-3.3-70b",
+      "old_to_new": "Shared Inference 可用 → 已弃用下线（推荐迁移 gpt-oss-120b $0.35/$0.75/1M）",
+      "source_url": "https://inference-docs.cerebras.ai/support/deprecation",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2026-05-27",
+      "provider": "Cerebras",
+      "model": "llama3.1-8b",
+      "old_to_new": "Shared Inference 可用 → 已弃用下线（推荐迁移 gpt-oss-120b $0.35/$0.75/1M）",
+      "source_url": "https://inference-docs.cerebras.ai/support/deprecation",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2026-08-16",
+      "provider": "Groq",
+      "model": "llama-3.1-8b-instant & llama-3.3-70b-versatile",
+      "old_to_new": "Free/Developer 自助按量 → 仅限 Enterprise 合约 (Contact Sales)",
+      "source_url": "https://console.groq.com/docs/deprecations",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2026-10-22",
+      "provider": "Together AI",
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "old_to_new": "Serverless 按量 → 已从 Serverless 下架（仅保留 Dedicated Endpoints）",
+      "source_url": "https://docs.together.ai/docs/deprecations",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "未披露具体涨价日（2025-10-21 后至 2026-12-29 前）",
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b",
+      "old_to_new": "输入 $0.15/M（缓存 $0.075/M）→ 输入 $0.33/M（缓存 $0.17/M），现输出 $0.71/M",
+      "source_url": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2027-01-01 00:00:00 CST",
+      "provider": "Tencent Cloud TokenHub",
+      "model": "Hy4 (hy4)",
+      "old_to_new": "首发 5 折（输入 3 / 输出 9 / 缓存 0.15 元/M，至 2026-12-31 23:59:59 CST）→ 恢复目录价（6 / 18 / 0.3 元/M）",
+      "source_url": "https://cloud.tencent.com/document/product/1823/130055",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2027-01-01 00:00:00 CST",
+      "provider": "AMD Token Factory (CN)",
+      "model": "d3 & d3-flash",
+      "old_to_new": "免费在役 → 退役（注：国际版 notebooks.amd.com/tokenlab 暂未见退役公告）",
+      "source_url": "https://developer.amd.com.cn/radeon/tokenfactory",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "effective_date": "2027-01-04",
+      "provider": "Together AI",
+      "model": "Qwen/Qwen4-Max 等多款 Serverless 模型",
+      "old_to_new": "Serverless 在役 → 计划移除（不支持 on-demand dedicated）",
+      "source_url": "https://docs.together.ai/docs/deprecations",
+      "checked_at": "2026-12-29"
+    }
+  ],
+  "template_b_candidates": [
+    {
+      "name": "Bitwarden",
+      "target_slug": "/alternatives/1password",
+      "status": "verified",
+      "card_required": "否（Free 个人版永久免费注册无需绑卡）",
+      "free_tier": "永久免费：无限密码/无限设备/Passkey/Bitwarden Send/2 人免费共享库；Premium $1.65/月（年付 $19.80，不含税）",
+      "cn_payment_and_invoicing": "支持国际信用卡(Stripe)、PayPal、加密货币(BitPay 充余额)；年付 Teams/Enterprise 可申请电汇+Invoice(Net 30)，付费订阅自动生成 PDF Invoice/Receipt；官网支付方式页未列支付宝/微信及国内增值税专票",
+      "official_url": "https://bitwarden.com/pricing/",
+      "alternate_channels": [
+        "https://github.com/bitwarden/server",
+        "https://bitwarden.com/download/"
+      ],
+      "missing_vs_target": "缺少 1Password Travel Mode 与同级原生客户端细腻体验；企业 SSO/策略需付费 Teams/Enterprise",
+      "source_url": "https://bitwarden.com/help/payment-methods/",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Make",
+      "target_slug": "/alternatives/zapier",
+      "status": "verified",
+      "card_required": "否（Free 档 $0/月免绑卡；Core/Pro/Teams 需绑支付方式）",
+      "free_tier": "永久免费 1,000 credits/月、最多 2 个活跃 Scenario、最短 15 分钟调度间隔、512MB 流量、7 天日志；Core $12/月起（10,000 credits）",
+      "cn_payment_and_invoicing": "Core/Pro/Teams 支持主流国际信用卡、ACH 直连、Google Pay；Enterprise 支持对公 Invoice+电汇；官网未列支付宝/微信及国内增值税专票",
+      "official_url": "https://www.make.com/pricing",
+      "alternate_channels": [
+        "https://www.make.com/en/partners-directory"
+      ],
+      "missing_vs_target": "现成应用生态（3,500+）少于 Zapier；每个模块动作均扣 credit（仅 Router/Error Handler 免扣），高频轮询易消耗额度",
+      "source_url": "https://www.make.com/pricing",
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "n8n",
+      "target_slug": "/alternatives/zapier",
+      "status": "verified",
+      "card_required": "否（n8n Cloud 14 天试用免绑卡，开源自托管 Community Edition 永久免绑卡；仅 Business 自托管试用需绑卡）",
+      "free_tier": "Cloud 14 天试用（1,000 次执行、5 并发、800 Assistant + 100 AI credits；付费 Starter €20/月年付起）；GitHub 自托管 Community Edition 永久免费无执行次数上限（BYOK）",
+      "cn_payment_and_invoicing": "Cloud Starter/Pro 仅支持在线自动扣款（不支持对公 Invoice，邮件发收据/账单并按账单国征税）；年付 Business 与 Enterprise 支持 Pay by invoice（Net 15，欧元结算）；官网未列支付宝/微信及国内增值税专票",
+      "official_url": "https://n8n.io/pricing/",
+      "alternate_channels": [
+        "https://github.com/n8n-io/n8n"
+      ],
+      "missing_vs_target": "Cloud 无永久免费档（仅 14 天试用）；自托管需自行运维服务器、升级与备份，且高级协作/Git 版本控制需 Business/Enterprise 许可",
+      "source_url": "https://n8n.io/pricing/",
+      "checked_at": "2026-12-29"
+    }
+  ]
+}

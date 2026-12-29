@@ -1,0 +1,47 @@
+---
+/**
+ * Static 301-equivalent redirect page for reverse compare slugs
+ * (e.g. /compare/claude-vs-chatgpt/ -> /compare/chatgpt-vs-claude/).
+ *
+ * Emits a meta refresh + canonical link + noindex, and marks itself with
+ * `data-redirect-page="true"` / `data-redirect-status="301"` so the compliance
+ * suite can verify the redirect target. Host-level 301 rules are written to
+ * dist/_redirects and dist/redirects.json by astro.config.mjs.
+ */
+interface Props {
+  fromPath: string;
+  toPath: string;
+  title: string;
+}
+const { fromPath, toPath, title } = Astro.props;
+const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
+const canonicalUrl = `${siteBase}${toPath}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting: {title}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta http-equiv="refresh" content={`0; url=${toPath}`} />
+    <meta name="redirect-from" content={fromPath} />
+  </head>
+  <body>
+    <main
+      class="redirect-note container"
+      data-redirect-page="true"
+      data-redirect-status="301"
+      data-redirect-from={fromPath}
+      data-redirect-to={toPath}
+    >
+      <h1>Redirecting to the canonical comparison URL</h1>
+      <p>
+        This comparison URL is not in alphabetical order. The canonical page is
+        <a href={toPath} data-redirect-link="true">{toPath}</a>, and this path returns a 301
+        redirect to it.
+      </p>
+    </main>
+  </body>
+</html>
