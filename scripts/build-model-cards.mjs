@@ -187,10 +187,13 @@ function dimensionCard(row, dimension, checkedAt) {
   }
   const srcLabel = uniqueRefs.map(sourceDisplayName).join(' / ') || '公开快照';
   const tierHint = score >= 85 ? '处于同批领先梯队' : score >= 60 ? '处于主流稳健区间' : '属于基础够用或偏科区间';
+  const provenance = meta?.alternate_source
+    ? `源：OpenRouter 快照镜像 · alternate_source · ${meta.measured_at}`
+    : `信源：${srcLabel} · ${checkedAt}`;
   return {
     score,
     highlights: [
-      `P5–P95 分位归一化得分 ${score}，${tierHint}（信源：${srcLabel} · ${checkedAt}）。`,
+      `P5–P95 分位归一化得分 ${score}，${tierHint}（${provenance}）。`,
     ],
     pitfalls: [DIMENSION_PITFALLS[dimension]],
     best_for: DIMENSION_COPY[dimension],

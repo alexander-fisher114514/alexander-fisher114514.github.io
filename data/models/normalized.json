@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T18:01:30.006Z",
+  "generated_at": "2026-12-30T18:19:56.995Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
   "params": {
@@ -1271,6 +1271,7 @@
           "value": 45,
           "source": "openrouter",
           "reasoning_tier": null,
+          "measured_at": "2026-12-30",
           "alternate_source": true
         },
         "language_instruction": {
@@ -1432,6 +1433,7 @@
           "value": 44,
           "source": "openrouter",
           "reasoning_tier": null,
+          "measured_at": "2026-12-30",
           "alternate_source": true
         },
         "coding_tools": {
@@ -2014,6 +2016,7 @@
           "value": 32,
           "source": "openrouter",
           "reasoning_tier": null,
+          "measured_at": "2026-12-30",
           "alternate_source": true
         },
         "coding_tools": {
@@ -2098,6 +2101,7 @@
           "value": 37,
           "source": "openrouter",
           "reasoning_tier": null,
+          "measured_at": "2026-12-30",
           "alternate_source": true
         },
         "coding_tools": {
@@ -2348,6 +2352,7 @@
           "value": 29,
           "source": "openrouter",
           "reasoning_tier": null,
+          "measured_at": "2026-12-30",
           "alternate_source": true
         },
         "coding_tools": {

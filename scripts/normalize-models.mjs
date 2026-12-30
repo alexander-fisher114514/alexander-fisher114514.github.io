@@ -117,6 +117,7 @@ function applyAlternates(row, metrics) {
       value: alternate.value,
       source: alternate.source_id,
       reasoning_tier: alternate.reasoning_tier,
+      measured_at: alternate.measured_at,
       alternate_source: true,
     };
   }
