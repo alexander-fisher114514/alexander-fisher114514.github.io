@@ -633,11 +633,11 @@
     "is_crypto_excluded_checked": true,
     "expires_at": null,
     "requirements": {
-      "credit_card": "none",
+      "credit_card": "foreign_card_required",
       "new_user_only": true,
-      "region_note": "全球；GitHub/Google 登录即开 Free；官方文档未写 Free 必须绑卡；若自行加卡会预扣 $1 验卡并自动全额退款（银行入账需数日）"
+      "region_note": "全球；官网文档未写明 Free 必须绑卡，但团队 2026-12-30 实测：不绑卡不能建 VM（未绑卡配额减半 100 vCPU-hrs / 25 GB / 5 台），绑卡过 $1 验卡（自动全额退款）后翻倍到 200 vCPU-hrs / 50 GB / 10 台（12-30 实测口径，公开文档未写明）"
     },
-    "caveat": "Free 为硬上限，月度额度用尽 VM 会被暂停到下月重置；单机最高 4 vCPU / 8 GiB / 32 GB，并发与保存 VM 上限 10 台；$1 验卡不抵套餐费也不加额度，只是验卡。",
+    "caveat": "Free 为硬上限，月度额度用尽 VM 会被暂停到下月重置；单机最高 4 vCPU / 8 GiB / 32 GB，并发与保存 VM 上限 10 台；绑卡要求以 12-30 实测为准（公开文档未写明），$1 验卡不抵套餐费，银行入账退款需数日。",
     "is_affiliate": false,
     "go_slug": null,
     "official_url": "https://www.freestyle.sh/docs/vms/pricing-and-limits",
