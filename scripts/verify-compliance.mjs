@@ -1673,8 +1673,23 @@ function testBuiltStaticDist() {
     assert.equal(pwRows.length, 15, `/price-watch/ needs 15 watched pages, got ${pwRows.length}`);
     const pwText = stripTags(pwPage);
     assert.ok(pwText.includes('07:15'), '/price-watch/ must state the 07:15 CST cadence');
-    assert.ok(pwText.includes('d24343ccfbe9') && pwText.includes('d0f68bf4b19a'), '/price-watch/ must show the first detected hash change');
-    assert.equal(pwPage.includes('data-price-watch-change="true"'), true, '/price-watch/ needs the change callout');
+    const priceChanges = fs.readFileSync(path.join(ROOT, 'data/price-hashes/CHANGES.md'), 'utf-8');
+    const callouts = extractBlocks(pwPage, '<div[^>]*data-price-watch-change="true"[^>]*>', '</div>');
+    let expectedHashes;
+    if (priceChanges.includes('None — no previously watched page changed its hash.')) {
+      // The model hub falls back to the first historical change in manifest order.
+      const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/price-watch-pages.json'), 'utf-8'));
+      const state = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/price-hashes/state.json'), 'utf-8'));
+      const prior = manifest.pages.map(({ id }) => state.pages[id]).find((page) => page?.lastChanged);
+      expectedHashes = prior ? ['—', prior.hash.slice(0, 12)] : [];
+    } else {
+      const firstChange = priceChanges.match(/- previous:\s*`([a-f0-9]{64})`\s*- current:\s*`([a-f0-9]{64})`/);
+      assert.ok(firstChange, 'Missing previous/current hash pair in data/price-hashes/CHANGES.md');
+      expectedHashes = firstChange.slice(1).map((hash) => hash.slice(0, 12) + '…');
+    }
+    assert.equal(callouts.length, expectedHashes.length ? 1 : 0, '/models/ price change callout count');
+    const hashes = extractBlocks(callouts[0]?.html ?? '', '<code>', '</code>').map(({ html }) => stripTags(html));
+    assert.deepEqual(hashes, expectedHashes, '/models/ price change callout must show the previous and current hashes in order');
     for (const group of ['domestic', 'overseas', 'cloud-gpu']) {
       assert.equal(pwPage.includes(`data-price-watch-group="${group}"`), true, `/price-watch/ missing group ${group}`);
     }

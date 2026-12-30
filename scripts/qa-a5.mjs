@@ -402,11 +402,13 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
         if (!/noindex/i.test(html)) fail(`${page.name}: missing noindex`);
         if (!html.includes('/disclosure/')) fail(`${page.name}: missing disclosure link`);
         if (!html.includes('推广')) fail(`${page.name}: missing Chinese affiliate disclosure`);
-        const external = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)]
-          .map((match) => match[1])
-          .filter((url) => !url.includes('alexander-fisher114514.github.io'));
-        if (external.length > 0) {
-          if (!/rel="[^"]*sponsored/i.test(html) || !html.includes('推广链接')) {
+        // Only navigable links need disclosure. A canonical <link> is metadata.
+        const site = new URL(process.env.SITE_URL || 'https://alexander-fisher114514.github.io');
+        for (const [anchor] of html.matchAll(/<a\s[^>]*>/gi)) {
+          const href = anchor.match(/\shref\s*=\s*["']([^"']+)["']/i)?.[1];
+          if (!href || new URL(href, site).origin === site.origin) continue;
+          const rel = anchor.match(/\srel\s*=\s*["']([^"']+)["']/i)?.[1] ?? '';
+          if (!rel.toLowerCase().split(/\s+/).includes('sponsored') || !html.includes('推广链接')) {
             fail(`${page.name}: external affiliate link lacks sponsored disclosure`);
           }
         }
