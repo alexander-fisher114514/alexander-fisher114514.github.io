@@ -188,7 +188,7 @@ function dimensionCard(row, dimension, checkedAt) {
   const srcLabel = uniqueRefs.map(sourceDisplayName).join(' / ') || '公开快照';
   const tierHint = score >= 85 ? '处于同批领先梯队' : score >= 60 ? '处于主流稳健区间' : '属于基础够用或偏科区间';
   const provenance = meta?.alternate_source
-    ? `源：OpenRouter 快照镜像 · alternate_source · ${meta.measured_at}`
+    ? `信源：OpenRouter 快照镜像 · alternate_source · ${meta.measured_at}`
     : `信源：${srcLabel} · ${checkedAt}`;
   return {
     score,
