@@ -9,6 +9,7 @@ import {
   PRESET_IDS,
   SCHEMA_FILES,
   THINKING_TIERS,
+  alternateRowsToCarry,
   assertFetchableSource,
   compileAllSchemas,
   loadSources,
@@ -206,6 +207,16 @@ test('normalized rows match a fresh recomputation', () => {
   const recomputed = buildNormalized({ catalogDoc, measurementDoc, pricingDoc });
   assert.deepEqual(recomputed.rows, normalizedDoc.rows);
   assert.deepEqual(recomputed.distributions, normalizedDoc.distributions);
+});
+
+test('data:fetch carries over alternate_source rows without duplicating them', () => {
+  const isAlternate = (row) => row.source_record?.alternate_source === true;
+  const fetched = measurementDoc.rows.filter((row) => !isAlternate(row));
+  const carried = alternateRowsToCarry(fetched, measurementDoc.rows);
+  assert.equal(carried.length, 8);
+  assert.deepEqual(alternateRowsToCarry(measurementDoc.rows, measurementDoc.rows), []);
+  const rebuilt = buildNormalized({ catalogDoc, measurementDoc: { rows: [...fetched, ...carried] }, pricingDoc });
+  assert.deepEqual(rebuilt.rows, normalizedDoc.rows);
 });
 
 test('Arena comparisons stay inside one publish date', () => {

@@ -7,6 +7,7 @@ import {
   DATA_DIR,
   RAW_DIR,
   ROOT,
+  alternateRowsToCarry,
   assertCommercialMode,
   assertFetchableSource,
   assertUrlAllowed,
@@ -801,6 +802,12 @@ async function main() {
       });
     }
   }
+
+  const previousMeasurements = await readJson(path.join(DATA_DIR, 'measurements.json')).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+    return { rows: [] };
+  });
+  measurements.push(...alternateRowsToCarry(measurements, previousMeasurements.rows));
 
   const generatedAt = new Date().toISOString();
   const catalogDoc = {

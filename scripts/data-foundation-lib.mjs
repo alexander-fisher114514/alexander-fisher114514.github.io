@@ -258,6 +258,13 @@ export function assertUrlAllowed(url) {
   return true;
 }
 
+// alternate_source rows are added by hand from verified snapshots, so a fetch cannot rebuild them.
+export function alternateRowsToCarry(fetchedRows, previousRows) {
+  const key = (row) => `${row.model_key}|${row.metric}`;
+  const fetched = new Set(fetchedRows.map(key));
+  return previousRows.filter((row) => row.source_record?.alternate_source === true && !fetched.has(key(row)));
+}
+
 export function sortByModelKey(rows) {
   return [...rows].sort((a, b) =>
     String(a.model_key || a.canonical_model_id).localeCompare(String(b.model_key || b.canonical_model_id)),

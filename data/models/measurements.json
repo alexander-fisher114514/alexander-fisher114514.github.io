@@ -10942,7 +10942,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "anthropic/claude-opus-5.6",
@@ -10971,7 +10971,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "anthropic/claude-sonnet-5.6",
@@ -11000,7 +11000,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "google/gemini-4-argon",
@@ -11029,7 +11029,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "moonshotai/kimi-k3.2-flash",
@@ -11058,7 +11058,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "meta/muse-ember-1.1",
@@ -11087,7 +11087,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "tencent/hy4",
@@ -11116,7 +11116,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "stepfun/step-5",
@@ -11145,7 +11145,7 @@
       "source_url": "https://openrouter.ai/api/v1/models",
       "source_record": {
         "snapshot_file": "2026-12-30_openrouter_v1.json",
-        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "source_archive": "内部归档核验记录（2026-12-30）",
         "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
         "capture_cst": "2026-12-30 15:52:36 +08:00",
         "openrouter_model_id": "baidu/ernie-5.5-flash-preview",
