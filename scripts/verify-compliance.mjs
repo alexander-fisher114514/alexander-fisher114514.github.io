@@ -83,6 +83,7 @@ import {
 } from './indexnow-push.mjs';
 import { extractArticleText, sharedRatio, shingles } from './template-similarity.mjs';
 import { runA5Checks } from './qa-a5.mjs';
+import { partnerGroups } from '../src/lib/partner-groups.ts';
 
 const ROOT = process.cwd();
 const checkDist = process.argv.includes('--check-dist');
@@ -1694,7 +1695,33 @@ function testBuiltStaticDist() {
       assert.equal(pwPage.includes(`data-price-watch-group="${group}"`), true, `/price-watch/ missing group ${group}`);
     }
   }
-  for (const slot of ['aliyun', 'qiniu']) {
+  const configPath = process.env.AFFILIATE_CONFIG_PATH?.trim();
+  const entries = configPath && fs.existsSync(configPath)
+    ? JSON.parse(fs.readFileSync(configPath, 'utf-8')).entries ?? {}
+    : {};
+  const pendingSlots = ['qiniu'];
+  for (const { slug, links, host } of partnerGroups) {
+    const active = links.map(({ key }) => entries[key]).filter((entry) => entry?.enabled === true);
+    if (!active.length) {
+      if (slug === 'aliyun') pendingSlots.push(slug);
+      continue;
+    }
+    const route = `/go/${slug}/`;
+    const page = fs.readFileSync(path.join(distDir, 'go', slug, 'index.html'), 'utf-8');
+    assert.ok(page.includes(`data-affiliate-go-slot="${slug}"`) && page.includes('data-go-status="bound"'), route);
+    assert.ok(page.includes('noindex, nofollow') && !page.includes('data-indexable="true"'), route);
+    assert.doesNotMatch(page, /<meta http-equiv="refresh"|data-redirect-page="true"/i, route);
+    assert.ok(stripTags(page).includes('本页含推广链接') && page.includes('data-paid-link-label="true"'), route);
+    const anchors = page.match(/<a\b[^>]*\shref="(?:https?:)?\/\/[^"]+"[^>]*>/gi) ?? [];
+    assert.equal(anchors.length, active.length, `${route} must match the external registry`);
+    for (const [index, tag] of anchors.entries()) {
+      const href = getAttr(tag, 'href');
+      assert.equal(getAttr(tag, 'data-affiliate-link'), 'true', route);
+      assert.equal(new URL(href).host, host, route);
+      assert.ok(href === active[index].href, `${route} incorrect partner URL at position ${index + 1}`);
+    }
+  }
+  for (const slot of pendingSlots) {
     const goPage = fs.readFileSync(path.join(distDir, `go/${slot}/index.html`), 'utf-8');
     assert.equal(goPage.includes(`data-affiliate-go-slot="${slot}"`), true, `/go/${slot}/ needs data-affiliate-go-slot`);
     assert.equal(goPage.includes('data-go-status="pending"'), true, `/go/${slot}/ must stay pending`);

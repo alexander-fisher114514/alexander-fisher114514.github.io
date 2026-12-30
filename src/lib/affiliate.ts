@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { assertAffiliateRef, type AffiliateRef } from './contracts';
+import { partnerGroups } from './partner-groups';
 
 export interface ExternalAffiliateEntry {
   enabled?: boolean;
@@ -53,6 +54,21 @@ function isSafeHttpsUrl(value: unknown): value is string {
   } catch {
     return false;
   }
+}
+
+export function getPartnerGroups() {
+  return partnerGroups.map((group) => ({
+    ...group,
+    links: group.links.filter(({ key }) => {
+      const { href } = resolveAffiliateSlot(key);
+      if (!href) return false;
+      const url = new URL(href);
+      if (url.host !== group.host || url.username || url.password) {
+        throw new Error(`Unexpected partner destination for ${key}`);
+      }
+      return true;
+    }),
+  })).filter((group) => group.links.length > 0);
 }
 
 /**

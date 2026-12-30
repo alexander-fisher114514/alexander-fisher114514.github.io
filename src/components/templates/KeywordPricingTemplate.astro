@@ -7,6 +7,7 @@ import ProvenanceLine from '../../components/ProvenanceLine.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import { getPartnerGroups } from '../../lib/affiliate';
 import InternalLinkRail from '../../components/InternalLinkRail.astro';
 import InlineDisclosure from '../../components/InlineDisclosure.astro';
 import ScreenshotSlot from '../../components/ScreenshotSlot.astro';
@@ -21,6 +22,7 @@ interface Props {
   hubIntro?: 'perks' | null;
 }
 const { page, hubIntro = null } = Astro.props;
+const partnerGroups = hubIntro === 'perks' ? getPartnerGroups() : [];
 const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
 const schemas = buildKeywordPricingSchemas(siteBase, page);
 const provenance = { source_url: page.sourceUrl, checked_at: page.checkedAt };
@@ -237,12 +239,22 @@ const archetypeLabel =
       </article>
 
       <aside class="editorial-sidebar" aria-label="相关导航与推广位">
-        <AffiliateSlot
-          affiliateRef={page.affiliateRef}
-          ctaLabel="查看合作入口"
-          variant="card"
-          slotContext={`keyword:${page.id}:sidebar`}
-        />
+        {partnerGroups.length > 0 ? (
+          <nav class="link-rail" aria-label="云服务推广链接">
+            <h3>云服务推广链接</h3>
+            <ul class="bullet-list">
+              {partnerGroups.map(({ slug, title }) => <li><a href={`/go/${slug}/`}>{title}</a></li>)}
+            </ul>
+            <InlineDisclosure />
+          </nav>
+        ) : (
+          <AffiliateSlot
+            affiliateRef={page.affiliateRef}
+            ctaLabel="查看合作入口"
+            variant="card"
+            slotContext={`keyword:${page.id}:sidebar`}
+          />
+        )}
         <InternalLinkRail
           heading="定价专题"
           slotId="keyword-pricing-links"
