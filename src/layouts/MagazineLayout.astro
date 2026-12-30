@@ -89,8 +89,8 @@ const isIndexable = indexable !== false && !noindex && !isSkeletonPreview;
       <div class="container">
         <Byline author={author} lastVerifiedAt={lastVerifiedAt} />
       </div>
-      <AiDisclosure disclosure={aiDisclosure} />
       <slot />
+      <AiDisclosure disclosure={aiDisclosure} />
     </main>
     <SiteFooter />
   </body>

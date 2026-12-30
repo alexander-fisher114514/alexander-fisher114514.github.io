@@ -49,6 +49,11 @@ const homePriceRows = homePicks
     return row ? { ...row, group: pick.group, shortNote: pick.note } : null;
   })
   .filter((r): r is NonNullable<typeof r> => r !== null);
+const spotlightRows = [
+  homePriceRows.find((row) => row.group === '国内模型'),
+  homePriceRows.find((row) => row.group === '海外模型'),
+  homePriceRows.find((row) => row.group === '云 GPU'),
+].filter((row): row is (typeof homePriceRows)[number] => Boolean(row));
 
 /**
  * 首页优先位：国内模型价格与云托管对比（均为站内已存在的真实路由）。
@@ -166,11 +171,21 @@ const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
 >
   <div class="container">
     <section class="editorial-hero">
+      <div class="hero-rail" aria-hidden="true">
+        <span>+</span><span>MODEL</span><span>BENCHMARK</span><span>INFERENCE</span><span>PRICING</span><span>+</span>
+      </div>
+      <div class="hero-signals" aria-hidden="true">
+        <span>LATENCY</span><span>CONTEXT</span><span>REASONING</span><span>THROUGHPUT</span>
+      </div>
       <div class="kicker">TRISS-TOOLS · 价格与实测编辑台</div>
       <h1>大模型 API 价格、国内模型与云托管对比</h1>
       <p class="editorial-lead" data-page-summary="true">
         一个专注 AI 工具价格的静态编辑站。首页先看已核验的官方价格速览：腾讯混元、DeepSeek、Groq、Cerebras、AMD 免费额度、Vultr 与 RunPod 的 H100 报价；再看同题实测的延迟数据、15 个官方定价页的每日巡检，以及跨年截止日提醒。每一格数字都标注核验日期与官方来源，没核实的留空写“待核验”。
       </p>
+      <div class="hero-actions">
+        <a class="hero-action hero-action--solid" href="/models/">进入模型库 <span aria-hidden="true">→</span></a>
+        <a class="hero-action" href="/compare/">查看横向对比 <span aria-hidden="true">↗</span></a>
+      </div>
       <div class="meta-bar">
         <div class="meta-items">
           <span class="meta-tag">优先：国内模型与云托管</span>
@@ -179,6 +194,33 @@ const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
           <span>逐格标注来源 · 每页推广位最多 3 个</span>
         </div>
         <a href="/sitemap-index.xml">查看站点地图</a>
+      </div>
+      <div class="hero-baseline" aria-hidden="true">
+        <span>01 / 04</span><span class="hero-wave">▂▅▃▇▅▂▆▃▇▂▅▆▃▇</span><span>SNAPSHOT · {updatedAt}</span>
+      </div>
+    </section>
+
+    <section class="model-spotlight" aria-labelledby="spotlight-heading">
+      <div class="spotlight-heading">
+        <div>
+          <h2 id="spotlight-heading">今日模型速览</h2>
+          <span>01 / MODEL INDEX</span>
+        </div>
+        <a href="/models/">全部模型 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="spotlight-grid">
+        {spotlightRows.map((row) => (
+          <a class="spotlight-card" href={row.pageHref}>
+            <div class="spotlight-card-head">
+              <span class="spotlight-mark" aria-hidden="true">{row.group === '国内模型' ? '◈' : row.group === '海外模型' ? '✳' : '◇'}</span>
+              <strong>{row.item}</strong>
+              <span class="spotlight-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="spotlight-metric"><span>官方价格</span><b>{row.price}</b><small>{row.unit}</small></div>
+            <div class="spotlight-meter" aria-hidden="true"><i style={`width:${Math.min(92, 58 + spotlightRows.indexOf(row) * 12)}%`}></i></div>
+            <p>{row.statusNote}</p>
+          </a>
+        ))}
       </div>
     </section>
 

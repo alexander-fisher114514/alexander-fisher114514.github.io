@@ -31,7 +31,8 @@ function isActive(href: string): boolean {
         <span class="brand-sub">{BRAND_SUBTITLE}</span>
       </span>
     </a>
-    <nav aria-label="主导航">
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">菜单</button>
+    <nav id="site-navigation" aria-label="主导航">
       <ul class="nav-links">
         {
           navItems.map((item) => (
@@ -46,3 +47,12 @@ function isActive(href: string): boolean {
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  const toggle = document.querySelector('.mobile-nav-toggle');
+  const masthead = document.querySelector('.masthead');
+  toggle?.addEventListener('click', () => {
+    const open = masthead?.classList.toggle('is-nav-open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>
