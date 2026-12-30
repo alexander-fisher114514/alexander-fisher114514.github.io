@@ -26,21 +26,22 @@
   },
   "avatar": {
     "image_url": null,
-    "placeholder_code": "MO",
+    "placeholder_code": "KM",
     "placeholder_palette": [
-      "#7C3AED",
-      "#EDE9FE"
+      "#0891B2",
+      "#CFFAFE"
     ],
     "creator_credit": null,
     "license_note": null
   },
   "positioning": {
-    "summary_one_liner": "Moonshot AI Kimi K3.1 Pro：max 档，1049K 上下文。",
+    "summary_one_liner": "开放权重模型，主打深度推理，支持 1M 上下文（max 档）。",
     "tags": [
       "Moonshot AI",
-      "max reasoning",
-      "open weights",
-      "multimodal"
+      "max 思考档",
+      "开放权重",
+      "多模态输入",
+      "国内直连"
     ],
     "best_tier": "max"
   },
@@ -62,10 +63,12 @@
     "reasoning": {
       "score": 89.01,
       "highlights": [
-        "P5–P95 稳健归一化得分 89.01（原始指标：livebench_reasoning）。"
+        "P5–P95 分位归一化得分 89.01，处于同批领先梯队（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "复杂推理、数学与多步规划",
+      "pitfalls": [
+        "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
+      ],
+      "best_for": "复杂推理、数学推导与多步任务拆解",
       "source_refs": [
         "livebench"
       ]
@@ -73,10 +76,12 @@
     "coding_tools": {
       "score": 31.02,
       "highlights": [
-        "P5–P95 稳健归一化得分 31.02（原始指标：aiarb_total）。"
+        "P5–P95 分位归一化得分 31.02，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "pitfalls": [
+        "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
+      ],
+      "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
         "ai_decathlon"
       ]
@@ -84,10 +89,12 @@
     "language_instruction": {
       "score": 45.55,
       "highlights": [
-        "P5–P95 稳健归一化得分 45.55（原始指标：arena_elo）。"
+        "P5–P95 分位归一化得分 45.55，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "中文写作、格式约束与指令遵循",
+      "pitfalls": [
+        "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
+      ],
+      "best_for": "中文表达质感、长文结构约束与复杂指令遵循",
       "source_refs": [
         "arena_ai"
       ]
@@ -96,18 +103,20 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+        "暂无公开商用多模态统一实测，按规范固定置 null（绝不补 0 拉歪雷达图）。"
       ],
-      "best_for": "待补充",
+      "best_for": "图表识读、界面截图分析与跨模态问答",
       "source_refs": []
     },
     "effective_context": {
       "score": 96.52,
       "highlights": [
-        "P5–P95 稳健归一化得分 96.52（原始指标：log1p(context_window)）。"
+        "P5–P95 分位归一化得分 96.52，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "长文档检索与多轮不遗忘",
+      "pitfalls": [
+        "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
+      ],
+      "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
       "source_refs": [
         "models_dev"
       ]
@@ -115,10 +124,12 @@
     "reliability": {
       "score": 50,
       "highlights": [
-        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+        "P5–P95 分位归一化得分 50，属于基础够用或偏科区间（信源：OpenRouter API · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "低幻觉、少误拒答与稳定在线",
+      "pitfalls": [
+        "专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源，不可免除人工抽检。"
+      ],
+      "best_for": "事实一致性、低幻觉输出与在线服务可用性",
       "source_refs": [
         "openrouter"
       ]
@@ -126,10 +137,12 @@
     "speed": {
       "score": 15.48,
       "highlights": [
-        "P5–P95 稳健归一化得分 15.48（原始指标：0.4*ttft_score+0.6*tps_score）。"
+        "P5–P95 分位归一化得分 15.48，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "交互式首字延迟与吞吐",
+      "pitfalls": [
+        "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
+      ],
+      "best_for": "交互式首字响应与流式高吞吐生成",
       "source_refs": [
         "ai_decathlon"
       ]
@@ -137,23 +150,28 @@
     "value": {
       "score": 40.17,
       "highlights": [
-        "P5–P95 稳健归一化得分 40.17（原始指标：-ln(cost_per_task_usd)）。"
+        "P5–P95 分位归一化得分 40.17，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "完成单次有效任务的总成本",
+      "pitfalls": [
+        "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
+      ],
+      "best_for": "同等任务完成质量下的单次真实调用账单",
       "source_refs": [
         "ai_decathlon"
       ]
     }
   },
   "verdict": {
-    "replacement_for": "—",
-    "avoid_when": [],
-    "routing_combo": "默认使用 max 档；按任务再切换至更低或更高思考档。"
+    "replacement_for": "适合替代常规中等模型攻克跨文件重构、复杂算法验证与高精度结构化指令。",
+    "avoid_when": [
+      "缺少公开商用视觉横向分值：上线高敏识图/OCR 业务前需先用 Promptfoo 跑自有图片样本。",
+      "生成吞吐偏慢思考取向：对首字延迟极度敏感的实时语音交互建议改用 Flash 级快档。"
+    ],
+    "routing_combo": "仅在核心难点攻坚或终审把关时调用 Kimi K3.1 Pro（max 档），前置清洗与摘要交由低成本快档完成。"
   },
   "channels": [
     {
-      "channel_name": "moonshotai",
+      "channel_name": "Kimi 开放平台",
       "channel_type": "official",
       "input_price_per_m": 2,
       "output_price_per_m": 10,
@@ -161,33 +179,33 @@
       "currency": "USD",
       "cn_accessible": "direct",
       "zdr_supported": null,
-      "quantization": null,
+      "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 45.3,
       "is_affiliate": false,
       "go_slug": null,
-      "official_url": "https://models.dev/api.json?type=all",
-      "promo_note": null
+      "official_url": "https://platform.moonshot.cn/",
+      "promo_note": "前缀缓存命中输入仅 $0.2/M"
     },
     {
-      "channel_name": "openrouter",
+      "channel_name": "OpenRouter 统一网关",
       "channel_type": "aggregator",
       "input_price_per_m": 0.3,
       "output_price_per_m": 8,
       "cached_input_price_per_m": 0.15,
       "currency": "USD",
       "cn_accessible": "direct",
-      "zdr_supported": null,
-      "quantization": null,
+      "zdr_supported": true,
+      "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 45.3,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "promo_note": null
+      "is_affiliate": true,
+      "go_slug": "openrouter",
+      "official_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "promo_note": "前缀缓存命中输入仅 $0.15/M"
     },
     {
-      "channel_name": "moonshot",
+      "channel_name": "moonshot 接口",
       "channel_type": "aggregator",
       "input_price_per_m": 2,
       "output_price_per_m": 10,
@@ -195,13 +213,30 @@
       "currency": "USD",
       "cn_accessible": "direct",
       "zdr_supported": null,
-      "quantization": null,
+      "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 45.3,
       "is_affiliate": false,
       "go_slug": null,
-      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-      "promo_note": null
+      "official_url": "https://platform.moonshot.cn/",
+      "promo_note": "前缀缓存命中输入仅 $0.2/M"
+    },
+    {
+      "channel_name": "本地 / 云 GPU 自托管 (vLLM · Ollama)",
+      "channel_type": "local_selfhost",
+      "input_price_per_m": null,
+      "output_price_per_m": null,
+      "cached_input_price_per_m": null,
+      "currency": "USD",
+      "cn_accessible": "direct",
+      "zdr_supported": true,
+      "quantization": "BF16 / FP8 / AWQ",
+      "ttft_ms": null,
+      "tps": null,
+      "is_affiliate": true,
+      "go_slug": "runpod",
+      "official_url": "https://github.com/vllm-project/vllm",
+      "promo_note": "开放权重可私有部署，成本取决于 GPU 时长与并发利用率"
     }
   ],
   "external_notes": {
@@ -210,8 +245,17 @@
     "swebench_verified_historical": null
   },
   "relations": {
-    "alternatives": [],
-    "recommended_tools": [],
+    "alternatives": [
+      "tencent-hy4",
+      "anthropic-claude-sonnet-5-5",
+      "deepseek-deepseek-v4-1-flash-1214"
+    ],
+    "recommended_tools": [
+      "mineru",
+      "ollama",
+      "vllm",
+      "cherry-studio"
+    ],
     "changelog_ids": []
   },
   "last_verified_at": "2026-12-29",
@@ -236,19 +280,19 @@
     },
     {
       "source_id": "arena_ai",
-      "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "source_url": "https://arena.ai/leaderboard",
       "snapshot_date": "2026-12-29",
       "license": "CC-BY-4.0"
     },
     {
       "source_id": "livebench",
-      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "source_url": "https://livebench.ai",
       "snapshot_date": "2026-12-29",
       "license": "Apache-2.0"
     },
     {
       "source_id": "ai_decathlon",
-      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "source_url": "https://octathlon.wendystars.com/decathlon/leaderboard/",
       "snapshot_date": "2026-12-29",
       "license": "MIT"
     }

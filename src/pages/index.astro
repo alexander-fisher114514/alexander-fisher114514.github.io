@@ -1,452 +1,759 @@
 ---
-import MagazineLayout from '../layouts/MagazineLayout.astro';
-import InternalLinkRail from '../components/InternalLinkRail.astro';
-import { BRAND_NAME, V2_CHECKED_AT } from '../lib/contracts';
-import type { PageArchetype } from '../lib/contracts';
-import { buildOrganizationSchema, buildWebSiteSchema } from '../lib/schema';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/home.css';
 import {
-  loadAlternativesPages,
-  loadComparePages,
-  loadPricingTablePage,
-  loadProviderPricingPages,
-  loadRankingPages,
-} from '../lib/seo-data-adapter';
-import { getVerifiedPriceRows } from '../lib/live-data';
+  DIMENSION_KEYS,
+  NEWS_CATEGORY_LABELS,
+  PERK_CATEGORY_LABELS,
+  SITE_NAME,
+  SITE_SUBTITLE,
+  countValidDimensions,
+  formatContextWindow,
+  formatMetricOrNull,
+  getActive10dNews,
+  getAllModels,
+  getAllTools,
+  getBundles,
+  getClassifiedPerks,
+  getRadarWeights,
+} from '../lib/hub-data';
+import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../lib/icons';
 
-const rankingPages = loadRankingPages();
-const providerPages = loadProviderPricingPages();
-const alternativesPages = loadAlternativesPages();
-const comparePages = loadComparePages();
-const tablePage = loadPricingTablePage();
+const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
+const models = getAllModels();
+const radarWeights = getRadarWeights();
+const activeNews = getActive10dNews().slice(0, 5);
+const { evergreen, limited } = getClassifiedPerks();
+const topPerks = [...limited, ...evergreen].slice(0, 4);
+const topTools = getAllTools().slice(0, 4);
+const bundles = getBundles();
 
-const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
-// Hub pages never take dates from sample/skeleton fixtures: always use the real verified date.
-const updatedAt = V2_CHECKED_AT;
+const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
 
-const schemas = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase)];
+// 3 Spotlight Cards: 1. 综合能力领先, 2. 性价比标杆, 3. 最新入库 / 异动焦点
+const topCompositeModel = models[0];
+const topValueModel =
+  [...models]
+    .filter((m) => m.slug !== topCompositeModel.slug && m.variants[0]?.value_score !== null)
+    .sort((a, b) => (b.variants[0]?.value_score ?? 0) - (a.variants[0]?.value_score ?? 0))[0] || models[1];
+const latestReleaseModel =
+  [...models]
+    .filter((m) => m.slug !== topCompositeModel.slug && m.slug !== topValueModel.slug)
+    .sort((a, b) => String(b.release_date || '').localeCompare(String(a.release_date || '')))[0] || models[2];
 
-/**
- * 首页已核验价格速览：全部来自 data/keyword-seeds.json 中 2026-12-29 核对过的
- * 官方价格行，按“国内 / 海外 / 云 GPU”各取代表条目，原样展示价格与状态。
- */
-const allVerifiedRows = getVerifiedPriceRows();
-const homePicks: { group: string; href: string; match: RegExp; note: string }[] = [
-  { group: '国内模型', href: '/models/tencent-hunyuan-hy4/', match: /上线 5 折/, note: '优惠至 2026-12-31 23:59:59（北京时间），之后恢复目录价' },
-  { group: '国内模型', href: '/models/tencent-hunyuan-hy4/', match: /— 目录价$/, note: '2027-01-01 00:00（北京时间）起适用' },
-  { group: '国内模型', href: '/models/tencent-hunyuan-hy4/', match: /Hy4\.1 flash/, note: '同一份官方文档的目录价' },
-  { group: '国内模型', href: '/compare/alibaba-cloud-vs-tencent-cloud/', match: /腾讯云 deepseek-v4-pro-0813 — 高峰时段/, note: '闲时人民币 4.5 / 13.5' },
-  { group: '国内模型', href: '/compare/alibaba-cloud-vs-tencent-cloud/', match: /阿里云 deepseek-v4-pro-0813 — 高峰时段/, note: '闲时人民币 4.5 / 13.5' },
-  { group: '海外模型', href: '/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-120b \(Groq\)$/, note: '缓存输入 $0.17，Batch 5 折' },
-  { group: '海外模型', href: '/models/groq-gpt-oss-120b/', match: /^openai\/gpt-oss-20b/, note: '同系列较小模型' },
-  { group: '海外模型', href: '/models/cerebras-llama-3-3-70b/', match: /^gpt-oss-120b（Cerebras/, note: 'Cerebras 官方指定的替代模型' },
-  { group: '海外模型', href: '/perks/', match: /国际版免费档/, note: '每密钥 5 积分、有效 30 天、30 RPM' },
-  { group: '云 GPU', href: '/models/vultr-h100/', match: /^NVIDIA HGX H100 — Cloud GPU/, note: '8 卡整机节点，需联系销售' },
-  { group: '云 GPU', href: '/compare/runpod-vs-vultr/', match: /^RunPod H100 SXM（Pod）/, note: '按需单卡 Pod' },
-];
-const homePriceRows = homePicks
-  .map((pick) => {
-    const row = allVerifiedRows.find((r) => r.pageHref === pick.href && pick.match.test(r.item));
-    return row ? { ...row, group: pick.group, shortNote: pick.note } : null;
-  })
-  .filter((r): r is NonNullable<typeof r> => r !== null);
-const spotlightRows = [
-  homePriceRows.find((row) => row.group === '国内模型'),
-  homePriceRows.find((row) => row.group === '海外模型'),
-  homePriceRows.find((row) => row.group === '云 GPU'),
-].filter((row): row is (typeof homePriceRows)[number] => Boolean(row));
-
-/**
- * 首页优先位：国内模型价格与云托管对比（均为站内已存在的真实路由）。
- */
-interface PriorityCard {
-  href: string;
-  cluster: string;
-  kicker: string;
-  title: string;
-  blurb: string;
-  meta: string;
-  cta: string;
-  archetype: PageArchetype;
-}
-
-const priorityCards: PriorityCard[] = [
+const spotlightCards = [
   {
-    href: '/models/tencent-hunyuan-hy4/',
-    cluster: 'domestic-model',
-    kicker: '国内模型 · 腾讯云',
-    title: '混元 Hy4 API 价格',
-    blurb:
-      '2026-12-31 前每百万 token 人民币 3 / 9，2027-01-01 起目录价人民币 6 / 18，缓存命中 0.3，Hy4.1 flash 人民币 0.5 / 2。',
-    meta: '核验日期 2026-12-29 · 人民币计价',
-    cta: '打开混元 Hy4 价格页',
-    archetype: 'model-pricing',
+    role: '01 / 综合能力领先',
+    badge: '分位总榜 #1',
+    model: topCompositeModel,
+    primaryLabel: '综合分',
+    primaryScore: topCompositeModel.variants[0]?.composite_score,
   },
   {
-    href: '/compare/alibaba-cloud-vs-tencent-cloud/',
-    cluster: 'cloud-hosting',
-    kicker: '国内云托管对比',
-    title: '阿里云百炼 vs 腾讯云：DeepSeek V4 Pro 价格',
-    blurb:
-      '高峰与闲时两档价格、缓存命中价、功能对照、国内可用性说明与分场景结论。',
-    meta: '对比页 · 价格逐格标注核验日期',
-    cta: '打开云托管对比',
-    archetype: 'compare',
+    role: '02 / 性价比标杆',
+    badge: '高吞吐低成本',
+    model: topValueModel,
+    primaryLabel: '性价比分',
+    primaryScore: topValueModel.variants[0]?.value_score,
   },
   {
-    href: '/compare/runpod-vs-vultr/',
-    cluster: 'cloud-hosting',
-    kicker: 'GPU 云托管',
-    title: 'RunPod vs Vultr：H100 每 GPU 小时价格',
-    blurb:
-      'H100 按卡小时价并排对照：自助开通与联系销售的区别，附功能对照、国内可用性与适用人群。',
-    meta: '对比页 · 价格逐格标注核验日期',
-    cta: '打开 GPU 云对比',
-    archetype: 'compare',
-  },
-  {
-    href: '/perks/',
-    cluster: 'free-tier',
-    kicker: '免费额度 · AMD Token Lab',
-    title: 'AMD Token Lab 免费 API 限额',
-    blurb:
-      '国际版每密钥 5 积分、有效 30 天、30 RPM 不按日重置；中国版 Token Factory 每日积分于北京时间 00:00 重置。',
-    meta: '核验日期 2026-12-29',
-    cta: '打开免费额度页',
-    archetype: 'free-tier',
-  },
-  {
-    href: '/models/vultr-h100/',
-    cluster: 'cloud-hosting',
-    kicker: 'GPU 托管 · Vultr',
-    title: 'Vultr H100 每小时价格',
-    blurb:
-      '8 卡 Cloud GPU 与裸金属节点每 GPU 小时 $4.450（整机节点 $35.60 / 节点小时），需联系销售，最低 1 小时。',
-    meta: '核验日期 2026-12-29 · 美元计价',
-    cta: '打开 Vultr H100 价格页',
-    archetype: 'model-pricing',
-  },
-  {
-    href: '/pricing/deepseek/',
-    cluster: 'domestic-model',
-    kicker: '国内模型 · DeepSeek',
-    title: 'DeepSeek API 价格',
-    blurb:
-      '按厂商整理的费率位、隐藏成本字段与月度账单示例；厂商费率待逐项核验后填入。',
-    meta: '厂商价格页 · 费率待核验',
-    cta: '打开 DeepSeek 价格页',
-    archetype: 'provider-pricing',
-  },
-  {
-    href: '/models/groq-gpt-oss-120b/',
-    cluster: 'overseas-model',
-    kicker: '开源模型推理 · Groq',
-    title: 'Groq GPT-OSS 120B 价格',
-    blurb:
-      '每百万 token 输入 $0.33 / 输出 $0.71，缓存输入 $0.17，Batch 5 折；2025-10-21 变更日志显示此前为 $0.15。',
-    meta: '核验日期 2026-12-29 · 美元计价',
-    cta: '打开 GPT-OSS 120B 价格页',
-    archetype: 'model-pricing',
+    role: '03 / 最新入库焦点',
+    badge: latestReleaseModel.release_date ? `${latestReleaseModel.release_date} 发布` : '近期热议',
+    model: latestReleaseModel,
+    primaryLabel: '综合分',
+    primaryScore: latestReleaseModel.variants[0]?.composite_score,
   },
 ];
 
-/**
- * 首页主位屏蔽：/alternatives/zapier 与 /alternatives/notion 不上首页。
- */
-const HIDDEN_HOME_ALTERNATIVE = /(?:^|[^a-z0-9])(?:zapier|notion)(?=$|[^a-z0-9])/i;
-const homeAlternativesPages = alternativesPages.filter(
-  (page) => !HIDDEN_HOME_ALTERNATIVE.test(page.slug) && !HIDDEN_HOME_ALTERNATIVE.test(page.toolName)
-);
-const homeRankingPages = rankingPages.filter((page) => !page.isSkeletonPreview);
+// 3 Representative Models for Interactive Radar Preview
+const previewSlugs = [
+  'deepseek-deepseek-v4-1-flash-1214',
+  'openai-gpt-6-3-astra',
+  'google-gemini-4-carbon',
+];
+const previewModels = previewSlugs
+  .map((s) => models.find((m) => m.slug === s))
+  .filter((m): m is NonNullable<typeof m> => Boolean(m))
+  .map((m, idx) => ({
+    slug: m.slug,
+    name: m.display_name,
+    provider: m.provider,
+    color: ['#8bb9ff', '#ff926b', '#50e0bd'][idx],
+    dims: DIMENSION_KEYS.map((k) => m.dimensions[k]?.score ?? null),
+  }));
+
+const modelLookup = Object.fromEntries(models.map((m) => [m.slug, m.display_name]));
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `${SITE_NAME} · ${SITE_SUBTITLE}`,
+    url: `${siteOrigin}/`,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteOrigin}/models/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: `${siteOrigin}/`,
+    description: '基于公开基准与官方单价分位归一化的中立 AI 模型对比、开源工具与合规福利数据库。',
+  },
+];
 ---
-<MagazineLayout
-  title={`${BRAND_NAME} — 大模型 API 价格、国内模型与云托管对比`}
-  description="Triss-Tools：大模型 API 价格与云托管对比的编辑台。逐行核验国内模型（腾讯混元、DeepSeek）、海外模型与云 GPU 官方价格，附同题实测延迟数据、定价页每日巡检与跨年截止日。"
+
+<BaseLayout
+  title={`${SITE_NAME} · ${SITE_SUBTITLE} — 八维模型对比、开源工具与核验福利`}
+  description="小特效率库：汇集 28 款主流大模型八维分位实测对比、多渠道真实调用单价测算、近 10 天高信号动态雷达、精选 GitHub 开源工具与零币圈合规开发者福利。"
   canonicalPath="/"
-  schemas={schemas}
-  isSkeletonPreview={false}
-  noindex={true}
-  indexable={false}
-  pageKind="hub"
-  updatedAt={updatedAt}
+  activeNav="home"
+  lastVerifiedAt={snapshotDate}
+  jsonLd={homeJsonLd}
 >
-  <div class="container">
-    <section class="editorial-hero">
-      <div class="hero-rail" aria-hidden="true">
-        <span>+</span><span>MODEL</span><span>BENCHMARK</span><span>INFERENCE</span><span>PRICING</span><span>+</span>
+  <!-- Layer 1: 黑白远峰全画幅摄影视窗 Hero -->
+  <section class="born-hero" id="born-hero" aria-label="站点首屏核心导览">
+    <div class="born-slides" aria-hidden="true">
+      <div class="born-slide-bg is-active" data-slide-bg="0" style="background-image:url('/assets/peak0.webp')"></div>
+      <div class="born-slide-bg" data-slide-bg="1" style="background-image:url('/assets/peak1.webp')"></div>
+      <div class="born-slide-bg" data-slide-bg="2" style="background-image:url('/assets/peak2.webp')"></div>
+    </div>
+
+    <div class="born-top-rail" aria-hidden="true">
+      <b>+</b>
+      <span>MODEL</span>
+      <span>BENCHMARK</span>
+      <span>INFERENCE</span>
+      <span>PRICING</span>
+      <b>+</b>
+    </div>
+
+    <div class="born-drift" aria-hidden="true">
+      <span>LATENCY</span>
+      <span>CONTEXT</span>
+      <span>REASONING</span>
+      <span>THROUGHPUT</span>
+    </div>
+
+    <div class="born-center">
+      <div class="born-kicker">
+        <i></i>
+        <span id="hero-kicker-text">XT INDEX &nbsp;/&nbsp; INTELLIGENCE</span>
+        <i></i>
       </div>
-      <div class="hero-signals" aria-hidden="true">
-        <span>LATENCY</span><span>CONTEXT</span><span>REASONING</span><span>THROUGHPUT</span>
-      </div>
-      <div class="kicker">TRISS-TOOLS · 价格与实测编辑台</div>
-      <h1>大模型 API 价格、国内模型与云托管对比</h1>
-      <p class="editorial-lead" data-page-summary="true">
-        一个专注 AI 工具价格的静态编辑站。首页先看已核验的官方价格速览：腾讯混元、DeepSeek、Groq、Cerebras、AMD 免费额度、Vultr 与 RunPod 的 H100 报价；再看同题实测的延迟数据、15 个官方定价页的每日巡检，以及跨年截止日提醒。每一格数字都标注核验日期与官方来源，没核实的留空写“待核验”。
+      <h1 id="hero-headline">
+        AI 模型<span>能力与成本</span>
+      </h1>
+      <p class="born-lead" id="hero-desc">
+        用同一快照下的八维归一化指标、响应速率与真实渠道单价，看清 28 款主流模型的长板与账单边界。
       </p>
-      <div class="hero-actions">
-        <a class="hero-action hero-action--solid" href="/models/">进入模型库 <span aria-hidden="true">→</span></a>
-        <a class="hero-action" href="/compare/">查看横向对比 <span aria-hidden="true">↗</span></a>
+      <div class="born-ctas">
+        <a class="btn primary" id="hero-cta-primary" href="/models/">
+          <span>进入模型对比台</span>
+          <Fragment set:html={svgIcon('arrow', 17)} />
+        </a>
+        <a class="btn glass" id="hero-cta-secondary" href="/perks/">
+          <span>查看精选福利</span>
+          <Fragment set:html={svgIcon('up', 16)} />
+        </a>
       </div>
-      <div class="meta-bar">
-        <div class="meta-items">
-          <span class="meta-tag">优先：国内模型与云托管</span>
-          <span class="meta-tag">厂商价格页：{providerPages.length}</span>
-          <span class="meta-tag">横向对比：{comparePages.length}</span>
-          <span>逐格标注来源 · 每页推广位最多 3 个</span>
-        </div>
-        <a href="/sitemap-index.xml">查看站点地图</a>
+      <button type="button" class="born-omni" data-open-search id="hero-omni-search-btn">
+        <Fragment set:html={svgIcon('search', 15)} />
+        <span>快捷检索全站模型、GitHub 工具或免费 API 配额...</span>
+        <kbd>⌘K</kbd>
+      </button>
+    </div>
+
+    <div class="born-bottom-rail">
+      <div class="born-pager">
+        <button type="button" id="hero-prev-btn" aria-label="上一屏主题">
+          <Fragment set:html={svgIcon('left', 17)} />
+        </button>
+        <span><strong id="hero-slide-num">01</strong> <i>/ 03</i></span>
+        <button type="button" id="hero-next-btn" aria-label="下一屏主题">
+          <Fragment set:html={svgIcon('arrow', 17)} />
+        </button>
       </div>
-      <div class="hero-baseline" aria-hidden="true">
-        <span>01 / 04</span><span class="hero-wave">▂▅▃▇▅▂▆▃▇▂▅▆▃▇</span><span>SNAPSHOT · {updatedAt}</span>
+
+      <div class="born-wave" aria-hidden="true">
+        {Array.from({ length: 43 }, (_, i) => {
+          const h = Math.round(4 + Math.abs(Math.cos(i * 0.43) * Math.sin(i * 0.7) * 20));
+          return <b style={`--n:${i};height:${h}px`} />;
+        })}
       </div>
-    </section>
 
-    <section class="model-spotlight" aria-labelledby="spotlight-heading">
-      <div class="spotlight-heading">
-        <div>
-          <h2 id="spotlight-heading">今日模型速览</h2>
-          <span>01 / MODEL INDEX</span>
-        </div>
-        <a href="/models/">全部模型 <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="spotlight-grid">
-        {spotlightRows.map((row) => (
-          <a class="spotlight-card" href={row.pageHref}>
-            <div class="spotlight-card-head">
-              <span class="spotlight-mark" aria-hidden="true">{row.group === '国内模型' ? '◈' : row.group === '海外模型' ? '✳' : '◇'}</span>
-              <strong>{row.item}</strong>
-              <span class="spotlight-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="spotlight-metric"><span>官方价格</span><b>{row.price}</b><small>{row.unit}</small></div>
-            <div class="spotlight-meter" aria-hidden="true"><i style={`width:${Math.min(92, 58 + spotlightRows.indexOf(row) * 12)}%`}></i></div>
-            <p>{row.statusNote}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <div class="section-heading">
-      <h2>已核验模型价格速览</h2>
-      <span class="section-index">00 · 官方价格</span>
+      <span>SNAPSHOT &nbsp;{snapshotDate.replaceAll('-', '.')}</span>
     </div>
-    <p class="batch-plan-note">
-      下表只收录 2026-12-29 在厂商官方页面核实过的价格行，按国内模型、海外模型与云 GPU 分组，原样保留厂商单位与状态说明；没有核实过的价格不补数字。完整清单与实测数据见 <a href="/models/">模型库</a>。
-    </p>
-    <div class="table-wrap">
-      <table class="editorial-table" data-verified-price-overview="true">
-        <thead>
-          <tr>
-            <th scope="col">分组</th>
-            <th scope="col">模型 / 条目</th>
-            <th scope="col">官方价格</th>
-            <th scope="col">单位</th>
-            <th scope="col">备注</th>
-            <th scope="col">核验日期</th>
-            <th scope="col">来源</th>
-          </tr>
-        </thead>
-        <tbody>
-          {homePriceRows.map((r) => (
-            <tr data-verified-price-row="true">
-              <td>{r.group}</td>
-              <td><strong>{r.item}</strong><br /><span>{r.statusNote}</span></td>
-              <td>{r.price}</td>
-              <td>{r.unit}</td>
-              <td>{r.shortNote}</td>
-              <td><time datetime={r.checkedAt}>{r.checkedAt}</time></td>
-              <td>
-                <a href={r.sourceUrl} rel="nofollow noopener noreferrer" target="_blank">官方来源</a>
-                {' · '}
-                <a href={r.pageHref}>核验记录</a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+  </section>
 
-    <div class="section-heading">
-      <h2>主栏目：模型库与福利专区</h2>
-      <span class="section-index">01 · 数据栏目</span>
-    </div>
-    <div class="hub-grid">
-      <a class="hub-card" href="/models/">
-        <div>
-          <span class="kicker" style="margin-bottom: 6px;">模型库</span>
-          <h3>模型库：官方价格、实测延迟与定价页巡检</h3>
-          <p>
-            已核验官方目录价（国内、海外、云 GPU）、同题双侧实测延迟 p50/p95 与输出速度、4 组对比明细，以及 15 个官方定价页每天 07:15 的哈希巡检，附跨年截止日与来源说明。
-          </p>
-        </div>
-        <span class="hub-card-cta">打开模型库 &rarr;</span>
-      </a>
-      <a class="hub-card" href="/perks/">
-        <div>
-          <span class="kicker" style="margin-bottom: 6px;">福利专区</span>
-          <h3>免费额度与限流</h3>
-          <p>
-            逐条核验的免费额度、积分计划与速率限制：写明适用地区、有效期、速率上限与官方来源，核验日期随页标注。
-          </p>
-        </div>
-        <span class="hub-card-cta">进入福利专区 &rarr;</span>
-      </a>
-      <a class="hub-card hub-card--quiet" href="/pricing/llm-api/">
-        <div>
-          <span class="kicker" style="margin-bottom: 6px;">价格总表</span>
-          <h3>LLM API 价格总表</h3>
-          <p>
-            按每百万 token 列出的厂商费率与来源标注，支持排序与用量估算。
-          </p>
-        </div>
-        <span class="hub-card-cta">打开价格总表 &rarr;</span>
-      </a>
-    </div>
-    <div class="section-heading">
-      <h2>国内模型与云托管对比</h2>
-      <span class="section-index">02 · 优先阅读</span>
-    </div>
-    <p class="priority-lead">
-      读者最常打开的页面：国内模型每百万 token 报价、国内云与 GPU 托管对比，以及 2026-12-29 核验的免费额度。
-    </p>
-
-    <div class="priority-grid" data-priority-section="domestic-models-cloud-hosting">
-      {
-        priorityCards.map((card) => (
-          <a
-            class="priority-card"
-            href={card.href}
-            data-priority-card="true"
-            data-priority-cluster={card.cluster}
-          >
-            <div>
-              <span class="kicker" style="margin-bottom: 6px;">{card.kicker}</span>
-              <h3>{card.title}</h3>
-              <p>{card.blurb}</p>
-            </div>
-            <div class="priority-card-foot">
-              <span class="priority-card-meta">{card.meta}</span>
-              <span class="priority-card-cta">{card.cta} &rarr;</span>
-            </div>
-          </a>
-        ))
-      }
-    </div>
-
-    <div class="section-heading">
-      <h2>栏目导航</h2>
-      <span class="section-index">03 · 全部栏目</span>
-    </div>
-
-    <div class="hub-grid">
-      <a class="hub-card" href="/pricing/llm-api/">
-        <div>
-          <span class="kicker" style="margin-bottom: 6px;">价格总表</span>
-          <h3>LLM API 价格总表</h3>
-          <p>
-            来自 {providerPages.length} 家厂商的每百万 token 费率行，附来源链接与 30 天新鲜度标注。
-          </p>
-        </div>
-        <span class="hub-card-cta">
-          打开价格总表（{tablePage?.rows.length ?? 0} 行）&rarr;
-        </span>
-      </a>
-
-      <a class="hub-card" href="/pricing/">
-        <div>
-          <span class="kicker" style="margin-bottom: 6px;">厂商价格页</span>
-          <h3>厂商定价目录</h3>
-          <p>
-            每家厂商一页：费率位、模型参数行、来源标注、常见问题与限量的推广位。
-          </p>
-        </div>
-        <span class="hub-card-cta">浏览定价目录（{providerPages.length}）&rarr;</span>
-      </a>
-
-      <a class="hub-card" href="/compare/">
-        <div>
-          <span class="kicker" style="margin-bottom: 6px;">横向对比</span>
-          <h3>模型与工具逐项对比</h3>
-          <p>
-            结论、价格对照表、功能对照、国内可用性、适用人群与常见问题；字母序规范网址，反序网址 301 跳转。
-          </p>
-        </div>
-        <span class="hub-card-cta">浏览横向对比（{comparePages.length}）&rarr;</span>
-      </a>
-
-      <a class="hub-card hub-card--quiet" href="/alternatives/">
-        <div>
-          <span class="kicker" style="margin-bottom: 6px;">平替指南 · 次要栏目</span>
-          <h3>平替指南</h3>
-          <p>
-            每页 5 到 10 个候选，每个都必须写明“仍缺什么”，已实测的排在前面，未实测的明确标注“待实测”。
-          </p>
-        </div>
-        <span class="hub-card-cta">浏览平替指南（{homeAlternativesPages.length}）&rarr;</span>
-      </a>
-    </div>
-
-    <div class="section-heading">
-      <h2>全部页面入口</h2>
-      <span class="section-index">04 · 站点索引</span>
-    </div>
-    <p class="batch-plan-note">
-      上线顺序按批次计划：先做价格总表与厂商价格页，再做平替指南与横向对比；价格逐项对照厂商官方来源核实之前，页面保持不收录。
-    </p>
-
-    <div class="hub-grid">
-      <InternalLinkRail
-        heading="国内模型与云托管入口"
-        slotId="home-domestic-cloud-index"
-        items={priorityCards.map((card) => ({
-          label: card.title,
-          href: card.href,
-          kicker: card.kicker,
-          archetype: card.archetype,
-        }))}
-      />
-
-      <InternalLinkRail
-        heading="榜单入口"
-        slotId="home-ranking-index"
-        items={homeRankingPages.map((page) => ({
-          label: page.titleSlot,
-          href: `/rankings/${page.slug}/`,
-          kicker: '榜单',
-          archetype: 'ranking' as const,
-        }))}
-      />
-
-      <InternalLinkRail
-        heading="厂商价格页入口"
-        slotId="home-provider-index"
-        items={providerPages.map((page) => ({
-          label: `${page.providerName} API 价格`,
-          href: `/pricing/${page.providerSlug}/`,
-          kicker: '厂商价格页',
-          archetype: 'provider-pricing' as const,
-        }))}
-      />
-
-      <InternalLinkRail
-        heading="平替指南入口"
-        slotId="home-alternatives-index"
-        items={homeAlternativesPages.map((page) => ({
-          label: `${page.toolName} 平替指南`,
-          href: `/alternatives/${page.slug}/`,
-          kicker: '平替指南',
-          archetype: 'alternatives' as const,
-        }))}
-      />
-
-      <InternalLinkRail
-        heading="横向对比入口"
-        slotId="home-compare-index"
-        items={comparePages.map((page) => ({
-          label: `${page.toolA} vs ${page.toolB}`,
-          href: `/compare/${page.slug}/`,
-          kicker: '对比',
-          archetype: 'compare' as const,
-        }))}
-      />
-    </div>
+  <!-- 本地关注清单快捷条（当用户有收藏时自动浮现） -->
+  <div class="panel home-watched-strip" id="home-watched-strip" hidden>
+    <span class="tag tag--sponsored">★ 我的本地关注</span>
+    <div class="home-watched-pills" id="home-watched-pills"></div>
+    <a href="/models/?filter=watched" class="s-more" style="margin-left:auto;font-size:12px">
+      在排行榜仅看关注 →
+    </a>
   </div>
-</MagazineLayout>
+
+  <!-- Layer 2: 今日选型速览 (3 列等宽) -->
+  <section class="home-section" data-reveal>
+    <div class="s-label">
+      <h2>今日选型速览</h2>
+      <small>01 / MODEL SNAPSHOT</small>
+      <a class="s-more" href="/models/">
+        <span>全部 {models.length} 款模型</span>
+        <Fragment set:html={svgIcon('arrow', 15)} />
+      </a>
+    </div>
+
+    <div class="spotlight-grid">
+      {spotlightCards.map((item, idx) => {
+        const v = item.model.variants[0];
+        const validCount = countValidDimensions(item.model);
+        const scoreNum = item.primaryScore ?? 0;
+        const costText =
+          v?.est_cost_per_task_usd !== null && v?.est_cost_per_task_usd !== undefined
+            ? `$${v.est_cost_per_task_usd.toFixed(2)} / 任务`
+            : '单任务价暂无公开实测';
+        return (
+          <article class="panel panel--interactive spot-card" style={`--delay:${idx * 70}ms`} data-reveal>
+            <div class="spot-top">
+              <span class="spot-role">{item.role}</span>
+              <span class="tag">{item.badge}</span>
+              <button
+                type="button"
+                class="watch-btn"
+                data-watch-btn
+                data-watch-kind="models"
+                data-watch-slug={item.model.slug}
+                data-watch-label={item.model.display_name}
+                aria-label={`收藏 ${item.model.display_name}`}
+              >
+                <Fragment set:html={svgIcon('bookmark', 15)} />
+              </button>
+            </div>
+
+            <a href={`/models/${item.model.slug}/`} class="spot-title-row">
+              <Fragment set:html={vendorLogoHtml(item.model.provider, 32)} />
+              <div>
+                <h3>{item.model.display_name}</h3>
+              </div>
+              <span class="spot-arrow" aria-hidden="true">
+                <Fragment set:html={svgIcon('up', 17)} />
+              </span>
+            </a>
+
+            <div class="spot-metrics">
+              <small>{item.primaryLabel}</small>
+              <strong>{formatMetricOrNull(item.primaryScore, { digits: 1 })}</strong>
+              <small>/ 100</small>
+              <em>{costText}</em>
+            </div>
+
+            <div class="seg-meter" aria-hidden="true">
+              <span style={`--meter-w:${Math.max(8, Math.min(100, scoreNum))}%`}></span>
+            </div>
+
+            <p class="spot-desc">{item.model.positioning.summary_one_liner}</p>
+
+            <div class="spot-foot">
+              <span>
+                {item.model.license_type === 'open_weights' ? '开放权重' : '商业闭源'} ·{' '}
+                {formatContextWindow(v?.context_window ?? null)} 上下文
+              </span>
+              <span>{validCount}/8 维公开实测</span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Layer 3: 多维雷达预览 + 近 10 天核心动态 + 精选福利与工具 -->
+  <section class="home-section hub-matrix" data-reveal>
+    <div class="panel radar-preview-card">
+      <div>
+        <div class="rp-head">
+          <div class="s-label" style="margin-bottom:0">
+            <h2>多维雷达预览</h2>
+            <small>02 / 8D RADAR</small>
+          </div>
+          <div class="pill-bar" id="home-axis-mode">
+            <button type="button" data-home-mode="8d" class="active">8 维全轴</button>
+            <button type="button" data-home-mode="7d">7 维（去多模态）</button>
+          </div>
+        </div>
+
+        <div class="rp-stage">
+          <svg
+            id="home-radar-svg"
+            class="rp-svg"
+            viewBox="-35 0 490 340"
+            role="img"
+            aria-label="代表模型多维能力雷达预览"
+          ></svg>
+        </div>
+
+        <div class="rp-legend" id="home-radar-legend"></div>
+      </div>
+
+      <div class="rp-controls">
+        <div class="pill-bar" id="home-preset-pills" role="group" aria-label="切换场景权重预设">
+          {radarWeights.presets.map((preset, idx) => (
+            <button
+              type="button"
+              data-home-preset={preset.id}
+              class:list={[{ active: idx === 0 }]}
+            >
+              {preset.label_zh}
+            </button>
+          ))}
+        </div>
+
+        <a
+          class="btn primary btn--sm"
+          id="home-enter-workbench-link"
+          href={`/models/?tab=radar&compare=${previewSlugs.join(',')}&preset=balanced&mode=8d`}
+        >
+          <span>带当前参数进入对比台</span>
+          <Fragment set:html={svgIcon('arrow', 14)} />
+        </a>
+      </div>
+    </div>
+
+    <div class="hub-right-stack">
+      <!-- 近 10 天核心动态 -->
+      <div class="panel feed-panel">
+        <div class="s-label" style="margin-bottom:10px">
+          <h2>近 10 天核心动态</h2>
+          <small>SIGNALS</small>
+          <a class="s-more" href="/news/">
+            <span>动态雷达</span>
+            <Fragment set:html={svgIcon('arrow', 15)} />
+          </a>
+        </div>
+        <div class="compact-list">
+          {activeNews.map((item) => (
+            <a class="compact-row" href={`/news/#${item.id}`}>
+              <time datetime={item.publish_date}>{item.publish_date.slice(5).replace('-', '.')}</time>
+              <span class:list={['tag', item.impact_level === 'S' ? 'tag--warn' : '']}>
+                {item.impact_level} · {NEWS_CATEGORY_LABELS[item.category]}
+              </span>
+              <span class="row-title">{item.title}</span>
+              <Fragment set:html={svgIcon('up', 14)} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- 精选福利与开源工具联动 -->
+      <div class="panel feed-panel">
+        <div class="s-label" style="margin-bottom:10px">
+          <h2>精选福利与开源工具</h2>
+          <div class="dual-res-tabs" id="home-res-tabs">
+            <button type="button" data-res-tab="perks" class="active">已核验福利</button>
+            <button type="button" data-res-tab="tools">活跃工具</button>
+          </div>
+        </div>
+
+        <div class="compact-list" id="home-res-perks">
+          {topPerks.map((perk) => (
+            <a class="compact-row" href={`/perks/#${perk.slug}`}>
+              <span class="tag">{PERK_CATEGORY_LABELS[perk.category].split(' ')[0]}</span>
+              <span class="row-title">{perk.title}</span>
+              <span class="row-meta">{perk.track === 'limited' ? '限时' : '常青'}</span>
+              <Fragment set:html={svgIcon('up', 14)} />
+            </a>
+          ))}
+        </div>
+
+        <div class="compact-list" id="home-res-tools" style="display:none">
+          {topTools.map((tool) => (
+            <a class="compact-row" href={`/tools/${tool.slug}/`}>
+              <Fragment set:html={toolLogoHtml(tool.slug, 24)} />
+              <span class="row-title">
+                <strong>{tool.name}</strong> · {tool.one_liner}
+              </span>
+              <span class="row-meta">
+                ★ {tool.stars ? `${(tool.stars / 1000).toFixed(1)}k` : '—'}
+              </span>
+              <Fragment set:html={svgIcon('up', 14)} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layer 4: 场景省钱起步套装条 (3 列) -->
+  <section class="home-section" data-reveal>
+    <div class="s-label">
+      <h2>场景省钱起步套装</h2>
+      <small>03 / STARTER BUNDLES</small>
+      <a class="s-more" href="/perks/bundles/">
+        <span>对比完整三套清单</span>
+        <Fragment set:html={svgIcon('arrow', 15)} />
+      </a>
+    </div>
+
+    <div class="bundles-strip">
+      {bundles.map((bundle, idx) => (
+        <article
+          class:list={['panel', 'panel--interactive', 'bundle-mini', { 'is-featured': bundle.featured }]}
+          style={`--delay:${idx * 70}ms`}
+          data-reveal
+        >
+          <div class="bundle-mini-head">
+            <div class="bundle-mini-top">
+              <span class="kicker">{bundle.index} / {bundle.kicker}</span>
+              <span class="tag">{bundle.tag}</span>
+            </div>
+            <h3>{bundle.title}</h3>
+            <p>{bundle.target_audience}</p>
+          </div>
+          <div class="bundle-mini-body">
+            {bundle.items.map((row) => (
+              <a class="bundle-mini-line" href={row.href}>
+                <small>{row.role}</small>
+                <span>{row.name}</span>
+              </a>
+            ))}
+            <div class="bundle-mini-cta">
+              <a class:list={['btn', { primary: bundle.featured }]} href={`/perks/bundles/#${bundle.id}`}>
+                <span>查看省钱配置方案</span>
+                <Fragment set:html={svgIcon('arrow', 15)} />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{
+      previewModels,
+      axesSpec: radarWeights.axes,
+      presetsSpec: radarWeights.presets,
+      modelLookup,
+    }}
+  >
+    (function () {
+      // 1. Hero Distant Peaks 3-Slide Switcher + Parallax + Swipe
+      const heroSlides = [
+        {
+          kicker: 'XT INDEX  /  INTELLIGENCE',
+          h1: 'AI 模型<span>能力与成本</span>',
+          desc: '用同一快照下的八维归一化指标、响应速率与真实渠道单价，看清 28 款主流模型的长板与账单边界。',
+          cta1: ['进入模型对比台', '/models/'],
+          cta2: ['查看精选福利', '/perks/'],
+        },
+        {
+          kicker: 'XT INDEX  /  OPEN SOURCE',
+          h1: '开源工具<span>从本地到生产</span>',
+          desc: '精选 6 大场景活跃 GitHub 项目，标注部署门槛、开源协议、避坑提示与省钱算力配套。',
+          cta1: ['探索开源工具库', '/tools/'],
+          cta2: ['查看场景省钱套装', '/perks/bundles/'],
+        },
+        {
+          kicker: 'XT INDEX  /  SIGNAL RADAR',
+          h1: '动态雷达<span>追踪每次降价</span>',
+          desc: '聚焦近 10 天新模型发布、缓存折价、开放权重与旧接口退场，给出直接可落地的迁移建议。',
+          cta1: ['查看模型异动日志', '/news/changes/'],
+          cta2: ['进入对比工作台', '/models/'],
+        },
+      ];
+
+      let slideIdx = 0;
+      const heroEl = document.getElementById('born-hero');
+      const bgEls = document.querySelectorAll('[data-slide-bg]');
+      const kickerEl = document.getElementById('hero-kicker-text');
+      const h1El = document.getElementById('hero-headline');
+      const descEl = document.getElementById('hero-desc');
+      const cta1El = document.getElementById('hero-cta-primary');
+      const cta2El = document.getElementById('hero-cta-secondary');
+      const numEl = document.getElementById('hero-slide-num');
+
+      const centerEl = heroEl?.querySelector('.born-center');
+      let switchTimer = null;
+
+      function applySlideCopy(s) {
+        if (kickerEl) kickerEl.textContent = s.kicker;
+        if (h1El) h1El.innerHTML = s.h1;
+        if (descEl) descEl.textContent = s.desc;
+        if (cta1El) {
+          cta1El.setAttribute('href', s.cta1[1]);
+          const sp = cta1El.querySelector('span');
+          if (sp) sp.textContent = s.cta1[0];
+        }
+        if (cta2El) {
+          cta2El.setAttribute('href', s.cta2[1]);
+          const sp = cta2El.querySelector('span');
+          if (sp) sp.textContent = s.cta2[0];
+        }
+        if (numEl) numEl.textContent = `0${slideIdx + 1}`;
+      }
+
+      function setSlide(next) {
+        slideIdx = (next + heroSlides.length) % heroSlides.length;
+        const s = heroSlides[slideIdx];
+        bgEls.forEach((el, i) => el.classList.toggle('is-active', i === slideIdx));
+        const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!centerEl || rm) {
+          applySlideCopy(s);
+          return;
+        }
+        clearTimeout(switchTimer);
+        centerEl.classList.add('is-switching');
+        switchTimer = setTimeout(() => {
+          applySlideCopy(s);
+          requestAnimationFrame(() => centerEl.classList.remove('is-switching'));
+        }, 160);
+      }
+
+      document.getElementById('hero-prev-btn')?.addEventListener('click', () => setSlide(slideIdx - 1));
+      document.getElementById('hero-next-btn')?.addEventListener('click', () => setSlide(slideIdx + 1));
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let autoTimer = null;
+      function startAuto() {
+        if (reduceMotion) return;
+        clearInterval(autoTimer);
+        autoTimer = setInterval(() => setSlide(slideIdx + 1), 6800);
+      }
+      if (heroEl) {
+        startAuto();
+        heroEl.addEventListener('pointerenter', () => clearInterval(autoTimer));
+        heroEl.addEventListener('pointerleave', startAuto);
+
+        if (!reduceMotion) {
+          heroEl.addEventListener(
+            'pointermove',
+            (e) => {
+              if (e.pointerType !== 'mouse') return;
+              const r = heroEl.getBoundingClientRect();
+              const px = (((e.clientX - r.left) / r.width - 0.5) * 20).toFixed(1);
+              const py = (((e.clientY - r.top) / r.height - 0.5) * 14).toFixed(1);
+              heroEl.style.setProperty('--px', `${px}px`);
+              heroEl.style.setProperty('--py', `${py}px`);
+            },
+            { passive: true }
+          );
+        }
+
+        let touchX = 0;
+        heroEl.addEventListener('touchstart', (e) => (touchX = e.touches[0].clientX), { passive: true });
+        heroEl.addEventListener(
+          'touchend',
+          (e) => {
+            const dx = touchX - e.changedTouches[0].clientX;
+            if (Math.abs(dx) > 50) setSlide(slideIdx + Math.sign(dx));
+          },
+          { passive: true }
+        );
+      }
+
+      // 2. Interactive Homepage Radar Preview (8D / 7D + Scenario Presets)
+      let activePreset = 'balanced';
+      let activeMode = '8d';
+      let focusSlug = '';
+
+      const svgEl = document.getElementById('home-radar-svg');
+      const legendEl = document.getElementById('home-radar-legend');
+      const enterLink = document.getElementById('home-enter-workbench-link');
+
+      function computeWeighted(dims, presetId) {
+        const preset = presetsSpec.find((p) => p.id === presetId) || presetsSpec[0];
+        let sum = 0;
+        let wSum = 0;
+        axesSpec.forEach((ax, idx) => {
+          if (activeMode === '7d' && ax.omit_for_text_only) return;
+          const v = dims[idx];
+          const w = preset.weights[ax.key] || 0;
+          if (typeof v === 'number' && w > 0) {
+            sum += v * w;
+            wSum += w;
+          }
+        });
+        return wSum > 0 ? (sum / wSum).toFixed(1) : '—';
+      }
+
+      function pt(pos, total, radius) {
+        const a = (pos * 2 * Math.PI) / total;
+        return [+(210 + Math.sin(a) * radius).toFixed(2), +(170 - Math.cos(a) * radius).toFixed(2)];
+      }
+
+      function drawHomeRadar() {
+        if (!svgEl) return;
+        const activeAxes = axesSpec
+          .map((ax, idx) => ({ ...ax, idx }))
+          .filter((ax) => activeMode === '8d' || !ax.omit_for_text_only);
+        const N = activeAxes.length;
+
+        const rings = [1, 2, 3, 4, 5]
+          .map((step) => {
+            const r = +(step * 25.6).toFixed(1);
+            const poly = activeAxes.map((_, p) => pt(p, N, r).join(',')).join(' ');
+            return `<polygon points="${poly}" stroke="#7d8b99" stroke-width="0.8" fill="none" stroke-opacity="${
+              step === 5 ? 0.58 : 0.32
+            }" ${step < 5 ? 'stroke-dasharray="2 3"' : ''} />`;
+          })
+          .join('');
+
+        const spokes = activeAxes
+          .map((_, p) => {
+            const end = pt(p, N, 128);
+            return `<line x1="210" y1="170" x2="${end[0]}" y2="${end[1]}" stroke="#7d8b99" stroke-width="0.8" stroke-opacity="0.34" />`;
+          })
+          .join('');
+
+        const labels = activeAxes
+          .map((ax, p) => {
+            const a = (p * 2 * Math.PI) / N;
+            const sx = Math.sin(a);
+            const r = Math.abs(sx) > 0.22 ? 142 : 148;
+            const anchor = sx > 0.22 ? 'start' : sx < -0.22 ? 'end' : 'middle';
+            const pos = pt(p, N, r);
+            return `<text x="${pos[0]}" y="${pos[1] + 4}" text-anchor="${anchor}" fill="#dedede" font-size="12.5" font-weight="500">${ax.label_zh}</text>`;
+          })
+          .join('');
+
+        const series = previewModels
+          .map((m) => {
+            const verts = [];
+            activeAxes.forEach((ax, p) => {
+              const score = m.dims[ax.idx];
+              if (typeof score === 'number') {
+                verts.push({ p, score, label: ax.label_zh, coord: pt(p, N, Math.min(score, 100) * 1.28) });
+              }
+            });
+            if (verts.length < 2) return '';
+            const dimmed = focusSlug && focusSlug !== m.slug;
+            const polyPts = verts.map((v) => v.coord.join(',')).join(' ');
+            const edges = verts
+              .map((v, i) => {
+                const nxt = verts[(i + 1) % verts.length];
+                const skipped = nxt.p !== (v.p + 1) % N;
+                return `<line x1="${v.coord[0]}" y1="${v.coord[1]}" x2="${nxt.coord[0]}" y2="${nxt.coord[1]}" stroke="${m.color}" stroke-width="${
+                  focusSlug === m.slug ? 2.6 : 2
+                }" ${skipped ? 'stroke-dasharray="3 4"' : ''} />`;
+              })
+              .join('');
+            const dots = verts
+              .map(
+                (v) =>
+                  `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="${m.color}" stroke="#0d0d0d" stroke-width="1"><title>${m.name} · ${v.label}: ${v.score}</title></circle>`
+              )
+              .join('');
+            return `<g opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .2s"><polygon points="${polyPts}" fill="${m.color}" fill-opacity="${
+              focusSlug === m.slug ? 0.2 : 0.08
+            }" />${edges}${dots}</g>`;
+          })
+          .join('');
+
+        const ticks = [20, 40, 60, 80]
+          .map(
+            (v) =>
+              `<text x="215" y="${(173 - v * 1.28).toFixed(1)}" fill="#9ba6b2" font-size="9" font-family="monospace">${v}</text>`
+          )
+          .join('');
+
+        svgEl.innerHTML = `${rings}${spokes}${labels}${series}${ticks}`;
+
+        if (legendEl) {
+          legendEl.innerHTML = previewModels
+            .map(
+              (m) => `
+              <button type="button" class="rp-legend-item" data-rp-focus="${m.slug}" style="--series-c:${m.color}">
+                <i></i>
+                <span>${m.name}</span>
+                <b>${computeWeighted(m.dims, activePreset)}</b>
+              </button>`
+            )
+            .join('');
+        }
+
+        if (enterLink) {
+          const slugs = previewModels.map((m) => m.slug).join(',');
+          enterLink.setAttribute(
+            'href',
+            `/models/?tab=radar&compare=${slugs}&preset=${activePreset}&mode=${activeMode}`
+          );
+        }
+      }
+
+      legendEl?.addEventListener('pointerover', (e) => {
+        const btn = e.target.closest('[data-rp-focus]');
+        if (!btn) return;
+        focusSlug = btn.getAttribute('data-rp-focus') || '';
+        drawHomeRadar();
+      });
+      legendEl?.addEventListener('pointerleave', () => {
+        focusSlug = '';
+        drawHomeRadar();
+      });
+      legendEl?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rp-focus]');
+        if (!btn) return;
+        const s = btn.getAttribute('data-rp-focus');
+        if (s) location.href = `/models/${s}/`;
+      });
+
+      document.getElementById('home-preset-pills')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-home-preset]');
+        if (!btn) return;
+        activePreset = btn.getAttribute('data-home-preset') || 'balanced';
+        document
+          .querySelectorAll('[data-home-preset]')
+          .forEach((b) => b.classList.toggle('active', b === btn));
+        drawHomeRadar();
+      });
+
+      document.getElementById('home-axis-mode')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-home-mode]');
+        if (!btn) return;
+        activeMode = btn.getAttribute('data-home-mode') || '8d';
+        document
+          .querySelectorAll('[data-home-mode]')
+          .forEach((b) => b.classList.toggle('active', b === btn));
+        drawHomeRadar();
+      });
+
+      drawHomeRadar();
+
+      // 3. Perks vs Tools Mini Switcher
+      document.getElementById('home-res-tabs')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-res-tab]');
+        if (!btn) return;
+        const tab = btn.getAttribute('data-res-tab');
+        document.querySelectorAll('[data-res-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        const perksBox = document.getElementById('home-res-perks');
+        const toolsBox = document.getElementById('home-res-tools');
+        if (perksBox) perksBox.style.display = tab === 'perks' ? 'grid' : 'none';
+        if (toolsBox) toolsBox.style.display = tab === 'tools' ? 'grid' : 'none';
+      });
+
+      // 4. Sync Home Watched Quick Strip
+      function renderHomeWatched() {
+        const strip = document.getElementById('home-watched-strip');
+        const box = document.getElementById('home-watched-pills');
+        if (!strip || !box || !window.xtGetWatchlist) return;
+        const data = window.xtGetWatchlist();
+        if (!data.models.length) {
+          strip.hidden = true;
+          return;
+        }
+        strip.hidden = false;
+        box.innerHTML = data.models
+          .map((slug) => `<a href="/models/${slug}/">${modelLookup[slug] || slug}</a>`)
+          .join('');
+      }
+      renderHomeWatched();
+      window.addEventListener('xt:watchlist-change', renderHomeWatched);
+    })();
+  </script>
+</BaseLayout>

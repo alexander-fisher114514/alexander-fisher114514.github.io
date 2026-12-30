@@ -1,0 +1,685 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse as parseYaml } from 'yaml';
+
+export const SITE_NAME = '小特效率库';
+export const SITE_SUBTITLE = 'AI 全量数据库';
+export const WECHAT_OA_NAME = '小特效率库';
+export const REFERENCE_TODAY = '2026-12-30';
+
+export type DimensionKey =
+  | 'reasoning'
+  | 'coding_tools'
+  | 'language_instruction'
+  | 'multimodal'
+  | 'effective_context'
+  | 'reliability'
+  | 'speed'
+  | 'value';
+
+export const DIMENSION_KEYS: DimensionKey[] = [
+  'reasoning',
+  'coding_tools',
+  'language_instruction',
+  'multimodal',
+  'effective_context',
+  'reliability',
+  'speed',
+  'value',
+];
+
+export interface ModelVariant {
+  variant_id: string;
+  thinking_tier: 'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | 'default';
+  snapshot_date: string;
+  context_window: number | null;
+  max_output_tokens: number | null;
+  composite_score: number | null;
+  value_score: number | null;
+  est_cost_per_task_usd: number | null;
+  ttft_ms: number | null;
+  tps: number | null;
+}
+
+export interface ModelDimensionDetail {
+  score: number | null;
+  highlights: string[];
+  pitfalls: string[];
+  best_for: string;
+  source_refs: string[];
+}
+
+export interface ModelChannel {
+  channel_name: string;
+  channel_type: 'official' | 'aggregator' | 'cloud_host' | 'local_selfhost';
+  input_price_per_m: number | null;
+  output_price_per_m: number | null;
+  cached_input_price_per_m: number | null;
+  currency: string;
+  cn_accessible: 'direct' | 'proxy_needed' | 'limited';
+  zdr_supported: boolean | null;
+  quantization: string | null;
+  ttft_ms: number | null;
+  tps: number | null;
+  is_affiliate: boolean;
+  go_slug: string | null;
+  official_url: string | null;
+  promo_note: string | null;
+}
+
+export interface ModelCard {
+  is_fixture_example?: boolean;
+  canonical_model_id: string;
+  slug: string;
+  display_name: string;
+  provider: string;
+  license_type: 'proprietary' | 'open_weights' | 'open_source';
+  release_date: string | null;
+  modalities: {
+    input: string[];
+    output: string[];
+    is_text_only: boolean;
+  };
+  capabilities: {
+    reasoning?: boolean | null;
+    tool_calling?: boolean | null;
+    structured_output?: boolean | null;
+    prompt_caching?: boolean | null;
+    batch_api?: boolean | null;
+  };
+  avatar: {
+    image_url: string | null;
+    placeholder_code: string;
+    placeholder_palette?: [string, string];
+    creator_credit: string | null;
+    license_note: string | null;
+  };
+  positioning: {
+    summary_one_liner: string;
+    tags: string[];
+    best_tier: string;
+  };
+  variants: ModelVariant[];
+  dimensions: Record<DimensionKey, ModelDimensionDetail>;
+  verdict: {
+    replacement_for: string;
+    avoid_when: string[];
+    routing_combo: string;
+  };
+  channels: ModelChannel[];
+  external_notes?: {
+    ai_decathlon_score?: number | null;
+    ai_decathlon_caveat?: string | null;
+    swebench_verified_historical?: number | null;
+  };
+  relations?: {
+    alternatives?: string[];
+    recommended_tools?: string[];
+    changelog_ids?: string[];
+  };
+  last_verified_at: string;
+  sources: {
+    source_id: string;
+    source_url: string;
+    snapshot_date: string;
+    license: string;
+  }[];
+}
+
+export interface RadarAxisSpec {
+  key: DimensionKey;
+  label_zh: string;
+  direction: 'higher_is_better';
+  omit_for_text_only: boolean;
+  description: string;
+}
+
+export interface RadarPresetSpec {
+  id: string;
+  label_zh: string;
+  weights: Record<DimensionKey, number>;
+}
+
+export interface RadarWeightsDoc {
+  version: string;
+  normalization_method: string;
+  axes: RadarAxisSpec[];
+  presets: RadarPresetSpec[];
+}
+
+export interface NewsItem {
+  is_fixture_example?: boolean;
+  id: string;
+  title: string;
+  category:
+    | 'model_release'
+    | 'price_change'
+    | 'quota_freebie'
+    | 'open_weights'
+    | 'api_retirement'
+    | 'benchmark_update'
+    | 'tool_breakthrough';
+  impact_level: 'S' | 'A' | 'B';
+  publish_date: string;
+  from_radar_48h?: boolean;
+  add_to_model_changelog?: boolean;
+  lifecycle_state: 'active_10d' | 'archived';
+  summary: string;
+  so_what: string;
+  related_models?: string[];
+  related_tools?: string[];
+  related_perks?: string[];
+  source_name: string;
+  source_url: string;
+}
+
+export interface ToolCategory {
+  id: string;
+  label_zh: string;
+  description: string;
+  default_affiliate_type: string;
+}
+
+export interface ToolItem {
+  is_fixture_example?: boolean;
+  slug: string;
+  name: string;
+  category_id:
+    | 'chat-rag'
+    | 'coding-agent'
+    | 'local-inference'
+    | 'eval-monitoring'
+    | 'multimodal-create'
+    | 'productivity-scripts';
+  subtags?: string[];
+  one_liner: string;
+  highlights?: string[];
+  github_url: string;
+  stars: number | null;
+  last_commit_at: string | null;
+  maintenance_status?: 'active' | 'stable_low_freq' | 'stale_warning' | 'archived';
+  license: string;
+  deploy_difficulty: 'web_ready' | 'desktop_app' | 'docker_selfhost' | 'gpu_required';
+  prerequisites?: string[];
+  recommended_models?: string[];
+  companion_affiliate_slots?: {
+    label: string;
+    reason: string;
+    go_slug: string;
+  }[];
+  caveat: string | null;
+  last_verified_at: string;
+}
+
+export interface PerkItem {
+  is_fixture_example?: boolean;
+  slug: string;
+  title: string;
+  track: 'evergreen' | 'limited';
+  category: 'api-credit' | 'ai-subscriptions' | 'vps-domain-infra' | 'dev-edu-packs';
+  benefit_headline: string;
+  description?: string;
+  status: 'active' | 'draft_unverified' | 'expired_archived';
+  stock_verified: boolean;
+  is_crypto_excluded_checked: boolean;
+  expires_at: string | null;
+  requirements: {
+    credit_card: 'none' | 'domestic_ok' | 'foreign_card_required';
+    new_user_only: boolean;
+    region_note: string;
+  };
+  caveat?: string;
+  is_affiliate: boolean;
+  go_slug: string | null;
+  official_url: string | null;
+  last_verified_at: string;
+}
+
+export interface BundleSpec {
+  id: string;
+  index: string;
+  kicker: string;
+  tag: string;
+  featured: boolean;
+  title: string;
+  target_audience: string;
+  headline_metric: string;
+  headline_unit: string;
+  cost_note: string;
+  items: {
+    role: string;
+    name: string;
+    desc: string;
+    href: string;
+  }[];
+  steps: string[];
+}
+
+export interface AffiliateLinkEntry {
+  slug: string;
+  partner_name: string;
+  partner_type: 'api_aggregator' | 'cloud_gpu' | 'vps_infra' | 'saas_subscription' | 'storage_productivity';
+  status: 'pending_config' | 'active' | 'fallback_official' | 'disabled';
+  target_url: string | null;
+  official_url: string | null;
+  promo_code: string | null;
+  disclosure_label: string;
+  is_crypto_free: boolean;
+  notes?: string;
+}
+
+export interface ResolvedOutboundAction {
+  href: string | null;
+  isSponsored: boolean;
+  rel: string;
+  disclosureLabel: string | null;
+  hidden: boolean;
+}
+
+export interface SourceEntry {
+  id: string;
+  tier: string;
+  role: string[];
+  license: string;
+  commercial_ok: boolean;
+  attribution_required?: boolean;
+  notes?: string;
+  commercial_note?: string;
+  caveat?: string;
+  endpoints?: Record<string, string>;
+  url?: string;
+}
+
+const ROOT_DIR = process.cwd();
+
+function readJsonSync<T>(relPath: string): T {
+  const full = path.join(ROOT_DIR, relPath);
+  return JSON.parse(fs.readFileSync(full, 'utf-8')) as T;
+}
+
+let cachedModels: ModelCard[] | null = null;
+export function getAllModels(): ModelCard[] {
+  if (cachedModels) return cachedModels;
+  const dir = path.join(ROOT_DIR, 'data', 'models', 'cards');
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+  const cards = files
+    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')) as ModelCard)
+    .filter((c) => !c.is_fixture_example);
+
+  cards.sort((a, b) => {
+    const sa = a.variants[0]?.composite_score ?? -1;
+    const sb = b.variants[0]?.composite_score ?? -1;
+    if (sb !== sa) return sb - sa;
+    return (b.variants[0]?.value_score ?? -1) - (a.variants[0]?.value_score ?? -1);
+  });
+  cachedModels = cards;
+  return cards;
+}
+
+export function getModelBySlug(slug: string): ModelCard | undefined {
+  return getAllModels().find((m) => m.slug === slug);
+}
+
+export function getRadarWeights(): RadarWeightsDoc {
+  return readJsonSync<RadarWeightsDoc>('data/models/radar-weights.json');
+}
+
+export function computePeerAverageDims(target: ModelCard): (number | null)[] {
+  const models = getAllModels();
+  const targetScore = target.variants[0]?.composite_score ?? 60;
+  // Compare against peer tier within +/- 18 composite points (or full catalog if small)
+  const peers = models.filter((m) => {
+    const s = m.variants[0]?.composite_score;
+    return s !== null && Math.abs(s - targetScore) <= 18;
+  });
+  const pool = peers.length >= 4 ? peers : models;
+  return DIMENSION_KEYS.map((key) => {
+    const vals = pool
+      .map((m) => m.dimensions[key]?.score)
+      .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+    if (vals.length === 0) return null;
+    const avg = vals.reduce((sum, n) => sum + n, 0) / vals.length;
+    return Math.round(avg * 10) / 10;
+  });
+}
+
+export function countValidDimensions(card: ModelCard): number {
+  return DIMENSION_KEYS.filter((k) => typeof card.dimensions[k]?.score === 'number').length;
+}
+
+export function isCnDirectModel(card: ModelCard): boolean {
+  return card.channels.some((ch) => ch.cn_accessible === 'direct' && ch.channel_type !== 'local_selfhost');
+}
+
+export function hasPromptCachePrice(card: ModelCard): boolean {
+  return (
+    card.capabilities?.prompt_caching === true ||
+    card.channels.some((ch) => typeof ch.cached_input_price_per_m === 'number' && ch.cached_input_price_per_m > 0)
+  );
+}
+
+export function formatContextWindow(tokens: number | null): string {
+  if (tokens === null || !Number.isFinite(tokens)) return '暂无公开实测';
+  if (tokens >= 1000000) {
+    const m = Math.round((tokens / 1000000) * 10) / 10;
+    return `${m}M`;
+  }
+  return `${Math.round(tokens / 1000)}K`;
+}
+
+export function formatMetricOrNull(
+  value: number | null | undefined,
+  opts: { digits?: number; prefix?: string; suffix?: string } = {}
+): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) {
+    return '暂无公开实测';
+  }
+  const { digits = 1, prefix = '', suffix = '' } = opts;
+  return `${prefix}${value.toFixed(digits)}${suffix}`;
+}
+
+export const NEWS_CATEGORY_LABELS: Record<NewsItem['category'], string> = {
+  model_release: '新模型',
+  price_change: '降价提额',
+  quota_freebie: '限免机会',
+  open_weights: '开源突破',
+  api_retirement: '接口退场',
+  benchmark_update: '基准更新',
+  tool_breakthrough: '开源突破',
+};
+
+export function getAllNews(): NewsItem[] {
+  const list = readJsonSync<NewsItem[]>('data/news/news.json').filter((n) => !n.is_fixture_example);
+  return list.sort((a, b) => b.publish_date.localeCompare(a.publish_date));
+}
+
+export function daysBetween(fromIsoDate: string, toIsoDate: string = REFERENCE_TODAY): number {
+  const a = new Date(`${fromIsoDate}T00:00:00Z`).getTime();
+  const b = new Date(`${toIsoDate}T00:00:00Z`).getTime();
+  return Math.round((b - a) / (24 * 3600 * 1000));
+}
+
+export function getActive10dNews(): NewsItem[] {
+  return getAllNews().filter(
+    (item) => item.lifecycle_state === 'active_10d' && daysBetween(item.publish_date) <= 10
+  );
+}
+
+export function getChangelogNews(): NewsItem[] {
+  return getAllNews().filter(
+    (item) =>
+      item.add_to_model_changelog === true ||
+      ['model_release', 'price_change', 'quota_freebie', 'open_weights', 'api_retirement'].includes(item.category)
+  );
+}
+
+export function getArchivedNews(): NewsItem[] {
+  return getAllNews().filter(
+    (item) => item.lifecycle_state === 'archived' || daysBetween(item.publish_date) > 10
+  );
+}
+
+export function getToolCategories(): ToolCategory[] {
+  return readJsonSync<ToolCategory[]>('data/tools/tool-categories.json');
+}
+
+export function getAllTools(): ToolItem[] {
+  return readJsonSync<ToolItem[]>('data/tools/tools.json').filter((t) => !t.is_fixture_example);
+}
+
+export const DEPLOY_DIFFICULTY_LABELS: Record<ToolItem['deploy_difficulty'], string> = {
+  web_ready: '在线免部署',
+  desktop_app: '桌面客户端',
+  docker_selfhost: 'Docker 自托管',
+  gpu_required: '需 GPU',
+};
+
+export const MAINTENANCE_LABELS: Record<NonNullable<ToolItem['maintenance_status']>, string> = {
+  active: '活跃维护',
+  stable_low_freq: '已稳定 / 低频',
+  stale_warning: '长期未更新',
+  archived: '已归档',
+};
+
+export const PERK_CATEGORY_LABELS: Record<PerkItem['category'], string> = {
+  'api-credit': 'API 与云算力',
+  'ai-subscriptions': 'AI 编程与效率订阅',
+  'vps-domain-infra': 'VPS / 域名 / 建站',
+  'dev-edu-packs': '开发者与教育包',
+};
+
+export const CREDIT_CARD_LABELS: Record<PerkItem['requirements']['credit_card'], string> = {
+  none: '免绑卡',
+  domestic_ok: '国内支付可用',
+  foreign_card_required: '需外币卡',
+};
+
+export function getClassifiedPerks(today: string = REFERENCE_TODAY) {
+  const raw = readJsonSync<PerkItem[]>('data/perks/perks.json').filter((p) => !p.is_fixture_example);
+  // Strict rule: filter out draft_unverified / unverified stock; never render them on frontend
+  const verified = raw.filter((p) => p.status !== 'draft_unverified' && p.stock_verified === true);
+
+  const evergreen: PerkItem[] = [];
+  const limited: (PerkItem & { days_remaining: number | null })[] = [];
+  const expired: PerkItem[] = [];
+
+  for (const item of verified) {
+    const isExpiredByDate = Boolean(item.expires_at && item.expires_at < today);
+    if (item.status === 'expired_archived' || isExpiredByDate) {
+      expired.push({ ...item, status: 'expired_archived' });
+      continue;
+    }
+    if (item.track === 'limited') {
+      const rem = item.expires_at ? Math.max(0, -daysBetween(item.expires_at, today)) : null;
+      limited.push({ ...item, days_remaining: rem });
+    } else {
+      evergreen.push(item);
+    }
+  }
+
+  return { evergreen, limited, expired };
+}
+
+export function getBundles(): BundleSpec[] {
+  return readJsonSync<BundleSpec[]>('data/perks/bundles.json');
+}
+
+interface ExternalPartnerOverride {
+  entries?: Record<
+    string,
+    {
+      enabled?: boolean;
+      href?: string;
+      disclosure_label?: string;
+    }
+  >;
+}
+
+let cachedAffiliateMap: Map<string, AffiliateLinkEntry> | null = null;
+export function getAffiliateLinks(): AffiliateLinkEntry[] {
+  if (!cachedAffiliateMap) {
+    const doc = readJsonSync<{ version: string; links: AffiliateLinkEntry[] }>('data/affiliate-links.json');
+    let overrides: ExternalPartnerOverride | null = null;
+    const extPath = process.env.AFFILIATE_CONFIG_PATH?.trim();
+    if (extPath && fs.existsSync(extPath)) {
+      try {
+        overrides = JSON.parse(fs.readFileSync(extPath, 'utf-8')) as ExternalPartnerOverride;
+      } catch {
+        overrides = null;
+      }
+    }
+    cachedAffiliateMap = new Map();
+    for (const item of doc.links) {
+      const ov = overrides?.entries?.[item.slug];
+      if (ov?.enabled && typeof ov.href === 'string' && ov.href.startsWith('https://')) {
+        cachedAffiliateMap.set(item.slug, {
+          ...item,
+          status: 'active',
+          target_url: ov.href,
+          disclosure_label: ov.disclosure_label || item.disclosure_label,
+        });
+      } else {
+        cachedAffiliateMap.set(item.slug, item);
+      }
+    }
+  }
+  return [...cachedAffiliateMap.values()];
+}
+
+export function resolveOutboundAction(opts: {
+  isAffiliate?: boolean;
+  goSlug?: string | null;
+  officialUrl?: string | null;
+  srcPage: string;
+  slot: 'model_hero_cta' | 'pricing_table' | 'tool_addon' | 'perk_card' | 'bundle_card';
+}): ResolvedOutboundAction {
+  const { isAffiliate, goSlug, officialUrl, srcPage, slot } = opts;
+  const cleanOfficial =
+    typeof officialUrl === 'string' && officialUrl.startsWith('https://') ? officialUrl : null;
+
+  if (!isAffiliate || !goSlug) {
+    return {
+      href: cleanOfficial,
+      isSponsored: false,
+      rel: 'noopener noreferrer',
+      disclosureLabel: null,
+      hidden: !cleanOfficial,
+    };
+  }
+
+  const entry = getAffiliateLinks().find((l) => l.slug === goSlug);
+  if (!entry) {
+    return {
+      href: cleanOfficial,
+      isSponsored: false,
+      rel: 'noopener noreferrer',
+      disclosureLabel: null,
+      hidden: !cleanOfficial,
+    };
+  }
+
+  if (entry.status === 'active' && entry.target_url && entry.target_url.startsWith('https://')) {
+    const params = new URLSearchParams({ src: srcPage, slot });
+    return {
+      href: `/go/${entry.slug}/?${params.toString()}`,
+      isSponsored: true,
+      rel: 'sponsored nofollow noopener noreferrer',
+      disclosureLabel: entry.disclosure_label || '推广 · 含返佣',
+      hidden: false,
+    };
+  }
+
+  // Graceful degradation for pending_config / fallback_official / disabled:
+  // Fall back directly to official_url and strip promotional badge; hide if no official_url
+  const fallback = cleanOfficial || (entry.official_url?.startsWith('https://') ? entry.official_url : null);
+  return {
+    href: fallback,
+    isSponsored: false,
+    rel: 'noopener noreferrer',
+    disclosureLabel: null,
+    hidden: !fallback,
+  };
+}
+
+export function getSourcesRegistry(): { commercialMode: boolean; allowed: SourceEntry[]; blocked: SourceEntry[] } {
+  const commercialMode = (process.env.COMMERCIAL_MODE ?? 'true').toLowerCase() !== 'false';
+  const raw = fs.readFileSync(path.join(ROOT_DIR, 'sources.yaml'), 'utf-8');
+  const parsed = parseYaml(raw) as { sources: SourceEntry[] };
+  const allowed = parsed.sources.filter((s) => !commercialMode || s.commercial_ok === true);
+  const blocked = parsed.sources.filter((s) => commercialMode && s.commercial_ok === false);
+  return { commercialMode, allowed, blocked };
+}
+
+export function getTickerSummary() {
+  const models = getAllModels();
+  const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+  const changes = getChangelogNews().filter((n) => daysBetween(n.publish_date) <= 10);
+  const { evergreen, limited } = getClassifiedPerks();
+  return {
+    snapshotDate,
+    changeCount: changes.length,
+    verifiedPerkCount: evergreen.length + limited.length,
+    latestHeadline: changes[0]?.title || '主流模型多渠道定价与八维基线已同步',
+  };
+}
+
+export interface SearchEntry {
+  title: string;
+  subtitle: string;
+  category: '模型' | '工具' | '福利' | '动态' | '栏目';
+  href: string;
+  keywords: string;
+}
+
+export function getGlobalSearchIndex(): SearchEntry[] {
+  const models = getAllModels();
+  const tools = getAllTools();
+  const { evergreen, limited } = getClassifiedPerks();
+  const news = getActive10dNews();
+
+  return [
+    ...models.map((m) => ({
+      title: m.display_name,
+      subtitle: `${m.provider} · ${m.positioning.summary_one_liner}`,
+      category: '模型' as const,
+      href: `/models/${m.slug}/`,
+      keywords: `${m.display_name} ${m.provider} ${m.slug} ${m.positioning.tags.join(' ')}`,
+    })),
+    ...tools.map((t) => ({
+      title: t.name,
+      subtitle: t.one_liner,
+      category: '工具' as const,
+      href: `/tools/${t.slug}/`,
+      keywords: `${t.name} ${t.slug} ${(t.subtags || []).join(' ')} ${t.license}`,
+    })),
+    ...[...evergreen, ...limited].map((p) => ({
+      title: p.title,
+      subtitle: p.benefit_headline,
+      category: '福利' as const,
+      href: `/perks/#${p.slug}`,
+      keywords: `${p.title} ${p.benefit_headline} ${PERK_CATEGORY_LABELS[p.category]}`,
+    })),
+    ...news.map((n) => ({
+      title: n.title,
+      subtitle: `${n.publish_date} · ${NEWS_CATEGORY_LABELS[n.category]}`,
+      category: '动态' as const,
+      href: `/news/#${n.id}`,
+      keywords: `${n.title} ${n.summary}`,
+    })),
+    {
+      title: '模型库与八维对比工作台',
+      subtitle: '多模型雷达叠加、场景权重切换与月成本测算',
+      category: '栏目',
+      href: '/models/',
+      keywords: '模型对比 排行榜 雷达图 性价比 价格',
+    },
+    {
+      title: '模型异动日志',
+      subtitle: '降价、新权重释出与旧接口退场时间轴',
+      category: '栏目',
+      href: '/news/changes/',
+      keywords: '降价 异动 变更日志 退场',
+    },
+    {
+      title: '场景省钱套装',
+      subtitle: '零显卡起步、独立开发 API 控本与长文档文献组合',
+      category: '栏目',
+      href: '/perks/bundles/',
+      keywords: '省钱套装 组合 推荐 起步',
+    },
+    {
+      title: '评测口径与归一化公式',
+      subtitle: '八维能力指标来源与 P5–P95 分位计算方法',
+      category: '栏目',
+      href: '/about/',
+      keywords: '关于 口径 公式 方法论',
+    },
+    {
+      title: '数据许可署名与返佣披露',
+      subtitle: '上游商用协议清单与榜单绝对中立承诺',
+      category: '栏目',
+      href: '/disclosure/',
+      keywords: '披露 合规 返佣 许可证 MIT CC-BY',
+    },
+  ];
+}

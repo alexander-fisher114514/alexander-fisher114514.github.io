@@ -4,23 +4,7 @@ dist/
 .env
 .env.*
 !.env.example
-data/
-# price-page-hash-diff: only the watched page list and the hash state/digest
-# are tracked so the daily workflow can commit changes back; everything else
-# under data/ (including latest-report.json) stays local.
-!data/
-data/*
-!data/price-watch-pages.json
-!data/price-hashes/
-data/price-hashes/*
-!data/price-hashes/state.json
-!data/price-hashes/CHANGES.md
-!data/models/
-data/models/*
-!data/models/*.json
-!data/models/cards/
-!data/models/cards/*.json
-!data/affiliate-links.json
-config/affiliate.config.local.json
+data/raw/
+data/models/raw/
 *.log
 .DS_Store

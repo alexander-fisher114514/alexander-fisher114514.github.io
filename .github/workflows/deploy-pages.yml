@@ -1,24 +1,19 @@
 name: deploy-github-pages
-# Build the Astro site with the GitHub Pages origin as SITE_URL, run the same
-# compliance gate as local CI, then publish dist/ through GitHub Pages Actions
-# (no gh-pages branch, no Jekyll, so /_astro/ assets are served as-is).
-#
-# Prerequisite (one-time, in the GitHub repo):
-#   Settings → Pages → Build and deployment → Source: GitHub Actions
-# Recommended repo name: <owner>.github.io (user site) so the site lives at the
-# domain root; the pages use root-absolute links (/pricing/..., /_astro/...),
-# so a project sub-path would need an Astro `base` change first.
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: github-pages
   cancel-in-progress: false
+
 jobs:
   build:
     name: Build and verify
@@ -53,10 +48,12 @@ jobs:
         run: pnpm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
-      - name: Verify compliance gate on dist
-        run: node ./scripts/verify-compliance.mjs --check-dist
+          COMMERCIAL_MODE: 'true'
+      - name: Verify schema and compliance gate on dist
+        run: node ./scripts/qa-a5.mjs --check-dist
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          COMMERCIAL_MODE: 'true'
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

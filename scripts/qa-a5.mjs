@@ -247,6 +247,32 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
     }),
   );
 
+  const [newsItems, toolItems, perkItems] = await Promise.all([
+    readJson(path.join(ROOT, 'data', 'news', 'news.json')),
+    readJson(path.join(ROOT, 'data', 'tools', 'tools.json')),
+    readJson(path.join(ROOT, 'data', 'perks', 'perks.json')),
+  ]);
+
+  checks.push(
+    check('news_tools_perks_schemas', () => {
+      if (!Array.isArray(newsItems) || newsItems.length < 5) fail('expected >= 5 news items');
+      assertNoFixture(newsItems, 'news');
+      for (const item of newsItems) validateWithSchema('news_item', item);
+
+      if (!Array.isArray(toolItems) || toolItems.length < 6) fail('expected >= 6 tool items');
+      assertNoFixture(toolItems, 'tools');
+      for (const item of toolItems) validateWithSchema('tool_item', item);
+
+      if (!Array.isArray(perkItems) || perkItems.length < 5) fail('expected >= 5 perk items');
+      assertNoFixture(perkItems, 'perks');
+      for (const item of perkItems) {
+        validateWithSchema('perk_item', item);
+        if (item.is_crypto_excluded_checked !== true) fail(`${item.slug}: crypto check required`);
+      }
+      return { news: newsItems.length, tools: toolItems.length, perks: perkItems.length };
+    }),
+  );
+
   const [catalogDoc, measurementDoc, pricingDoc, leaderboardDoc, normalizedDoc] = await Promise.all([
     readJson(path.join(DATA_DIR, 'catalog.json')),
     readJson(path.join(DATA_DIR, 'measurements.json')),
@@ -373,10 +399,9 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
     await checkAsync('anti_crypto_anti_xiaohongshu', async () => {
       const hits = [];
       scanBanned(await readText(path.join(ROOT, 'sources.yaml')), 'sources.yaml', hits);
-      for (const file of await listJsonFiles(DATA_DIR)) {
+      for (const file of await listJsonFiles(path.join(ROOT, 'data'))) {
         scanBanned(await readText(file), path.relative(ROOT, file), hits);
       }
-      scanBanned(await readText(path.join(ROOT, 'data', 'affiliate-links.json')), 'data/affiliate-links.json', hits);
       for (const file of await listHtmlFiles(path.join(ROOT, 'dist'))) {
         scanBanned(await readText(file), path.relative(ROOT, file), hits);
       }
@@ -390,9 +415,36 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
       const robotsSource = await readText(path.join(ROOT, 'src', 'pages', 'robots.txt.ts'));
       if (!robotsSource.includes('Disallow: /go/')) fail('robots.txt source lacks Disallow: /go/');
       if (!checkDist) return { dist_checked: false };
-      const robots = await readText(path.join(ROOT, 'dist', 'robots.txt'));
+      const distDir = path.join(ROOT, 'dist');
+      const requiredFiles = [
+        'index.html',
+        'models/index.html',
+        'news/index.html',
+        'news/changes/index.html',
+        'news/archive/index.html',
+        'tools/index.html',
+        'perks/index.html',
+        'perks/bundles/index.html',
+        'about/index.html',
+        'disclosure/index.html',
+        'rss.xml',
+        'llms.txt',
+        'sitemap.xml',
+        'robots.txt',
+        '404.html',
+      ];
+      for (const relPath of requiredFiles) {
+        try {
+          await fs.access(path.join(distDir, relPath));
+        } catch {
+          fail(`missing required dist artifact: ${relPath}`);
+        }
+      }
+      const robots = await readText(path.join(distDir, 'robots.txt'));
       if (!robots.includes('Disallow: /go/')) fail('dist robots.txt lacks Disallow: /go/');
-      const goDir = path.join(ROOT, 'dist', 'go');
+      const sitemapXml = await readText(path.join(distDir, 'sitemap.xml'));
+      if (sitemapXml.includes('/go/')) fail('sitemap.xml must exclude /go/*');
+      const goDir = path.join(distDir, 'go');
       const entries = await fs.readdir(goDir, { withFileTypes: true });
       const pages = entries.filter((entry) => entry.isDirectory());
       if (pages.length < 2) fail('expected at least two /go/ landing pages');
@@ -402,7 +454,6 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
         if (!/noindex/i.test(html)) fail(`${page.name}: missing noindex`);
         if (!html.includes('/disclosure/')) fail(`${page.name}: missing disclosure link`);
         if (!html.includes('推广')) fail(`${page.name}: missing Chinese affiliate disclosure`);
-        // Only navigable links need disclosure. A canonical <link> is metadata.
         const site = new URL(process.env.SITE_URL || 'https://alexander-fisher114514.github.io');
         for (const [anchor] of html.matchAll(/<a\s[^>]*>/gi)) {
           const href = anchor.match(/\shref\s*=\s*["']([^"']+)["']/i)?.[1];

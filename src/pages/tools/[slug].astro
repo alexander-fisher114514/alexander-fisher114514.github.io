@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/models.css';
+import '../../styles/content-hubs.css';
+import {
+  DEPLOY_DIFFICULTY_LABELS,
+  MAINTENANCE_LABELS,
+  SITE_NAME,
+  formatContextWindow,
+  formatMetricOrNull,
+  getAffiliateLinks,
+  getAllModels,
+  getAllTools,
+  getToolCategories,
+  resolveOutboundAction,
+  type ToolItem,
+} from '../../lib/hub-data';
+import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../../lib/icons';
+
+export function getStaticPaths() {
+  return getAllTools().map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: ToolItem;
+}
+
+const { tool } = Astro.props;
+const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
+const categories = getToolCategories();
+const categoryLabel = categories.find((c) => c.id === tool.category_id)?.label_zh || tool.category_id;
+const allModels = getAllModels();
+const affiliateRegistry = getAffiliateLinks();
+
+const recommendedModels = (tool.recommended_models || [])
+  .map((s) => allModels.find((m) => m.slug === s))
+  .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
+const companionSlots = (tool.companion_affiliate_slots || []).map((slot) => {
+  const partner = affiliateRegistry.find((a) => a.slug === slot.go_slug);
+  const action = resolveOutboundAction({
+    isAffiliate: true,
+    goSlug: slot.go_slug,
+    officialUrl: partner?.official_url || null,
+    srcPage: `/tools/${tool.slug}/`,
+    slot: 'tool_addon',
+  });
+  return { ...slot, partner, action };
+});
+
+const maint = tool.maintenance_status || 'active';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: tool.name,
+    codeRepository: tool.github_url,
+    license: tool.license,
+    description: tool.one_liner,
+    url: `${siteOrigin}/tools/${tool.slug}/`,
+  },
+];
+---
+
+<BaseLayout
+  title={`${tool.name} 部署门槛、搭配模型与省钱配套 | ${SITE_NAME}`}
+  description={`${tool.name}（${categoryLabel}）：${tool.one_liner} 查看前置要求、推荐搭配模型与避坑提示。`}
+  canonicalPath={`/tools/${tool.slug}/`}
+  activeNav="tools"
+  lastVerifiedAt={tool.last_verified_at}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '开源工具库', href: '/tools/' },
+    { label: tool.name, href: `/tools/${tool.slug}/` },
+  ]}
+  jsonLd={jsonLd}
+>
+  <div style="margin-top:8px">
+    <a class="md-back-link" href="/tools/" style="display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px">
+      <Fragment set:html={svgIcon('left', 16)} />
+      <span>返回开源工具库</span>
+    </a>
+  </div>
+
+  <header class="tool-detail-hero" data-reveal>
+    <Fragment set:html={toolLogoHtml(tool.slug, 72)} />
+    <div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="tag tag--accent">{categoryLabel}</span>
+        <span class="tag">{DEPLOY_DIFFICULTY_LABELS[tool.deploy_difficulty]}</span>
+        <span class="tag">{tool.license}</span>
+        {(tool.subtags || [])
+          .filter(
+            (st) =>
+              st !== DEPLOY_DIFFICULTY_LABELS[tool.deploy_difficulty] &&
+              st !== categoryLabel &&
+              st !== tool.license
+          )
+          .map((st) => (
+            <span class="tag">{st}</span>
+          ))}
+      </div>
+      <h1>{tool.name}</h1>
+      <p>{tool.one_liner}</p>
+    </div>
+    <a class="btn primary" href={tool.github_url} target="_blank" rel="noopener noreferrer">
+      <Fragment set:html={svgIcon('github', 17)} />
+      <span>访问 GitHub 仓库</span>
+      <Fragment set:html={svgIcon('up', 14)} />
+    </a>
+  </header>
+
+  <!-- 66% / 34% 双栏详情结构 (插槽 [07]) -->
+  <div class="tool-detail-cols">
+    <article class="panel tool-doc-panel" data-slot="07" data-reveal>
+      <section class="tool-doc-sec">
+        <h2>核心解决痛点与项目亮点</h2>
+        <ul class="tool-bullet-list">
+          {(tool.highlights || [tool.one_liner]).map((h) => (
+            <li>
+              <span style="color:var(--c-mint);flex:none">✓</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="tool-doc-sec">
+        <h2>快速上手与前置要求</h2>
+        <ol class="tool-steps-list">
+          {(tool.prerequisites || ['查阅官方 README 环境说明并拉取最新稳定 Release']).map((step, i) => (
+            <li>
+              <span class="step-no">0{i + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="tool-doc-sec">
+        <h2>推荐搭配的模型</h2>
+        {recommendedModels.length > 0 ? (
+          <div class="mc-table-scroll">
+            <table class="mc-table">
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>综合分</th>
+                  <th>性价比分</th>
+                  <th>上下文</th>
+                  <th>单任务估价</th>
+                  <th>档案</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recommendedModels.map((m) => {
+                  const v = m.variants[0];
+                  return (
+                    <tr>
+                      <td>
+                        <a href={`/models/${m.slug}/`} style="display:flex;align-items:center;gap:8px">
+                          <Fragment set:html={vendorLogoHtml(m.provider, 24)} />
+                          <strong>{m.display_name}</strong>
+                        </a>
+                      </td>
+                      <td style="font-family:var(--mono)">{formatMetricOrNull(v?.composite_score)}</td>
+                      <td style="font-family:var(--mono)">{formatMetricOrNull(v?.value_score)}</td>
+                      <td style="font-family:var(--mono)">{formatContextWindow(v?.context_window ?? null)}</td>
+                      <td style="font-family:var(--mono)">
+                        {v?.est_cost_per_task_usd !== null && v?.est_cost_per_task_usd !== undefined
+                          ? `$${v.est_cost_per_task_usd.toFixed(2)}`
+                          : '暂无公开实测'}
+                      </td>
+                      <td>
+                        <a class="btn btn--sm ghost" href={`/models/${m.slug}/`}>查看档案 →</a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p style="color:var(--muted);font-size:13.5px">可搭配任意兼容 OpenAI 接口标准的模型使用。</p>
+        )}
+      </section>
+
+      {tool.caveat && (
+        <section class="tool-doc-sec">
+          <h2>常见注意事项与避坑提醒</h2>
+          <div class="story-sowhat" style="margin-top:0">
+            <strong>实操避坑：</strong>
+            {tool.caveat}
+          </div>
+        </section>
+      )}
+    </article>
+
+    <!-- 右侧 Sticky 栏：项目状态键值表 + 运行此工具的省钱配套 -->
+    <aside class="tool-sticky-side">
+      <section class="panel side-box">
+        <div class="kicker">REPO STATUS</div>
+        <h3>项目状态</h3>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span>GitHub Star 快照</span>
+            <strong>{tool.stars ? `${(tool.stars / 1000).toFixed(1)}k` : '—'}</strong>
+          </div>
+          <div class="kv-row">
+            <span>最近提交日期</span>
+            <strong>{tool.last_commit_at || '近期'}</strong>
+          </div>
+          <div class="kv-row">
+            <span>维护活跃度</span>
+            <strong>{MAINTENANCE_LABELS[maint]}</strong>
+          </div>
+          <div class="kv-row">
+            <span>开源协议</span>
+            <strong>{tool.license}</strong>
+          </div>
+          <div class="kv-row">
+            <span>部署难度</span>
+            <strong>{DEPLOY_DIFFICULTY_LABELS[tool.deploy_difficulty]}</strong>
+          </div>
+          <div class="kv-row">
+            <span>最近核验</span>
+            <strong>{tool.last_verified_at}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel side-box">
+        <div class="kicker">INFRA & API ADD-ONS</div>
+        <h3>运行此工具的省钱配套</h3>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6">
+          以下为与该工具运行环境匹配的 API 网关或云算力方案。若包含商业返佣将明确标注推广，未配置返佣时直达对应官网。
+        </p>
+
+        {companionSlots.map((slot) => (
+          <div class="addon-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <strong>{slot.label}</strong>
+              {slot.action.isSponsored ? (
+                <span class="tag tag--sponsored">{slot.action.disclosureLabel}</span>
+              ) : (
+                <span class="tag">官方直链</span>
+              )}
+            </div>
+            <p>{slot.reason}</p>
+            {!slot.action.hidden && slot.action.href && (
+              <a
+                class="btn btn--sm"
+                style="width:100%"
+                href={slot.action.href}
+                target="_blank"
+                rel={slot.action.rel}
+              >
+                <span>{slot.action.isSponsored ? '查看配套方案（推广）' : '前往服务官网'}</span>
+                <Fragment set:html={svgIcon('up', 13)} />
+              </a>
+            )}
+          </div>
+        ))}
+
+        <div style="margin-top:12px;display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--dim)">
+          <a href="/perks/bundles/">查看完整省钱套装 →</a>
+          <a href="/disclosure/">返佣披露说明</a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>

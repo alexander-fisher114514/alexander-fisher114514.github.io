@@ -1,0 +1,113 @@
+[
+  {
+    "id": "zero-gpu-starter",
+    "index": "01",
+    "kicker": "ZERO-GPU STARTER",
+    "tag": "轻量入门",
+    "featured": false,
+    "title": "零显卡起步套装",
+    "target_audience": "刚接触 AI 的办公、科研与日常学习用户",
+    "headline_metric": "$0",
+    "headline_unit": "起 / 月硬件投入",
+    "cost_note": "依托官方常青免费层与纯浏览器/轻量桌面工作台，无需购置高显存电脑即可搭建个人知识库。",
+    "items": [
+      {
+        "role": "模型",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "desc": "单任务成本极低且长上下文充裕，兼顾日常推理与摘要。",
+        "href": "/models/deepseek-deepseek-v4-1-flash-1214/"
+      },
+      {
+        "role": "工具",
+        "name": "LobeChat / Cherry Studio",
+        "desc": "免折腾图形界面，浏览器即开即用或桌面端统一纳管密钥。",
+        "href": "/tools/lobechat/"
+      },
+      {
+        "role": "福利",
+        "name": "Google AI Studio 开发者免费层",
+        "desc": "免绑卡获取公开模型调试配额，零成本跑通日常个人提问。",
+        "href": "/perks/#google-ai-studio-free-tier"
+      }
+    ],
+    "steps": [
+      "先在免费层创建测试 API Key，确认非敏感个人资料的使用边界。",
+      "打开 LobeChat 或安装 Cherry Studio，填入密钥并测试首次问答。",
+      "按项目建立独立提示词助手，开启后台每日用量提醒防止超额。"
+    ]
+  },
+  {
+    "id": "indie-dev-api-saver",
+    "index": "02",
+    "kicker": "INDIE DEVELOPER",
+    "tag": "编辑推荐",
+    "featured": true,
+    "title": "独立开发 API 省钱组合",
+    "target_audience": "高频写代码、跑 Agent 循环与上线副业产品的开发者",
+    "headline_metric": "高配+快档",
+    "headline_unit": "双层路由控本",
+    "cost_note": "将重难点架构拆解交给旗舰模型，高频补全与批处理路由至高性价比快档，并最大化复用前缀缓存。",
+    "items": [
+      {
+        "role": "模型",
+        "name": "Claude Sonnet 5.6 + DeepSeek V4.1 Flash",
+        "desc": "主力编码 Agent 搭配高吞吐低单价快档，按任务复杂度分层调用。",
+        "href": "/models/?tab=radar&compare=anthropic-claude-sonnet-5-6,deepseek-deepseek-v4-1-flash-1214,openai-gpt-6-3-astra&preset=coding"
+      },
+      {
+        "role": "工具",
+        "name": "LiteLLM + Cline",
+        "desc": "IDE 内可视化审阅多文件改写，网关层设置单项目月度硬预算上限。",
+        "href": "/tools/litellm/"
+      },
+      {
+        "role": "福利",
+        "name": "Cloudflare Pages 免费托管 + 百炼新人包",
+        "desc": "前端与文档零服务器月租上线，国内业务接入直连免费体验包。",
+        "href": "/perks/#cloudflare-pages-workers-free"
+      }
+    ],
+    "steps": [
+      "在 LiteLLM 中配置主力编码模型与低价兜底模型，设定单月美元硬上限。",
+      "在 Cline / Continue 中固定系统提示词前缀，充分吃满缓存输入折价。",
+      "静态前端与文档直接推送至 Cloudflare Pages，省去闲置云主机固定月费。"
+    ]
+  },
+  {
+    "id": "creator-longdoc-suite",
+    "index": "03",
+    "kicker": "LONG-CONTEXT & DOCS",
+    "tag": "长文与文献",
+    "featured": false,
+    "title": "内容创作与长文档套装",
+    "target_audience": "频繁精读百页 PDF 论文、财报汇编与多平台深度撰稿用户",
+    "headline_metric": "1000K+",
+    "headline_unit": "超长上下文窗口",
+    "cost_note": "先用开源文档工具把双栏 PDF 洗成干净 Markdown，再送入百万级上下文模型检索，既省 Token 又降幻觉。",
+    "items": [
+      {
+        "role": "模型",
+        "name": "Gemini 4 Carbon / Kimi K3.1 Pro",
+        "desc": "百万级上下文与优秀的语言指令表现，适合跨文档溯源问答。",
+        "href": "/models/google-gemini-4-carbon/"
+      },
+      {
+        "role": "工具",
+        "name": "MinerU + Cherry Studio",
+        "desc": "先精准提取复杂表格与公式为 Markdown，再建本地知识库持续追问。",
+        "href": "/tools/mineru/"
+      },
+      {
+        "role": "福利",
+        "name": "GitHub / JetBrains 教育与开源认证包",
+        "desc": "符合在校或开源维护条件时，合规免除主力生产力工具年费。",
+        "href": "/perks/#github-student-developer-pack"
+      }
+    ],
+    "steps": [
+      "用 MinerU 或 MarkItDown 将原始 PDF/Office 资料批量转为结构化 Markdown。",
+      "将清洗后的章节编号文本导入 Cherry Studio，搭配百万上下文模型逐段核查出处。",
+      "定稿前让高可靠性模型对照原文做一次事实与数字交叉核验。"
+    ]
+  }
+]

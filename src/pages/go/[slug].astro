@@ -1,0 +1,92 @@
+---
+import '../../styles/distant-peaks.css';
+import { SITE_NAME, getAffiliateLinks, type AffiliateLinkEntry } from '../../lib/hub-data';
+import { brandMarkSvg, svgIcon } from '../../lib/icons';
+
+export function getStaticPaths() {
+  return getAffiliateLinks().map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: AffiliateLinkEntry;
+}
+
+const { entry } = Astro.props;
+
+const activeDestination =
+  entry.status === 'active' && entry.target_url?.startsWith('https://') ? entry.target_url : null;
+const officialFallback =
+  entry.official_url?.startsWith('https://') ? entry.official_url : null;
+const destination = activeDestination || officialFallback || '/perks/';
+const isExternal = destination.startsWith('https://');
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>正在前往 {entry.partner_name} | {SITE_NAME}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta http-equiv="refresh" content={`1;url=${destination}`} />
+  </head>
+  <body style="display:grid;place-items:center;min-height:100vh;padding:24px">
+    <main
+      class="panel"
+      data-affiliate-go-slot={entry.slug}
+      data-affiliate-status={entry.status}
+      style="max-width:520px;width:100%;padding:32px;text-align:center"
+    >
+      <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:16px">
+        <Fragment set:html={brandMarkSvg(28)} />
+        <strong style="font-size:17px">{SITE_NAME} · 外部通道跳转</strong>
+      </div>
+
+      <h1 style="font-size:22px;margin-bottom:10px">正在前往 {entry.partner_name}</h1>
+
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin-bottom:20px">
+        {activeDestination
+          ? `您正通过本站推广链接前往 ${entry.partner_name}，可能会为我们带来合规返佣收入，绝不增加您的官方购买成本。`
+          : `该推广链接槽位当前未启用商业参数（${entry.status}），系统将直接为您跳转至官方页面（非商业推广链接，亦可在启用后作为推广链接披露）。`}
+      </p>
+
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+        <a
+          class="btn primary"
+          id="go-direct-anchor"
+          href={destination}
+          rel={isExternal ? 'sponsored nofollow noopener noreferrer' : undefined}
+        >
+          <span>立即前往 {entry.partner_name}</span>
+          <Fragment set:html={svgIcon('up', 15)} />
+        </a>
+        <a class="btn ghost" href="/disclosure/">
+          查看推广与返佣披露
+        </a>
+      </div>
+    </main>
+
+    <script is:inline define:vars={{ destination, slug: entry.slug }}>
+      (function () {
+        // Basic privacy-free attribution stamp in sessionStorage (slug, src, slot, UTC timestamp)
+        try {
+          const p = new URLSearchParams(location.search);
+          const record = {
+            slug,
+            src_page: p.get('src') || document.referrer || 'direct',
+            slot: p.get('slot') || 'direct',
+            ts: new Date().toISOString(),
+          };
+          sessionStorage.setItem('xt-last-go', JSON.stringify(record));
+        } catch {}
+        setTimeout(() => {
+          location.replace(destination);
+        }, 450);
+      })();
+    </script>
+  </body>
+</html>

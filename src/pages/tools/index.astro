@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import '../../styles/content-hubs.css';
+import {
+  DEPLOY_DIFFICULTY_LABELS,
+  MAINTENANCE_LABELS,
+  SITE_NAME,
+  daysBetween,
+  getAllTools,
+  getToolCategories,
+} from '../../lib/hub-data';
+import { svgIcon, toolLogoHtml } from '../../lib/icons';
+
+const categories = getToolCategories();
+const tools = getAllTools();
+const catMap = new Map(categories.map((c) => [c.id, c.label_zh]));
+const snapshotDate = tools[0]?.last_verified_at || '2026-12-29';
+
+const enrichedTools = tools.map((t) => ({
+  ...t,
+  daysSinceCommit: t.last_commit_at ? Math.max(0, daysBetween(t.last_commit_at)) : 999,
+  categoryLabel: catMap.get(t.category_id) || t.category_id,
+}));
+---
+
+<BaseLayout
+  title={`GitHub 开源 AI 工具库（6 大场景精选） | ${SITE_NAME}`}
+  description="按对话知识库、编程 Agent、本地推理、评测监控、多模态创作与自动化脚本 6 大场景筛选优质活跃 GitHub 开源项目，附部署门槛与省钱算力配套。"
+  canonicalPath="/tools/"
+  activeNav="tools"
+  lastVerifiedAt={snapshotDate}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: 'GitHub 开源工具库', href: '/tools/' },
+  ]}
+>
+  <PageHeader
+    kicker="OPEN SOURCE / 03"
+    title="GitHub 开源工具库"
+    description="聚焦解决真实效率痛点的活跃开源项目，逐项标注部署硬件门槛、开源许可协议、维护状态及推荐搭配的模型与基础设施。"
+    snapshotDate={snapshotDate}
+    extraMeta={[`共收录 ${tools.length} 个核验项目`, '严禁破解黑灰产与空壳链接合集']}
+  />
+
+  <!-- 一级场景分类 + 二级部署门槛/协议/90天维护筛选 -->
+  <section class="panel tools-filter-box" aria-label="工具分类与筛选">
+    <div class="tabs" id="tools-cat-tabs" role="tablist" aria-label="场景分类">
+      <button type="button" data-t-cat="all" class="active">全部场景</button>
+      {categories.map((cat) => (
+        <button type="button" data-t-cat={cat.id}>{cat.label_zh}</button>
+      ))}
+    </div>
+
+    <div class="tools-sub-filters">
+      <span style="font-family:var(--mono)">部署门槛：</span>
+      <div class="pill-bar" id="tools-deploy-pills">
+        <button type="button" data-t-deploy="all" class="active">全部</button>
+        <button type="button" data-t-deploy="web_ready">在线免部署</button>
+        <button type="button" data-t-deploy="desktop_app">桌面客户端</button>
+        <button type="button" data-t-deploy="docker_selfhost">Docker 自托管</button>
+        <button type="button" data-t-deploy="gpu_required">需 GPU</button>
+      </div>
+
+      <div class="tools-sub-end">
+        <label>
+          <input type="checkbox" id="tools-90d-check" />
+          <span>仅看 90 天内维护</span>
+        </label>
+
+        <select id="tools-license-select" aria-label="开源协议筛选">
+          <option value="all">全部协议</option>
+          <option value="MIT">MIT</option>
+          <option value="Apache-2.0">Apache-2.0</option>
+          <option value="GPL">GPL / AGPL</option>
+          <option value="other">其他社区/商业友好协议</option>
+        </select>
+
+        <select id="tools-sort-select" aria-label="排序方式">
+          <option value="stars">按 Star 数排序</option>
+          <option value="recent">按最近提交排序</option>
+        </select>
+
+        <span style="font:600 12px var(--mono);color:var(--text)" id="tools-count-label">
+          {tools.length} 项
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 列目录网格 -->
+  <section class="catalog-grid-3" id="tools-grid" aria-label="开源工具列表">
+    {enrichedTools.map((tool) => {
+      const maint = tool.maintenance_status || 'active';
+      return (
+        <article
+          class="panel panel--interactive tool-card"
+          data-tool-card
+          data-cat={tool.category_id}
+          data-deploy={tool.deploy_difficulty}
+          data-license={tool.license}
+          data-days={tool.daysSinceCommit}
+          data-stars={tool.stars ?? 0}
+        >
+          <div class="tool-card-head">
+            <a href={`/tools/${tool.slug}/`} aria-label={tool.name}>
+              <Fragment set:html={toolLogoHtml(tool.slug, 46)} />
+            </a>
+            <div>
+              <h2>
+                <a href={`/tools/${tool.slug}/`}>{tool.name}</a>
+              </h2>
+              <small>{tool.categoryLabel}</small>
+            </div>
+            <span class="tool-stars" title="GitHub Stars 快照">
+              ★ {tool.stars ? `${(tool.stars / 1000).toFixed(1)}k` : '—'}
+            </span>
+          </div>
+
+          <p class="tool-desc">{tool.one_liner}</p>
+
+          <div class="tool-badges">
+            <span class="tag">{DEPLOY_DIFFICULTY_LABELS[tool.deploy_difficulty]}</span>
+            <span class="tag">{tool.license}</span>
+            <span class:list={['tag', maint === 'active' ? 'tag--direct' : 'tag--warn']}>
+              {MAINTENANCE_LABELS[maint]}
+            </span>
+          </div>
+
+          <div class="tool-foot">
+            <small>
+              {tool.last_commit_at
+                ? `最近提交 ${tool.last_commit_at}`
+                : `核验于 ${tool.last_verified_at}`}
+            </small>
+            <a
+              class="tool-gh"
+              href={tool.github_url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a class="tool-more" href={`/tools/${tool.slug}/`}>
+              <span>详情与配套</span>
+              <Fragment set:html={svgIcon('arrow', 14)} />
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <div
+    class="panel"
+    id="tools-empty-box"
+    hidden
+    style="padding:42px 20px;text-align:center;color:var(--muted)"
+  >
+    <p style="margin-bottom:12px">当前筛选组合下暂无匹配工具</p>
+    <button type="button" class="btn btn--sm" id="tools-reset-btn">重置全部筛选条件</button>
+  </div>
+
+  <script is:inline>
+    (function () {
+      let activeCat = 'all';
+      let activeDeploy = 'all';
+      const check90 = document.getElementById('tools-90d-check');
+      const licSel = document.getElementById('tools-license-select');
+      const sortSel = document.getElementById('tools-sort-select');
+      const grid = document.getElementById('tools-grid');
+      const countEl = document.getElementById('tools-count-label');
+      const emptyBox = document.getElementById('tools-empty-box');
+
+      function applyToolFilters() {
+        if (!grid) return;
+        const only90 = Boolean(check90?.checked);
+        const lic = licSel?.value || 'all';
+        const sortBy = sortSel?.value || 'stars';
+
+        const cards = [...grid.querySelectorAll('[data-tool-card]')];
+        cards.sort((a, b) => {
+          if (sortBy === 'recent') {
+            return Number(a.getAttribute('data-days')) - Number(b.getAttribute('data-days'));
+          }
+          return Number(b.getAttribute('data-stars')) - Number(a.getAttribute('data-stars'));
+        });
+
+        let shown = 0;
+        cards.forEach((card) => {
+          grid.appendChild(card);
+          const c = card.getAttribute('data-cat');
+          const d = card.getAttribute('data-deploy');
+          const l = card.getAttribute('data-license') || '';
+          const days = Number(card.getAttribute('data-days'));
+
+          let licMatch = true;
+          if (lic === 'MIT') licMatch = l.includes('MIT');
+          else if (lic === 'Apache-2.0') licMatch = l.includes('Apache');
+          else if (lic === 'GPL') licMatch = l.includes('GPL');
+          else if (lic === 'other') {
+            licMatch = !l.includes('MIT') && !l.includes('Apache') && !l.includes('GPL');
+          }
+
+          const ok =
+            (activeCat === 'all' || c === activeCat) &&
+            (activeDeploy === 'all' || d === activeDeploy) &&
+            (!only90 || days <= 90) &&
+            licMatch;
+
+          card.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+
+        if (countEl) countEl.textContent = `${shown} 项`;
+        if (emptyBox) emptyBox.hidden = shown > 0;
+      }
+
+      document.getElementById('tools-cat-tabs')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-t-cat]');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-t-cat') || 'all';
+        document.querySelectorAll('[data-t-cat]').forEach((b) => b.classList.toggle('active', b === btn));
+        applyToolFilters();
+      });
+
+      document.getElementById('tools-deploy-pills')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-t-deploy]');
+        if (!btn) return;
+        activeDeploy = btn.getAttribute('data-t-deploy') || 'all';
+        document.querySelectorAll('[data-t-deploy]').forEach((b) => b.classList.toggle('active', b === btn));
+        applyToolFilters();
+      });
+
+      check90?.addEventListener('change', applyToolFilters);
+      licSel?.addEventListener('change', applyToolFilters);
+      sortSel?.addEventListener('change', applyToolFilters);
+
+      document.getElementById('tools-reset-btn')?.addEventListener('click', () => {
+        activeCat = 'all';
+        activeDeploy = 'all';
+        if (check90) check90.checked = false;
+        if (licSel) licSel.value = 'all';
+        document.querySelectorAll('[data-t-cat]').forEach((b, i) => b.classList.toggle('active', i === 0));
+        document.querySelectorAll('[data-t-deploy]').forEach((b, i) => b.classList.toggle('active', i === 0));
+        applyToolFilters();
+      });
+
+      applyToolFilters();
+    })();
+  </script>
+</BaseLayout>

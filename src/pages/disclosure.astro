@@ -1,81 +1,133 @@
 ---
-import MagazineLayout from '../layouts/MagazineLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import EditorialMetaBar from '../components/EditorialMetaBar.astro';
-import { FTC_DISCLOSURE_CN, FTC_DISCLOSURE_EN, PAID_LINK_LABEL } from '../lib/contracts';
-import { DEFAULT_AUTHOR, SITE_AI_DISCLOSURE, getTrustPage } from '../lib/site-meta';
-import { buildTrustPageSchemas } from '../lib/schema';
-const def = getTrustPage('disclosure');
-const siteBase = (Astro.site?.toString() || 'https://example.invalid').replace(/\/+$/, '');
-const schemas = buildTrustPageSchemas(siteBase, def, 'disclosure');
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import '../styles/models.css';
+import '../styles/content-hubs.css';
+import { SITE_NAME, WECHAT_OA_NAME, getAllModels, getSourcesRegistry } from '../lib/hub-data';
+
+const { commercialMode, allowed, blocked } = getSourcesRegistry();
+const models = getAllModels();
+const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+
+const SOURCE_LINKS: Record<string, string> = {
+  models_dev: 'https://models.dev/',
+  openrouter: 'https://openrouter.ai/',
+  litellm_prices: 'https://github.com/BerriAI/litellm',
+  artificial_analysis: 'https://artificialanalysis.ai/',
+  modeldial_radar: 'https://modeldial.com/data-license',
+  arena_ai: 'https://arena.ai/leaderboard',
+  livebench: 'https://livebench.ai/',
+  epoch_ai: 'https://epoch.ai/benchmarks/use-this-data',
+  ai_decathlon: 'https://octathlon.wendystars.com/decathlon/leaderboard/',
+  arenagalleri: 'https://github.com/',
+  swebench: 'https://www.swebench.com/',
+};
 ---
-<MagazineLayout
-  title={def.title}
-  description={def.description}
-  canonicalPath={def.path}
-  schemas={schemas}
-  isSkeletonPreview={false}
-  noindex={false}
-  pageKind="trust"
-  updatedAt={def.updatedAt}
-  author={DEFAULT_AUTHOR}
-  lastVerifiedAt={def.updatedAt}
-  indexable={true}
-  aiDisclosure={SITE_AI_DISCLOSURE}
+
+<BaseLayout
+  title={`数据许可署名与返佣合规披露 | ${SITE_NAME}`}
+  description="小特效率库联盟返佣声明、榜单绝对中立承诺、上游数据源商用许可署名清单（COMMERCIAL_MODE=true）及纠错反馈通道。"
+  canonicalPath="/disclosure/"
+  lastVerifiedAt={snapshotDate}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '数据署名与返佣披露', href: '/disclosure/' },
+  ]}
 >
-  <div class="container">
-    <Breadcrumbs items={def.breadcrumbs} />
-    <header class="editorial-hero">
-      <div class="kicker">{def.kicker}</div>
-      <h1>{def.title}</h1>
-      <p class="editorial-lead" data-page-summary="true">{def.summary}</p>
-      <EditorialMetaBar archetypeLabel="信任页 · 推广披露" updatedLabel={def.updatedAt} />
-    </header>
-    <div class="editorial-layout">
-      <article data-article-body="true">
-        <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>推荐位旁的完整措辞</h2>
-          <p data-ftc-disclosure-cn="true" lang="zh-Hans">{FTC_DISCLOSURE_CN}。</p>
-          <p data-ftc-disclosure-en="true" lang="en">{FTC_DISCLOSURE_EN}</p>
-          <p>
-            这句话固定出现在每页顶部，也会再次出现在可能含合作链接的表格与推荐模块旁边。
-          </p>
-        </section>
-        <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>推广链接如何标注</h2>
-          <ul class="bullet-list">
-            <li>每个推广链接都标注为“sponsored（推广）、nofollow（不传递权重）、noopener、noreferrer”，并在新标签页打开。</li>
-            <li>每个推广按钮或推广位都显示“{PAID_LINK_LABEL}”字样。</li>
-            <li>每页推广位最多三个，超出上限的候选以中性收录展示，不带链接。</li>
-            <li>没有绑定合作链接的条目显示中性收录说明，而不是按钮。</li>
-          </ul>
-        </section>
-        <section class="paper-card" style="margin-bottom: 28px;">
-          <h2>合作身份从不影响什么</h2>
-          <p>
-            是否合作从不影响排序、场景结论、价格数据、“仍缺什么”说明与实测数字。
-            对比页依据公开的测试协议决定取舍，而不是看某一方有没有合作链接。
-          </p>
-        </section>
-        <section class="paper-card">
-          <h2>其他可能的收入来源</h2>
-          <p>
-            本站可能通过推广链接获得佣金。不提供付费排名、不提供付费结论、也不提供付费删除“仍缺什么”说明。
-            未来若有新的收入来源，会在上线前先写到本页。另见<a href="/about/">关于本站</a>与<a href="/methodology/">核验方法</a>。
-          </p>
-        </section>
-      </article>
-      <aside class="editorial-sidebar" aria-label="信任页">
-        <div class="link-rail">
-          <h3>关于与披露</h3>
-          <ul class="bullet-list">
-            <li><a href="/about/">关于本站</a></li>
-            <li><a href="/methodology/">核验方法</a></li>
-            <li><a href="/disclosure/">推广披露</a></li>
-            <li><a href="/author/triss/">作者 · Triss</a></li>
-          </ul>
-        </div>
-      </aside>
-    </div>
+  <PageHeader
+    kicker="COMPLIANCE & DISCLOSURE"
+    title="数据许可署名与返佣透明披露"
+    description="榜单排序与商业返佣 100% 解耦；默认开启商业合规过滤（COMMERCIAL_MODE = true），仅接入具备合法商用授权或公开条款的数据源。"
+    snapshotDate={snapshotDate}
+  />
+
+  <div class="prose-grid">
+    <section class="panel prose-panel" data-reveal>
+      <h2>一、联盟返佣透明披露声明</h2>
+      <p>
+        为支撑服务器托管、每日数据核验与持续免费开放访问，{SITE_NAME} 在部分云算力、API 聚合网关或开发基础设施入口处挂载了合作伙伴推广链接（统一经由 <code>/go/[slug]/</code> 中转，并强制附带 <code>rel="sponsored nofollow noopener noreferrer"</code> 与醒目「推广 · 含返佣」标签）。
+      </p>
+      <ul>
+        <li>
+          <strong>不增加用户成本：</strong>通过本站推广链接注册或消费不会提高你的官方结算价格，部分合作渠道还会附带新人体验金或折扣。
+        </li>
+        <li>
+          <strong>未配置自动降级：</strong>当某一渠道尚未绑定推广参数（<code>pending_config</code>）时，前端会自动去除推广标签并直达该服务官方直链，绝不产生空链接诱导。
+        </li>
+        <li>
+          <strong>官方直连常驻：</strong>在所有模型比价表与开源工具页中，厂商官方直链与 GitHub 原始仓库地址始终并列可见。
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel prose-panel" data-reveal>
+      <h2>二、榜单绝对中立与业务合规红线</h2>
+      <ul>
+        <li>
+          <strong>排序与商业彻底解耦：</strong><code>/models/</code> 的综合能力分、性价比分与八维雷达图形完全由上游公开数据按固定公式算出，任何商业合作均不可购买名次、加权或干预结论。
+        </li>
+        <li>
+          <strong>严禁币圈与黑灰产：</strong>全站拒收任何币圈衍生品、投机盘推广、盗版激活码、共享拼车黑号及伪造学生资质教程。
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel prose-panel" data-reveal>
+      <h2>三、上游数据源商用许可清单（COMMERCIAL_MODE = {String(commercialMode)}）</h2>
+      <p>以下数据源在构建期通过商用许可校验并予以正式署名回链：</p>
+      <div class="mc-table-scroll" style="margin-top:12px">
+        <table class="mc-table">
+          <thead>
+            <tr>
+              <th>数据源 ID</th>
+              <th>层级</th>
+              <th>许可协议</th>
+              <th>用途与特别声明</th>
+              <th>官方回链</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allowed.map((src) => (
+              <tr>
+                <td style="font-family:var(--mono)"><strong>{src.id}</strong></td>
+                <td><span class="tag">{src.tier}</span></td>
+                <td style="font-family:var(--mono)">{src.license}</td>
+                <td style="white-space:normal;max-width:440px;color:var(--muted)">
+                  {src.commercial_note || src.caveat || src.notes || src.role.join(', ')}
+                </td>
+                <td>
+                  <a
+                    href={SOURCE_LINKS[src.id] || src.url || 'https://models.dev/'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="text-decoration:underline"
+                  >
+                    访问源站 ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-box" style="margin-top:16px">
+        Epoch AI 引用格式：Epoch AI, Notable AI Models (2026). https://epoch.ai/data/notable_ai_models<br />
+        AI 十项全能（望月星逸）特别注记：偏娱乐/限时综合实操测试，引用时保留原作者定位声明。<br />
+        Arena.ai 约束：CC BY 4.0，仅在同一榜单发布日期快照内做横向对比。
+      </div>
+
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">
+        <strong>商业模式下自动拦截的非商用自动镜像源（{blocked.length} 项）：</strong>{' '}
+        {blocked.map((b) => `${b.id} (${b.license})`).join('、')} —— 构建与采集脚本已强制禁用自动拉取镜像。
+      </p>
+    </section>
+
+    <section class="panel prose-panel" data-reveal>
+      <h2>四、价格纠错与福利失效反馈</h2>
+      <p>
+        如发现某款模型官方渠道已调价、开源项目协议变更或福利库存耗尽，欢迎通过微信公众号<strong>「{WECHAT_OA_NAME}」</strong>后台留言反馈，我们将在下一轮构建快照中核实修正并归档失效条目。
+      </p>
+    </section>
   </div>
-</MagazineLayout>
+</BaseLayout>

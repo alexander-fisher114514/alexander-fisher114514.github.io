@@ -3,27 +3,75 @@
   "links": [
     {
       "slug": "aliyun",
-      "partner_name": "阿里云",
+      "partner_name": "阿里云百炼",
       "partner_type": "cloud_gpu",
       "status": "pending_config",
       "target_url": null,
-      "official_url": null,
+      "official_url": "https://bailian.console.aliyun.com/",
       "promo_code": null,
       "disclosure_label": "推广 · 含返佣",
       "is_crypto_free": true,
-      "notes": "来自现有 /go/aliyun/ 预留位；未绑定真实推广链接前不渲染外链。"
+      "notes": "国内直连大模型 API 与 GPU 算力平台；未配置返佣链接时自动降级官方直链并隐藏推广标。"
+    },
+    {
+      "slug": "tencent-cloud",
+      "partner_name": "腾讯云大模型平台",
+      "partner_type": "api_aggregator",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": "https://cloud.tencent.com/product/hunyuan",
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "混元与托管开源模型 API 服务；未配置返佣链接时自动降级官方直链。"
     },
     {
       "slug": "qiniu",
-      "partner_name": "七牛云",
+      "partner_name": "七牛云 AI 推理与存储",
       "partner_type": "storage_productivity",
       "status": "pending_config",
       "target_url": null,
-      "official_url": null,
+      "official_url": "https://www.qiniu.com/",
       "promo_code": null,
       "disclosure_label": "推广 · 含返佣",
       "is_crypto_free": true,
-      "notes": "来自现有 /go/qiniu/ 预留位；未绑定真实推广链接前不渲染外链。"
+      "notes": "对象存储与推理网关配套；未配置返佣链接时自动降级官方直链。"
+    },
+    {
+      "slug": "openrouter",
+      "partner_name": "OpenRouter 统一网关",
+      "partner_type": "api_aggregator",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": "https://openrouter.ai/",
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "单一兼容接口聚合海外与开源主流模型，支持 ZDR 与多节点路由。"
+    },
+    {
+      "slug": "runpod",
+      "partner_name": "RunPod 云端 GPU",
+      "partner_type": "cloud_gpu",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": "https://www.runpod.io/",
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "按秒/小时计费的容器化云 GPU，适合 vLLM、ComfyUI 与 MinerU 部署。"
+    },
+    {
+      "slug": "cloudflare",
+      "partner_name": "Cloudflare Pages & Workers",
+      "partner_type": "vps_infra",
+      "status": "pending_config",
+      "target_url": null,
+      "official_url": "https://pages.cloudflare.com/",
+      "promo_code": null,
+      "disclosure_label": "推广 · 含返佣",
+      "is_crypto_free": true,
+      "notes": "静态建站、全球 CDN 与边缘网关基础设施。"
     }
   ]
 }

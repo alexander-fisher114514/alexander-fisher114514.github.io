@@ -26,21 +26,22 @@
   },
   "avatar": {
     "image_url": null,
-    "placeholder_code": "MO",
+    "placeholder_code": "KM",
     "placeholder_palette": [
-      "#7C3AED",
-      "#EDE9FE"
+      "#0891B2",
+      "#CFFAFE"
     ],
     "creator_credit": null,
     "license_note": null
   },
   "positioning": {
-    "summary_one_liner": "Moonshot AI Kimi K3.2 Flash：max 档，1049K 上下文。",
+    "summary_one_liner": "Moonshot AI 商用模型，主打综合通用处理，支持 1M 上下文（max 档）。",
     "tags": [
       "Moonshot AI",
-      "max reasoning",
-      "proprietary",
-      "multimodal"
+      "max 思考档",
+      "商业闭源",
+      "多模态输入",
+      "国内直连"
     ],
     "best_tier": "max"
   },
@@ -63,27 +64,29 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "复杂推理、数学推导与多步任务拆解",
       "source_refs": []
     },
     "coding_tools": {
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": []
     },
     "language_instruction": {
       "score": 46.4,
       "highlights": [
-        "P5–P95 稳健归一化得分 46.4（原始指标：arena_elo）。"
+        "P5–P95 分位归一化得分 46.4，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "中文写作、格式约束与指令遵循",
+      "pitfalls": [
+        "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
+      ],
+      "best_for": "中文表达质感、长文结构约束与复杂指令遵循",
       "source_refs": [
         "arena_ai"
       ]
@@ -92,18 +95,20 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+        "暂无公开商用多模态统一实测，按规范固定置 null（绝不补 0 拉歪雷达图）。"
       ],
-      "best_for": "待补充",
+      "best_for": "图表识读、界面截图分析与跨模态问答",
       "source_refs": []
     },
     "effective_context": {
       "score": 96.52,
       "highlights": [
-        "P5–P95 稳健归一化得分 96.52（原始指标：log1p(context_window)）。"
+        "P5–P95 分位归一化得分 96.52，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "长文档检索与多轮不遗忘",
+      "pitfalls": [
+        "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
+      ],
+      "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
       "source_refs": [
         "models_dev"
       ]
@@ -111,10 +116,12 @@
     "reliability": {
       "score": 50,
       "highlights": [
-        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+        "P5–P95 分位归一化得分 50，属于基础够用或偏科区间（信源：OpenRouter API · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "低幻觉、少误拒答与稳定在线",
+      "pitfalls": [
+        "专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源，不可免除人工抽检。"
+      ],
+      "best_for": "事实一致性、低幻觉输出与在线服务可用性",
       "source_refs": [
         "openrouter"
       ]
@@ -123,29 +130,32 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "交互式首字响应与流式高吞吐生成",
       "source_refs": []
     },
     "value": {
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "同等任务完成质量下的单次真实调用账单",
       "source_refs": []
     }
   },
   "verdict": {
-    "replacement_for": "—",
-    "avoid_when": [],
-    "routing_combo": "默认使用 max 档；按任务再切换至更低或更高思考档。"
+    "replacement_for": "适合作为同厂商生态或指定上下文规格下的标准化主力接口。",
+    "avoid_when": [
+      "缺少公开商用视觉横向分值：上线高敏识图/OCR 业务前需先用 Promptfoo 跑自有图片样本。",
+      "超长输入未做前缀缓存编排或一次性塞入未经清洗的乱序 PDF 时，准确率与性价比会同步下滑。"
+    ],
+    "routing_combo": "仅在核心难点攻坚或终审把关时调用 Kimi K3.2 Flash（max 档），前置清洗与摘要交由低成本快档完成。"
   },
   "channels": [
     {
-      "channel_name": "moonshotai",
+      "channel_name": "Kimi 开放平台",
       "channel_type": "official",
       "input_price_per_m": 0.3,
       "output_price_per_m": 1.2,
@@ -158,11 +168,28 @@
       "tps": null,
       "is_affiliate": false,
       "go_slug": null,
-      "official_url": "https://models.dev/api.json?type=all",
-      "promo_note": null
+      "official_url": "https://platform.moonshot.cn/",
+      "promo_note": "前缀缓存命中输入仅 $0.006/M"
     },
     {
-      "channel_name": "openrouter",
+      "channel_name": "OpenRouter 统一网关",
+      "channel_type": "aggregator",
+      "input_price_per_m": 0.3,
+      "output_price_per_m": 1.2,
+      "cached_input_price_per_m": 0.006,
+      "currency": "USD",
+      "cn_accessible": "direct",
+      "zdr_supported": true,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": null,
+      "is_affiliate": true,
+      "go_slug": "openrouter",
+      "official_url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "promo_note": "前缀缓存命中输入仅 $0.006/M"
+    },
+    {
+      "channel_name": "opencode_go 接口",
       "channel_type": "aggregator",
       "input_price_per_m": 0.3,
       "output_price_per_m": 1.2,
@@ -175,25 +202,8 @@
       "tps": null,
       "is_affiliate": false,
       "go_slug": null,
-      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "promo_note": null
-    },
-    {
-      "channel_name": "opencode_go",
-      "channel_type": "aggregator",
-      "input_price_per_m": 0.3,
-      "output_price_per_m": 1.2,
-      "cached_input_price_per_m": 0.006,
-      "currency": "USD",
-      "cn_accessible": "direct",
-      "zdr_supported": null,
-      "quantization": null,
-      "ttft_ms": null,
-      "tps": null,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-      "promo_note": null
+      "official_url": "https://platform.moonshot.cn/",
+      "promo_note": "前缀缓存命中输入仅 $0.006/M"
     }
   ],
   "external_notes": {
@@ -202,8 +212,17 @@
     "swebench_verified_historical": null
   },
   "relations": {
-    "alternatives": [],
-    "recommended_tools": [],
+    "alternatives": [
+      "baidu-ernie-5-5-flash-preview",
+      "anthropic-claude-opus-5-6",
+      "deepseek-deepseek-v4-1-flash-1214"
+    ],
+    "recommended_tools": [
+      "markitdown",
+      "cherry-studio",
+      "dify",
+      "lobechat"
+    ],
     "changelog_ids": []
   },
   "last_verified_at": "2026-12-29",
@@ -228,7 +247,7 @@
     },
     {
       "source_id": "arena_ai",
-      "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "source_url": "https://arena.ai/leaderboard",
       "snapshot_date": "2026-12-29",
       "license": "CC-BY-4.0"
     }

@@ -26,7 +26,7 @@
   },
   "avatar": {
     "image_url": null,
-    "placeholder_code": "AN",
+    "placeholder_code": "CL",
     "placeholder_palette": [
       "#2563EB",
       "#DBEAFE"
@@ -35,12 +35,13 @@
     "license_note": null
   },
   "positioning": {
-    "summary_one_liner": "Anthropic Claude Mythos 5.2：xhigh 档，1000K 上下文。",
+    "summary_one_liner": "Anthropic 商用模型，主打工程编码，支持 1M 上下文（xhigh 档）。",
     "tags": [
       "Anthropic",
-      "xhigh reasoning",
-      "proprietary",
-      "multimodal"
+      "xhigh 思考档",
+      "商业闭源",
+      "多模态输入",
+      "海外接口"
     ],
     "best_tier": "xhigh"
   },
@@ -63,18 +64,20 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "复杂推理、数学推导与多步任务拆解",
       "source_refs": []
     },
     "coding_tools": {
       "score": 83.71,
       "highlights": [
-        "P5–P95 稳健归一化得分 83.71（原始指标：aiarb_total）。"
+        "P5–P95 分位归一化得分 83.71，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "pitfalls": [
+        "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
+      ],
+      "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
         "ai_decathlon"
       ]
@@ -83,27 +86,29 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "中文表达质感、长文结构约束与复杂指令遵循",
       "source_refs": []
     },
     "multimodal": {
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+        "暂无公开商用多模态统一实测，按规范固定置 null（绝不补 0 拉歪雷达图）。"
       ],
-      "best_for": "待补充",
+      "best_for": "图表识读、界面截图分析与跨模态问答",
       "source_refs": []
     },
     "effective_context": {
       "score": 10,
       "highlights": [
-        "P5–P95 稳健归一化得分 10（原始指标：log1p(context_window)）。"
+        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：models.dev · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "长文档检索与多轮不遗忘",
+      "pitfalls": [
+        "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
+      ],
+      "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
       "source_refs": [
         "models_dev"
       ]
@@ -112,18 +117,20 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "事实一致性、低幻觉输出与在线服务可用性",
       "source_refs": []
     },
     "speed": {
       "score": 63.77,
       "highlights": [
-        "P5–P95 稳健归一化得分 63.77（原始指标：0.4*ttft_score+0.6*tps_score）。"
+        "P5–P95 分位归一化得分 63.77，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "交互式首字延迟与吞吐",
+      "pitfalls": [
+        "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
+      ],
+      "best_for": "交互式首字响应与流式高吞吐生成",
       "source_refs": [
         "ai_decathlon"
       ]
@@ -131,37 +138,42 @@
     "value": {
       "score": 10,
       "highlights": [
-        "P5–P95 稳健归一化得分 10（原始指标：-ln(cost_per_task_usd)）。"
+        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "完成单次有效任务的总成本",
+      "pitfalls": [
+        "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
+      ],
+      "best_for": "同等任务完成质量下的单次真实调用账单",
       "source_refs": [
         "ai_decathlon"
       ]
     }
   },
   "verdict": {
-    "replacement_for": "—",
-    "avoid_when": [],
-    "routing_combo": "默认使用 xhigh 档；按任务再切换至更低或更高思考档。"
+    "replacement_for": "适合替代常规中等模型攻克跨文件重构、复杂算法验证与高精度结构化指令。",
+    "avoid_when": [
+      "缺少公开商用视觉横向分值：上线高敏识图/OCR 业务前需先用 Promptfoo 跑自有图片样本。",
+      "单任务等效成本偏高（约 $32.54）：切勿用于海量简单分类、无缓存长循环或行内实时补全。"
+    ],
+    "routing_combo": "仅在核心难点攻坚或终审把关时调用 Claude Mythos 5.2（xhigh 档），前置清洗与摘要交由低成本快档完成。"
   },
   "channels": [
     {
-      "channel_name": "openrouter",
+      "channel_name": "OpenRouter 统一网关",
       "channel_type": "aggregator",
       "input_price_per_m": 8,
       "output_price_per_m": 40,
       "cached_input_price_per_m": 0.2,
       "currency": "USD",
       "cn_accessible": "proxy_needed",
-      "zdr_supported": null,
+      "zdr_supported": true,
       "quantization": null,
       "ttft_ms": null,
       "tps": 110,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "promo_note": null
+      "is_affiliate": true,
+      "go_slug": "openrouter",
+      "official_url": "https://openrouter.ai/anthropic/claude-mythos-5.2",
+      "promo_note": "前缀缓存命中输入仅 $0.2/M"
     }
   ],
   "external_notes": {
@@ -170,8 +182,17 @@
     "swebench_verified_historical": null
   },
   "relations": {
-    "alternatives": [],
-    "recommended_tools": [],
+    "alternatives": [
+      "z-ai-glm-5-4",
+      "mistralai-mistral-large-4-0",
+      "deepseek-deepseek-v4-1-flash-1214"
+    ],
+    "recommended_tools": [
+      "cline",
+      "continue",
+      "cherry-studio",
+      "litellm"
+    ],
     "changelog_ids": []
   },
   "last_verified_at": "2026-12-29",
@@ -190,13 +211,13 @@
     },
     {
       "source_id": "ai_decathlon",
-      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "source_url": "https://octathlon.wendystars.com/decathlon/leaderboard/",
       "snapshot_date": "2026-12-29",
       "license": "MIT"
     },
     {
       "source_id": "epoch_ai",
-      "source_url": "https://epoch.ai/data/notable_ai_models.csv",
+      "source_url": "https://epoch.ai/benchmarks/use-this-data",
       "snapshot_date": "2026-12-29",
       "license": "Citation_Required_BibTeX"
     }

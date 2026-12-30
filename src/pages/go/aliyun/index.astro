@@ -1,7 +1,0 @@
----
-import GoPlaceholderPage from '../../../components/GoPlaceholderPage.astro';
-import PartnerPage from '../../../components/PartnerPage.astro';
-import { getPartnerGroups } from '../../../lib/affiliate';
-const group = getPartnerGroups().find(({ slug }) => slug === 'aliyun');
----
-{group ? <PartnerPage group={group} /> : <GoPlaceholderPage slot="aliyun" />}

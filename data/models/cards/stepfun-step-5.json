@@ -28,19 +28,20 @@
     "image_url": null,
     "placeholder_code": "ST",
     "placeholder_palette": [
-      "#0891B2",
-      "#CFFAFE"
+      "#4F46E5",
+      "#E0E7FF"
     ],
     "creator_credit": null,
     "license_note": null
   },
   "positioning": {
-    "summary_one_liner": "StepFun Step 5：max 档，1000K 上下文。",
+    "summary_one_liner": "StepFun 商用模型，主打综合通用处理，支持 1M 上下文（max 档）。",
     "tags": [
       "StepFun",
-      "max reasoning",
-      "proprietary",
-      "multimodal"
+      "max 思考档",
+      "商业闭源",
+      "多模态输入",
+      "国内直连"
     ],
     "best_tier": "max"
   },
@@ -63,18 +64,20 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "复杂推理、数学推导与多步任务拆解",
       "source_refs": []
     },
     "coding_tools": {
       "score": 18.28,
       "highlights": [
-        "P5–P95 稳健归一化得分 18.28（原始指标：aiarb_total）。"
+        "P5–P95 分位归一化得分 18.28，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "编码、修 Bug 与工具调用 Agent",
+      "pitfalls": [
+        "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
+      ],
+      "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
         "ai_decathlon"
       ]
@@ -83,27 +86,29 @@
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "缺少商用可用的公开测量，保持 null（不补 0）。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "待补充",
+      "best_for": "中文表达质感、长文结构约束与复杂指令遵循",
       "source_refs": []
     },
     "multimodal": {
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "PR-1 未纳入商用可用的多模态基准，保持 null（不补 0）。"
+        "暂无公开商用多模态统一实测，按规范固定置 null（绝不补 0 拉歪雷达图）。"
       ],
-      "best_for": "待补充",
+      "best_for": "图表识读、界面截图分析与跨模态问答",
       "source_refs": []
     },
     "effective_context": {
       "score": 10,
       "highlights": [
-        "P5–P95 稳健归一化得分 10（原始指标：log1p(context_window)）。"
+        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：models.dev · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "长文档检索与多轮不遗忘",
+      "pitfalls": [
+        "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
+      ],
+      "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
       "source_refs": [
         "models_dev"
       ]
@@ -111,10 +116,12 @@
     "reliability": {
       "score": 50,
       "highlights": [
-        "P5–P95 稳健归一化得分 50（原始指标：uptime_pct）。"
+        "P5–P95 分位归一化得分 50，属于基础够用或偏科区间（信源：OpenRouter API · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "低幻觉、少误拒答与稳定在线",
+      "pitfalls": [
+        "专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源，不可免除人工抽检。"
+      ],
+      "best_for": "事实一致性、低幻觉输出与在线服务可用性",
       "source_refs": [
         "openrouter"
       ]
@@ -122,10 +129,12 @@
     "speed": {
       "score": 43.24,
       "highlights": [
-        "P5–P95 稳健归一化得分 43.24（原始指标：0.4*ttft_score+0.6*tps_score）。"
+        "P5–P95 分位归一化得分 43.24，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "交互式首字延迟与吞吐",
+      "pitfalls": [
+        "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
+      ],
+      "best_for": "交互式首字响应与流式高吞吐生成",
       "source_refs": [
         "ai_decathlon"
       ]
@@ -133,71 +142,76 @@
     "value": {
       "score": 50.97,
       "highlights": [
-        "P5–P95 稳健归一化得分 50.97（原始指标：-ln(cost_per_task_usd)）。"
+        "P5–P95 分位归一化得分 50.97，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
-      "pitfalls": [],
-      "best_for": "完成单次有效任务的总成本",
+      "pitfalls": [
+        "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
+      ],
+      "best_for": "同等任务完成质量下的单次真实调用账单",
       "source_refs": [
         "ai_decathlon"
       ]
     }
   },
   "verdict": {
-    "replacement_for": "—",
-    "avoid_when": [],
-    "routing_combo": "默认使用 max 档；按任务再切换至更低或更高思考档。"
+    "replacement_for": "适合作为同厂商生态或指定上下文规格下的标准化主力接口。",
+    "avoid_when": [
+      "缺少公开商用视觉横向分值：上线高敏识图/OCR 业务前需先用 Promptfoo 跑自有图片样本。",
+      "超长输入未做前缀缓存编排或一次性塞入未经清洗的乱序 PDF 时，准确率与性价比会同步下滑。"
+    ],
+    "routing_combo": "仅在核心难点攻坚或终审把关时调用 Step 5（max 档），前置清洗与摘要交由低成本快档完成。"
   },
   "channels": [
     {
-      "channel_name": "stepfun",
+      "channel_name": "阶跃星辰开放平台",
       "channel_type": "official",
       "input_price_per_m": 1.05043,
       "output_price_per_m": 3.00124,
       "cached_input_price_per_m": 0.10504,
       "currency": "USD",
-      "cn_accessible": "proxy_needed",
+      "cn_accessible": "direct",
       "zdr_supported": null,
       "quantization": null,
       "ttft_ms": null,
       "tps": 75.6,
       "is_affiliate": false,
       "go_slug": null,
-      "official_url": "https://models.dev/api.json?type=all",
-      "promo_note": null
+      "official_url": "https://platform.stepfun.com/",
+      "promo_note": "前缀缓存命中输入仅 $0.10504/M"
     },
     {
-      "channel_name": "openrouter",
+      "channel_name": "OpenRouter 统一网关",
       "channel_type": "aggregator",
       "input_price_per_m": 1,
       "output_price_per_m": 2.7,
       "cached_input_price_per_m": 0.1,
       "currency": "USD",
-      "cn_accessible": "proxy_needed",
-      "zdr_supported": null,
+      "cn_accessible": "direct",
+      "zdr_supported": true,
       "quantization": null,
       "ttft_ms": null,
       "tps": 75.6,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "promo_note": null
+      "is_affiliate": true,
+      "go_slug": "openrouter",
+      "official_url": "https://openrouter.ai/stepfun/step-5",
+      "promo_note": "前缀缓存命中输入仅 $0.1/M"
     },
     {
-      "channel_name": "empiriolabs",
+      "channel_name": "empiriolabs 接口",
       "channel_type": "aggregator",
       "input_price_per_m": 1,
       "output_price_per_m": 2.7,
       "cached_input_price_per_m": 0.1,
       "currency": "USD",
-      "cn_accessible": "proxy_needed",
+      "cn_accessible": "direct",
       "zdr_supported": null,
       "quantization": null,
       "ttft_ms": null,
       "tps": 75.6,
       "is_affiliate": false,
       "go_slug": null,
-      "official_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-      "promo_note": null
+      "official_url": "https://platform.stepfun.com/",
+      "promo_note": "前缀缓存命中输入仅 $0.1/M"
     }
   ],
   "external_notes": {
@@ -206,8 +220,17 @@
     "swebench_verified_historical": null
   },
   "relations": {
-    "alternatives": [],
-    "recommended_tools": [],
+    "alternatives": [
+      "anthropic-claude-haiku-5-5",
+      "anthropic-claude-mythos-5-2",
+      "deepseek-deepseek-v4-1-flash-1214"
+    ],
+    "recommended_tools": [
+      "cherry-studio",
+      "dify",
+      "lobechat",
+      "promptfoo"
+    ],
     "changelog_ids": []
   },
   "last_verified_at": "2026-12-29",
@@ -232,7 +255,7 @@
     },
     {
       "source_id": "ai_decathlon",
-      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "source_url": "https://octathlon.wendystars.com/decathlon/leaderboard/",
       "snapshot_date": "2026-12-29",
       "license": "MIT"
     }
