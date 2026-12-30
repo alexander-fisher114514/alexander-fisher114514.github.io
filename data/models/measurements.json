@@ -10928,6 +10928,238 @@
       "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
+    },
+    {
+      "model_key": "anthropic/claude-opus-5.6@medium",
+      "canonical_model_id": "anthropic/claude-opus-5.6",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "medium",
+      "source_id": "openrouter",
+      "metric": "aa_coding_agent_index@openrouter_snapshot",
+      "value": 60,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "anthropic/claude-opus-5.6",
+        "aa_field": "coding_agent_index",
+        "aa_raw_value": 60,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "aiarb_total",
+        "reason_for_gap": "model_not_in_aiarb_snapshot"
+      }
+    },
+    {
+      "model_key": "anthropic/claude-sonnet-5.6@medium",
+      "canonical_model_id": "anthropic/claude-sonnet-5.6",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "medium",
+      "source_id": "openrouter",
+      "metric": "aa_coding_agent_index@openrouter_snapshot",
+      "value": 57,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "anthropic/claude-sonnet-5.6",
+        "aa_field": "coding_agent_index",
+        "aa_raw_value": 57,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "aiarb_total",
+        "reason_for_gap": "model_not_in_aiarb_snapshot"
+      }
+    },
+    {
+      "model_key": "google/gemini-4-argon@high",
+      "canonical_model_id": "google/gemini-4-argon",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "high",
+      "source_id": "openrouter",
+      "metric": "aa_coding_agent_index@openrouter_snapshot",
+      "value": 45,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "google/gemini-4-argon",
+        "aa_field": "coding_agent_index",
+        "aa_raw_value": 45,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "aiarb_total",
+        "reason_for_gap": "model_not_in_aiarb_snapshot"
+      }
+    },
+    {
+      "model_key": "moonshotai/kimi-k3.2-flash@max",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "max",
+      "source_id": "openrouter",
+      "metric": "aa_intelligence_index@openrouter_snapshot",
+      "value": 44,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "moonshotai/kimi-k3.2-flash",
+        "aa_field": "intelligence_index",
+        "aa_raw_value": 44,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "livebench_reasoning",
+        "reason_for_gap": "no_livebench_alias"
+      }
+    },
+    {
+      "model_key": "meta/muse-ember-1.1@max",
+      "canonical_model_id": "meta/muse-ember-1.1",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "max",
+      "source_id": "openrouter",
+      "metric": "aa_coding_agent_index@openrouter_snapshot",
+      "value": 46,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "meta/muse-ember-1.1",
+        "aa_field": "coding_agent_index",
+        "aa_raw_value": 46,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "aiarb_total",
+        "reason_for_gap": "source_status_testing"
+      }
+    },
+    {
+      "model_key": "tencent/hy4@high",
+      "canonical_model_id": "tencent/hy4",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "high",
+      "source_id": "openrouter",
+      "metric": "aa_intelligence_index@openrouter_snapshot",
+      "value": 32,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "tencent/hy4",
+        "aa_field": "intelligence_index",
+        "aa_raw_value": 32,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "livebench_reasoning",
+        "reason_for_gap": "no_livebench_alias"
+      }
+    },
+    {
+      "model_key": "stepfun/step-5@max",
+      "canonical_model_id": "stepfun/step-5",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "max",
+      "source_id": "openrouter",
+      "metric": "aa_intelligence_index@openrouter_snapshot",
+      "value": 37,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "stepfun/step-5",
+        "aa_field": "intelligence_index",
+        "aa_raw_value": 37,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "livebench_reasoning",
+        "reason_for_gap": "no_livebench_alias"
+      }
+    },
+    {
+      "model_key": "baidu/ernie-5.5-flash-preview@high",
+      "canonical_model_id": "baidu/ernie-5.5-flash-preview",
+      "reasoning_tier": null,
+      "primary_reasoning_tier": "high",
+      "source_id": "openrouter",
+      "metric": "aa_intelligence_index@openrouter_snapshot",
+      "value": 29,
+      "unit": "index",
+      "measured_at": "2026-12-30",
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "source_record": {
+        "snapshot_file": "2026-12-30_openrouter_v1.json",
+        "drive_file_id": "1xhCfQKHxbcq2iv5ScW9cXWhiyAAnkdPG",
+        "snapshot_sha256": "dde07bb5cb468ce334b2b824f5b6c74e81c16b354a3523b38f9172c091051200",
+        "capture_cst": "2026-12-30 15:52:36 +08:00",
+        "openrouter_model_id": "baidu/ernie-5.5-flash-preview",
+        "aa_field": "intelligence_index",
+        "aa_raw_value": 29,
+        "alternate_source": true
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "replaces": {
+        "metric": "livebench_reasoning",
+        "reason_for_gap": "no_livebench_alias"
+      }
     }
   ]
 }

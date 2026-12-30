@@ -205,7 +205,7 @@
   "relations": {
     "alternatives": [
       "openai-gpt-6-2-sol",
-      "minimax-minimax-m4",
+      "moonshotai-kimi-k3-2-flash",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

@@ -209,7 +209,7 @@
   "relations": {
     "alternatives": [
       "anthropic-claude-fable-5-2",
-      "xiaomi-mimo-v2-6-pro",
+      "tencent-hy4",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

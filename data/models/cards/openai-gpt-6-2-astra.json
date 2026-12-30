@@ -226,7 +226,7 @@
   "relations": {
     "alternatives": [
       "anthropic-claude-sonnet-5-5",
-      "moonshotai-kimi-k3-1-pro",
+      "baidu-ernie-5-5-flash-preview",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

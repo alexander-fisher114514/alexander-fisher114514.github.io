@@ -31,6 +31,13 @@ export const DIMENSION_METRICS = {
   value: 'cost_per_task_usd',
 };
 
+// Alternate sources fill a dimension only when its primary raw value is null. Their
+// distributions are fixed so they never shift the scores of primary-sourced models.
+export const ALTERNATE_METRICS = {
+  reasoning: { metric: 'aa_intelligence_index@openrouter_snapshot', distribution: { p5: 27.4, p95: 61.8 } },
+  coding_tools: { metric: 'aa_coding_agent_index@openrouter_snapshot', distribution: { p5: 33.8, p95: 59.05 } },
+};
+
 export function quantile(values, p) {
   const nums = (Array.isArray(values) ? values : [])
     .filter((value) => typeof value === 'number' && Number.isFinite(value))
@@ -96,6 +103,23 @@ function indexMeasurements(measurementDoc) {
 function pickMetric(metrics, metric) {
   const row = metrics?.get(metric);
   return row && typeof row.value === 'number' && Number.isFinite(row.value) ? row : null;
+}
+
+function applyAlternates(row, metrics) {
+  for (const [dimension, { metric, distribution }] of Object.entries(ALTERNATE_METRICS)) {
+    if (row.raw[dimension] !== null) continue;
+    const alternate = pickMetric(metrics, metric);
+    if (!alternate) continue;
+    row.raw[dimension] = alternate.value;
+    row.dimensions[dimension] = winsorScore(alternate.value, distribution);
+    row.source_metrics[dimension] = {
+      metric,
+      value: alternate.value,
+      source: alternate.source_id,
+      reasoning_tier: alternate.reasoning_tier,
+      alternate_source: true,
+    };
+  }
 }
 
 export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
@@ -214,6 +238,7 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
     for (const dimension of NORMALIZATION_DIMENSIONS) {
       row.dimensions[dimension] = winsorScore(row.raw[dimension], distributions[dimension]);
     }
+    applyAlternates(row, measurementIndex.get(row.model_key));
   }
 
   return {

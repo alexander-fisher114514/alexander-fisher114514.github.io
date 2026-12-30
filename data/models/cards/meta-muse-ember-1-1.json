@@ -203,7 +203,7 @@
   "relations": {
     "alternatives": [
       "openai-gpt-6-3-astra",
-      "google-gemini-4-carbon",
+      "google-gemini-4-argon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

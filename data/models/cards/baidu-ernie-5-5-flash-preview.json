@@ -50,7 +50,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 1024000,
-      "composite_score": 61.16,
+      "composite_score": 51.26,
       "value_score": 95.09,
       "est_cost_per_task_usd": 1.353846,
       "ttft_ms": null,
@@ -59,13 +59,17 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": null,
-      "highlights": [],
+      "score": 14.14,
+      "highlights": [
+        "P5–P95 分位归一化得分 14.14，属于基础够用或偏科区间（信源：OpenRouter API · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
+        "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
       ],
       "best_for": "复杂推理、数学推导与多步任务拆解",
-      "source_refs": []
+      "source_refs": [
+        "openrouter"
+      ]
     },
     "coding_tools": {
       "score": 11.31,
@@ -236,8 +240,8 @@
   },
   "relations": {
     "alternatives": [
-      "openai-gpt-6-2-sol",
-      "moonshotai-kimi-k3-2-flash",
+      "xiaomi-mimo-v2-6-pro",
+      "openai-gpt-6-2-astra",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
