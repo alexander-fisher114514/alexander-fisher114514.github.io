@@ -2,7 +2,7 @@
   "schemaVersion": "price-page-hash-state-v1",
   "baseline": true,
   "createdAt": "2026-12-29T08:58:22.599Z",
-  "updatedAt": "2026-12-29T12:51:18.428Z",
+  "updatedAt": "2026-12-30T03:32:21.095Z",
   "pages": {
     "aliyun-bailian": {
       "hash": "2e3786afab705ce2899f3dba872a6529781033be788012cd3540b268c7f9f2d4",
@@ -69,9 +69,9 @@
       "url": "https://platform.kimi.com/docs/pricing/chat"
     },
     "openai-api-pricing": {
-      "hash": "0cdf8653ce2ef57c417f9efd3ec7f972170cf6188a67904e17f30b25b1dd241e",
+      "hash": "07e17ba766fffe06805f839df2c9551373ef8f12ae749f7c7eeb20f6569b53b9",
       "firstSeen": "2026-12-29T08:58:22.599Z",
-      "lastChanged": null,
+      "lastChanged": "2026-12-30T03:32:21.095Z",
       "lastStatus": 200,
       "lastError": null,
       "url": "https://platform.openai.com/docs/pricing"

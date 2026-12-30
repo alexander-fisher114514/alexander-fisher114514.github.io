@@ -1,6 +1,6 @@
-# Pricing page change digest — 2026-12-29T12:51:18.428Z
+# Pricing page change digest — 2026-12-30T03:32:21.095Z
 
-- Run at: `2026-12-29T12:51:18.428Z`
+- Run at: `2026-12-30T03:32:21.095Z`
 - Baseline run: no
 - Summary: 15 watched · 15 fetched · 0 failed · 1 changed · 0 new
 
@@ -8,13 +8,13 @@
 
 | Vendor | Page | Previous hash | New hash | Detected at |
 | --- | --- | --- | --- | --- |
-| Tencent Cloud | [腾讯云 TokenHub 大模型服务平台 模型价格](https://cloud.tencent.com/document/product/1823/130055) | `d24343ccfbe9…` | `d0f68bf4b19a…` | 2026-12-29T12:51:18.428Z |
+| OpenAI | [OpenAI API Pricing](https://platform.openai.com/docs/pricing) | `0cdf8653ce2e…` | `07e17ba766ff…` | 2026-12-30T03:32:21.095Z |
 
 Full hashes:
 
-- **Tencent Cloud — 腾讯云 TokenHub 大模型服务平台 模型价格** (`tencent-tokenhub`)
-  - previous: `d24343ccfbe9bd3d512025d2f6a7ea7f70d70507738bb65316daf2de5bba4f38`
-  - current:  `d0f68bf4b19ac3e10130b176d1a9b5d58e10e84b5db669250a4946efc5518aef`
+- **OpenAI — OpenAI API Pricing** (`openai-api-pricing`)
+  - previous: `0cdf8653ce2ef57c417f9efd3ec7f972170cf6188a67904e17f30b25b1dd241e`
+  - current:  `07e17ba766fffe06805f839df2c9551373ef8f12ae749f7c7eeb20f6569b53b9`
 
 ---
 
