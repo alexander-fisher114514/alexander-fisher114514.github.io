@@ -230,8 +230,8 @@
   },
   "relations": {
     "alternatives": [
+      "google-gemini-4-argon",
       "meta-muse-ember-1-1",
-      "google-gemini-4-neon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

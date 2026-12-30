@@ -246,8 +246,8 @@
   },
   "relations": {
     "alternatives": [
-      "tencent-hy4",
       "anthropic-claude-sonnet-5-5",
+      "openai-gpt-6-1-terra",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

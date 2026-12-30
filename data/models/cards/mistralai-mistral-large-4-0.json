@@ -225,7 +225,7 @@
   "relations": {
     "alternatives": [
       "z-ai-glm-5-4",
-      "qwen-qwen4-max",
+      "tencent-hy4",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

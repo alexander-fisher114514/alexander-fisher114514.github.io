@@ -54,7 +54,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "composite_score": 80.32,
+      "composite_score": 71.18,
       "value_score": null,
       "est_cost_per_task_usd": null,
       "ttft_ms": null,
@@ -72,13 +72,17 @@
       "source_refs": []
     },
     "coding_tools": {
-      "score": null,
-      "highlights": [],
+      "score": 49.48,
+      "highlights": [
+        "P5–P95 分位归一化得分 49.48，属于基础够用或偏科区间（信源：OpenRouter 快照镜像 · alternate_source · 2026-12-30）。"
+      ],
       "pitfalls": [
-        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
+        "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
-      "source_refs": []
+      "source_refs": [
+        "openrouter"
+      ]
     },
     "language_instruction": {
       "score": 92.43,
@@ -215,9 +219,9 @@
   },
   "relations": {
     "alternatives": [
-      "deepseek-deepseek-v4-1-flash-1214",
+      "openai-gpt-6-3-astra",
       "meta-muse-ember-1-1",
-      "openai-gpt-6-3-astra"
+      "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
       "mineru",

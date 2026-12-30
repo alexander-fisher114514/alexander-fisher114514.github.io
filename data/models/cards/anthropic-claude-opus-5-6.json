@@ -205,7 +205,7 @@
   "relations": {
     "alternatives": [
       "google-gemini-4-hydrogen",
-      "moonshotai-kimi-k3-2-flash",
+      "google-gemini-4-neon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

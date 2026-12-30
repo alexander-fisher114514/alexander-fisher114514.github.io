@@ -213,7 +213,7 @@
   "relations": {
     "alternatives": [
       "moonshotai-kimi-k3-1-pro",
-      "tencent-hy4",
+      "openai-gpt-6-1-terra",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

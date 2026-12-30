@@ -8,12 +8,14 @@ import {
   SITE_NAME,
   daysBetween,
   getAllTools,
+  getOssToolCount,
   getToolCategories,
 } from '../../lib/hub-data';
 import { svgIcon, toolLogoHtml } from '../../lib/icons';
 
 const categories = getToolCategories();
 const tools = getAllTools();
+const ossCount = getOssToolCount().toLocaleString('en-US');
 const catMap = new Map(categories.map((c) => [c.id, c.label_zh]));
 const snapshotDate = tools[0]?.last_verified_at || '2026-12-29';
 
@@ -40,7 +42,7 @@ const enrichedTools = tools.map((t) => ({
     title="GitHub 开源工具库"
     description="聚焦解决真实效率痛点的活跃开源项目，逐项标注部署硬件门槛、开源许可协议、维护状态及推荐搭配的模型与基础设施。"
     snapshotDate={snapshotDate}
-    extraMeta={[`共收录 ${tools.length} 个核验项目`, '严禁破解黑灰产与空壳链接合集']}
+    extraMeta={[`精选 ${tools.length} 项 · 开源全库 ${ossCount} 项`, '严禁破解黑灰产与空壳链接合集']}
   />
 
   <!-- 一级场景分类 + 二级部署门槛/协议/90天维护筛选 -->
@@ -247,6 +249,157 @@ const enrichedTools = tools.map((t) => ({
       });
 
       applyToolFilters();
+    })();
+  </script>
+
+  <section id="oss-library" class="oss-library" aria-labelledby="oss-title">
+    <div class="s-label">
+      <h2 id="oss-title">开源工具全库</h2>
+      <small>OPEN SOURCE LIBRARY · {ossCount}</small>
+    </div>
+
+    <div class="panel tools-filter-box">
+      <label class="search-box">
+        <input type="search" id="oss-search" placeholder="搜索仓库名或简介..." autocomplete="off" aria-label="搜索开源工具全库" />
+      </label>
+      <div class="tools-sub-filters">
+        <div class="pill-bar" id="oss-scenario-pills" role="group" aria-label="按场景筛选全库">
+          <button type="button" data-oss-cat="all" class="active">全部</button>
+          {categories.map((cat) => (
+            <button type="button" data-oss-cat={cat.id}>{cat.label_zh}</button>
+          ))}
+        </div>
+        <div class="tools-sub-end">
+          <select id="oss-sort" aria-label="全库排序方式">
+            <option value="stars">按 Star 数排序</option>
+            <option value="name">按 owner/repo 排序</option>
+          </select>
+          <span class="oss-count" id="oss-count" aria-live="polite">加载中…</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalog-grid-3" id="oss-grid"></div>
+
+    <div class="panel oss-empty" id="oss-empty" hidden>当前筛选组合下暂无匹配工具</div>
+
+    <div class="oss-more">
+      <button type="button" class="btn btn--sm" id="oss-more" hidden></button>
+    </div>
+
+    <template id="oss-card">
+      <article class="panel panel--interactive tool-card oss-card">
+        <div class="tool-card-head">
+          <svg class="lib-logo" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,0.12)" />
+            <text x="18" y="22.5" text-anchor="middle" font-size="13" font-weight="700" font-family="monospace" fill="#e5e5e5"></text>
+          </svg>
+          <div>
+            <h3></h3>
+            <small data-oss="repo"></small>
+            <small data-oss="scenario"></small>
+          </div>
+          <span class="tool-stars" title="GitHub Stars 快照"></span>
+        </div>
+        <p class="tool-desc"></p>
+        <div class="tool-badges">
+          <span class="tag"></span>
+        </div>
+        <div class="tool-foot">
+          <small></small>
+          <a class="tool-gh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+    </template>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const BATCH = 30;
+      const grid = document.getElementById('oss-grid');
+      const tpl = document.getElementById('oss-card');
+      const searchInput = document.getElementById('oss-search');
+      const sortSel = document.getElementById('oss-sort');
+      const pills = document.getElementById('oss-scenario-pills');
+      const countEl = document.getElementById('oss-count');
+      const moreBtn = document.getElementById('oss-more');
+      const emptyBox = document.getElementById('oss-empty');
+      const labels = Object.fromEntries(
+        [...pills.querySelectorAll('[data-oss-cat]')].map((b) => [b.dataset.ossCat, b.textContent])
+      );
+      const fmt = (n) => n.toLocaleString('en-US');
+
+      let items = [];
+      let matched = [];
+      let shown = 0;
+      let activeCat = 'all';
+
+      function buildCard(item) {
+        const card = tpl.content.firstElementChild.cloneNode(true);
+        const repo = item.name.slice(item.name.indexOf('/') + 1);
+        const set = (selector, text) => (card.querySelector(selector).textContent = text);
+        set('svg text', repo.slice(0, 2).toUpperCase());
+        set('h3', repo);
+        set('[data-oss="repo"]', item.name);
+        set('[data-oss="scenario"]', labels[item.site_scenario]);
+        set('.tool-stars', `★ ${(item.stars / 1000).toFixed(1)}k`);
+        set('.tool-desc', item.intro);
+        set('.tag', item.license);
+        set('.tool-foot small', `核验于 ${item.verified_date}`);
+        card.querySelector('.tool-gh').href = item.url;
+        return card;
+      }
+
+      function renderBatch() {
+        const next = matched.slice(shown, shown + BATCH);
+        grid.append(...next.map(buildCard));
+        shown += next.length;
+        countEl.textContent = `显示 ${fmt(shown)} / ${fmt(matched.length)} 项`;
+        moreBtn.textContent = `已显示 ${fmt(shown)} / ${fmt(matched.length)} · 加载更多`;
+        moreBtn.hidden = shown >= matched.length;
+        emptyBox.hidden = matched.length > 0;
+      }
+
+      function applyFilters() {
+        if (!items.length) return;
+        const q = searchInput.value.trim().toLowerCase();
+        matched = items.filter(
+          (i) =>
+            (activeCat === 'all' || i.site_scenario === activeCat) &&
+            (!q || i.name.toLowerCase().includes(q) || i.intro.toLowerCase().includes(q))
+        );
+        matched.sort(
+          sortSel.value === 'name' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => b.stars - a.stars
+        );
+        shown = 0;
+        grid.replaceChildren();
+        renderBatch();
+      }
+
+      pills.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-oss-cat]');
+        if (!btn) return;
+        activeCat = btn.dataset.ossCat;
+        pills.querySelectorAll('[data-oss-cat]').forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+      searchInput.addEventListener('input', applyFilters);
+      sortSel.addEventListener('change', applyFilters);
+      moreBtn.addEventListener('click', renderBatch);
+
+      fetch('/data/tools-oss.json')
+        .then((res) => {
+          if (!res.ok) throw new Error(`tools-oss.json ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          items = data;
+          applyFilters();
+        })
+        .catch((err) => {
+          countEl.textContent = '全库加载失败，请刷新重试';
+          console.error(err);
+        });
     })();
   </script>
 </BaseLayout>

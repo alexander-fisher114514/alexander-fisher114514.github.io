@@ -209,7 +209,7 @@
   "relations": {
     "alternatives": [
       "anthropic-claude-opus-5-5",
-      "tencent-hy4",
+      "moonshotai-kimi-k3-1-pro",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

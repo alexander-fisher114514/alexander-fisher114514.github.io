@@ -427,6 +427,10 @@ export function getAllTools(): ToolItem[] {
   return readJsonSync<ToolItem[]>('data/tools/tools.json').filter((t) => !t.is_fixture_example);
 }
 
+export function getOssToolCount(): number {
+  return readJsonSync<unknown[]>('public/data/tools-oss.json').length;
+}
+
 export const DEPLOY_DIFFICULTY_LABELS: Record<ToolItem['deploy_difficulty'], string> = {
   web_ready: '在线免部署',
   desktop_app: '桌面客户端',

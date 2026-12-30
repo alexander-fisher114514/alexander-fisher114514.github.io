@@ -51,7 +51,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "composite_score": 55.14,
+      "composite_score": 48.14,
       "value_score": 80.42,
       "est_cost_per_task_usd": 2.284615,
       "ttft_ms": null,
@@ -60,13 +60,17 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": null,
-      "highlights": [],
+      "score": 21.9,
+      "highlights": [
+        "P5–P95 分位归一化得分 21.9，属于基础够用或偏科区间（信源：OpenRouter 快照镜像 · alternate_source · 2026-12-30）。"
+      ],
       "pitfalls": [
-        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
+        "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
       ],
       "best_for": "复杂推理、数学推导与多步任务拆解",
-      "source_refs": []
+      "source_refs": [
+        "openrouter"
+      ]
     },
     "coding_tools": {
       "score": 16.67,
@@ -237,8 +241,8 @@
   },
   "relations": {
     "alternatives": [
-      "moonshotai-kimi-k3-1-pro",
-      "anthropic-claude-sonnet-5-5",
+      "qwen-qwen4-max",
+      "anthropic-claude-fable-5-2",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
