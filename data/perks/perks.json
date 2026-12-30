@@ -633,11 +633,11 @@
     "is_crypto_excluded_checked": true,
     "expires_at": null,
     "requirements": {
-      "credit_card": "foreign_card_required",
+      "credit_card": "none",
       "new_user_only": true,
-      "region_note": "全球；GitHub/Google 登录即开 Free；绑卡需 $1 验卡（官方自动全额退款，银行入账需数日）后额度翻倍生效"
+      "region_note": "全球；GitHub/Google 登录即开 Free；官方文档未写 Free 必须绑卡；若自行加卡会预扣 $1 验卡并自动全额退款（银行入账需数日）"
     },
-    "caveat": "Free 为硬上限，月度额度用尽 VM 会被暂停到下月重置；单机最高 4 vCPU / 8 GiB / 32 GB，并发与保存 VM 上限 10 台；$1 验卡不是消费，但会占用卡额度几天。",
+    "caveat": "Free 为硬上限，月度额度用尽 VM 会被暂停到下月重置；单机最高 4 vCPU / 8 GiB / 32 GB，并发与保存 VM 上限 10 台；$1 验卡不抵套餐费也不加额度，只是验卡。",
     "is_affiliate": false,
     "go_slug": null,
     "official_url": "https://www.freestyle.sh/docs/vms/pricing-and-limits",
@@ -886,11 +886,11 @@
     "is_crypto_excluded_checked": true,
     "expires_at": null,
     "requirements": {
-      "credit_card": "none",
+      "credit_card": "foreign_card_required",
       "new_user_only": false,
-      "region_note": "全球（除美国政府云区域）；资源只能在 home region 创建；绑卡要求未在本次抓取正文核实（标签为默认值）"
+      "region_note": "全球（除美国政府云区域）；资源只能在 home region 创建；官方 FAQ 写明注册需信用卡或可当信用卡用的借记卡做身份验证（不接受虚拟卡/预付卡/带 PIN 的借记卡）"
     },
-    "caveat": "Ampere A1 免费额度已从早期宣传的 4 OCPU/24 GB 下调到 2 OCPU/12 GB，网上旧教程按 4+24 开机会失败；热门区 ARM 库存常显示 Out of capacity，需蹲点或换区；升级付费账户后 Always Free 仍免费但超额会计费。",
+    "caveat": "验卡只做临时授权冻结、不实际扣费（银行通常 3-5 天解除）；Ampere A1 免费额度已从早期宣传的 4 OCPU/24 GB 下调到 2 OCPU/12 GB，网上旧教程按 4+24 开机会失败；热门区 ARM 库存常显示 Out of capacity，需蹲点或换区；升级付费账户后 Always Free 仍免费但超额会计费。",
     "is_affiliate": false,
     "go_slug": null,
     "official_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
@@ -982,7 +982,7 @@
       "new_user_only": true,
       "region_note": "国际站；新用户首单首月 $0，已关闭自动续费"
     },
-    "caveat": "首月 $0 属新户首单优惠，官网 Plans 文档只列标准价 $10/月，实时活动以订阅页为准；到期后不续费会停用，数据保留 14 天后释放。",
+    "caveat": "首月 $0 仅限新用户首单（官网文档：Launch 与 Launch AI 各可免费用 1 个月，以订阅页为准）；到期后不续费会停用，数据保留 14 天后释放。",
     "is_affiliate": false,
     "go_slug": null,
     "official_url": "https://lightvela.ai/docs/plans/",
@@ -1003,9 +1003,9 @@
     "requirements": {
       "credit_card": "none",
       "new_user_only": false,
-      "region_note": "全球 9 个区域（美/欧/亚）；每个团队首个 Always Free 免费；绑卡要求未在本次抓取正文核实（标签为默认值）"
+      "region_note": "全球 9 个区域（美/欧/亚）；官方帮助写明 Always Free 无需信用卡、无到期日；但托管需先关联 Matador 账号，且免费档在首次付费前需绑定手机号"
     },
-    "caveat": "Always Free 只有 1 个服务器槽位，4 GB 内存全部分给这一台；超额按 GB 和百万次操作计费；同平台另有 Altare Go 临时机（每次最长 12 小时，最多 3 台）。",
+    "caveat": "Always Free 只有 1 个服务器槽位，4 GB 内存全部分给这一台；绑手机号不等于绑卡，但不想留手机号的要想清楚；超额按 GB 和百万次操作计费；同平台另有 Altare Go 临时机（每次最长 12 小时，最多 3 台）。",
     "is_affiliate": false,
     "go_slug": null,
     "official_url": "https://altare.gg/en/",
@@ -1072,7 +1072,7 @@
     "requirements": {
       "credit_card": "none",
       "new_user_only": true,
-      "region_note": "全球；免费机不能用 VPN/代理/机房 IP 启动；满员时排队"
+      "region_note": "全球；免费机不能用 VPN/代理/机房 IP 启动；满员时排队；绑卡要求官网未写明（credit_card 取默认值 none）"
     },
     "caveat": "免费机不因闲置删除，但主机磁盘到 90% 可能被无快照删除，且付费/优先/CI VM 可顶掉免费槽位；实测排队 #4,637 且当前出口是机房 IP 禁止启动，性价比低。",
     "is_affiliate": false,
@@ -1095,7 +1095,7 @@
     "requirements": {
       "credit_card": "none",
       "new_user_only": true,
-      "region_note": "全球；Free 档无需信用卡；云桌面按唤醒时间 200 credits/小时计费"
+      "region_note": "全球；Free 档绑卡要求官网未写明（credit_card 取默认值 none）；云桌面按唤醒时间 200 credits/小时计费"
     },
     "caveat": "两组 credits 各自 30 天有效（2026-12-26 08:00 UTC 前发放的是 90 天）；连续休眠 14 天会被删机；休眠超 3 天 /opt 等目录可能丢失，文件放 /home/user 或 /workspace；8 vCPU/16 GB 与住宅 IP 需付费。",
     "is_affiliate": false,
