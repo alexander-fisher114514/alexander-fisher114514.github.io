@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29",
-  "description": "Curated 29-model flagship selection (29th slot: Gemini Helium placeholder awaiting data injection). Aliases map each upstream spelling to one canonical_model_id; thinking tiers stay in primary_reasoning_tier.",
+  "checked_at": "2026-12-31",
+  "description": "Curated 29-model flagship selection (29th slot: Gemini Helium, real data injected 2026-12-31). Aliases map each upstream spelling to one canonical_model_id; thinking tiers stay in primary_reasoning_tier.",
   "models": [
     {
       "canonical_model_id": "openai/gpt-6.3-astra",
@@ -234,7 +234,7 @@
       "primary_reasoning_tier": "max",
       "aliases": {
         "arena": "Kimi K3.2 Flash (Max)",
-        "livebench": null,
+        "livebench": "kimi-k3.2-flash",
         "ai_all_round_bench": null,
         "modeldial": "kimi-k3-2-flash",
         "epoch": null,
@@ -399,10 +399,15 @@
       "canonical_model_id": "google/gemini-helium",
       "display_name": "Gemini Helium",
       "vendor": "Google",
-      "primary_reasoning_tier": "default",
-      "aliases": {},
-      "data_status": "placeholder",
-      "data_note": "预留占位槽位：评分、定价、推理档位与实测数据均保持 null，待 Cue 另找信源注入；不编造任何数值。"
+      "primary_reasoning_tier": "xhigh",
+      "aliases": {
+        "arena": "Gemini Helium (xHigh)",
+        "livebench": "gemini-helium",
+        "ai_all_round_bench": "gemini-helium",
+        "modeldial": null,
+        "epoch": null,
+        "litellm": "gemini/gemini-helium"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T21:53:05.748Z",
+  "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
   "citations": {
@@ -3639,6 +3639,258 @@
         "done_tasks": 13,
         "cost_api_usd": 17.6,
         "cost_tps": 131.6
+      }
+    },
+    {
+      "source_id": "arena_ai",
+      "board": "arena-text-overall",
+      "metric": "arena_elo",
+      "model_name_raw": "Gemini Helium (xHigh)",
+      "canonical_model_id": "google/gemini-helium",
+      "reasoning_tier": "xhigh",
+      "value": 1503.4425261566125,
+      "unit": "elo",
+      "rank": 10,
+      "published_at": "2026-12-28",
+      "leaderboard_publish_date": "2026-12-28",
+      "same_date_comparison_required": true,
+      "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "organization": "google",
+        "vote_count": 5494,
+        "rating_lower": 1493.881243776723,
+        "rating_upper": 1513.003808536502,
+        "category": "overall",
+        "license": "Proprietary"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_coding",
+      "model_name_raw": "gemini-helium",
+      "canonical_model_id": "google/gemini-helium",
+      "reasoning_tier": null,
+      "value": 73.8,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "coding"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_reasoning",
+      "model_name_raw": "gemini-helium",
+      "canonical_model_id": "google/gemini-helium",
+      "reasoning_tier": null,
+      "value": 90.2,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "reasoning"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_long_agentic",
+      "model_name_raw": "gemini-helium",
+      "canonical_model_id": "google/gemini-helium",
+      "reasoning_tier": null,
+      "value": 72,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "long_agentic"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_research",
+      "model_name_raw": "gemini-helium",
+      "canonical_model_id": "google/gemini-helium",
+      "reasoning_tier": null,
+      "value": 91.4,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "research"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_design",
+      "model_name_raw": "gemini-helium",
+      "canonical_model_id": "google/gemini-helium",
+      "reasoning_tier": null,
+      "value": 76,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "design"
+      }
+    },
+    {
+      "source_id": "ai_decathlon",
+      "board": "ai-all-round-bench-decathlon",
+      "metric": "aiarb_total",
+      "model_name_raw": "Gemini 4 Helium",
+      "canonical_model_id": "google/gemini-helium",
+      "reasoning_tier": "xhigh",
+      "value": 67.5,
+      "unit": "score_0_100",
+      "rank": 9,
+      "published_at": "2026-12-19",
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "status": "ranked",
+        "effort": "xhigh",
+        "agent": "Antigravity CLI",
+        "done_tasks": 13,
+        "cost_api_usd": 180.4,
+        "cost_tps": 368.9
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_coding",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 71.8,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "coding"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_reasoning",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 90.1,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "reasoning"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_long_agentic",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 38.7,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "long_agentic"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_research",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 92.6,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "research"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_design",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 75.2,
+      "unit": "score_0_100",
+      "rank": null,
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "column": "design"
       }
     }
   ]

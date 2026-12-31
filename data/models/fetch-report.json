@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T21:53:05.748Z",
+  "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
-  "model_count": 28,
-  "measurement_rows": 392,
-  "pricing_rows": 28,
-  "leaderboard_rows": 165,
+  "model_count": 29,
+  "measurement_rows": 414,
+  "pricing_rows": 29,
+  "leaderboard_rows": 177,
   "modeldial_snapshot": {
     "batch_id": "frontend-owner-1bd4c3cfa9e8090a",
     "published_at": "2026-09-10T10:03:53.354Z",

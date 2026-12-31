@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T21:53:05.748Z",
+  "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
   "models": [
@@ -1499,14 +1499,17 @@
       "display_name": "Gemini Helium",
       "vendor": "Google",
       "reasoning_tiers": [
-        "default"
+        "low",
+        "medium",
+        "high",
+        "xhigh"
       ],
-      "primary_reasoning_tier": "default",
-      "context_window": null,
-      "max_output_tokens": null,
-      "open_weights": null,
+      "primary_reasoning_tier": "xhigh",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "open_weights": false,
       "release_date": "2026-12-18",
-      "knowledge_cutoff": null,
+      "knowledge_cutoff": "2026-03-01",
       "modalities": {
         "input": [
           "audio",
@@ -1521,18 +1524,30 @@
         "is_text_only": false
       },
       "capabilities": {
-        "reasoning": null,
-        "tool_calling": null,
-        "structured_output": null,
+        "reasoning": true,
+        "tool_calling": true,
+        "structured_output": true,
         "prompt_caching": null,
         "batch_api": null
       },
-      "sources": [],
+      "sources": [
+        "models_dev",
+        "openrouter",
+        "litellm_prices",
+        "arena_ai",
+        "livebench",
+        "ai_decathlon"
+      ],
       "commercial_ok": true,
       "is_fixture_example": false,
-      "aliases": {},
-      "data_status": "placeholder",
-      "data_note": "预留占位槽位：评分、定价、推理档位与实测数据均保持 null，待 Cue 另找信源注入；不编造任何数值。"
+      "aliases": {
+        "arena": "Gemini Helium (xHigh)",
+        "livebench": "gemini-helium",
+        "ai_all_round_bench": "gemini-helium",
+        "modeldial": null,
+        "epoch": null,
+        "litellm": "gemini/gemini-helium"
+      }
     }
   ]
 }
