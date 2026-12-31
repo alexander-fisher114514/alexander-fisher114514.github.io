@@ -101,6 +101,13 @@ const defaultCompare = [
     ]}
   />
 
+  <!-- 三套榜单入口：纯 LLM 能力榜 / 综合榜 / 分项同源榜 -->
+  <a class="mc-rankings-link" href="/rankings/" id="mc-rankings-link">
+    <span class="mc-rankings-link-k">NEW / 三套榜单</span>
+    <strong>纯 LLM 能力榜 · 综合榜 · 分项同源榜 →</strong>
+    <span class="mc-rankings-link-d">权重重调（硬能力 35/35/30 · 综合 70/10/15/5）、对数上下文、API + 官方订阅双轨性价比</span>
+  </a>
+
   <!-- 顶部视图 Tab 与筛选组 -->
   <div class="mc-toolbar">
     <div class="tabs" id="mc-view-tabs" role="tablist" aria-label="视图模式">
@@ -723,13 +730,13 @@ const defaultCompare = [
         if (countEl) countEl.textContent = `当前展示 ${list.length} / ${clientModels.length} 款模型`;
 
         const getVal = (m) => {
-          if (state.sortField === 'composite') return weightedScore(m);
+          if (state.sortField === 'composite') return m.compositeScore;
           if (state.sortField === 'value') return m.valueScore;
           if (state.sortField === 'ttft') return m.ttftMs;
           if (state.sortField === 'tps') return m.tps;
           if (state.sortField === 'context') return m.contextWindow;
           if (state.sortField === 'cost') return m.estCostPerTask;
-          return weightedScore(m);
+          return m.compositeScore;
         };
 
         list.sort((a, b) => {
@@ -752,7 +759,7 @@ const defaultCompare = [
           .map((m, idx) => {
             const on = state.compare.includes(m.slug);
             const c = on ? slotColor(m.slug) : '#fafafa';
-            const ws = weightedScore(m);
+            const ws = m.compositeScore;
             const isW = watched.includes(m.slug);
             return `
               <tr data-row-href="/models/${m.slug}/">
@@ -789,7 +796,7 @@ const defaultCompare = [
                   ${
                     ws !== null
                       ? `<div class="mc-bar-cell"><strong>${ws.toFixed(1)}</strong><span class="mc-mini-bar"><i style="--w:${ws}%;--c:${c}"></i></span></div>`
-                      : '<span class="null-text">暂无公开实测</span>'
+                      : '<span class="null-text">待补数据 · 暂不参评</span>'
                   }
                 </td>
                 <td>

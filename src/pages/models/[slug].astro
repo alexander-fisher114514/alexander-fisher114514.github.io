@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/models.css';
 import '../../styles/model-detail.css';
+import '../../styles/rankings.css';
 import {
   DIMENSION_KEYS,
   DEPLOY_DIFFICULTY_LABELS,
@@ -15,6 +16,8 @@ import {
   getAllNews,
   getAllTools,
   getRadarWeights,
+  getRankingRow,
+  getSubscriptions,
   resolveOutboundAction,
   type ModelCard,
 } from '../../lib/hub-data';
@@ -43,6 +46,19 @@ const primaryVariant = model.variants[0];
 const validDimsCount = countValidDimensions(model);
 const peerAvgDims = computePeerAverageDims(model);
 const modelDims = DIMENSION_KEYS.map((k) => model.dimensions[k]?.score ?? null);
+
+// New three-view rankings + API/official-subscription dual-track value (data/models/rankings.json)
+const ranking = getRankingRow(model.canonical_model_id);
+const subsDoc = getSubscriptions();
+const sub = ranking?.subscription ?? null;
+const fmtOrDash = (value: number | null | undefined): string =>
+  value === null || value === undefined ? '—' : value.toFixed(1);
+const fmtSubPrice = (currency: string | null, price: number | null, usdEquiv: number | null): string => {
+  if (price === null || price === undefined) return '价格未公开';
+  return currency === 'CNY' ? `¥${price}/月（≈ $${usdEquiv}/月）` : `$${price}/月`;
+};
+const subPaidPlans = sub?.paid_plans ?? [];
+const subCheapest = subPaidPlans[0] ?? null;
 
 // Build server-rendered SVG geometry for Slot [04] (Model vs Peer Average Baseline)
 const axes8 = axisIndexes(true);
@@ -188,6 +204,9 @@ const CHANNEL_TYPE_LABELS = {
     <span style="font:11.5px var(--mono);color:var(--dim)">
       主键：{model.canonical_model_id} · 核验于 {model.last_verified_at}
     </span>
+    <a class="md-back-link" href="/rankings/">
+      <span>三套榜单：纯 LLM 能力榜 / 综合榜 / 分项同源榜 →</span>
+    </a>
   </div>
 
   <!-- 首屏综合档案卡：插槽 [01] + [02] + [03] -->
@@ -258,17 +277,48 @@ const CHANNEL_TYPE_LABELS = {
 
       <div class="md-core-stats">
         <div class="md-stat-item">
-          <small>综合能力分</small>
-          <strong>{formatMetricOrNull(primaryVariant?.composite_score, { digits: 1 })}</strong>
-          <span>{validDimsCount}/8 维有公开数据</span>
+          <small>综合榜 · 综合分</small>
+          <strong>
+            {ranking && ranking.overall.eligible && ranking.overall.score !== null
+              ? formatMetricOrNull(ranking.overall.score, { digits: 1 })
+              : '暂不参评'}
+          </strong>
+          <span>
+            {ranking && ranking.overall.eligible
+              ? `综合榜 #${ranking.overall.rank} · ${ranking.overall.present}/8 维实测`
+              : `仅 ${ranking?.overall.present ?? 0}/8 维实测 · 门槛 ≥${ranking?.overall.gate ?? 5} 维`}
+          </span>
         </div>
         <div class="md-stat-item">
-          <small>性价比分</small>
-          <strong>{formatMetricOrNull(primaryVariant?.value_score, { digits: 1 })}</strong>
+          <small>纯 LLM 能力榜</small>
+          <strong>
+            {ranking && ranking.llm.eligible && ranking.llm.score !== null
+              ? formatMetricOrNull(ranking.llm.score, { digits: 1 })
+              : '待补数据'}
+          </strong>
           <span>
-            {primaryVariant?.est_cost_per_task_usd !== null && primaryVariant?.est_cost_per_task_usd !== undefined
-              ? `单任务约 $${primaryVariant.est_cost_per_task_usd.toFixed(2)}`
-              : '单任务价暂无公开实测'}
+            {ranking && ranking.llm.eligible
+              ? `纯 LLM 榜 #${ranking.llm.rank} · ${ranking.llm.present}/3 维`
+              : `硬能力仅 ${ranking?.llm.present ?? 0}/3 维 · 门槛 ≥${ranking?.llm.gate ?? 2} 维`}
+          </span>
+        </div>
+        <div class="md-stat-item">
+          <small>双轨性价比 · API + 订阅</small>
+          <strong>
+            {ranking && ranking.value.dual_score !== null
+              ? formatMetricOrNull(ranking.value.dual_score, { digits: 1 })
+              : '暂无公开实测'}
+          </strong>
+          <span>
+            API {fmtOrDash(ranking?.value.api_score)} · 订阅 {fmtOrDash(ranking?.value.subscription_score)}（最优 0.6/0.4 合成）
+          </span>
+        </div>
+        <div class="md-stat-item">
+          <small>有效上下文</small>
+          <strong>{formatContextWindow(primaryVariant?.context_window ?? null)}</strong>
+          <span>
+            上下文得分 {fmtOrDash(ranking?.dims.effective_context)}（log10 标度）· 最大输出{' '}
+            {formatContextWindow(primaryVariant?.max_output_tokens ?? null)}
           </span>
         </div>
         <div class="md-stat-item">
@@ -282,13 +332,6 @@ const CHANNEL_TYPE_LABELS = {
             {primaryVariant?.ttft_ms !== null && primaryVariant?.ttft_ms !== undefined
               ? `首字延迟 ${Math.round(primaryVariant.ttft_ms)} ms`
               : 'TTFT 暂无公开实测'}
-          </span>
-        </div>
-        <div class="md-stat-item">
-          <small>上下文上限</small>
-          <strong>{formatContextWindow(primaryVariant?.context_window ?? null)}</strong>
-          <span>
-            最大输出 {formatContextWindow(primaryVariant?.max_output_tokens ?? null)}
           </span>
         </div>
       </div>
@@ -560,6 +603,116 @@ const CHANNEL_TYPE_LABELS = {
     </section>
   </div>
 
+  <!-- [05B] API + 官方订阅双轨性价比（与 /rankings/ 口径一致） -->
+  <section class="panel md-subs-panel" id="subscription-section" data-slot="05b" data-reveal>
+    <div class="mc-panel-head">
+      <h2><span class="mc-idx">[05B]</span>API + 官方订阅双轨性价比</h2>
+      <a href="/rankings/?tab=overall" style="font:12px var(--mono);color:var(--muted)">在综合榜查看全部 →</a>
+    </div>
+
+    <div class="md-subs-grid">
+      <div class="md-subs-track">
+        <small>API 轨 · 单任务等效成本</small>
+        <strong>{fmtOrDash(ranking?.value.api_score)}</strong>
+        <p>
+          API 性价比分按 AI 十项全能单任务等效成本做 P5–P95 分位归一化（越省钱分越高）。
+          {primaryVariant?.est_cost_per_task_usd !== null && primaryVariant?.est_cost_per_task_usd !== undefined
+            ? `当前单任务等效成本约 $${primaryVariant.est_cost_per_task_usd.toFixed(2)}。`
+            : '该模型暂无公开单任务成本实测（保持待测，不补 0）。'}
+        </p>
+      </div>
+
+      <div class="md-subs-track md-subs-track--sub">
+        <small>官方订阅轨 · {sub?.status_label || '订阅信息待补'}</small>
+        <strong>{fmtOrDash(ranking?.value.subscription_score)}</strong>
+        {sub?.status === 'paid' && subCheapest ? (
+          <p>
+            覆盖该模型的最低官方月付订阅：<strong>{subCheapest.plan_name}</strong>（{subCheapest.provider}）·{' '}
+            {fmtSubPrice(subCheapest.currency, subCheapest.price_usd_monthly ?? subCheapest.price_cny_monthly, subCheapest.monthly_usd_equiv)}。
+            订阅轨按最低月付价做 log10 标度（$5 → 99 分，$200 → 10 分），人民币按 1 USD = {subsDoc.fx_cny_per_usd} CNY 折算。
+          </p>
+        ) : (
+          <p>{sub?.note || '暂无已核实覆盖该模型的一方 C 端订阅档；只按 API 轨计分。'}</p>
+        )}
+        {sub?.note && sub?.status === 'paid' && <p style="color:var(--muted)">{sub.note}</p>}
+      </div>
+
+      <div class="md-subs-track md-subs-track--formula">
+        <small>双轨合成 · 性价比分</small>
+        <strong>{fmtOrDash(ranking?.value.dual_score)}</strong>
+        <p>
+          {ranking && ranking.value.dual_score !== null && ranking.value.api_score !== null && ranking.value.subscription_score !== null
+            ? `0.6 × API ${fmtOrDash(ranking.value.api_score)} + 0.4 × 订阅 ${fmtOrDash(ranking.value.subscription_score)} = ${fmtOrDash(ranking.value.dual_score)}。`
+            : ranking && ranking.value.dual_score !== null
+              ? '只有一条轨可得，按可得轨计分。'
+              : 'API 与订阅两条轨都暂无数据，保持待测。'}
+          {' '}公式与权重见 <a href="/rankings/#formula" style="text-decoration:underline">/rankings/ 口径页</a>。
+        </p>
+      </div>
+    </div>
+
+    {sub && (sub.paid_plans.length > 0 || sub.free_plans.length > 0 || sub.unpriced_plans.length > 0) && (
+      <div class="rk-table-scroll md-subs-table-wrap">
+        <table class="rk-table rk-subs-table">
+          <thead>
+            <tr>
+              <th>官方订阅 / 方案</th>
+              <th>类型</th>
+              <th>月付标价</th>
+              <th>年付折合月价</th>
+              <th>附带额度 / API 对照</th>
+              <th>核验</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...sub.paid_plans, ...sub.free_plans, ...sub.unpriced_plans].map((plan) => (
+              <tr>
+                <td>
+                  <strong>{plan.plan_name}</strong>
+                  <div style="font-size:11px;color:var(--muted)">{plan.provider}</div>
+                </td>
+                <td>
+                  <span class="tag">
+                    {plan.plan_type === 'consumer_membership'
+                      ? 'C 端会员'
+                      : plan.plan_type === 'api_token_plan'
+                        ? 'API Token 订阅'
+                        : '编程 / Agent 订阅'}
+                  </span>
+                </td>
+                <td style="font-family:var(--mono)">
+                  {plan.price_usd_monthly !== null
+                    ? `$${plan.price_usd_monthly}/月`
+                    : plan.price_cny_monthly !== null
+                      ? `¥${plan.price_cny_monthly}/月（≈ $${plan.monthly_usd_equiv}）`
+                      : '未公开'}
+                </td>
+                <td style="font-family:var(--mono)">
+                  {plan.annual_price_usd !== null
+                    ? `$${plan.annual_price_usd}/月`
+                    : plan.annual_price_cny !== null
+                      ? `¥${plan.annual_price_cny}/月`
+                      : '—'}
+                </td>
+                <td>
+                  {plan.bundled_credit_usd_monthly !== null
+                    ? `含 $${plan.bundled_credit_usd_monthly}/月 ${plan.bundled_credit_kind || 'API 额度'} · `
+                    : ''}
+                  {plan.limits_details || plan.api_vs_sub_note || '官方未公开具体额度'}
+                </td>
+                <td style="font-family:var(--mono)">{plan.verified_at}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+
+    <p class="rk-note">
+      订阅价与额度来自各厂商官方公开定价页 / 官方帮助中心（{subsDoc.verified_at} 核验，快照见 data/models/subscriptions.json）；未公开额度保持 null，不猜测不编造。
+    </p>
+  </section>
+
   <!-- [06] 分档位多渠道价格表 + 月 Token 成本测算器 -->
   <section class="panel md-channels-panel" id="channels-section" data-slot="06" data-reveal>
     <div class="mc-panel-head">
@@ -699,7 +852,7 @@ const CHANNEL_TYPE_LABELS = {
               <div>
                 <strong>{alt.display_name}</strong>
                 <small>
-                  综合 {formatMetricOrNull(alt.variants[0]?.composite_score)} · 性价比{' '}
+                  综合榜 {formatMetricOrNull(alt.variants[0]?.composite_score)} · 双轨性价比{' '}
                   {formatMetricOrNull(alt.variants[0]?.value_score)}
                 </small>
               </div>
