@@ -298,6 +298,7 @@ const enrichedTools = tools.map((t) => ({
             <h3></h3>
             <small data-oss="repo"></small>
             <small data-oss="scenario"></small>
+            <small data-oss="category"></small>
           </div>
           <span class="tool-stars" title="GitHub Stars 快照"></span>
         </div>
@@ -342,6 +343,7 @@ const enrichedTools = tools.map((t) => ({
         set('h3', repo);
         set('[data-oss="repo"]', item.name);
         set('[data-oss="scenario"]', labels[item.site_scenario]);
+        set('[data-oss="category"]', item.category || '');
         set('.tool-stars', `★ ${(item.stars / 1000).toFixed(1)}k`);
         set('.tool-desc', item.intro);
         set('.tag', item.license);
