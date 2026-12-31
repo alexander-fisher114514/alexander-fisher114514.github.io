@@ -18,7 +18,22 @@ export const NORMALIZATION_PARAMS = {
   clamp_max: 99,
   speed_formula: '0.4 * ttft_score + 0.6 * tps_score',
   excluded_metrics: ['swe-bench-verified'],
+  context_scale: 'log10_absolute',
+  context_min_tokens: 32000,
+  context_max_tokens: 2000000,
 };
+
+// Log10 absolute context scale: 32K tokens -> 10, 2M tokens -> 99 (rounded to 2dp).
+// Fixes the old winsorized log1p cliff: 1,000,000 scored 10 while 1,048,576 scored 96.52.
+// With this scale 200K ≈ 49 and 1M ≈ 84, so context differences stay realistic.
+export function contextScore(contextWindow, params = NORMALIZATION_PARAMS) {
+  if (!isPositiveNumber(contextWindow)) return null;
+  const lo = Math.log10(params.context_min_tokens);
+  const hi = Math.log10(params.context_max_tokens);
+  const ratio = (Math.log10(contextWindow) - lo) / (hi - lo);
+  const clamped = Math.max(0, Math.min(1, ratio));
+  return round(params.score_min + clamped * (params.score_max - params.score_min), 2);
+}
 
 export const DIMENSION_METRICS = {
   reasoning: 'livebench_reasoning',
@@ -182,8 +197,9 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
         note: 'No commercial multimodal benchmark is included in PR-1.',
       },
       effective_context: {
-        metric: 'log1p(context_window)',
+        metric: 'log10_absolute_context_window',
         context_window: contextWindow,
+        score_method: 'log10_absolute_32k_to_2m_to_10_99',
         source: 'models_dev',
       },
       reliability: {
@@ -237,6 +253,10 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
 
   for (const row of rows) {
     for (const dimension of NORMALIZATION_DIMENSIONS) {
+      if (dimension === 'effective_context') {
+        row.dimensions[dimension] = contextScore(row.source_metrics.effective_context.context_window, NORMALIZATION_PARAMS);
+        continue;
+      }
       row.dimensions[dimension] = winsorScore(row.raw[dimension], distributions[dimension]);
     }
     applyAlternates(row, measurementIndex.get(row.model_key));

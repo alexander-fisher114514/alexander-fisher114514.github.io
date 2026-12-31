@@ -14,6 +14,7 @@ import {
   sourceMap,
   writeJson,
 } from './data-foundation-lib.mjs';
+import { buildRankings } from './ranking-lib.mjs';
 
 const DIMENSION_COPY = {
   reasoning: '复杂推理、数学推导与多步任务拆解',
@@ -137,18 +138,6 @@ function initials(vendor, displayName) {
   return (cleaned.slice(0, 2) || 'AI').toUpperCase();
 }
 
-function presetScore(dimensions, weights) {
-  let weighted = 0;
-  let totalWeight = 0;
-  for (const [key, weight] of Object.entries(weights)) {
-    const score = dimensions[key];
-    if (typeof score !== 'number' || !Number.isFinite(score) || weight <= 0) continue;
-    weighted += score * weight;
-    totalWeight += weight;
-  }
-  return totalWeight > 0 ? round(weighted / totalWeight, 2) : null;
-}
-
 function sourceDisplayName(id) {
   const map = {
     models_dev: 'models.dev',
@@ -190,6 +179,19 @@ function dimensionCard(row, dimension, checkedAt) {
   const provenance = meta?.alternate_source
     ? `信源：OpenRouter 快照镜像 · alternate_source · ${meta.measured_at}`
     : `信源：${srcLabel} · ${checkedAt}`;
+  if (dimension === 'effective_context') {
+    const tokens = meta?.context_window;
+    const tokenText = tokens >= 1000000 ? `${round(tokens / 1000000, 2)}M` : `${Math.round(tokens / 1000)}K`;
+    return {
+      score,
+      highlights: [
+        `上下文窗口 ${tokenText}，按 log10 绝对标度（32K→10 分，2M→99 分）计 ${score} 分；${provenance}。`,
+      ],
+      pitfalls: [DIMENSION_PITFALLS[dimension]],
+      best_for: DIMENSION_COPY[dimension],
+      source_refs: uniqueRefs,
+    };
+  }
   return {
     score,
     highlights: [
@@ -380,14 +382,26 @@ function buildVerdict(model, normalized, cost) {
 }
 
 export async function buildModelCards() {
-  const [catalogDoc, normalizedDoc, pricingDoc, measurementDoc, radarWeights, sourcesDoc] = await Promise.all([
+  const [catalogDoc, normalizedDoc, pricingDoc, measurementDoc, sourcesDoc, subscriptionsDoc, rankingConfig] = await Promise.all([
     readJson(path.join(DATA_DIR, 'catalog.json')),
     readJson(path.join(DATA_DIR, 'normalized.json')),
     readJson(path.join(DATA_DIR, 'pricing.json')),
     readJson(path.join(DATA_DIR, 'measurements.json')),
-    readJson(path.join(DATA_DIR, 'radar-weights.json')),
     loadSources(),
+    readJson(path.join(DATA_DIR, 'subscriptions.json')),
+    readJson(path.join(DATA_DIR, 'ranking-weights.json')),
   ]);
+  // New three-view rankings (LLM ability / overall / by-dimension) + dual-track value.
+  // Computed before cards so composite_score / value_score on every card match the new rankings.
+  const rankingsPreview = buildRankings({
+    normalizedDoc,
+    cards: [],
+    subscriptionsDoc,
+    config: rankingConfig,
+    generatedAt: normalizedDoc.generated_at,
+    snapshotDate: catalogDoc.checked_at || '2026-12-29',
+  });
+  const rankingByModel = new Map(rankingsPreview.rows.map((row) => [row.canonical_model_id, row]));
 
   let toolsList = [];
   let newsList = [];
@@ -412,7 +426,6 @@ export async function buildModelCards() {
     if (!metrics.has(row.metric) || metrics.get(row.metric).value === null) metrics.set(row.metric, row);
   }
   const checkedAt = catalogDoc.checked_at || '2026-12-29';
-  const balanced = radarWeights.presets.find((preset) => preset.id === 'balanced')?.weights || {};
 
   const draftCards = catalogDoc.models.map((model) => {
     const normalized = normalizedIndex.get(model.canonical_model_id);
@@ -429,7 +442,10 @@ export async function buildModelCards() {
     const dimensions = Object.fromEntries(
       NORMALIZATION_DIMENSIONS.map((dimension) => [dimension, dimensionCard(normalized, dimension, checkedAt)]),
     );
-    const composite = presetScore(normalized.dimensions, balanced);
+    const rankingRow = rankingByModel.get(model.canonical_model_id);
+    // composite_score = new 综合榜 score (null when below the ≥5/8 eligibility gate)
+    // value_score    = new API + official subscription dual-track value score
+    const composite = rankingRow?.overall?.score ?? null;
     const speed = normalized.source_metrics.speed;
     const aiarb = measurementIndex.get(`${model.canonical_model_id}@${model.primary_reasoning_tier}`)?.get('aiarb_total');
     const contextText = model.context_window
@@ -488,7 +504,7 @@ export async function buildModelCards() {
         context_window: model.context_window ?? null,
         max_output_tokens: model.max_output_tokens ?? null,
         composite_score: composite,
-        value_score: normalized.dimensions.value,
+        value_score: rankingRow?.value?.dual_score ?? null,
         est_cost_per_task_usd: cost,
         ttft_ms: speed?.ttft_ms ?? null,
         tps: speed?.tps ?? null,
@@ -505,6 +521,20 @@ export async function buildModelCards() {
         alternatives: [],
         recommended_tools: [],
         changelog_ids: [],
+      },
+      ranking: {
+        llm_score: rankingRow?.llm?.score ?? null,
+        llm_rank: rankingRow?.llm?.rank ?? null,
+        llm_eligible: rankingRow?.llm?.eligible ?? false,
+        overall_score: rankingRow?.overall?.score ?? null,
+        overall_rank: rankingRow?.overall?.rank ?? null,
+        overall_eligible: rankingRow?.overall?.eligible ?? false,
+        context_score: rankingRow?.dims?.effective_context ?? null,
+        dual_value_score: rankingRow?.value?.dual_score ?? null,
+        api_value_score: rankingRow?.value?.api_score ?? null,
+        subscription_value_score: rankingRow?.value?.subscription_score ?? null,
+        subscription_status: rankingRow?.subscription?.status ?? null,
+        subscription_min_monthly_usd: rankingRow?.value?.min_monthly_usd ?? null,
       },
       last_verified_at: checkedAt,
       sources: sourceEntries,
