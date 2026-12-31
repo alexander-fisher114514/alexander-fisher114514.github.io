@@ -28,7 +28,19 @@ test('ranking weights: LLM and overall weights each sum to 1 with explicit gates
   assert.equal(config.llm.eligibility.min_present_of_3, 2);
   assert.equal(config.overall.eligibility.min_present_of_8, 5);
   assert.deepEqual(Object.keys(config.overall.weights).sort(), [...OVERALL_DIMENSIONS].sort());
-  assert.ok(config.overall.weights.value_dual > 0.05 && config.overall.weights.value_dual <= 0.1);
+  // Plan A (2026-12-31): reliability (constant 50 across every model) weight is 0 and
+  // the remaining six weights are renormalized proportionally to the old
+  // 24.5 / 24.5 / 21 / 10 / 5 / 10 shares (÷ 0.95) so the active weights sum to 1.
+  const w = config.overall.weights;
+  assert.equal(w.reliability, 0);
+  const activeSum = Object.entries(w)
+    .filter(([key]) => key !== 'reliability')
+    .reduce((sum, [, value]) => sum + value, 0);
+  assert.ok(Math.abs(activeSum - 1) < 0.0001, `active overall weights sum ${activeSum}`);
+  for (const [key, base] of Object.entries({ reasoning: 0.245, coding_tools: 0.245, language_instruction: 0.21, effective_context: 0.1, speed: 0.05, value_dual: 0.1 })) {
+    assert.ok(Math.abs(w[key] - base / 0.95) < 1e-5, `${key} ${w[key]} vs ${base / 0.95}`);
+  }
+  assert.ok(w.value_dual > 0.05 && w.value_dual <= 0.11);
 });
 
 test('context score uses a log10 absolute scale: 32K=10, 2M=99, 200K~49, 1M~84', () => {
@@ -127,6 +139,52 @@ test('top ranks tell the right story: GPT-6.3 Astra leads 纯 LLM 能力榜; Dee
     assert.equal(row.rank, idx + 1);
     if (idx > 0) assert.ok(row.score <= rankings.rankings.overall[idx - 1].score);
   });
+});
+
+test('Plan A: reasoning is single-source LiveBench; the 3 former OpenRouter fallbacks stay null (待测)', () => {
+  const reasoning = rankings.by_dimension.reasoning;
+  assert.ok(reasoning.ranked.length > 0);
+  for (const item of reasoning.ranked) assert.equal(item.source, 'livebench');
+  // No normalized row sources reasoning from the OpenRouter snapshot any more.
+  for (const row of normalized.rows) {
+    assert.equal(row.source_metrics.reasoning.alternate_source, undefined, row.model_key);
+    if (row.dimensions.reasoning === null) assert.equal(row.source_metrics.reasoning.source, null, row.model_key);
+  }
+  for (const id of ['tencent/hy4', 'stepfun/step-5', 'baidu/ernie-5.5-flash-preview']) {
+    const row = rankings.rows.find((item) => item.canonical_model_id === id);
+    assert.ok(row, `missing row ${id}`);
+    assert.equal(row.dims.reasoning, null, `${id} reasoning`);
+    assert.equal(row.raw.reasoning, null, `${id} raw reasoning`);
+    assert.equal(row.sources.reasoning, null, `${id} reasoning source`);
+    assert.ok(reasoning.pending.some((item) => item.canonical_model_id === id), `${id} in reasoning pending`);
+    assert.equal(row.llm.present, 0, `${id} llm present`);
+    assert.equal(row.llm.eligible, false, `${id} llm eligible`);
+    assert.equal(row.llm.score, null, `${id} llm score`);
+    assert.equal(row.overall.eligible, false, `${id} overall eligible`);
+    assert.equal(row.overall.score, null, `${id} overall score`);
+  }
+  // The 3 dropped out of 综合榜 because their only reasoning evidence was the OpenRouter mirror.
+  assert.equal(rankings.rankings.overall.length, 23);
+  assert.equal(rankings.rankings.overall_pending.length, 6);
+});
+
+test('Plan A: reliability (weight 0) never moves the overall score; weighted present dims drive it', () => {
+  const reliabilityValues = new Set(rankings.rows.map((row) => row.dims.reliability).filter((value) => value !== null));
+  assert.deepEqual([...reliabilityValues], [50]);
+  for (const row of rankings.rows) {
+    if (!row.overall.eligible) continue;
+    let sum = 0;
+    let total = 0;
+    for (const [key, weight] of Object.entries(config.overall.weights)) {
+      if (!weight) continue;
+      const value = row.dims[key];
+      if (typeof value !== 'number') continue;
+      sum += value * weight;
+      total += weight;
+    }
+    const expected = Math.round((sum / total) * 100) / 100;
+    assert.equal(row.overall.score, expected, `${row.slug} overall score`);
+  }
 });
 
 test('by-dimension ranking lists all 7 single-dimension views with null rows at the bottom as pending', () => {

@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 524288,
-      "composite_score": 52.34,
+      "composite_score": 52.49,
       "value_score": 80.97,
       "est_cost_per_task_usd": 2.884615,
       "ttft_ms": null,
@@ -209,7 +209,7 @@
   "relations": {
     "alternatives": [
       "moonshotai-kimi-k3-1-pro",
-      "baidu-ernie-5-5-flash-preview",
+      "anthropic-claude-mythos-5-2",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -224,7 +224,7 @@
     "llm_score": 39.22,
     "llm_rank": 18,
     "llm_eligible": true,
-    "overall_score": 52.34,
+    "overall_score": 52.49,
     "overall_rank": 17,
     "overall_eligible": true,
     "context_score": 85.1,

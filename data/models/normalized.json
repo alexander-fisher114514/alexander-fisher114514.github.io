@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T09:34:59.916Z",
+  "generated_at": "2026-12-31T15:05:50.302Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
   "params": {
@@ -2009,7 +2009,7 @@
       "display_name": "Tencent Hy4",
       "reasoning_tier": "high",
       "dimensions": {
-        "reasoning": 21.9,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2019,7 +2019,7 @@
         "value": 80.51
       },
       "raw": {
-        "reasoning": 32,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2034,12 +2034,10 @@
       },
       "source_metrics": {
         "reasoning": {
-          "metric": "aa_intelligence_index@openrouter_snapshot",
-          "value": 32,
-          "source": "openrouter",
-          "reasoning_tier": null,
-          "measured_at": "2026-12-30",
-          "alternate_source": true
+          "metric": "livebench_reasoning",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "coding_tools": {
           "metric": "livebench_coding",
@@ -2095,7 +2093,7 @@
       "display_name": "Step 5",
       "reasoning_tier": "max",
       "dimensions": {
-        "reasoning": 34.84,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2105,7 +2103,7 @@
         "value": 50.86
       },
       "raw": {
-        "reasoning": 37,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2120,12 +2118,10 @@
       },
       "source_metrics": {
         "reasoning": {
-          "metric": "aa_intelligence_index@openrouter_snapshot",
-          "value": 37,
-          "source": "openrouter",
-          "reasoning_tier": null,
-          "measured_at": "2026-12-30",
-          "alternate_source": true
+          "metric": "livebench_reasoning",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "coding_tools": {
           "metric": "livebench_coding",
@@ -2349,7 +2345,7 @@
       "display_name": "ERNIE-5.5-Flash-Preview",
       "reasoning_tier": "high",
       "dimensions": {
-        "reasoning": 14.14,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2359,7 +2355,7 @@
         "value": 95.28
       },
       "raw": {
-        "reasoning": 29,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2374,12 +2370,10 @@
       },
       "source_metrics": {
         "reasoning": {
-          "metric": "aa_intelligence_index@openrouter_snapshot",
-          "value": 29,
-          "source": "openrouter",
-          "reasoning_tier": null,
-          "measured_at": "2026-12-30",
-          "alternate_source": true
+          "metric": "livebench_reasoning",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "coding_tools": {
           "metric": "livebench_coding",

@@ -50,7 +50,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 1024000,
-      "composite_score": 50.62,
+      "composite_score": null,
       "value_score": 95.28,
       "est_cost_per_task_usd": 1.353846,
       "ttft_ms": null,
@@ -59,17 +59,13 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 14.14,
-      "highlights": [
-        "P5–P95 分位归一化得分 14.14，属于基础够用或偏科区间（信源：OpenRouter 快照镜像 · alternate_source · 2026-12-30）。"
-      ],
+      "score": null,
+      "highlights": [],
       "pitfalls": [
-        "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
       "best_for": "复杂推理、数学推导与多步任务拆解",
-      "source_refs": [
-        "openrouter"
-      ]
+      "source_refs": []
     },
     "coding_tools": {
       "score": null,
@@ -254,9 +250,9 @@
     "llm_score": null,
     "llm_rank": null,
     "llm_eligible": false,
-    "overall_score": 50.62,
-    "overall_rank": 18,
-    "overall_eligible": true,
+    "overall_score": null,
+    "overall_rank": null,
+    "overall_eligible": false,
     "context_score": 85.1,
     "dual_value_score": 95.28,
     "api_value_score": 95.28,

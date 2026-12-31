@@ -48,12 +48,13 @@ export const DIMENSION_METRICS = {
 
 // Alternate sources fill a dimension only when its primary raw value is null. Their
 // distributions are fixed so they never shift the scores of primary-sourced models.
-// coding_tools is deliberately single-source locked to livebench_coding: neither
-// AI Decathlon (aiarb_total) nor the OpenRouter snapshot may fill or rank it, so a
-// model without a LiveBench score stays null on this dimension.
-export const ALTERNATE_METRICS = {
-  reasoning: { metric: 'aa_intelligence_index@openrouter_snapshot', distribution: { p5: 27.4, p95: 61.8 } },
-};
+// Plan A (2026-12-31): reasoning is single-source locked to livebench_reasoning as
+// well — the OpenRouter snapshot mirror (aa_intelligence_index@openrouter_snapshot)
+// used to fill reasoning for 3 models and is no longer mixed into the ranking, so a
+// model without a LiveBench Reasoning score stays null (待测) on this dimension.
+// coding_tools stays single-source locked to livebench_coding: neither AI Decathlon
+// (aiarb_total) nor the OpenRouter snapshot may fill or rank it.
+export const ALTERNATE_METRICS = {};
 
 export function quantile(values, p) {
   const nums = (Array.isArray(values) ? values : [])

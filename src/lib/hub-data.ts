@@ -845,7 +845,7 @@ export function getGlobalSearchIndex(): SearchEntry[] {
     },
     {
       title: '三套模型榜单：纯 LLM 能力榜 · 综合榜 · 分项同源榜',
-      subtitle: '硬能力 35/35/30、综合榜 70/10/15/5 权重与 API + 官方订阅双轨性价比',
+      subtitle: '纯 LLM 35/35/30、综合榜去可靠性死维后重归一权重与 API + 官方订阅双轨性价比',
       category: '栏目',
       href: '/rankings/',
       keywords: '榜单 排名 纯LLM 综合榜 分项 性价比 订阅 双轨',

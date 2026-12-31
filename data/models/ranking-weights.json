@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated_at": "2026-12-31",
   "context_scale": {
     "method": "log10_absolute",
@@ -36,25 +36,25 @@
     "id": "overall",
     "label_zh": "综合榜",
     "weights": {
-      "reasoning": 0.245,
-      "coding_tools": 0.245,
-      "language_instruction": 0.21,
-      "effective_context": 0.1,
-      "speed": 0.05,
-      "value_dual": 0.1,
-      "reliability": 0.05
+      "reasoning": 0.25789474,
+      "coding_tools": 0.25789474,
+      "language_instruction": 0.22105263,
+      "effective_context": 0.10526316,
+      "speed": 0.05263158,
+      "value_dual": 0.10526315,
+      "reliability": 0
     },
     "eligibility": {
       "min_present_of_8": 5
     },
-    "description": "硬能力 70%（推理 24.5% + 代码 24.5% + 语言 21%）+ 对数上下文 10% + 速度 5% + 双轨性价比 10% + 可靠性 5%；八维中至少 5 维有公开实测才参评。"
+    "description": "硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；可靠性权重 0（全员常数 50，仅展示不计分）。以上为去掉可靠性后按原比例（24.5 / 24.5 / 21 / 10 / 5 / 10）重归一的有效权重，六维合计 100%；八维中至少 5 维有公开实测才参评（覆盖门槛仍按八维计数，含可靠性实测）。"
   },
   "by_dimension": [
     {
       "key": "reasoning",
       "label_zh": "逻辑推理",
       "source_name": "LiveBench",
-      "source_note": "LiveBench Reasoning；缺测时由 OpenRouter 快照的 AA 智能指数镜像兜底",
+      "source_note": "单源锁定 LiveBench Reasoning，不由其它榜单补位（缺测保持待测；2026-12-31 方案 A 已移除 OpenRouter 快照兜底）",
       "raw_label": "LiveBench 推理分",
       "raw_unit": "分"
     },

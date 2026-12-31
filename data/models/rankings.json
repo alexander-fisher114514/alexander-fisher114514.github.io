@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T09:35:00.210Z",
+  "generated_at": "2026-12-31T15:05:50.534Z",
   "snapshot_date": "2026-12-29",
-  "config_version": "1.0.0",
+  "config_version": "1.1.0",
   "formulas": {
     "context_scale": {
       "method": "log10_absolute",
@@ -39,18 +39,18 @@
       "id": "overall",
       "label_zh": "综合榜",
       "weights": {
-        "reasoning": 0.245,
-        "coding_tools": 0.245,
-        "language_instruction": 0.21,
-        "effective_context": 0.1,
-        "speed": 0.05,
-        "value_dual": 0.1,
-        "reliability": 0.05
+        "reasoning": 0.25789474,
+        "coding_tools": 0.25789474,
+        "language_instruction": 0.22105263,
+        "effective_context": 0.10526316,
+        "speed": 0.05263158,
+        "value_dual": 0.10526315,
+        "reliability": 0
       },
       "eligibility": {
         "min_present_of_8": 5
       },
-      "description": "硬能力 70%（推理 24.5% + 代码 24.5% + 语言 21%）+ 对数上下文 10% + 速度 5% + 双轨性价比 10% + 可靠性 5%；八维中至少 5 维有公开实测才参评。"
+      "description": "硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；可靠性权重 0（全员常数 50，仅展示不计分）。以上为去掉可靠性后按原比例（24.5 / 24.5 / 21 / 10 / 5 / 10）重归一的有效权重，六维合计 100%；八维中至少 5 维有公开实测才参评（覆盖门槛仍按八维计数，含可靠性实测）。"
     }
   },
   "rows": [
@@ -116,7 +116,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 80.2,
+        "score": 81.79,
         "rank": 3
       },
       "subscription": {
@@ -353,8 +353,8 @@
           "coding_tools",
           "multimodal"
         ],
-        "score": 36.3,
-        "rank": 25
+        "score": 34.81,
+        "rank": 22
       },
       "subscription": {
         "status": "paid",
@@ -521,7 +521,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 60.08,
+        "score": 60.61,
         "rank": 14
       },
       "subscription": {
@@ -731,7 +731,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 59.55,
+        "score": 60.05,
         "rank": 15
       },
       "subscription": {
@@ -1076,7 +1076,7 @@
           "multimodal",
           "speed"
         ],
-        "score": 80.85,
+        "score": 82.56,
         "rank": 2
       },
       "subscription": {
@@ -1287,7 +1287,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 77.87,
+        "score": 79.34,
         "rank": 4
       },
       "subscription": {
@@ -1435,7 +1435,7 @@
           "multimodal",
           "speed"
         ],
-        "score": 72.57,
+        "score": 73.82,
         "rank": 8
       },
       "subscription": {
@@ -1646,7 +1646,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 67.03,
+        "score": 67.92,
         "rank": 10
       },
       "subscription": {
@@ -1815,8 +1815,8 @@
         "missing": [
           "multimodal"
         ],
-        "score": 38.86,
-        "rank": 24
+        "score": 38.27,
+        "rank": 21
       },
       "subscription": {
         "status": "paid",
@@ -2048,7 +2048,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 65.49,
+        "score": 66.3,
         "rank": 12
       },
       "subscription": {
@@ -2259,7 +2259,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 75.55,
+        "score": 76.9,
         "rank": 6
       },
       "subscription": {
@@ -2406,7 +2406,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 82.41,
+        "score": 84.12,
         "rank": 1
       },
       "subscription": {
@@ -2553,7 +2553,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 66.13,
+        "score": 66.98,
         "rank": 11
       },
       "subscription": {
@@ -2792,7 +2792,7 @@
           "language_instruction",
           "multimodal"
         ],
-        "score": 76.82,
+        "score": 78.64,
         "rank": 5
       },
       "subscription": {
@@ -2898,7 +2898,7 @@
           "multimodal",
           "speed"
         ],
-        "score": 68.32,
+        "score": 69.34,
         "rank": 9
       },
       "subscription": {
@@ -3193,7 +3193,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 53.58,
+        "score": 53.76,
         "rank": 16
       },
       "subscription": {
@@ -3491,7 +3491,7 @@
           "language_instruction",
           "multimodal"
         ],
-        "score": 60.11,
+        "score": 60.79,
         "rank": 13
       },
       "subscription": {
@@ -3768,8 +3768,8 @@
           "language_instruction",
           "multimodal"
         ],
-        "score": 47.61,
-        "rank": 21
+        "score": 47.45,
+        "rank": 18
       },
       "subscription": {
         "status": "paid",
@@ -3961,7 +3961,7 @@
           "language_instruction",
           "multimodal"
         ],
-        "score": 52.34,
+        "score": 52.49,
         "rank": 17
       },
       "subscription": {
@@ -4236,8 +4236,8 @@
           "multimodal",
           "speed"
         ],
-        "score": 40.79,
-        "rank": 23
+        "score": 40.28,
+        "rank": 20
       },
       "subscription": {
         "status": "not_mapped",
@@ -4353,7 +4353,7 @@
       "provider": "Tencent",
       "tier": "high",
       "dims": {
-        "reasoning": 21.9,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -4364,7 +4364,7 @@
         "value_dual": 80.51
       },
       "raw": {
-        "reasoning": 32,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "effective_context": 1048576,
@@ -4376,7 +4376,7 @@
         "ttft_ms": null
       },
       "sources": {
-        "reasoning": "openrouter",
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "effective_context": "models_dev",
@@ -4395,8 +4395,9 @@
       "llm": {
         "eligible": false,
         "gate": 2,
-        "present": 1,
+        "present": 0,
         "missing": [
+          "reasoning",
           "coding_tools",
           "language_instruction"
         ],
@@ -4404,16 +4405,17 @@
         "rank": null
       },
       "overall": {
-        "eligible": true,
+        "eligible": false,
         "gate": 5,
-        "present": 5,
+        "present": 4,
         "missing": [
+          "reasoning",
           "coding_tools",
           "language_instruction",
           "multimodal"
         ],
-        "score": 48.38,
-        "rank": 20
+        "score": null,
+        "rank": null
       },
       "subscription": {
         "status": "not_mapped",
@@ -4441,7 +4443,7 @@
       "provider": "StepFun",
       "tier": "max",
       "dims": {
-        "reasoning": 34.84,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -4452,7 +4454,7 @@
         "value_dual": 50.86
       },
       "raw": {
-        "reasoning": 37,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "effective_context": 1000000,
@@ -4464,7 +4466,7 @@
         "ttft_ms": null
       },
       "sources": {
-        "reasoning": "openrouter",
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "effective_context": "models_dev",
@@ -4483,8 +4485,9 @@
       "llm": {
         "eligible": false,
         "gate": 2,
-        "present": 1,
+        "present": 0,
         "missing": [
+          "reasoning",
           "coding_tools",
           "language_instruction"
         ],
@@ -4492,16 +4495,17 @@
         "rank": null
       },
       "overall": {
-        "eligible": true,
+        "eligible": false,
         "gate": 5,
-        "present": 5,
+        "present": 4,
         "missing": [
+          "reasoning",
           "coding_tools",
           "language_instruction",
           "multimodal"
         ],
-        "score": 48.87,
-        "rank": 19
+        "score": null,
+        "rank": null
       },
       "subscription": {
         "status": "not_mapped",
@@ -4583,8 +4587,8 @@
         "missing": [
           "multimodal"
         ],
-        "score": 41.67,
-        "rank": 22
+        "score": 41.24,
+        "rank": 19
       },
       "subscription": {
         "status": "not_mapped",
@@ -4667,8 +4671,8 @@
           "multimodal",
           "speed"
         ],
-        "score": 24.29,
-        "rank": 26
+        "score": 22.87,
+        "rank": 23
       },
       "subscription": {
         "status": "paid",
@@ -4802,7 +4806,7 @@
       "provider": "Baidu",
       "tier": "high",
       "dims": {
-        "reasoning": 14.14,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -4813,7 +4817,7 @@
         "value_dual": 95.28
       },
       "raw": {
-        "reasoning": 29,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "effective_context": 1048576,
@@ -4825,7 +4829,7 @@
         "ttft_ms": null
       },
       "sources": {
-        "reasoning": "openrouter",
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "effective_context": "models_dev",
@@ -4844,8 +4848,9 @@
       "llm": {
         "eligible": false,
         "gate": 2,
-        "present": 1,
+        "present": 0,
         "missing": [
+          "reasoning",
           "coding_tools",
           "language_instruction"
         ],
@@ -4853,16 +4858,17 @@
         "rank": null
       },
       "overall": {
-        "eligible": true,
+        "eligible": false,
         "gate": 5,
-        "present": 5,
+        "present": 4,
         "missing": [
+          "reasoning",
           "coding_tools",
           "language_instruction",
           "multimodal"
         ],
-        "score": 50.62,
-        "rank": 18
+        "score": null,
+        "rank": null
       },
       "subscription": {
         "status": "no_consumer_subscription",
@@ -4966,7 +4972,7 @@
         "missing": [
           "multimodal"
         ],
-        "score": 73.68,
+        "score": 74.93,
         "rank": 7
       },
       "subscription": {
@@ -5659,18 +5665,6 @@
     ],
     "llm_pending": [
       {
-        "slug": "baidu-ernie-5-5-flash-preview",
-        "canonical_model_id": "baidu/ernie-5.5-flash-preview",
-        "display_name": "ERNIE-5.5-Flash-Preview",
-        "provider": "Baidu",
-        "present": 1,
-        "gate": 2,
-        "missing": [
-          "coding_tools",
-          "language_instruction"
-        ]
-      },
-      {
         "slug": "google-gemini-4-argon",
         "canonical_model_id": "google/gemini-4-argon",
         "display_name": "Gemini 4 Argon",
@@ -5695,13 +5689,40 @@
         ]
       },
       {
+        "slug": "anthropic-claude-mythos-5-2",
+        "canonical_model_id": "anthropic/claude-mythos-5.2",
+        "display_name": "Claude Mythos 5.2",
+        "provider": "Anthropic",
+        "present": 0,
+        "gate": 2,
+        "missing": [
+          "reasoning",
+          "coding_tools",
+          "language_instruction"
+        ]
+      },
+      {
+        "slug": "baidu-ernie-5-5-flash-preview",
+        "canonical_model_id": "baidu/ernie-5.5-flash-preview",
+        "display_name": "ERNIE-5.5-Flash-Preview",
+        "provider": "Baidu",
+        "present": 0,
+        "gate": 2,
+        "missing": [
+          "reasoning",
+          "coding_tools",
+          "language_instruction"
+        ]
+      },
+      {
         "slug": "stepfun-step-5",
         "canonical_model_id": "stepfun/step-5",
         "display_name": "Step 5",
         "provider": "StepFun",
-        "present": 1,
+        "present": 0,
         "gate": 2,
         "missing": [
+          "reasoning",
           "coding_tools",
           "language_instruction"
         ]
@@ -5711,18 +5732,6 @@
         "canonical_model_id": "tencent/hy4",
         "display_name": "Tencent Hy4",
         "provider": "Tencent",
-        "present": 1,
-        "gate": 2,
-        "missing": [
-          "coding_tools",
-          "language_instruction"
-        ]
-      },
-      {
-        "slug": "anthropic-claude-mythos-5-2",
-        "canonical_model_id": "anthropic/claude-mythos-5.2",
-        "display_name": "Claude Mythos 5.2",
-        "provider": "Anthropic",
         "present": 0,
         "gate": 2,
         "missing": [
@@ -5739,7 +5748,7 @@
         "canonical_model_id": "google/gemini-4-carbon",
         "display_name": "Gemini 4 Carbon",
         "provider": "Google",
-        "score": 82.41,
+        "score": 84.12,
         "present": 7,
         "dims": {
           "reasoning": 84.5,
@@ -5767,7 +5776,7 @@
         "canonical_model_id": "anthropic/claude-opus-5.6",
         "display_name": "Claude Opus 5.6",
         "provider": "Anthropic",
-        "score": 80.85,
+        "score": 82.56,
         "present": 6,
         "dims": {
           "reasoning": 98.18,
@@ -5795,7 +5804,7 @@
         "canonical_model_id": "openai/gpt-6.3-astra",
         "display_name": "GPT-6.3 Astra",
         "provider": "OpenAI",
-        "score": 80.2,
+        "score": 81.79,
         "present": 7,
         "dims": {
           "reasoning": 79.94,
@@ -5823,7 +5832,7 @@
         "canonical_model_id": "anthropic/claude-opus-5.5",
         "display_name": "Claude Opus 5.5",
         "provider": "Anthropic",
-        "score": 77.87,
+        "score": 79.34,
         "present": 7,
         "dims": {
           "reasoning": 99,
@@ -5851,7 +5860,7 @@
         "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
         "display_name": "DeepSeek V4.1 Flash 1214",
         "provider": "DeepSeek",
-        "score": 76.82,
+        "score": 78.64,
         "present": 6,
         "dims": {
           "reasoning": 89.06,
@@ -5879,7 +5888,7 @@
         "canonical_model_id": "google/gemini-4-neon",
         "display_name": "Gemini 4 Neon",
         "provider": "Google",
-        "score": 75.55,
+        "score": 76.9,
         "present": 7,
         "dims": {
           "reasoning": 75.38,
@@ -5907,7 +5916,7 @@
         "canonical_model_id": "google/gemini-helium",
         "display_name": "Gemini Helium",
         "provider": "Google",
-        "score": 73.68,
+        "score": 74.93,
         "present": 7,
         "dims": {
           "reasoning": 80.85,
@@ -5935,7 +5944,7 @@
         "canonical_model_id": "anthropic/claude-sonnet-5.6",
         "display_name": "Claude Sonnet 5.6",
         "provider": "Anthropic",
-        "score": 72.57,
+        "score": 73.82,
         "present": 6,
         "dims": {
           "reasoning": 71.73,
@@ -5963,7 +5972,7 @@
         "canonical_model_id": "moonshotai/kimi-k3.2-flash",
         "display_name": "Kimi K3.2 Flash",
         "provider": "Moonshot AI",
-        "score": 68.32,
+        "score": 69.34,
         "present": 6,
         "dims": {
           "reasoning": 79.94,
@@ -5991,7 +6000,7 @@
         "canonical_model_id": "anthropic/claude-sonnet-5.5",
         "display_name": "Claude Sonnet 5.5",
         "provider": "Anthropic",
-        "score": 67.03,
+        "score": 67.92,
         "present": 7,
         "dims": {
           "reasoning": 93.62,
@@ -6019,7 +6028,7 @@
         "canonical_model_id": "google/gemini-4-hydrogen",
         "display_name": "Gemini 4 Hydrogen",
         "provider": "Google",
-        "score": 66.13,
+        "score": 66.98,
         "present": 7,
         "dims": {
           "reasoning": 66.26,
@@ -6047,7 +6056,7 @@
         "canonical_model_id": "anthropic/claude-fable-5.2",
         "display_name": "Claude Fable 5.2",
         "provider": "Anthropic",
-        "score": 65.49,
+        "score": 66.3,
         "present": 7,
         "dims": {
           "reasoning": 68.09,
@@ -6075,7 +6084,7 @@
         "canonical_model_id": "qwen/qwen4-max",
         "display_name": "Qwen4 Max",
         "provider": "Alibaba",
-        "score": 60.11,
+        "score": 60.79,
         "present": 6,
         "dims": {
           "reasoning": 99,
@@ -6103,7 +6112,7 @@
         "canonical_model_id": "openai/gpt-6.2-sol",
         "display_name": "GPT-6.2 Sol",
         "provider": "OpenAI",
-        "score": 60.08,
+        "score": 60.61,
         "present": 7,
         "dims": {
           "reasoning": 84.5,
@@ -6131,7 +6140,7 @@
         "canonical_model_id": "openai/gpt-6.1-terra",
         "display_name": "GPT-6.1 Terra",
         "provider": "OpenAI",
-        "score": 59.55,
+        "score": 60.05,
         "present": 7,
         "dims": {
           "reasoning": 67.18,
@@ -6159,7 +6168,7 @@
         "canonical_model_id": "moonshotai/kimi-k3.1-pro",
         "display_name": "Kimi K3.1 Pro",
         "provider": "Moonshot AI",
-        "score": 53.58,
+        "score": 53.76,
         "present": 7,
         "dims": {
           "reasoning": 89.06,
@@ -6187,7 +6196,7 @@
         "canonical_model_id": "minimax/minimax-m4",
         "display_name": "MiniMax M4",
         "provider": "MiniMax",
-        "score": 52.34,
+        "score": 52.49,
         "present": 6,
         "dims": {
           "reasoning": 40.73,
@@ -6211,95 +6220,11 @@
       },
       {
         "rank": 18,
-        "slug": "baidu-ernie-5-5-flash-preview",
-        "canonical_model_id": "baidu/ernie-5.5-flash-preview",
-        "display_name": "ERNIE-5.5-Flash-Preview",
-        "provider": "Baidu",
-        "score": 50.62,
-        "present": 5,
-        "dims": {
-          "reasoning": 14.14,
-          "coding_tools": null,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 71.66,
-          "value": 95.28,
-          "value_dual": 95.28
-        },
-        "value": {
-          "api_score": 95.28,
-          "api_cost_per_task_usd": 1.353846,
-          "subscription_score": null,
-          "dual_score": 95.28,
-          "min_monthly_usd": null,
-          "subscription_status": "no_consumer_subscription"
-        }
-      },
-      {
-        "rank": 19,
-        "slug": "stepfun-step-5",
-        "canonical_model_id": "stepfun/step-5",
-        "display_name": "Step 5",
-        "provider": "StepFun",
-        "score": 48.87,
-        "present": 5,
-        "dims": {
-          "reasoning": 34.84,
-          "coding_tools": null,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 42.13,
-          "value": 50.86,
-          "value_dual": 50.86
-        },
-        "value": {
-          "api_score": 50.86,
-          "api_cost_per_task_usd": 6.530769,
-          "subscription_score": null,
-          "dual_score": 50.86,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 20,
-        "slug": "tencent-hy4",
-        "canonical_model_id": "tencent/hy4",
-        "display_name": "Tencent Hy4",
-        "provider": "Tencent",
-        "score": 48.38,
-        "present": 5,
-        "dims": {
-          "reasoning": 21.9,
-          "coding_tools": null,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 38.81,
-          "value": 80.51,
-          "value_dual": 80.51
-        },
-        "value": {
-          "api_score": 80.51,
-          "api_cost_per_task_usd": 2.284615,
-          "subscription_score": null,
-          "dual_score": 80.51,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 21,
         "slug": "z-ai-glm-5-4",
         "canonical_model_id": "z-ai/glm-5.4",
         "display_name": "GLM-5.4",
         "provider": "Z.ai",
-        "score": 47.61,
+        "score": 47.45,
         "present": 6,
         "dims": {
           "reasoning": 35.26,
@@ -6322,12 +6247,12 @@
         }
       },
       {
-        "rank": 22,
+        "rank": 19,
         "slug": "xiaomi-mimo-v2-6-pro",
         "canonical_model_id": "xiaomi/mimo-v2.6-pro",
         "display_name": "MiMo-V2.6-Pro",
         "provider": "Xiaomi",
-        "score": 41.67,
+        "score": 41.24,
         "present": 7,
         "dims": {
           "reasoning": 10,
@@ -6350,12 +6275,12 @@
         }
       },
       {
-        "rank": 23,
+        "rank": 20,
         "slug": "mistralai-mistral-large-4-0",
         "canonical_model_id": "mistralai/mistral-large-4-0",
         "display_name": "Mistral Large 4",
         "provider": "Mistral AI",
-        "score": 40.79,
+        "score": 40.28,
         "present": 6,
         "dims": {
           "reasoning": 35.26,
@@ -6378,12 +6303,12 @@
         }
       },
       {
-        "rank": 24,
+        "rank": 21,
         "slug": "anthropic-claude-haiku-5-5",
         "canonical_model_id": "anthropic/claude-haiku-5.5",
         "display_name": "Claude Haiku 5.5",
         "provider": "Anthropic",
-        "score": 38.86,
+        "score": 38.27,
         "present": 7,
         "dims": {
           "reasoning": 10,
@@ -6406,12 +6331,12 @@
         }
       },
       {
-        "rank": 25,
+        "rank": 22,
         "slug": "openai-gpt-6-2-astra",
         "canonical_model_id": "openai/gpt-6.2-astra",
         "display_name": "GPT-6.2 Astra",
         "provider": "OpenAI",
-        "score": 36.3,
+        "score": 34.81,
         "present": 5,
         "dims": {
           "reasoning": null,
@@ -6434,12 +6359,12 @@
         }
       },
       {
-        "rank": 26,
+        "rank": 23,
         "slug": "x-ai-grok-4-7",
         "canonical_model_id": "x-ai/grok-4.7",
         "display_name": "Grok 4.7",
         "provider": "xAI",
-        "score": 24.29,
+        "score": 22.87,
         "present": 6,
         "dims": {
           "reasoning": 12.46,
@@ -6463,6 +6388,20 @@
       }
     ],
     "overall_pending": [
+      {
+        "slug": "baidu-ernie-5-5-flash-preview",
+        "canonical_model_id": "baidu/ernie-5.5-flash-preview",
+        "display_name": "ERNIE-5.5-Flash-Preview",
+        "provider": "Baidu",
+        "present": 4,
+        "gate": 5,
+        "missing": [
+          "reasoning",
+          "coding_tools",
+          "language_instruction",
+          "multimodal"
+        ]
+      },
       {
         "slug": "google-gemini-4-argon",
         "canonical_model_id": "google/gemini-4-argon",
@@ -6492,6 +6431,34 @@
         ]
       },
       {
+        "slug": "stepfun-step-5",
+        "canonical_model_id": "stepfun/step-5",
+        "display_name": "Step 5",
+        "provider": "StepFun",
+        "present": 4,
+        "gate": 5,
+        "missing": [
+          "reasoning",
+          "coding_tools",
+          "language_instruction",
+          "multimodal"
+        ]
+      },
+      {
+        "slug": "tencent-hy4",
+        "canonical_model_id": "tencent/hy4",
+        "display_name": "Tencent Hy4",
+        "provider": "Tencent",
+        "present": 4,
+        "gate": 5,
+        "missing": [
+          "reasoning",
+          "coding_tools",
+          "language_instruction",
+          "multimodal"
+        ]
+      },
+      {
         "slug": "anthropic-claude-mythos-5-2",
         "canonical_model_id": "anthropic/claude-mythos-5.2",
         "display_name": "Claude Mythos 5.2",
@@ -6513,7 +6480,7 @@
       "key": "reasoning",
       "label_zh": "逻辑推理",
       "source_name": "LiveBench",
-      "source_note": "LiveBench Reasoning；缺测时由 OpenRouter 快照的 AA 智能指数镜像兜底",
+      "source_note": "单源锁定 LiveBench Reasoning，不由其它榜单补位（缺测保持待测；2026-12-31 方案 A 已移除 OpenRouter 快照兜底）",
       "raw_label": "LiveBench 推理分",
       "raw_unit": "分",
       "ranked": [
@@ -6739,39 +6706,6 @@
         },
         {
           "rank": 21,
-          "slug": "stepfun-step-5",
-          "canonical_model_id": "stepfun/step-5",
-          "display_name": "Step 5",
-          "provider": "StepFun",
-          "score": 34.84,
-          "raw": 37,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 22,
-          "slug": "tencent-hy4",
-          "canonical_model_id": "tencent/hy4",
-          "display_name": "Tencent Hy4",
-          "provider": "Tencent",
-          "score": 21.9,
-          "raw": 32,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 23,
-          "slug": "baidu-ernie-5-5-flash-preview",
-          "canonical_model_id": "baidu/ernie-5.5-flash-preview",
-          "display_name": "ERNIE-5.5-Flash-Preview",
-          "provider": "Baidu",
-          "score": 14.14,
-          "raw": 29,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 24,
           "slug": "x-ai-grok-4-7",
           "canonical_model_id": "x-ai/grok-4.7",
           "display_name": "Grok 4.7",
@@ -6782,7 +6716,7 @@
           "value": null
         },
         {
-          "rank": 25,
+          "rank": 22,
           "slug": "anthropic-claude-haiku-5-5",
           "canonical_model_id": "anthropic/claude-haiku-5.5",
           "display_name": "Claude Haiku 5.5",
@@ -6793,7 +6727,7 @@
           "value": null
         },
         {
-          "rank": 26,
+          "rank": 23,
           "slug": "xiaomi-mimo-v2-6-pro",
           "canonical_model_id": "xiaomi/mimo-v2.6-pro",
           "display_name": "MiMo-V2.6-Pro",
@@ -6812,6 +6746,12 @@
           "provider": "Anthropic"
         },
         {
+          "slug": "baidu-ernie-5-5-flash-preview",
+          "canonical_model_id": "baidu/ernie-5.5-flash-preview",
+          "display_name": "ERNIE-5.5-Flash-Preview",
+          "provider": "Baidu"
+        },
+        {
           "slug": "google-gemini-4-argon",
           "canonical_model_id": "google/gemini-4-argon",
           "display_name": "Gemini 4 Argon",
@@ -6822,6 +6762,18 @@
           "canonical_model_id": "openai/gpt-6.2-astra",
           "display_name": "GPT-6.2 Astra",
           "provider": "OpenAI"
+        },
+        {
+          "slug": "stepfun-step-5",
+          "canonical_model_id": "stepfun/step-5",
+          "display_name": "Step 5",
+          "provider": "StepFun"
+        },
+        {
+          "slug": "tencent-hy4",
+          "canonical_model_id": "tencent/hy4",
+          "display_name": "Tencent Hy4",
+          "provider": "Tencent"
         }
       ]
     },

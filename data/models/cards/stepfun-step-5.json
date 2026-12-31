@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 65536,
-      "composite_score": 48.87,
+      "composite_score": null,
       "value_score": 50.86,
       "est_cost_per_task_usd": 6.530769,
       "ttft_ms": null,
@@ -61,17 +61,13 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 34.84,
-      "highlights": [
-        "P5–P95 分位归一化得分 34.84，属于基础够用或偏科区间（信源：OpenRouter 快照镜像 · alternate_source · 2026-12-30）。"
-      ],
+      "score": null,
+      "highlights": [],
       "pitfalls": [
-        "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
       "best_for": "复杂推理、数学推导与多步任务拆解",
-      "source_refs": [
-        "openrouter"
-      ]
+      "source_refs": []
     },
     "coding_tools": {
       "score": null,
@@ -221,8 +217,8 @@
   },
   "relations": {
     "alternatives": [
-      "tencent-hy4",
       "anthropic-claude-mythos-5-2",
+      "google-gemini-4-argon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -237,9 +233,9 @@
     "llm_score": null,
     "llm_rank": null,
     "llm_eligible": false,
-    "overall_score": 48.87,
-    "overall_rank": 19,
-    "overall_eligible": true,
+    "overall_score": null,
+    "overall_rank": null,
+    "overall_eligible": false,
     "context_score": 84.08,
     "dual_value_score": 50.86,
     "api_value_score": 50.86,

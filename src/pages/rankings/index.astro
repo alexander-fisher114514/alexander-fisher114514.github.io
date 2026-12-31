@@ -54,6 +54,10 @@ function fmtScore(value: number | null | undefined): string {
   return value === null || value === undefined ? '—' : value.toFixed(1);
 }
 
+function pctWeight(weight: number): string {
+  return (weight * 100).toFixed(1).replace(/\.0$/, '');
+}
+
 function fmtRaw(key: string, raw: number | null): string {
   if (raw === null || raw === undefined) return '待测';
   if (key === 'effective_context') return formatContextWindow(raw);
@@ -115,7 +119,7 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
 
 <BaseLayout
   title={`三套模型榜单：纯 LLM 能力榜 · 综合榜 · 分项同源榜 (${rankings.rows.length} 款) | ${SITE_NAME}`}
-  description="纯 LLM 能力榜（推理 35% + 代码 35% + 语言 30%）、综合榜（硬能力 70% + 对数上下文 10% + 速度 5% + 双轨性价比 10% + 可靠性 5%）与七个分项同源原始榜；性价比按 API + 官方订阅双轨计分，缺测一律待测不补 0。"
+  description="纯 LLM 能力榜（推理 35% + 代码 35% + 语言 30%）、综合榜（硬能力 73.7% + 对数上下文 10.5% + 速度 5.3% + 双轨性价比 10.5%，可靠性权重 0 仅展示）与七个分项同源原始榜（每维单一主源 + 已测覆盖数）；性价比按 API + 官方订阅双轨计分，缺测一律待测不补 0。"
   canonicalPath="/rankings/"
   activeNav="models"
   wide={true}
@@ -146,18 +150,18 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
     </article>
     <article class="panel rk-top-card">
       <span class="rk-kicker">[02] 综合榜 #1</span>
-      <h2>硬能力 70% · 对数上下文 10% · 速度 5% · 双轨性价比 10% · 可靠性 5%</h2>
+      <h2>硬能力 73.7% · 对数上下文 10.5% · 速度 5.3% · 双轨性价比 10.5% · 可靠性 0%（仅展示）</h2>
       <div class="rk-top-name">
         <strong><a href={`/models/${topOverall.slug}/`}>{topOverall.display_name}</a></strong>
         <span class="rk-top-score">{fmtScore(topOverall.score)}</span>
       </div>
-      <p>{topOverall.provider} · 八维中至少 5 维有公开实测才参评。共 {overallRanked.length} 款参评，{overallPending.length} 款暂不参评。</p>
+      <p>{topOverall.provider} · 八维中至少 5 维有公开实测才参评（门槛按八维计数，含可靠性实测）；可靠性全员常数 50，权重归零不计分。共 {overallRanked.length} 款参评，{overallPending.length} 款暂不参评。</p>
     </article>
     <article class="panel rk-top-card">
       <span class="rk-kicker">[03] 分项同源原始榜</span>
       <h2>7 个单维视图</h2>
       <p style="margin-top:2px">
-        推理 / 代码 / 语言 / 上下文 / 速度 / 性价比 / 可靠性，每个维度只按它的单一信源排序（LiveBench、Arena.ai、models.dev、AI 十项全能、OpenRouter），缺测模型统一沉底标「待测」。
+        推理 / 代码 = LiveBench · 语言 = Arena.ai · 上下文 = models.dev · 速度 / API 性价比 = AI 十项全能 · 可靠性 = OpenRouter；每个维度只按它的单一主源排序并标出已测覆盖数，缺测模型统一沉底标「待测」。
       </p>
       <div class="rk-formula-line">
         <span class="rk-chip rk-chip--accent">单维单源</span>
@@ -199,9 +203,9 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
             <th style="width:52px">#</th>
             <th>模型与档位</th>
             <th class="rk-num">纯 LLM 能力分</th>
-            <th class="rk-num">推理 <small>35%</small></th>
-            <th class="rk-num">代码与工具 <small>35%</small></th>
-            <th class="rk-num">语言与指令 <small>30%</small></th>
+            <th class="rk-num">推理 <small>35% · LiveBench</small></th>
+            <th class="rk-num">代码与工具 <small>35% · LiveBench</small></th>
+            <th class="rk-num">语言与指令 <small>30% · Arena.ai</small></th>
             <th class="rk-num">双轨性价比</th>
             <th>官方订阅档</th>
             <th>档案</th>
@@ -266,6 +270,7 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
             <span class="rk-chip rk-chip--accent">{DIM_LABELS[key]} {(weight * 100).toFixed(1).replace(/\.0$/, '')}%</span>
           ))}
           <span class="rk-chip rk-chip--gold">门槛 ≥{cf.overall.eligibility.min_present_of_8}/8 维</span>
+          <span class="rk-chip rk-chip--mint">可靠性全员 50 · 权重 0 仅展示</span>
           <span class="rk-chip rk-chip--mint">上下文：32K→10 · 2M→99（log10）</span>
         </div>
       </div>
@@ -279,13 +284,13 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
             <th style="width:52px">#</th>
             <th>模型与档位</th>
             <th class="rk-num">综合分</th>
-            <th class="rk-num">推理 <small>24.5%</small></th>
-            <th class="rk-num">代码 <small>24.5%</small></th>
-            <th class="rk-num">语言 <small>21%</small></th>
-            <th class="rk-num">上下文 <small>10% · log</small></th>
-            <th class="rk-num">速度 <small>5%</small></th>
-            <th class="rk-num">双轨性价比 <small>10%</small></th>
-            <th class="rk-num">可靠性 <small>5%</small></th>
+            <th class="rk-num">推理 <small>{pctWeight(cf.overall.weights.reasoning)}% · LiveBench</small></th>
+            <th class="rk-num">代码 <small>{pctWeight(cf.overall.weights.coding_tools)}% · LiveBench</small></th>
+            <th class="rk-num">语言 <small>{pctWeight(cf.overall.weights.language_instruction)}% · Arena.ai</small></th>
+            <th class="rk-num">上下文 <small>{pctWeight(cf.overall.weights.effective_context)}% · models.dev</small></th>
+            <th class="rk-num">速度 <small>{pctWeight(cf.overall.weights.speed)}% · 十项全能</small></th>
+            <th class="rk-num">双轨性价比 <small>{pctWeight(cf.overall.weights.value_dual)}%</small></th>
+            <th class="rk-num">可靠性 <small>{pctWeight(cf.overall.weights.reliability)}% · 仅展示</small></th>
             <th>官方订阅档</th>
           </tr>
         </thead>
@@ -328,7 +333,7 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
     </div>
 
     <div class="rk-pending">
-      <h3>待补数据 / 暂不参评 <small>八维中不足 5 维有公开实测，不参与综合榜（也绝不会靠缺维度重归一化冲上榜首）</small></h3>
+      <h3>待补数据 / 暂不参评 <small>八维中不足 5 维有公开实测，不参与综合榜（门槛按八维计数，含可靠性实测；也绝不会靠缺维度重归一化冲上榜首）</small></h3>
       <div class="rk-pending-list">
         {overallPending.map((item) => (
           <span class="rk-pending-item">
@@ -363,6 +368,7 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
         <div class="rk-dim-head">
           <h3>{view.label_zh}</h3>
           <span class="rk-chip rk-chip--accent">单一信源：{view.source_name}</span>
+          <span class="rk-chip">已测 {view.ranked.length}/{rankings.rows.length} 款 · 待测 {view.pending.length} 款</span>
           <small>{view.source_note}</small>
         </div>
 
@@ -453,7 +459,7 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
     <div class="rk-formula-grid">
       <div class="rk-formula-card">
         <h3>① 归一化分（八维）</h3>
-        <p>推理 / 代码（单源锁定 LiveBench）/ 语言（Arena.ai Elo）/ 速度（AI 十项全能 TTFT·TPS）/ 可靠性（OpenRouter uptime）/ API 性价比（AI 十项全能单任务成本）：按 P5–P95 分位映射到 10–99，缺失保持 <code>null</code>。</p>
+        <p>推理 / 代码（单源锁定 LiveBench，推理已移除 OpenRouter 兜底）/ 语言（Arena.ai Elo）/ 速度（AI 十项全能 TTFT·TPS）/ 可靠性（OpenRouter uptime，全员常数 50，仅展示不计分）/ API 性价比（AI 十项全能单任务成本）：按 P5–P95 分位映射到 10–99，缺失保持 <code>null</code>。</p>
         <p>上下文之外的所有维度仍是原口径，分位分布与快照日不变。</p>
       </div>
       <div class="rk-formula-card">
@@ -471,7 +477,7 @@ const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.
         <h3>④ 三套榜单与参评门槛</h3>
         <ul>
           <li><strong>纯 LLM 能力榜</strong>：推理 35% + 代码与工具 35% + 语言与指令 30%；三维中 ≥2 维有实测才参评。</li>
-          <li><strong>综合榜</strong>：硬能力 70%（推理 24.5% + 代码 24.5% + 语言 21%）+ 对数上下文 10% + 速度 5% + 双轨性价比 10% + 可靠性 5%；八维中 ≥5 维有实测才参评（多模态暂无商用统一基准，全站保持 null）。</li>
+          <li><strong>综合榜</strong>：硬能力 73.7%（推理 {pctWeight(cf.overall.weights.reasoning)}% + 代码 {pctWeight(cf.overall.weights.coding_tools)}% + 语言 {pctWeight(cf.overall.weights.language_instruction)}%）+ 对数上下文 {pctWeight(cf.overall.weights.effective_context)}% + 速度 {pctWeight(cf.overall.weights.speed)}% + 双轨性价比 {pctWeight(cf.overall.weights.value_dual)}%；可靠性权重 {pctWeight(cf.overall.weights.reliability)}%（全员常数 50，仅展示不计分）。这是去掉可靠性后按原比例（24.5 / 24.5 / 21 / 10 / 5 / 10）重归一的结果。八维中 ≥5 维有实测才参评（门槛按八维计数，含可靠性实测；多模态暂无商用统一基准，全站保持 null）。</li>
           <li><strong>分项同源榜</strong>：七个单维视图各按单一信源原始值 / 归一化值排序，null 沉底标「待测」。</li>
           <li>通过门槛的模型按实际可得维度权重重归一化；未通过门槛的进「待补数据 / 暂不参评」，不给名次也不给分数。</li>
         </ul>

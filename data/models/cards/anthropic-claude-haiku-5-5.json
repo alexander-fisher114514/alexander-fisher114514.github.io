@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 128000,
-      "composite_score": 38.86,
+      "composite_score": 38.27,
       "value_score": 47.74,
       "est_cost_per_task_usd": 11.107692,
       "ttft_ms": null,
@@ -213,7 +213,7 @@
   "relations": {
     "alternatives": [
       "mistralai-mistral-large-4-0",
-      "openai-gpt-6-2-astra",
+      "xiaomi-mimo-v2-6-pro",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -228,8 +228,8 @@
     "llm_score": 26.23,
     "llm_rank": 22,
     "llm_eligible": true,
-    "overall_score": 38.86,
-    "overall_rank": 24,
+    "overall_score": 38.27,
+    "overall_rank": 21,
     "overall_eligible": true,
     "context_score": 84.08,
     "dual_value_score": 47.74,

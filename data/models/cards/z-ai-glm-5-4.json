@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 943718,
-      "composite_score": 47.61,
+      "composite_score": 47.45,
       "value_score": 68.1,
       "est_cost_per_task_usd": null,
       "ttft_ms": null,
@@ -221,8 +221,8 @@
   },
   "relations": {
     "alternatives": [
-      "tencent-hy4",
-      "stepfun-step-5",
+      "anthropic-claude-mythos-5-2",
+      "google-gemini-4-argon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -237,8 +237,8 @@
     "llm_score": 36.71,
     "llm_rank": 19,
     "llm_eligible": true,
-    "overall_score": 47.61,
-    "overall_rank": 21,
+    "overall_score": 47.45,
+    "overall_rank": 18,
     "overall_eligible": true,
     "context_score": 85.1,
     "dual_value_score": 68.1,
