@@ -53,7 +53,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 131072,
-      "composite_score": 49.78,
+      "composite_score": 49.72,
       "value_score": 99,
       "est_cost_per_task_usd": 0.692308,
       "ttft_ms": null,
@@ -77,20 +77,20 @@
     "coding_tools": {
       "score": 10,
       "highlights": [
-        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
-        "ai_decathlon"
+        "livebench"
       ]
     },
     "language_instruction": {
-      "score": 67.75,
+      "score": 67.85,
       "highlights": [
-        "P5–P95 分位归一化得分 67.75，处于主流稳健区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 67.85，处于主流稳健区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
       "pitfalls": [
         "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
@@ -136,9 +136,9 @@
       ]
     },
     "speed": {
-      "score": 33.14,
+      "score": 32.32,
       "highlights": [
-        "P5–P95 分位归一化得分 33.14，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 32.32，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
@@ -248,7 +248,7 @@
   "relations": {
     "alternatives": [
       "anthropic-claude-fable-5-2",
-      "qwen-qwen4-max",
+      "z-ai-glm-5-4",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

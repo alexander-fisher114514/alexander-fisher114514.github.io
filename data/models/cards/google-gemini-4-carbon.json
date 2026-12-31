@@ -37,7 +37,7 @@
     "license_note": null
   },
   "positioning": {
-    "summary_one_liner": "Google 商用模型，主打深度推理与复杂指令，支持 1M 上下文（high 档）。",
+    "summary_one_liner": "Google 商用模型，主打工程编码与深度推理，支持 1M 上下文（high 档）。",
     "tags": [
       "Google",
       "high 思考档",
@@ -54,8 +54,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "composite_score": 72.5,
-      "value_score": 54.75,
+      "composite_score": 77.32,
+      "value_score": 54.66,
       "est_cost_per_task_usd": 5.707692,
       "ttft_ms": null,
       "tps": 88.6
@@ -63,9 +63,9 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 84.47,
+      "score": 84.5,
       "highlights": [
-        "P5–P95 分位归一化得分 84.47，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 84.5，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
@@ -76,22 +76,22 @@
       ]
     },
     "coding_tools": {
-      "score": 60.11,
+      "score": 87.81,
       "highlights": [
-        "P5–P95 分位归一化得分 60.11，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 87.81，处于同批领先梯队（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
-        "ai_decathlon"
+        "livebench"
       ]
     },
     "language_instruction": {
-      "score": 98.66,
+      "score": 98.83,
       "highlights": [
-        "P5–P95 分位归一化得分 98.66，处于同批领先梯队（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 98.83，处于同批领先梯队（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
       "pitfalls": [
         "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
@@ -137,9 +137,9 @@
       ]
     },
     "speed": {
-      "score": 51.91,
+      "score": 50.55,
       "highlights": [
-        "P5–P95 分位归一化得分 51.91，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 50.55，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
@@ -150,9 +150,9 @@
       ]
     },
     "value": {
-      "score": 54.75,
+      "score": 54.66,
       "highlights": [
-        "P5–P95 分位归一化得分 54.75，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 54.66，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
@@ -164,7 +164,7 @@
     }
   },
   "verdict": {
-    "replacement_for": "适合作为同厂商生态或指定上下文规格下的标准化主力接口。",
+    "replacement_for": "适合替代常规中等模型攻克跨文件重构、复杂算法验证与高精度结构化指令。",
     "avoid_when": [
       "缺少公开商用视觉横向分值：上线高敏识图/OCR 业务前需先用 Promptfoo 跑自有图片样本。",
       "超长输入未做前缀缓存编排或一次性塞入未经清洗的乱序 PDF 时，准确率与性价比会同步下滑。"
@@ -231,9 +231,9 @@
   },
   "relations": {
     "alternatives": [
-      "meta-muse-ember-1-1",
+      "deepseek-deepseek-v4-1-flash-1214",
       "openai-gpt-6-3-astra",
-      "deepseek-deepseek-v4-1-flash-1214"
+      "google-gemini-4-argon"
     ],
     "recommended_tools": [
       "dify",

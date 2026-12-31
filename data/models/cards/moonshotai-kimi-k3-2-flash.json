@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 1048576,
-      "composite_score": 60.28,
+      "composite_score": 67.05,
       "value_score": null,
       "est_cost_per_task_usd": null,
       "ttft_ms": null,
@@ -61,31 +61,35 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 52.95,
+      "score": 79.94,
       "highlights": [
-        "P5–P95 分位归一化得分 52.95，属于基础够用或偏科区间（信源：OpenRouter 快照镜像 · alternate_source · 2026-12-30）。"
+        "P5–P95 分位归一化得分 79.94，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
       ],
       "best_for": "复杂推理、数学推导与多步任务拆解",
       "source_refs": [
-        "openrouter"
+        "livebench"
       ]
     },
     "coding_tools": {
-      "score": null,
-      "highlights": [],
+      "score": 62.87,
+      "highlights": [
+        "P5–P95 分位归一化得分 62.87，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
+        "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
-      "source_refs": []
+      "source_refs": [
+        "livebench"
+      ]
     },
     "language_instruction": {
-      "score": 46.4,
+      "score": 46.45,
       "highlights": [
-        "P5–P95 分位归一化得分 46.4，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 46.45，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
       "pitfalls": [
         "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
@@ -217,8 +221,8 @@
   },
   "relations": {
     "alternatives": [
-      "openai-gpt-6-2-sol",
-      "anthropic-claude-sonnet-5-6",
+      "google-gemini-4-hydrogen",
+      "anthropic-claude-opus-5-6",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

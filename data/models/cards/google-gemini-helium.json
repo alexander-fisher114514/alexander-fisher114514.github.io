@@ -6,8 +6,6 @@
   "provider": "Google",
   "license_type": "proprietary",
   "release_date": "2026-12-18",
-  "data_status": "placeholder",
-  "data_note": "占位槽位：评分、定价、推理档位与实测数据均保持 null，待 Cue 另找信源注入；不编造任何数值。",
   "modalities": {
     "input": [
       "audio",
@@ -22,9 +20,9 @@
     "is_text_only": false
   },
   "capabilities": {
-    "reasoning": null,
-    "tool_calling": null,
-    "structured_output": null,
+    "reasoning": true,
+    "tool_calling": true,
+    "structured_output": true,
     "prompt_caching": null,
     "batch_api": null
   },
@@ -39,122 +37,249 @@
     "license_note": null
   },
   "positioning": {
-    "summary_one_liner": "占位槽位：Gemini Helium 档案已预留，评分、定价与实测数据待 Cue 注入。",
+    "summary_one_liner": "Google 商用模型，主打深度推理与高速响应，支持 1M 上下文（xhigh 档）。",
     "tags": [
       "Google",
-      "占位槽位",
-      "待注入数据",
+      "xhigh 思考档",
       "商业闭源",
-      "多模态输入"
+      "多模态输入",
+      "海外接口"
     ],
-    "best_tier": "default"
+    "best_tier": "xhigh"
   },
   "variants": [
     {
-      "variant_id": "google-gemini-helium:default",
-      "thinking_tier": "default",
-      "snapshot_date": "2026-12-31",
-      "context_window": null,
-      "max_output_tokens": null,
-      "composite_score": null,
-      "value_score": null,
-      "est_cost_per_task_usd": null,
+      "variant_id": "google-gemini-helium:xhigh",
+      "thinking_tier": "xhigh",
+      "snapshot_date": "2026-12-29",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "composite_score": 70.24,
+      "value_score": 29.58,
+      "est_cost_per_task_usd": 13.876923,
       "ttft_ms": null,
-      "tps": null
+      "tps": 368.9
     }
   ],
   "dimensions": {
     "reasoning": {
-      "score": null,
-      "highlights": [],
+      "score": 80.85,
+      "highlights": [
+        "P5–P95 分位归一化得分 80.85，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
       ],
       "best_for": "复杂推理、数学推导与多步任务拆解",
-      "source_refs": []
+      "source_refs": [
+        "livebench"
+      ]
     },
     "coding_tools": {
-      "score": null,
-      "highlights": [],
+      "score": 67.21,
+      "highlights": [
+        "P5–P95 分位归一化得分 67.21，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
-      "source_refs": []
+      "source_refs": [
+        "livebench"
+      ]
     },
     "language_instruction": {
-      "score": null,
-      "highlights": [],
+      "score": 74.83,
+      "highlights": [
+        "P5–P95 分位归一化得分 74.83，处于主流稳健区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
       ],
       "best_for": "中文表达质感、长文结构约束与复杂指令遵循",
-      "source_refs": []
+      "source_refs": [
+        "arena_ai"
+      ]
     },
     "multimodal": {
       "score": null,
       "highlights": [],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "暂无公开商用多模态统一实测，按规范固定置 null（绝不补 0 拉歪雷达图）。"
       ],
       "best_for": "图表识读、界面截图分析与跨模态问答",
       "source_refs": []
     },
     "effective_context": {
-      "score": null,
-      "highlights": [],
+      "score": 96.52,
+      "highlights": [
+        "P5–P95 分位归一化得分 96.52，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
       ],
       "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
-      "source_refs": []
+      "source_refs": [
+        "models_dev"
+      ]
     },
     "reliability": {
-      "score": null,
-      "highlights": [],
+      "score": 50,
+      "highlights": [
+        "P5–P95 分位归一化得分 50，属于基础够用或偏科区间（信源：OpenRouter API · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源，不可免除人工抽检。"
       ],
       "best_for": "事实一致性、低幻觉输出与在线服务可用性",
-      "source_refs": []
+      "source_refs": [
+        "openrouter"
+      ]
     },
     "speed": {
-      "score": null,
-      "highlights": [],
+      "score": 99,
+      "highlights": [
+        "P5–P95 分位归一化得分 99，处于同批领先梯队（信源：AI 十项全能 · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
       ],
       "best_for": "交互式首字响应与流式高吞吐生成",
-      "source_refs": []
+      "source_refs": [
+        "ai_decathlon"
+      ]
     },
     "value": {
-      "score": null,
-      "highlights": [],
+      "score": 29.58,
+      "highlights": [
+        "P5–P95 分位归一化得分 29.58，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+      ],
       "pitfalls": [
-        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+        "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
       ],
       "best_for": "同等任务完成质量下的单次真实调用账单",
-      "source_refs": []
+      "source_refs": [
+        "ai_decathlon"
+      ]
     }
   },
   "verdict": {
-    "replacement_for": "占位槽位：尚无实测数据，平替定位待 Cue 注入后补充。",
+    "replacement_for": "适合作为同厂商生态或指定上下文规格下的标准化主力接口。",
     "avoid_when": [
-      "占位槽位：当前无评分、定价与实测数据，请勿据此做选型决策。"
+      "缺少公开商用视觉横向分值：上线高敏识图/OCR 业务前需先用 Promptfoo 跑自有图片样本。",
+      "单任务等效成本偏高（约 $13.88）：切勿用于海量简单分类、无缓存长循环或行内实时补全。"
     ],
-    "routing_combo": "占位槽位：路由搭配建议待 Cue 注入数据后补充。"
+    "routing_combo": "仅在核心难点攻坚或终审把关时调用 Gemini Helium（xhigh 档），前置清洗与摘要交由低成本快档完成。"
   },
-  "channels": [],
+  "channels": [
+    {
+      "channel_name": "Google AI / Vertex 官方",
+      "channel_type": "official",
+      "input_price_per_m": 1.5,
+      "output_price_per_m": 7.5,
+      "cached_input_price_per_m": 0.075,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 368.9,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://ai.google.dev/gemini-api/docs/models",
+      "promo_note": "前缀缓存命中输入仅 $0.075/M"
+    },
+    {
+      "channel_name": "OpenRouter 统一网关",
+      "channel_type": "aggregator",
+      "input_price_per_m": 1.5,
+      "output_price_per_m": 7.5,
+      "cached_input_price_per_m": 0.075,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": true,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 368.9,
+      "is_affiliate": true,
+      "go_slug": "openrouter",
+      "official_url": "https://openrouter.ai/google/gemini-helium",
+      "promo_note": "前缀缓存命中输入仅 $0.075/M"
+    },
+    {
+      "channel_name": "gemini 接口",
+      "channel_type": "aggregator",
+      "input_price_per_m": 1.5,
+      "output_price_per_m": 7.5,
+      "cached_input_price_per_m": 0.075,
+      "currency": "USD",
+      "cn_accessible": "proxy_needed",
+      "zdr_supported": null,
+      "quantization": null,
+      "ttft_ms": null,
+      "tps": 368.9,
+      "is_affiliate": false,
+      "go_slug": null,
+      "official_url": "https://ai.google.dev/gemini-api/docs/models",
+      "promo_note": "前缀缓存命中输入仅 $0.075/M"
+    }
+  ],
   "external_notes": {
-    "ai_decathlon_score": null,
-    "ai_decathlon_caveat": "占位槽位：外部实操分待 Cue 注入。",
+    "ai_decathlon_score": 67.5,
+    "ai_decathlon_caveat": "偏限时娱乐/实操测试，引用时保留作者定位声明",
     "swebench_verified_historical": null
   },
   "relations": {
-    "alternatives": [],
-    "recommended_tools": [],
+    "alternatives": [
+      "openai-gpt-6-3-astra",
+      "moonshotai-kimi-k3-2-flash",
+      "deepseek-deepseek-v4-1-flash-1214"
+    ],
+    "recommended_tools": [
+      "cherry-studio",
+      "dify",
+      "lobechat",
+      "promptfoo"
+    ],
     "changelog_ids": []
   },
-  "last_verified_at": "2026-12-31",
-  "sources": []
+  "last_verified_at": "2026-12-29",
+  "sources": [
+    {
+      "source_id": "models_dev",
+      "source_url": "https://models.dev/api.json?type=all",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "openrouter",
+      "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
+      "snapshot_date": "2026-12-29",
+      "license": "Public_API_Terms"
+    },
+    {
+      "source_id": "litellm_prices",
+      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    },
+    {
+      "source_id": "arena_ai",
+      "source_url": "https://arena.ai/leaderboard",
+      "snapshot_date": "2026-12-29",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "livebench",
+      "source_url": "https://livebench.ai",
+      "snapshot_date": "2026-12-29",
+      "license": "Apache-2.0"
+    },
+    {
+      "source_id": "ai_decathlon",
+      "source_url": "https://octathlon.wendystars.com/decathlon/leaderboard/",
+      "snapshot_date": "2026-12-29",
+      "license": "MIT"
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T21:53:05.748Z",
+  "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
   "currency": "USD",
@@ -1124,20 +1124,46 @@
     {
       "canonical_model_id": "google/gemini-helium",
       "source_id": "models_dev",
-      "input_per_mtok": null,
-      "output_per_mtok": null,
-      "cache_read_per_mtok": null,
+      "input_per_mtok": 1.5,
+      "output_per_mtok": 7.5,
+      "cache_read_per_mtok": 0.075,
       "cache_write_per_mtok": null,
-      "context_window": null,
-      "cost_per_task_usd": null,
-      "cost_per_task_source": null,
-      "checked_at": "2026-12-31",
+      "context_window": 1048576,
+      "cost_per_task_usd": 13.876923,
+      "cost_per_task_source": "ai_decathlon",
+      "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
       "commercial_ok": true,
       "is_fixture_example": false,
-      "offers": [],
-      "data_status": "placeholder",
-      "data_note": "预留占位槽位：评分、定价与实测数据均保持 null，待 Cue 另找信源注入。"
+      "offers": [
+        {
+          "source_id": "models_dev",
+          "provider": "google",
+          "input_per_mtok": 1.5,
+          "output_per_mtok": 7.5,
+          "cache_read_per_mtok": 0.075,
+          "context_window": 1048576,
+          "source_url": "https://models.dev/api.json?type=all"
+        },
+        {
+          "source_id": "openrouter",
+          "provider": "openrouter",
+          "input_per_mtok": 1.5,
+          "output_per_mtok": 7.5,
+          "cache_read_per_mtok": 0.075,
+          "context_window": 1048576,
+          "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all"
+        },
+        {
+          "source_id": "litellm_prices",
+          "provider": "gemini",
+          "input_per_mtok": 1.5,
+          "output_per_mtok": 7.5,
+          "cache_read_per_mtok": 0.075,
+          "context_window": 1048576,
+          "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+        }
+      ]
     }
   ]
 }

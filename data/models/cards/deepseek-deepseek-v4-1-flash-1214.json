@@ -51,7 +51,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 393216,
-      "composite_score": 76.94,
+      "composite_score": 79.12,
       "value_score": 99,
       "est_cost_per_task_usd": 1.169231,
       "ttft_ms": null,
@@ -60,9 +60,9 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 89.01,
+      "score": 89.06,
       "highlights": [
-        "P5–P95 分位归一化得分 89.01，处于同批领先梯队（信源：LiveBench 2026-12 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 89.06，处于同批领先梯队（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
@@ -73,16 +73,16 @@
       ]
     },
     "coding_tools": {
-      "score": 42.82,
+      "score": 53.11,
       "highlights": [
-        "P5–P95 分位归一化得分 42.82，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 53.11，属于基础够用或偏科区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
-        "ai_decathlon"
+        "livebench"
       ]
     },
     "language_instruction": {
@@ -241,8 +241,8 @@
   },
   "relations": {
     "alternatives": [
+      "google-gemini-4-argon",
       "google-gemini-4-carbon",
-      "meta-muse-ember-1-1",
       "xiaomi-mimo-v2-6-pro"
     ],
     "recommended_tools": [

@@ -52,8 +52,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 128000,
-      "composite_score": 57.36,
-      "value_score": 18.19,
+      "composite_score": 59.73,
+      "value_score": 17.86,
       "est_cost_per_task_usd": 21.023077,
       "ttft_ms": null,
       "tps": 107
@@ -74,22 +74,22 @@
       ]
     },
     "coding_tools": {
-      "score": 64.81,
+      "score": 79.14,
       "highlights": [
-        "P5–P95 分位归一化得分 64.81，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 79.14，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
-        "ai_decathlon"
+        "livebench"
       ]
     },
     "language_instruction": {
-      "score": 78.91,
+      "score": 79.03,
       "highlights": [
-        "P5–P95 分位归一化得分 78.91，处于主流稳健区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 79.03，处于主流稳健区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
       "pitfalls": [
         "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
@@ -135,9 +135,9 @@
       ]
     },
     "speed": {
-      "score": 62.25,
+      "score": 60.6,
       "highlights": [
-        "P5–P95 分位归一化得分 62.25，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 60.6，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
@@ -148,9 +148,9 @@
       ]
     },
     "value": {
-      "score": 18.19,
+      "score": 17.86,
       "highlights": [
-        "P5–P95 分位归一化得分 18.19，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 17.86，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
@@ -212,15 +212,15 @@
   },
   "relations": {
     "alternatives": [
-      "minimax-minimax-m4",
+      "openai-gpt-6-1-terra",
       "openai-gpt-6-2-sol",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
+      "cline",
+      "continue",
       "cherry-studio",
-      "dify",
-      "lobechat",
-      "promptfoo"
+      "litellm"
     ],
     "changelog_ids": []
   },

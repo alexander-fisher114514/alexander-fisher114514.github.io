@@ -22,7 +22,7 @@ export const NORMALIZATION_PARAMS = {
 
 export const DIMENSION_METRICS = {
   reasoning: 'livebench_reasoning',
-  coding_tools: 'aiarb_total',
+  coding_tools: 'livebench_coding',
   language_instruction: 'arena_elo',
   multimodal: 'multimodal_benchmark',
   effective_context: 'log1p(context_window)',
@@ -33,9 +33,11 @@ export const DIMENSION_METRICS = {
 
 // Alternate sources fill a dimension only when its primary raw value is null. Their
 // distributions are fixed so they never shift the scores of primary-sourced models.
+// coding_tools is deliberately single-source locked to livebench_coding: neither
+// AI Decathlon (aiarb_total) nor the OpenRouter snapshot may fill or rank it, so a
+// model without a LiveBench score stays null on this dimension.
 export const ALTERNATE_METRICS = {
   reasoning: { metric: 'aa_intelligence_index@openrouter_snapshot', distribution: { p5: 27.4, p95: 61.8 } },
-  coding_tools: { metric: 'aa_coding_agent_index@openrouter_snapshot', distribution: { p5: 33.8, p95: 59.05 } },
 };
 
 export function quantile(values, p) {
@@ -136,9 +138,7 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
     const pricing = pricingIndex.get(model.canonical_model_id);
     const costValue = cost?.value ?? pricing?.cost_per_task_usd ?? null;
     const reasoning = pickMetric(metrics, 'livebench_reasoning');
-    const codingPrimary = pickMetric(metrics, 'aiarb_total');
-    const codingFallback = pickMetric(metrics, 'livebench_coding');
-    const coding = codingPrimary || codingFallback;
+    const coding = pickMetric(metrics, 'livebench_coding');
     const language = pickMetric(metrics, 'arena_elo');
     const reliability = pickMetric(metrics, 'uptime_pct');
     const contextWindow = isPositiveNumber(model.context_window) ? model.context_window : null;
@@ -164,7 +164,7 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
         reasoning_tier: reasoning?.reasoning_tier ?? null,
       },
       coding_tools: {
-        metric: codingPrimary ? 'aiarb_total' : 'livebench_coding',
+        metric: 'livebench_coding',
         value: coding?.value ?? null,
         source: coding?.source_id ?? null,
         reasoning_tier: coding?.reasoning_tier ?? null,

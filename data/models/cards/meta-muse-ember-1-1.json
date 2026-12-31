@@ -54,7 +54,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 524288,
-      "composite_score": 71.71,
+      "composite_score": 64.21,
       "value_score": null,
       "est_cost_per_task_usd": null,
       "ttft_ms": null,
@@ -63,9 +63,9 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 84.47,
+      "score": 84.5,
       "highlights": [
-        "P5–P95 分位归一化得分 84.47，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 84.5，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
@@ -76,9 +76,9 @@
       ]
     },
     "coding_tools": {
-      "score": 56.63,
+      "score": 30.34,
       "highlights": [
-        "P5–P95 分位归一化得分 56.63，属于基础够用或偏科区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 30.34，属于基础够用或偏科区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
@@ -202,8 +202,8 @@
   },
   "relations": {
     "alternatives": [
-      "openai-gpt-6-3-astra",
-      "google-gemini-4-argon",
+      "anthropic-claude-opus-5-6",
+      "baidu-ernie-5-5-flash-preview",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

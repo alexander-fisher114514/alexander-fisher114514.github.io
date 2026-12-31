@@ -54,8 +54,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "composite_score": 70.58,
-      "value_score": 29.39,
+      "composite_score": 71,
+      "value_score": 29.13,
       "est_cost_per_task_usd": 14.1,
       "ttft_ms": null,
       "tps": 125.1
@@ -63,9 +63,9 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 75.39,
+      "score": 75.38,
       "highlights": [
-        "P5–P95 分位归一化得分 75.39，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 75.38，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
@@ -76,22 +76,22 @@
       ]
     },
     "coding_tools": {
-      "score": 75.13,
+      "score": 78.48,
       "highlights": [
-        "P5–P95 分位归一化得分 75.13，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 78.48，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
       "source_refs": [
-        "ai_decathlon"
+        "livebench"
       ]
     },
     "language_instruction": {
-      "score": 90.47,
+      "score": 90.62,
       "highlights": [
-        "P5–P95 分位归一化得分 90.47，处于同批领先梯队（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 90.62，处于同批领先梯队（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
       "pitfalls": [
         "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
@@ -137,9 +137,9 @@
       ]
     },
     "speed": {
-      "score": 70.84,
+      "score": 68.95,
       "highlights": [
-        "P5–P95 分位归一化得分 70.84，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 68.95，处于主流稳健区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。"
@@ -150,9 +150,9 @@
       ]
     },
     "value": {
-      "score": 29.39,
+      "score": 29.13,
       "highlights": [
-        "P5–P95 分位归一化得分 29.39，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 29.13，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
@@ -232,7 +232,7 @@
   "relations": {
     "alternatives": [
       "openai-gpt-6-3-astra",
-      "meta-muse-ember-1-1",
+      "moonshotai-kimi-k3-2-flash",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
