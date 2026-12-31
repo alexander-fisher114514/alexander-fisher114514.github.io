@@ -245,6 +245,6 @@ test('anti-crypto and anti-Xiaohongshu scanner catches banned topics', () => {
 test('A5 gate passes on committed data', async () => {
   const result = await runA5Checks({ checkDist: false, silent: true });
   assert.equal(result.ok, true, result.checks.filter((item) => !item.ok).map((item) => item.error).join('; '));
-  assert.equal(result.summary.model_cards, 28);
+  assert.equal(result.summary.model_cards, 29);
   assert.equal(result.summary.sources, 16);
 });
