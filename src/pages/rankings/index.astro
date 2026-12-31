@@ -1,0 +1,582 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import '../../styles/models.css';
+import '../../styles/rankings.css';
+import {
+  SITE_NAME,
+  formatContextWindow,
+  getAllModels,
+  getRankings,
+  getSubscriptions,
+} from '../../lib/hub-data';
+import { vendorLogoHtml } from '../../lib/icons';
+
+const rankings = getRankings();
+const subsDoc = getSubscriptions();
+const snapshotDate = rankings.snapshot_date;
+const cf = rankings.formulas;
+const models = getAllModels();
+const modelBySlug = new Map(models.map((m) => [m.slug, m]));
+
+const DIM_LABELS: Record<string, string> = {
+  reasoning: '逻辑推理',
+  coding_tools: '代码与工具',
+  language_instruction: '语言与指令',
+  multimodal: '多模态理解',
+  effective_context: '有效上下文',
+  speed: '速度体验',
+  value: 'API 性价比',
+  value_dual: '双轨性价比',
+  reliability: '可靠性',
+};
+
+const SOURCE_LABEL: Record<string, string> = {
+  livebench: 'LiveBench',
+  arena_ai: 'Arena.ai',
+  models_dev: 'models.dev',
+  openrouter: 'OpenRouter',
+  ai_decathlon: 'AI 十项全能',
+  litellm_prices: 'LiteLLM 定价库',
+  epoch_ai: 'Epoch AI',
+};
+
+const llmRanked = rankings.rankings.llm;
+const llmPending = rankings.rankings.llm_pending;
+const overallRanked = rankings.rankings.overall;
+const overallPending = rankings.rankings.overall_pending;
+const dimViews = Object.values(rankings.by_dimension);
+const topLlm = llmRanked[0];
+const topOverall = overallRanked[0];
+const providerNotes = Object.entries(subsDoc.provider_status_notes).filter(([key]) => !key.includes('('));
+
+function fmtScore(value: number | null | undefined): string {
+  return value === null || value === undefined ? '—' : value.toFixed(1);
+}
+
+function fmtRaw(key: string, raw: number | null): string {
+  if (raw === null || raw === undefined) return '待测';
+  if (key === 'effective_context') return formatContextWindow(raw);
+  if (key === 'value') return `$${raw.toFixed(2)}`;
+  if (key === 'speed') return `${raw.toFixed(1)} TPS`;
+  if (key === 'reliability') return `${raw.toFixed(0)}%`;
+  return raw.toFixed(1);
+}
+
+function shortPrice(currency: string | null, price: number | null): string {
+  if (price === null) return '价格未公开';
+  return currency === 'CNY' ? `¥${price}/月` : `$${price}/月`;
+}
+
+function shortPlanName(name: string | null): string {
+  if (!name) return '官方订阅';
+  const cleaned = name.replace(/（国内版）/g, ' 国内').replace(/（办公助理专业会员）/g, '');
+  return cleaned.length > 20 ? `${cleaned.slice(0, 19)}…` : cleaned;
+}
+
+function subBadgeClass(status: string): string {
+  if (status === 'paid') return 'rk-sub-badge rk-sub-badge--paid';
+  if (status === 'no_consumer_subscription') return 'rk-sub-badge rk-sub-badge--none';
+  return 'rk-sub-badge rk-sub-badge--unmapped';
+}
+
+function fullSubText(row: (typeof rankings.rows)[number]): string {
+  const sub = row.subscription;
+  if (sub.status === 'paid' && sub.min_plan_name) {
+    const native =
+      sub.min_plan_currency === 'CNY' ? `¥${sub.min_plan_price_native}/月 ≈ $${sub.min_monthly_usd}/月` : `$${sub.min_plan_price_native}/月`;
+    return `${sub.min_plan_provider} ${sub.min_plan_name} · ${native}`;
+  }
+  return sub.note || sub.status_label;
+}
+
+function subBadgeText(row: (typeof rankings.rows)[number]): string {
+  const sub = row.subscription;
+  if (sub.status === 'paid' && sub.min_plan_name) {
+    return `${shortPlanName(sub.min_plan_name)} · ${shortPrice(sub.min_plan_currency, sub.min_plan_price_native)}`;
+  }
+  if (sub.status === 'no_consumer_subscription') return '无 C 端订阅 · 仅 API';
+  return '暂无已核实订阅档';
+}
+
+function logoFor(provider: string | null): string {
+  return vendorLogoHtml(provider || 'AI', 22);
+}
+
+const overallWeightChips: { key: string; weight: number }[] = Object.entries(cf.overall.weights).map(([key, weight]) => ({
+  key,
+  weight: weight as number,
+}));
+const llmWeightChips: { key: string; weight: number }[] = Object.entries(cf.llm.weights).map(([key, weight]) => ({
+  key,
+  weight: weight as number,
+}));
+---
+
+<BaseLayout
+  title={`三套模型榜单：纯 LLM 能力榜 · 综合榜 · 分项同源榜 (${rankings.rows.length} 款) | ${SITE_NAME}`}
+  description="纯 LLM 能力榜（推理 35% + 代码 35% + 语言 30%）、综合榜（硬能力 70% + 对数上下文 10% + 速度 5% + 双轨性价比 10% + 可靠性 5%）与七个分项同源原始榜；性价比按 API + 官方订阅双轨计分，缺测一律待测不补 0。"
+  canonicalPath="/rankings/"
+  activeNav="models"
+  wide={true}
+  lastVerifiedAt={snapshotDate}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '模型库对比总台', href: '/models/' },
+    { label: '三套模型榜单', href: '/rankings/' },
+  ]}
+>
+  <PageHeader
+    kicker="RANKINGS / 03"
+    title="三套模型榜单"
+    description="同一份归一化实测数据，三种看法：只看硬能力的纯 LLM 能力榜、带门槛的综合榜，以及七个单维分项同源原始榜。缺失维度诚实留在「待补数据 / 暂不参评」，绝不补 0、绝不拿稀疏维度凑总分。"
+    snapshotDate={snapshotDate}
+    extraMeta={[`官方订阅价核验 ${subsDoc.verified_at}`, '排序与商业合作 100% 解耦']}
+  />
+
+  <section class="rk-top-grid" aria-label="三套榜单速览">
+    <article class="panel rk-top-card">
+      <span class="rk-kicker">[01] 纯 LLM 能力榜 #1</span>
+      <h2>推理 35% · 代码 35% · 语言 30%</h2>
+      <div class="rk-top-name">
+        <strong><a href={`/models/${topLlm.slug}/`}>{topLlm.display_name}</a></strong>
+        <span class="rk-top-score">{fmtScore(topLlm.score)}</span>
+      </div>
+      <p>{topLlm.provider} · 三维全测；门槛：三维中至少 2 维有公开实测。共 {llmRanked.length} 款参评，{llmPending.length} 款待补数据。</p>
+    </article>
+    <article class="panel rk-top-card">
+      <span class="rk-kicker">[02] 综合榜 #1</span>
+      <h2>硬能力 70% · 对数上下文 10% · 速度 5% · 双轨性价比 10% · 可靠性 5%</h2>
+      <div class="rk-top-name">
+        <strong><a href={`/models/${topOverall.slug}/`}>{topOverall.display_name}</a></strong>
+        <span class="rk-top-score">{fmtScore(topOverall.score)}</span>
+      </div>
+      <p>{topOverall.provider} · 八维中至少 5 维有公开实测才参评。共 {overallRanked.length} 款参评，{overallPending.length} 款暂不参评。</p>
+    </article>
+    <article class="panel rk-top-card">
+      <span class="rk-kicker">[03] 分项同源原始榜</span>
+      <h2>7 个单维视图</h2>
+      <p style="margin-top:2px">
+        推理 / 代码 / 语言 / 上下文 / 速度 / 性价比 / 可靠性，每个维度只按它的单一信源排序（LiveBench、Arena.ai、models.dev、AI 十项全能、OpenRouter），缺测模型统一沉底标「待测」。
+      </p>
+      <div class="rk-formula-line">
+        <span class="rk-chip rk-chip--accent">单维单源</span>
+        <span class="rk-chip">null 沉底待测</span>
+        <span class="rk-chip">不补 0</span>
+      </div>
+    </article>
+  </section>
+
+  <div class="rk-tabs-row">
+    <div class="tabs" id="rk-main-tabs" role="tablist" aria-label="榜单视图切换">
+      <button type="button" role="tab" id="rk-tab-llm" data-rk-tab="llm" class="active" aria-selected="true" aria-controls="rk-panel-llm">纯 LLM 能力榜</button>
+      <button type="button" role="tab" id="rk-tab-overall" data-rk-tab="overall" aria-selected="false" aria-controls="rk-panel-overall">综合榜</button>
+      <button type="button" role="tab" id="rk-tab-dim" data-rk-tab="dim" aria-selected="false" aria-controls="rk-panel-dim">分项同源榜</button>
+    </div>
+    <span class="rk-tabs-meta">快照 {snapshotDate} · 29 款在库模型 · 权重 v{rankings.config_version}</span>
+  </div>
+
+  <!-- ============ 纯 LLM 能力榜 ============ -->
+  <section class="panel rk-panel" id="rk-panel-llm" role="tabpanel" aria-labelledby="rk-tab-llm">
+    <div class="rk-panel-head">
+      <div>
+        <h2><span class="mc-idx">[01]</span>纯 LLM 能力榜</h2>
+        <p>{cf.llm.description}</p>
+        <div class="rk-formula-line">
+          {llmWeightChips.map(({ key, weight }) => (
+            <span class="rk-chip rk-chip--accent">{DIM_LABELS[key]} {(weight * 100).toFixed(0)}%</span>
+          ))}
+          <span class="rk-chip rk-chip--gold">门槛 ≥{cf.llm.eligibility.min_present_of_3}/3 维</span>
+        </div>
+      </div>
+      <small class="rk-tabs-meta">参评 {llmRanked.length} · 待补数据 {llmPending.length}</small>
+    </div>
+
+    <div class="rk-table-scroll">
+      <table class="rk-table">
+        <thead>
+          <tr>
+            <th style="width:52px">#</th>
+            <th>模型与档位</th>
+            <th class="rk-num">纯 LLM 能力分</th>
+            <th class="rk-num">推理 <small>35%</small></th>
+            <th class="rk-num">代码与工具 <small>35%</small></th>
+            <th class="rk-num">语言与指令 <small>30%</small></th>
+            <th class="rk-num">双轨性价比</th>
+            <th>官方订阅档</th>
+            <th>档案</th>
+          </tr>
+        </thead>
+        <tbody>
+          {llmRanked.map((row) => (
+            <tr>
+              <td><span class:list={['rk-rank', row.rank <= 3 && 'rk-rank--top3']}>{row.rank}</span></td>
+              <td>
+                <div class="rk-model-cell">
+                  <Fragment set:html={logoFor(row.provider)} />
+                  <div>
+                    <a href={`/models/${row.slug}/`}><strong>{row.display_name}</strong></a>
+                    <small>{row.provider} · {modelBySlug.get(row.slug)?.variants[0]?.thinking_tier || 'default'} 档 · {row.present}/3 维</small>
+                  </div>
+                </div>
+              </td>
+              <td class="rk-num">
+                <span class="rk-score-strong">{fmtScore(row.score)}</span>
+              </td>
+              <td class="rk-num">{fmtScore(row.dims.reasoning)}</td>
+              <td class="rk-num">{fmtScore(row.dims.coding_tools)}</td>
+              <td class="rk-num">{fmtScore(row.dims.language_instruction)}</td>
+              <td class="rk-num">
+                <span class="rk-barcell">
+                  <span>{fmtScore(row.value.dual_score)}</span>
+                  <span class="rk-mini-bar"><i style={`--w:${row.value.dual_score ?? 0}%;--c:#50e0bd`}></i></span>
+                </span>
+              </td>
+              <td>
+                <span class={subBadgeClass(row.value.subscription_status)} title={fullSubText(rankings.rows.find((r) => r.slug === row.slug)!)}>{subBadgeText(rankings.rows.find((r) => r.slug === row.slug)!)}</span>
+              </td>
+              <td><a class="btn btn--sm ghost" href={`/models/${row.slug}/`}>档案</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rk-pending">
+      <h3>待补数据 / 暂不参评 <small>硬能力三维中不足 2 维有公开实测，不参与排名</small></h3>
+      <div class="rk-pending-list">
+        {llmPending.map((item) => (
+          <span class="rk-pending-item">
+            <a href={`/models/${item.slug}/`}>{item.display_name}</a>
+            <small>{item.present}/3 维 · 缺 {item.missing.map((k) => DIM_LABELS[k] || k).join('、')}</small>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 综合榜 ============ -->
+  <section class="panel rk-panel" id="rk-panel-overall" role="tabpanel" aria-labelledby="rk-tab-overall" hidden>
+    <div class="rk-panel-head">
+      <div>
+        <h2><span class="mc-idx">[02]</span>综合榜</h2>
+        <p>{cf.overall.description}</p>
+        <div class="rk-formula-line">
+          {overallWeightChips.map(({ key, weight }) => (
+            <span class="rk-chip rk-chip--accent">{DIM_LABELS[key]} {(weight * 100).toFixed(1).replace(/\.0$/, '')}%</span>
+          ))}
+          <span class="rk-chip rk-chip--gold">门槛 ≥{cf.overall.eligibility.min_present_of_8}/8 维</span>
+          <span class="rk-chip rk-chip--mint">上下文：32K→10 · 2M→99（log10）</span>
+        </div>
+      </div>
+      <small class="rk-tabs-meta">参评 {overallRanked.length} · 暂不参评 {overallPending.length}</small>
+    </div>
+
+    <div class="rk-table-scroll">
+      <table class="rk-table">
+        <thead>
+          <tr>
+            <th style="width:52px">#</th>
+            <th>模型与档位</th>
+            <th class="rk-num">综合分</th>
+            <th class="rk-num">推理 <small>24.5%</small></th>
+            <th class="rk-num">代码 <small>24.5%</small></th>
+            <th class="rk-num">语言 <small>21%</small></th>
+            <th class="rk-num">上下文 <small>10% · log</small></th>
+            <th class="rk-num">速度 <small>5%</small></th>
+            <th class="rk-num">双轨性价比 <small>10%</small></th>
+            <th class="rk-num">可靠性 <small>5%</small></th>
+            <th>官方订阅档</th>
+          </tr>
+        </thead>
+        <tbody>
+          {overallRanked.map((row) => {
+            const full = rankings.rows.find((r) => r.slug === row.slug)!;
+            return (
+              <tr>
+                <td><span class:list={['rk-rank', row.rank <= 3 && 'rk-rank--top3']}>{row.rank}</span></td>
+                <td>
+                  <div class="rk-model-cell">
+                    <Fragment set:html={logoFor(row.provider)} />
+                    <div>
+                      <a href={`/models/${row.slug}/`}><strong>{row.display_name}</strong></a>
+                      <small>{row.provider} · {row.present}/8 维</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="rk-num"><span class="rk-score-strong">{fmtScore(row.score)}</span></td>
+                <td class="rk-num">{fmtScore(row.dims.reasoning)}</td>
+                <td class="rk-num">{fmtScore(row.dims.coding_tools)}</td>
+                <td class="rk-num">{fmtScore(row.dims.language_instruction)}</td>
+                <td class="rk-num">{fmtScore(row.dims.effective_context)}</td>
+                <td class="rk-num">{fmtScore(row.dims.speed)}</td>
+                <td class="rk-num">
+                  <span class="rk-barcell">
+                    <span>{fmtScore(row.dims.value_dual)}</span>
+                    <span class="rk-mini-bar"><i style={`--w:${row.dims.value_dual ?? 0}%;--c:#50e0bd`}></i></span>
+                  </span>
+                </td>
+                <td class="rk-num">{fmtScore(row.dims.reliability)}</td>
+                <td>
+                  <span class={subBadgeClass(full.value.subscription_status)} title={fullSubText(full)}>{subBadgeText(full)}</span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rk-pending">
+      <h3>待补数据 / 暂不参评 <small>八维中不足 5 维有公开实测，不参与综合榜（也绝不会靠缺维度重归一化冲上榜首）</small></h3>
+      <div class="rk-pending-list">
+        {overallPending.map((item) => (
+          <span class="rk-pending-item">
+            <a href={`/models/${item.slug}/`}>{item.display_name}</a>
+            <small>{item.present}/8 维 · 缺 {item.missing.map((k) => DIM_LABELS[k] || k).join('、')}</small>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 分项同源榜 ============ -->
+  <section class="panel rk-panel" id="rk-panel-dim" role="tabpanel" aria-labelledby="rk-tab-dim" hidden>
+    <div class="rk-panel-head">
+      <div>
+        <h2><span class="mc-idx">[03]</span>分项同源榜</h2>
+        <p>每个维度只按它的单一信源排序：同一维度下所有模型用同一把尺子，缺测的模型统一沉底标「待测」，不参与名次。</p>
+      </div>
+      <small class="rk-tabs-meta">7 个单维视图</small>
+    </div>
+
+    <div class="pill-bar rk-dim-pills" id="rk-dim-pills" role="tablist" aria-label="分项维度切换">
+      {dimViews.map((view, idx) => (
+        <button type="button" role="tab" data-rk-dim={view.key} class={idx === 0 ? 'active' : ''} aria-selected={idx === 0 ? 'true' : 'false'}>
+          {view.label_zh}
+        </button>
+      ))}
+    </div>
+
+    {dimViews.map((view, idx) => (
+      <div class="rk-dim-view" data-rk-dim-view={view.key} hidden={idx !== 0}>
+        <div class="rk-dim-head">
+          <h3>{view.label_zh}</h3>
+          <span class="rk-chip rk-chip--accent">单一信源：{view.source_name}</span>
+          <small>{view.source_note}</small>
+        </div>
+
+        <div class="rk-table-scroll">
+          <table class="rk-table">
+            <thead>
+              <tr>
+                <th style="width:52px">#</th>
+                <th>模型</th>
+                <th class="rk-num">归一化分 <small>0–100</small></th>
+                <th class="rk-num">{view.raw_label}</th>
+                {view.key === 'value' && <th class="rk-num">API 分</th>}
+                {view.key === 'value' && <th class="rk-num">官方订阅分</th>}
+                {view.key === 'value' && <th>最低官方订阅</th>}
+                <th>信源</th>
+              </tr>
+            </thead>
+            <tbody>
+              {view.ranked.map((item) => (
+                <tr>
+                  <td><span class:list={['rk-rank', item.rank <= 3 && 'rk-rank--top3']}>{item.rank}</span></td>
+                  <td>
+                    <div class="rk-model-cell">
+                      <Fragment set:html={logoFor(item.provider)} />
+                      <div>
+                        <a href={`/models/${item.slug}/`}><strong>{item.display_name}</strong></a>
+                        <small>{item.provider}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="rk-num">
+                    <span class="rk-barcell">
+                      <span class="rk-score-strong">{fmtScore(item.score)}</span>
+                      <span class="rk-mini-bar"><i style={`--w:${item.score}%;--c:#8bb9ff`}></i></span>
+                    </span>
+                  </td>
+                  <td class="rk-num">{fmtRaw(view.key, item.raw)}</td>
+                  {view.key === 'value' && <td class="rk-num">{fmtScore(item.value?.api_score ?? null)}</td>}
+                  {view.key === 'value' && <td class="rk-num">{fmtScore(item.value?.subscription_score ?? null)}</td>}
+                  {view.key === 'value' && (
+                    <td>
+                      {item.value?.subscription_status === 'paid' && item.value?.min_monthly_usd !== null ? (
+                        <span class="rk-sub-badge rk-sub-badge--paid">≥ ${item.value?.min_monthly_usd}/月</span>
+                      ) : (
+                        <span class="rk-sub-badge rk-sub-badge--none">
+                          {item.value?.subscription_status === 'no_consumer_subscription' ? '无 C 端订阅' : '暂无订阅档'}
+                        </span>
+                      )}
+                    </td>
+                  )}
+                  <td>
+                    <span class="rk-chip">
+                      {view.key === 'value' ? 'AI 十项全能 + 官方订阅价' : SOURCE_LABEL[item.source || ''] || view.source_name}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {view.pending.length > 0 && (
+          <div class="rk-pending">
+            <h3>待测 <small>该维度暂无公开实测，沉底不参与排名</small></h3>
+            <div class="rk-pending-list">
+              {view.pending.map((item) => (
+                <span class="rk-pending-item">
+                  <a href={`/models/${item.slug}/`}>{item.display_name}</a>
+                  <small>待测</small>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    ))}
+  </section>
+
+  <!-- ============ 口径与公式 ============ -->
+  <section class="panel rk-panel" id="formula">
+    <div class="rk-panel-head">
+      <div>
+        <h2><span class="mc-idx">[04]</span>口径与公式（可调权重 · 全透明）</h2>
+        <p>权重与标度全部放在仓库 <code>data/models/ranking-weights.json</code>；改完数字重跑 <code>pnpm data:rankings</code> 即可重算，不需要改代码。</p>
+      </div>
+    </div>
+
+    <div class="rk-formula-grid">
+      <div class="rk-formula-card">
+        <h3>① 归一化分（八维）</h3>
+        <p>推理 / 代码（单源锁定 LiveBench）/ 语言（Arena.ai Elo）/ 速度（AI 十项全能 TTFT·TPS）/ 可靠性（OpenRouter uptime）/ API 性价比（AI 十项全能单任务成本）：按 P5–P95 分位映射到 10–99，缺失保持 <code>null</code>。</p>
+        <p>上下文之外的所有维度仍是原口径，分位分布与快照日不变。</p>
+      </div>
+      <div class="rk-formula-card">
+        <h3>② 对数上下文（修掉 10 分 vs 96.52 分的悬崖）</h3>
+        <p><code>context_score = 10 + 89 × clamp((log10(tokens) − log10(32K)) / (log10(2M) − log10(32K)), 0, 1)</code></p>
+        <p>32K = 10 分，200K ≈ {fmtScore(Math.round((10 + 89 * ((Math.log10(200000) - Math.log10(32000)) / (Math.log10(2000000) - Math.log10(32000)))) * 10) / 10)} 分，1M ≈ {fmtScore(Math.round((10 + 89 * ((Math.log10(1000000) - Math.log10(32000)) / (Math.log10(2000000) - Math.log10(32000)))) * 10) / 10)} 分，2M = 99 分。以前 1,000,000 与 1,048,576 被分位法拉开成 10 分与 96.52 分，现在只差约 1 分。</p>
+      </div>
+      <div class="rk-formula-card">
+        <h3>③ API + 官方订阅双轨性价比</h3>
+        <p><code>双轨性价比 = {cf.dual_value.api_weight} × API 性价比分 + {cf.dual_value.subscription_weight} × 官方订阅分</code>（只有一条轨时按可得轨归一化，两条都没有则保持 <code>null</code>）。</p>
+        <p>官方订阅分取覆盖该模型的最低月付官方订阅价（人民币按 1 USD = {cf.dual_value.fx_cny_per_usd} CNY 折算，只作横向比较假设）：<code>$5 → 99</code>，<code>$20 ≈ 65.6</code>，<code>$200 → 10</code>（log10 标度）。</p>
+        <p>例：GPT-6.3 Astra 的 API 轨只有 23.9 分，但 ChatGPT Plus $20/月可覆盖 → 订阅轨 65.6 分，双轨 40.6 分；DeepSeek V4.1 Flash 无 C 端订阅，只走 API 轨 99 分。</p>
+      </div>
+      <div class="rk-formula-card">
+        <h3>④ 三套榜单与参评门槛</h3>
+        <ul>
+          <li><strong>纯 LLM 能力榜</strong>：推理 35% + 代码与工具 35% + 语言与指令 30%；三维中 ≥2 维有实测才参评。</li>
+          <li><strong>综合榜</strong>：硬能力 70%（推理 24.5% + 代码 24.5% + 语言 21%）+ 对数上下文 10% + 速度 5% + 双轨性价比 10% + 可靠性 5%；八维中 ≥5 维有实测才参评（多模态暂无商用统一基准，全站保持 null）。</li>
+          <li><strong>分项同源榜</strong>：七个单维视图各按单一信源原始值 / 归一化值排序，null 沉底标「待测」。</li>
+          <li>通过门槛的模型按实际可得维度权重重归一化；未通过门槛的进「待补数据 / 暂不参评」，不给名次也不给分数。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 官方订阅价速览 ============ -->
+  <section class="panel rk-panel" id="subscriptions">
+    <div class="rk-panel-head">
+      <div>
+        <h2><span class="mc-idx">[05]</span>官方订阅档位速览（{subsDoc.verified_at} 核验）</h2>
+        <p>{subsDoc.currency_basis} {subsDoc.policy}</p>
+      </div>
+      <small class="rk-tabs-meta">{subsDoc.plans.length} 条官方一方方案</small>
+    </div>
+
+    <div class="rk-table-scroll">
+      <table class="rk-table rk-subs-table">
+        <thead>
+          <tr>
+            <th style="width:190px">厂商</th>
+            <th>官方订阅档位与价格（月付标价）</th>
+          </tr>
+        </thead>
+        <tbody>
+          {providerNotes.map(([provider, note]) => (
+            <tr>
+              <td>{provider}</td>
+              <td>{note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="rk-note">
+      数据来自各厂商官方公开定价页 / 官方帮助中心（{subsDoc.verified_at} 核验，机器可读文件 <code>data/models/subscriptions.json</code>）。未公开的额度保持 null 或相对倍数；本次未核实到一方订阅的厂商：{subsDoc.uncovered_providers.join('、')}。
+    </p>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[data-rk-tab]'));
+      const panels = {
+        llm: document.getElementById('rk-panel-llm'),
+        overall: document.getElementById('rk-panel-overall'),
+        dim: document.getElementById('rk-panel-dim'),
+      };
+      const dimPills = Array.from(document.querySelectorAll('[data-rk-dim]'));
+      const dimViews = Array.from(document.querySelectorAll('[data-rk-dim-view]'));
+      const state = { tab: 'llm', dim: dimPills[0] ? dimPills[0].getAttribute('data-rk-dim') : 'reasoning' };
+
+      function syncUrl() {
+        const u = new URL(location.href);
+        u.searchParams.set('tab', state.tab);
+        if (state.tab === 'dim') u.searchParams.set('dim', state.dim);
+        else u.searchParams.delete('dim');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+
+      function render() {
+        tabs.forEach((btn) => {
+          const on = btn.getAttribute('data-rk-tab') === state.tab;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        Object.entries(panels).forEach(([key, panel]) => {
+          if (panel) panel.hidden = key !== state.tab;
+        });
+        dimPills.forEach((btn) => {
+          const on = btn.getAttribute('data-rk-dim') === state.dim;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        dimViews.forEach((view) => {
+          view.hidden = view.getAttribute('data-rk-dim-view') !== state.dim;
+        });
+      }
+
+      function restore() {
+        const params = new URLSearchParams(location.search);
+        const tab = params.get('tab');
+        if (tab && panels[tab]) state.tab = tab;
+        const dim = params.get('dim');
+        if (dim && dimViews.some((v) => v.getAttribute('data-rk-dim-view') === dim)) state.dim = dim;
+        render();
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.getAttribute('data-rk-tab') || 'llm';
+          render();
+          syncUrl();
+        });
+      });
+
+      dimPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.dim = btn.getAttribute('data-rk-dim') || 'reasoning';
+          render();
+          syncUrl();
+        });
+      });
+
+      restore();
+    })();
+  </script>
+</BaseLayout>
