@@ -54,8 +54,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "composite_score": 70.24,
-      "value_score": 29.58,
+      "composite_score": 73.68,
+      "value_score": 57.35,
       "est_cost_per_task_usd": 13.876923,
       "ttft_ms": null,
       "tps": 368.9
@@ -111,9 +111,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 96.52,
+      "score": 85.1,
       "highlights": [
-        "P5–P95 分位归一化得分 96.52，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1.05M，按 log10 绝对标度（32K→10 分，2M→99 分）计 85.1 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -231,9 +231,9 @@
   },
   "relations": {
     "alternatives": [
-      "openai-gpt-6-3-astra",
-      "moonshotai-kimi-k3-2-flash",
-      "deepseek-deepseek-v4-1-flash-1214"
+      "anthropic-claude-sonnet-5-6",
+      "deepseek-deepseek-v4-1-flash-1214",
+      "anthropic-claude-opus-5-5"
     ],
     "recommended_tools": [
       "cherry-studio",
@@ -242,6 +242,20 @@
       "promptfoo"
     ],
     "changelog_ids": []
+  },
+  "ranking": {
+    "llm_score": 74.27,
+    "llm_rank": 6,
+    "llm_eligible": true,
+    "overall_score": 73.68,
+    "overall_rank": 7,
+    "overall_eligible": true,
+    "context_score": 85.1,
+    "dual_value_score": 57.35,
+    "api_value_score": 29.58,
+    "subscription_value_score": 99,
+    "subscription_status": "paid",
+    "subscription_min_monthly_usd": 4.99
   },
   "last_verified_at": "2026-12-29",
   "sources": [
