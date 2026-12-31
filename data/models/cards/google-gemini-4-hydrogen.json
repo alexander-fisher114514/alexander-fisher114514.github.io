@@ -54,7 +54,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "composite_score": 67.02,
+      "composite_score": 66.13,
       "value_score": 42.89,
       "est_cost_per_task_usd": 8.661538,
       "ttft_ms": null,
@@ -111,9 +111,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 96.52,
+      "score": 85.1,
       "highlights": [
-        "P5–P95 分位归一化得分 96.52，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1.05M，按 log10 绝对标度（32K→10 分，2M→99 分）计 85.1 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -231,8 +231,8 @@
   },
   "relations": {
     "alternatives": [
-      "moonshotai-kimi-k3-2-flash",
-      "anthropic-claude-opus-5-6",
+      "anthropic-claude-fable-5-2",
+      "anthropic-claude-sonnet-5-5",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -244,6 +244,20 @@
     "changelog_ids": [
       "news-20261223-gemini4-family-tiering"
     ]
+  },
+  "ranking": {
+    "llm_score": 66.33,
+    "llm_rank": 11,
+    "llm_eligible": true,
+    "overall_score": 66.13,
+    "overall_rank": 11,
+    "overall_eligible": true,
+    "context_score": 85.1,
+    "dual_value_score": 42.89,
+    "api_value_score": 42.89,
+    "subscription_value_score": null,
+    "subscription_status": "not_mapped",
+    "subscription_min_monthly_usd": null
   },
   "last_verified_at": "2026-12-29",
   "sources": [

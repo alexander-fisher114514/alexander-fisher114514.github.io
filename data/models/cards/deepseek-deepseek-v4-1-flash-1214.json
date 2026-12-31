@@ -51,7 +51,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 393216,
-      "composite_score": 79.12,
+      "composite_score": 76.82,
       "value_score": 99,
       "est_cost_per_task_usd": 1.169231,
       "ttft_ms": null,
@@ -104,9 +104,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 96.52,
+      "score": 85.1,
       "highlights": [
-        "P5–P95 分位归一化得分 96.52，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1.05M，按 log10 绝对标度（32K→10 分，2M→99 分）计 85.1 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -241,8 +241,8 @@
   },
   "relations": {
     "alternatives": [
-      "google-gemini-4-argon",
-      "google-gemini-4-carbon",
+      "anthropic-claude-opus-5-5",
+      "google-gemini-4-neon",
       "xiaomi-mimo-v2-6-pro"
     ],
     "recommended_tools": [
@@ -254,6 +254,20 @@
     "changelog_ids": [
       "news-20261227-deepseek-v41-flash-throughput"
     ]
+  },
+  "ranking": {
+    "llm_score": 71.09,
+    "llm_rank": 8,
+    "llm_eligible": true,
+    "overall_score": 76.82,
+    "overall_rank": 5,
+    "overall_eligible": true,
+    "context_score": 85.1,
+    "dual_value_score": 99,
+    "api_value_score": 99,
+    "subscription_value_score": null,
+    "subscription_status": "no_consumer_subscription",
+    "subscription_min_monthly_usd": null
   },
   "last_verified_at": "2026-12-29",
   "sources": [
