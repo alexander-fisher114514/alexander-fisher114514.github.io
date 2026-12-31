@@ -312,6 +312,14 @@
   display: inline-block;
 }
 
+.mc-radar-pending-note {
+  display: block;
+  margin: -6px 0 12px;
+  text-align: center;
+  font: 11px/1.55 var(--mono);
+  color: var(--dim);
+}
+
 .mc-preset-footer {
   display: flex;
   align-items: center;

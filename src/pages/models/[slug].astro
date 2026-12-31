@@ -48,6 +48,12 @@ const modelDims = DIMENSION_KEYS.map((k) => model.dimensions[k]?.score ?? null);
 const axes8 = axisIndexes(true);
 const modelGeom = radarShape(modelDims, axes8);
 const peerGeom = radarShape(peerAvgDims, axes8);
+// Pending (null) dimensions are plotted at the geometric center (radius 0) and
+// flagged so the labels, tooltips and legend say 「待测」 rather than a 0 score.
+const modelPendingVertices = modelGeom.vertices.filter((v) => v.pending);
+const modelPendingLabels = modelPendingVertices.map((v) => radarWeights.axes[v.axis].label_zh);
+const hasModelShape = modelGeom.vertices.filter((v) => !v.pending).length >= 2;
+const hasPeerShape = peerGeom.vertices.filter((v) => !v.pending).length >= 2;
 const labelMeta = axes8.map((_, pos) => {
   const angle = (pos * 2 * Math.PI) / axes8.length;
   const sx = Math.sin(angle);
@@ -376,14 +382,19 @@ const CHANNEL_TYPE_LABELS = {
                 x={labelMeta[pos].x}
                 y={labelMeta[pos].y + 4}
                 text-anchor={labelMeta[pos].anchor}
+                data-axis={ax.key}
+                data-pending={modelDims[pos] === null ? 'true' : undefined}
               >
                 {ax.label_zh}
+                {modelDims[pos] === null && (
+                  <tspan dx="3" fill="#8e99a8" font-size="9.5" font-weight="600">待测</tspan>
+                )}
               </text>
             ))}
           </g>
 
           <!-- 同档位均线参考轮廓 -->
-          {peerGeom.vertices.length >= 2 && (
+          {hasPeerShape && (
             <g opacity="0.72">
               <polygon
                 points={peerGeom.vertices.map((v) => v.point.join(',')).join(' ')}
@@ -404,9 +415,9 @@ const CHANNEL_TYPE_LABELS = {
             </g>
           )}
 
-          <!-- 当前模型轮廓 -->
-          {modelGeom.vertices.length >= 2 && (
-            <g>
+          <!-- 当前模型轮廓（待测轴落圆心 0，标签/悬浮仍标「待测」） -->
+          {hasModelShape && (
+            <g data-radar-model="{model.slug}" data-pending-count={modelPendingVertices.length}>
               <polygon
                 points={modelGeom.vertices.map((v) => v.point.join(',')).join(' ')}
                 fill="#8bb9ff"
@@ -420,14 +431,28 @@ const CHANNEL_TYPE_LABELS = {
                   y2={e.to[1]}
                   stroke="#8bb9ff"
                   stroke-width="2.5"
-                  stroke-dasharray={e.skipped ? '2 4' : undefined}
                 />
               ))}
-              {modelGeom.vertices.map((v) => (
-                <circle cx={v.point[0]} cy={v.point[1]} r="3.4" fill="#8bb9ff" stroke="#0b0b0b" stroke-width="1">
-                  <title>{`${radarWeights.axes[v.axis].label_zh}: ${v.value}`}</title>
-                </circle>
-              ))}
+              {modelGeom.vertices.map((v) =>
+                v.pending ? (
+                  <circle
+                    cx={v.point[0]}
+                    cy={v.point[1]}
+                    r="3.4"
+                    fill="#0b0b0b"
+                    stroke="#8bb9ff"
+                    stroke-width="1.4"
+                    data-axis={radarWeights.axes[v.axis].key}
+                    data-pending="true"
+                  >
+                    <title>{`${radarWeights.axes[v.axis].label_zh}: 待测（暂无公开实测，落圆心 0 绘制）`}</title>
+                  </circle>
+                ) : (
+                  <circle cx={v.point[0]} cy={v.point[1]} r="3.4" fill="#8bb9ff" stroke="#0b0b0b" stroke-width="1">
+                    <title>{`${radarWeights.axes[v.axis].label_zh}: ${v.value}`}</title>
+                  </circle>
+                )
+              )}
             </g>
           )}
         </svg>
@@ -436,6 +461,12 @@ const CHANNEL_TYPE_LABELS = {
       <div class="md-radar-legend">
         <span><i style="width:10px;height:10px;background:#8bb9ff;display:inline-block"></i>{model.display_name}</span>
         <span><i style="width:12px;height:2px;background:#8e99a8;display:inline-block"></i>同档位模型均线</span>
+        {modelPendingVertices.length > 0 && (
+          <span class="md-radar-legend-pending" data-pending-count={modelPendingVertices.length} title={`待测维度：${modelPendingLabels.join('、')}（暂无公开实测，落圆心 0 绘制，不写成实测 0 分）`}>
+            <i style="width:9px;height:9px;border:1.4px solid #8bb9ff;border-radius:50%;display:inline-block"></i>
+            待测 {modelPendingVertices.length} 维（落圆心 0，不补 0 分）
+          </span>
+        )}
       </div>
 
       <div class="md-verdict-list">

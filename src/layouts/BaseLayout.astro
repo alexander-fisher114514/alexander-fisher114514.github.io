@@ -38,6 +38,13 @@ const {
   jsonLd = [],
 } = Astro.props;
 
+// ============================================================================
+// 全站 noindex 总开关（低调测试期：true）
+// 正式上线转正时只需把这一行改成 false 并重新构建部署，即可恢复普通内容页可收录；
+// /404.html 与 /go/* 自带永久 noindex，不受此开关影响。
+// ============================================================================
+const SITE_NOINDEX = true;
+
 const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
 const canonicalUrl = `${siteOrigin}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 const ticker = getTickerSummary();
@@ -82,7 +89,7 @@ const allSchemas = breadcrumbJsonLd ? [breadcrumbJsonLd, ...jsonLd] : jsonLd;
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS 订阅`} href="/rss.xml" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || SITE_NOINDEX) && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />

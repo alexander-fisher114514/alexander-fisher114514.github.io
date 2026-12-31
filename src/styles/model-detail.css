@@ -259,7 +259,8 @@
 .md-radar-legend {
   display: flex;
   justify-content: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   font: 12px var(--mono);
   color: var(--muted);
   margin: 6px 0 16px;

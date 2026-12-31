@@ -193,6 +193,9 @@ const defaultCompare = [
 
       <div>
         <div class="mc-legend-row" id="mc-legend-row"></div>
+        <small class="mc-radar-pending-note">
+          待测维度（暂无公开实测）在图上落圆心 0 绘制，标签与悬浮提示均标「待测」，不写成实测 0 分，也不计入加权均分与排名。
+        </small>
 
         <div class="mc-preset-footer">
           <small>场景权重预设</small>
@@ -513,33 +516,40 @@ const defaultCompare = [
         const series = ordered
           .map((m) => {
             const c = slotColor(m.slug);
-            const verts = [];
-            activeAxes.forEach((ax, p) => {
+            const verts = activeAxes.map((ax, p) => {
               const val = m.dims[ax.idx];
-              if (typeof val === 'number') {
-                verts.push({ p, val, label: ax.label_zh, coord: pt(p, N, Math.min(val, 100) * 1.31) });
-              }
+              const pending = typeof val !== 'number';
+              return {
+                p,
+                val: pending ? null : val,
+                pending,
+                label: ax.label_zh,
+                coord: pt(p, N, pending ? 0 : Math.min(val, 100) * 1.31),
+              };
             });
-            if (verts.length < 2) return '';
+            const measured = verts.filter((v) => !v.pending).length;
+            if (measured < 2) return '';
             const dimmed = focusSlug && focusSlug !== m.slug;
             const focused = focusSlug === m.slug || selected.length === 1;
             const poly = verts.map((v) => v.coord.join(',')).join(' ');
+            // Pending (null) axes are plotted at the center (radius 0) so the
+            // polygon closes cleanly; tooltip still says 「待测」, never 0 分.
             const edges = verts
               .map((v, i) => {
                 const nxt = verts[(i + 1) % verts.length];
-                const skipped = nxt.p !== (v.p + 1) % N;
                 return `<line x1="${v.coord[0]}" y1="${v.coord[1]}" x2="${nxt.coord[0]}" y2="${nxt.coord[1]}" stroke="${c}" stroke-width="${
                   focused ? 2.6 : 2
-                }" ${skipped ? 'stroke-dasharray="3 4"' : ''} />`;
+                }" />`;
               })
               .join('');
             const dots = verts
-              .map(
-                (v) =>
-                  `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="${c}" stroke="#0b0b0b" stroke-width="1"><title>${m.name} · ${v.label}：${v.val}</title></circle>`
+              .map((v) =>
+                v.pending
+                  ? `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="#0b0b0b" stroke="${c}" stroke-width="1.3" data-pending="true"><title>${m.name} · ${v.label}：待测（暂无公开实测，落圆心 0 绘制）</title></circle>`
+                  : `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="${c}" stroke="#0b0b0b" stroke-width="1"><title>${m.name} · ${v.label}：${v.val}</title></circle>`
               )
               .join('');
-            return `<g data-series="${m.slug}" opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .18s"><polygon points="${poly}" fill="${c}" fill-opacity="${
+            return `<g data-series="${m.slug}" data-pending-count="${verts.length - measured}" opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .18s"><polygon points="${poly}" fill="${c}" fill-opacity="${
               focused ? 0.2 : 0.075
             }" />${edges}${dots}</g>`;
           })
@@ -576,7 +586,7 @@ const defaultCompare = [
             bannerTxt.textContent =
               hasTextOnly && hasMultiCapable
                 ? '已选包含纯文本模型与多模态模型同屏对比；可切换至 7 维模式剔除多模态轴进行公平横比。'
-                : '当前所选模型多模态轴暂无商用公开实测（已用虚线跳过，绝不补 0），可一键切至 7 维紧凑视图。';
+                : '当前所选模型多模态轴暂无商用公开实测（已落圆心「待测」，绝不补 0 分），可一键切至 7 维紧凑视图。';
             bannerBtn.textContent = '切换至 7 维模式';
           } else if (state.mode === '7d') {
             banner.hidden = false;
