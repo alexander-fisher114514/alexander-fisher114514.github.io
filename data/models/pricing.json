@@ -1120,6 +1120,24 @@
           "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
         }
       ]
+    },
+    {
+      "canonical_model_id": "google/gemini-helium",
+      "source_id": "models_dev",
+      "input_per_mtok": null,
+      "output_per_mtok": null,
+      "cache_read_per_mtok": null,
+      "cache_write_per_mtok": null,
+      "context_window": null,
+      "cost_per_task_usd": null,
+      "cost_per_task_source": null,
+      "checked_at": "2026-12-31",
+      "source_url": "https://models.dev/api.json?type=all",
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "offers": [],
+      "data_status": "placeholder",
+      "data_note": "预留占位槽位：评分、定价与实测数据均保持 null，待 Cue 另找信源注入。"
     }
   ]
 }
