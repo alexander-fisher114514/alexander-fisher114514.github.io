@@ -1,0 +1,160 @@
+{
+  "is_fixture_example": false,
+  "canonical_model_id": "google/gemini-helium",
+  "slug": "google-gemini-helium",
+  "display_name": "Gemini Helium",
+  "provider": "Google",
+  "license_type": "proprietary",
+  "release_date": "2026-12-18",
+  "data_status": "placeholder",
+  "data_note": "占位槽位：评分、定价、推理档位与实测数据均保持 null，待 Cue 另找信源注入；不编造任何数值。",
+  "modalities": {
+    "input": [
+      "audio",
+      "file",
+      "image",
+      "text",
+      "video"
+    ],
+    "output": [
+      "text"
+    ],
+    "is_text_only": false
+  },
+  "capabilities": {
+    "reasoning": null,
+    "tool_calling": null,
+    "structured_output": null,
+    "prompt_caching": null,
+    "batch_api": null
+  },
+  "avatar": {
+    "image_url": null,
+    "placeholder_code": "GM",
+    "placeholder_palette": [
+      "#4F46E5",
+      "#E0E7FF"
+    ],
+    "creator_credit": null,
+    "license_note": null
+  },
+  "positioning": {
+    "summary_one_liner": "占位槽位：Gemini Helium 档案已预留，评分、定价与实测数据待 Cue 注入。",
+    "tags": [
+      "Google",
+      "占位槽位",
+      "待注入数据",
+      "商业闭源",
+      "多模态输入"
+    ],
+    "best_tier": "default"
+  },
+  "variants": [
+    {
+      "variant_id": "google-gemini-helium:default",
+      "thinking_tier": "default",
+      "snapshot_date": "2026-12-31",
+      "context_window": null,
+      "max_output_tokens": null,
+      "composite_score": null,
+      "value_score": null,
+      "est_cost_per_task_usd": null,
+      "ttft_ms": null,
+      "tps": null
+    }
+  ],
+  "dimensions": {
+    "reasoning": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "复杂推理、数学推导与多步任务拆解",
+      "source_refs": []
+    },
+    "coding_tools": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
+      "source_refs": []
+    },
+    "language_instruction": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "中文表达质感、长文结构约束与复杂指令遵循",
+      "source_refs": []
+    },
+    "multimodal": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "图表识读、界面截图分析与跨模态问答",
+      "source_refs": []
+    },
+    "effective_context": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
+      "source_refs": []
+    },
+    "reliability": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "事实一致性、低幻觉输出与在线服务可用性",
+      "source_refs": []
+    },
+    "speed": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "交互式首字响应与流式高吞吐生成",
+      "source_refs": []
+    },
+    "value": {
+      "score": null,
+      "highlights": [],
+      "pitfalls": [
+        "占位槽位：暂无公开实测数据，待 Cue 注入；保持 null，不补 0。"
+      ],
+      "best_for": "同等任务完成质量下的单次真实调用账单",
+      "source_refs": []
+    }
+  },
+  "verdict": {
+    "replacement_for": "占位槽位：尚无实测数据，平替定位待 Cue 注入后补充。",
+    "avoid_when": [
+      "占位槽位：当前无评分、定价与实测数据，请勿据此做选型决策。"
+    ],
+    "routing_combo": "占位槽位：路由搭配建议待 Cue 注入数据后补充。"
+  },
+  "channels": [],
+  "external_notes": {
+    "ai_decathlon_score": null,
+    "ai_decathlon_caveat": "占位槽位：外部实操分待 Cue 注入。",
+    "swebench_verified_historical": null
+  },
+  "relations": {
+    "alternatives": [],
+    "recommended_tools": [],
+    "changelog_ids": []
+  },
+  "last_verified_at": "2026-12-31",
+  "sources": []
+}
