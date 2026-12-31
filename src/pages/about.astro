@@ -38,7 +38,7 @@ const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
           <strong>主键与思考档位独立存储：</strong>以 <code>models.dev</code> 的 <code>canonical_model_id</code> 为家族主键，将不同思考强度档位（<code>none / low / medium / high / xhigh / max / default</code>）独立核算，严禁拿高思考档跑分混搭快档低单价。
         </li>
         <li>
-          <strong>缺失数据诚实置空：</strong>上游缺少符合商用许可的公开实测时，JSON 固定存 <code>null</code>，界面统一渲染「暂无公开实测」，雷达图用虚线桥接跳过，<strong>绝不补 0 拉歪图形或人工凭印象估分</strong>。
+          <strong>缺失数据诚实置空：</strong>上游缺少符合商用许可的公开实测时，JSON 固定存 <code>null</code>，界面统一渲染「暂无公开实测」，雷达图把待测轴画到圆心并标注「待测」（不补成 0 分），<strong>绝不补 0 拉歪图形或人工凭印象估分</strong>。
         </li>
         <li>
           <strong>滞后基准隔离：</strong>如 <code>SWE-bench Verified</code> 自 2026-02-26 起已停止新增且趋于饱和，全站严禁将其混入当前综合能力总分。
@@ -54,9 +54,19 @@ const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
       <div class="formula-box">
         正向分值维度：score = clamp((x - P5) / (P95 - P5) * 80 + 10, 5, 99)<br />
         速度体验 speed：0.4 × Norm(-ln(TTFT_ms)) + 0.6 × Norm(ln(TPS))<br />
-        性价比 value：Norm(-ln(cost_per_task_usd))<br />
-        综合加权分：仅对非 null 的有效维度重新归一化权重求和，并同步标注有效维度覆盖数（如 6/8 维实测）
+        API 性价比 value：Norm(-ln(cost_per_task_usd))<br />
+        有效上下文 context：log10 绝对标度 score = 10 + 89 × clamp((log10(tokens) − log10(32K)) / (log10(2M) − log10(32K)), 0, 1)（32K=10 分，200K≈49 分，1M≈84 分，2M=99 分）<br />
+        双轨性价比 value_dual：0.6 × API 价值分 + 0.4 × 官方订阅分（订阅分按覆盖该模型的最低官方月付价做 log10 标度：$5→99，$200→10）
       </div>
+
+      <h3 style="margin-top:22px;font-size:15px">三套榜单权重与参评门槛</h3>
+      <ul>
+        <li><strong>纯 LLM 能力榜</strong>：推理 35% + 代码与工具 35% + 语言与指令 30%；三维中 ≥2 维有公开实测才参评。</li>
+        <li><strong>综合榜</strong>：硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；可靠性权重 0（全员常数 50，仅展示不计分），其余六维按原比例重归一。八维中 ≥5 维有公开实测才参评（门槛按八维计数，含可靠性实测）。</li>
+        <li><strong>分项同源榜</strong>：七个单维视图各按单一信源排序（推理 / 代码 LiveBench、语言 Arena.ai、上下文 models.dev、速度与 API 性价比 AI 十项全能、可靠性 OpenRouter），缺测模型沉底标「待测」，每维标出已测覆盖数。</li>
+        <li>通过门槛的模型只对实际可得维度权重重归一化求和，并标注覆盖数（如 6/8 维实测）；未过门槛的进「待补数据 / 暂不参评」，不给名次也不给分数。</li>
+      </ul>
+      <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">权重与标度全部在仓库 <code>data/models/ranking-weights.json</code>，改完重跑 <code>pnpm data:rankings</code> 即重算；榜单页见 <a href="/rankings/" style="text-decoration:underline">/rankings/</a>。</p>
 
       <div class="mc-table-scroll" style="margin-top:16px">
         <table class="mc-table">

@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 128000,
-      "composite_score": 23.02,
+      "composite_score": null,
       "value_score": 10,
       "est_cost_per_task_usd": 32.538462,
       "ttft_ms": null,
@@ -97,9 +97,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 10,
+      "score": 84.08,
       "highlights": [
-        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1M，按 log10 绝对标度（32K→10 分，2M→99 分）计 84.08 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -179,8 +179,8 @@
   },
   "relations": {
     "alternatives": [
-      "x-ai-grok-4-7",
-      "stepfun-step-5",
+      "google-gemini-4-argon",
+      "meta-muse-ember-1-1",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -190,6 +190,20 @@
       "promptfoo"
     ],
     "changelog_ids": []
+  },
+  "ranking": {
+    "llm_score": null,
+    "llm_rank": null,
+    "llm_eligible": false,
+    "overall_score": null,
+    "overall_rank": null,
+    "overall_eligible": false,
+    "context_score": 84.08,
+    "dual_value_score": 10,
+    "api_value_score": 10,
+    "subscription_value_score": null,
+    "subscription_status": "not_mapped",
+    "subscription_min_monthly_usd": null
   },
   "last_verified_at": "2026-12-29",
   "sources": [

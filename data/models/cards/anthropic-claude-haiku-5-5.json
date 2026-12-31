@@ -52,8 +52,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 128000,
-      "composite_score": 34.7,
-      "value_score": 35.86,
+      "composite_score": 38.27,
+      "value_score": 47.74,
       "est_cost_per_task_usd": 11.107692,
       "ttft_ms": null,
       "tps": 208.4
@@ -109,9 +109,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 10,
+      "score": 84.08,
       "highlights": [
-        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1M，按 log10 绝对标度（32K→10 分，2M→99 分）计 84.08 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -212,8 +212,8 @@
   },
   "relations": {
     "alternatives": [
-      "stepfun-step-5",
-      "openai-gpt-6-2-astra",
+      "mistralai-mistral-large-4-0",
+      "xiaomi-mimo-v2-6-pro",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -223,6 +223,20 @@
       "promptfoo"
     ],
     "changelog_ids": []
+  },
+  "ranking": {
+    "llm_score": 26.23,
+    "llm_rank": 22,
+    "llm_eligible": true,
+    "overall_score": 38.27,
+    "overall_rank": 21,
+    "overall_eligible": true,
+    "context_score": 84.08,
+    "dual_value_score": 47.74,
+    "api_value_score": 35.86,
+    "subscription_value_score": 65.55,
+    "subscription_status": "paid",
+    "subscription_min_monthly_usd": 20
   },
   "last_verified_at": "2026-12-29",
   "sources": [

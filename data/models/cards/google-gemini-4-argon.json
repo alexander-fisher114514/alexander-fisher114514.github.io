@@ -54,8 +54,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "composite_score": 80.38,
-      "value_score": null,
+      "composite_score": null,
+      "value_score": 65.57,
       "est_cost_per_task_usd": null,
       "ttft_ms": null,
       "tps": null
@@ -103,9 +103,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 96.52,
+      "score": 85.1,
       "highlights": [
-        "P5–P95 分位归一化得分 96.52，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1.05M，按 log10 绝对标度（32K→10 分，2M→99 分）计 85.1 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -215,9 +215,9 @@
   },
   "relations": {
     "alternatives": [
-      "deepseek-deepseek-v4-1-flash-1214",
-      "google-gemini-4-carbon",
-      "openai-gpt-6-3-astra"
+      "anthropic-claude-mythos-5-2",
+      "meta-muse-ember-1-1",
+      "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
       "mineru",
@@ -226,6 +226,20 @@
       "lobechat"
     ],
     "changelog_ids": []
+  },
+  "ranking": {
+    "llm_score": null,
+    "llm_rank": null,
+    "llm_eligible": false,
+    "overall_score": null,
+    "overall_rank": null,
+    "overall_eligible": false,
+    "context_score": 85.1,
+    "dual_value_score": 65.57,
+    "api_value_score": null,
+    "subscription_value_score": 65.57,
+    "subscription_status": "paid",
+    "subscription_min_monthly_usd": 19.99
   },
   "last_verified_at": "2026-12-29",
   "sources": [

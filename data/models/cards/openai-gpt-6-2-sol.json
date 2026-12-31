@@ -52,8 +52,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1050000,
       "max_output_tokens": 128000,
-      "composite_score": 58.47,
-      "value_score": 46.35,
+      "composite_score": 60.61,
+      "value_score": 54.03,
       "est_cost_per_task_usd": 7.661538,
       "ttft_ms": null,
       "tps": 43.5
@@ -109,9 +109,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 99,
+      "score": 85.13,
       "highlights": [
-        "P5–P95 分位归一化得分 99，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1.05M，按 log10 绝对标度（32K→10 分，2M→99 分）计 85.13 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -229,8 +229,8 @@
   },
   "relations": {
     "alternatives": [
-      "anthropic-claude-sonnet-5-6",
-      "minimax-minimax-m4",
+      "qwen-qwen4-max",
+      "openai-gpt-6-1-terra",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -242,6 +242,20 @@
     "changelog_ids": [
       "news-20261204-dify-workflow-dsl-portability"
     ]
+  },
+  "ranking": {
+    "llm_score": 61.44,
+    "llm_rank": 13,
+    "llm_eligible": true,
+    "overall_score": 60.61,
+    "overall_rank": 14,
+    "overall_eligible": true,
+    "context_score": 85.13,
+    "dual_value_score": 54.03,
+    "api_value_score": 46.35,
+    "subscription_value_score": 65.55,
+    "subscription_status": "paid",
+    "subscription_min_monthly_usd": 20
   },
   "last_verified_at": "2026-12-29",
   "sources": [

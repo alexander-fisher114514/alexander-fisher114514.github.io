@@ -324,6 +324,192 @@ export function getRadarWeights(): RadarWeightsDoc {
   return readJsonSync<RadarWeightsDoc>('data/models/radar-weights.json');
 }
 
+export interface RankingValueInfo {
+  api_score: number | null;
+  api_cost_per_task_usd: number | null;
+  subscription_score: number | null;
+  dual_score: number | null;
+  min_monthly_usd: number | null;
+  subscription_status: 'paid' | 'no_consumer_subscription' | 'not_mapped';
+}
+
+export interface RankingSubscriptionPlan {
+  id: string;
+  provider: string;
+  plan_name: string;
+  plan_type: string;
+  region: string;
+  currency: string;
+  price_usd_monthly: number | null;
+  price_cny_monthly: number | null;
+  monthly_usd_equiv: number | null;
+  annual_price_usd: number | null;
+  annual_price_cny: number | null;
+  billing_cycle: string | null;
+  bundled_credit_usd_monthly: number | null;
+  bundled_credit_kind: string | null;
+  quota_disclosure: string | null;
+  limits_details: string | null;
+  api_vs_sub_note: string | null;
+  official_url: string | null;
+  verified_at: string | null;
+}
+
+export interface RankingSubscriptionProfile {
+  status: 'paid' | 'no_consumer_subscription' | 'not_mapped';
+  status_label: string;
+  note: string | null;
+  provider_note: string | null;
+  min_monthly_usd: number | null;
+  min_plan_id: string | null;
+  min_plan_name: string | null;
+  min_plan_provider: string | null;
+  min_plan_price_native: number | null;
+  min_plan_currency: string | null;
+  paid_plans: RankingSubscriptionPlan[];
+  free_plans: RankingSubscriptionPlan[];
+  unpriced_plans: RankingSubscriptionPlan[];
+  earliest_paid_annual_usd: number | null;
+  verified_at: string | null;
+}
+
+export interface RankingRow {
+  slug: string;
+  canonical_model_id: string;
+  model_key: string;
+  display_name: string;
+  provider: string | null;
+  tier: string;
+  dims: Record<string, number | null>;
+  raw: Record<string, number | null>;
+  sources: Record<string, string | null>;
+  value: RankingValueInfo;
+  llm: { eligible: boolean; gate: number; present: number; missing: string[]; score: number | null; rank: number | null };
+  overall: { eligible: boolean; gate: number; present: number; missing: string[]; score: number | null; rank: number | null };
+  subscription: RankingSubscriptionProfile;
+}
+
+export interface RankingEntry {
+  rank: number;
+  slug: string;
+  canonical_model_id: string;
+  display_name: string;
+  provider: string | null;
+  score: number;
+  present: number;
+  dims: Record<string, number | null>;
+  value: RankingValueInfo;
+}
+
+export interface RankingPendingEntry {
+  slug: string;
+  canonical_model_id: string;
+  display_name: string;
+  provider: string | null;
+  present: number;
+  gate: number;
+  missing: string[];
+}
+
+export interface RankingDimensionItem {
+  rank: number;
+  slug: string;
+  canonical_model_id: string;
+  display_name: string;
+  provider: string | null;
+  score: number;
+  raw: number | null;
+  source: string | null;
+  value: {
+    api_score: number | null;
+    subscription_score: number | null;
+    cost_per_task_usd: number | null;
+    min_monthly_usd: number | null;
+    subscription_status: string;
+  } | null;
+}
+
+export interface RankingDimensionView {
+  key: string;
+  label_zh: string;
+  source_name: string;
+  source_note: string;
+  raw_label: string;
+  raw_unit: string;
+  ranked: RankingDimensionItem[];
+  pending: { slug: string; canonical_model_id: string; display_name: string; provider: string | null }[];
+}
+
+export interface RankingsDoc {
+  schema_version: number;
+  generated_at: string;
+  snapshot_date: string;
+  config_version: string;
+  formulas: {
+    context_scale: {
+      min_tokens: number;
+      max_tokens: number;
+      score_min: number;
+      score_max: number;
+      description: string;
+    };
+    dual_value: {
+      api_weight: number;
+      subscription_weight: number;
+      sub_price_min_usd: number;
+      sub_price_max_usd: number;
+      sub_score_min: number;
+      sub_score_max: number;
+      fx_cny_per_usd: number;
+      description: string;
+    };
+    llm: { id: string; label_zh: string; weights: Record<string, number>; eligibility: { min_present_of_3: number }; description: string };
+    overall: {
+      id: string;
+      label_zh: string;
+      weights: Record<string, number>;
+      eligibility: { min_present_of_8: number };
+      description: string;
+    };
+  };
+  rows: RankingRow[];
+  rankings: {
+    llm: RankingEntry[];
+    llm_pending: RankingPendingEntry[];
+    overall: RankingEntry[];
+    overall_pending: RankingPendingEntry[];
+  };
+  by_dimension: Record<string, RankingDimensionView>;
+}
+
+export interface SubscriptionsDoc {
+  schema_version: number;
+  title: string;
+  verified_at: string;
+  currency_basis: string;
+  fx_cny_per_usd: number;
+  policy: string;
+  provider_status_notes: Record<string, string>;
+  model_notes: Record<string, string>;
+  uncovered_providers: string[];
+  plans: (RankingSubscriptionPlan & { model_ids: string[]; included_models: string[]; mapping_note?: string | null })[];
+}
+
+let cachedRankings: RankingsDoc | null = null;
+export function getRankings(): RankingsDoc {
+  if (cachedRankings) return cachedRankings;
+  cachedRankings = readJsonSync<RankingsDoc>('data/models/rankings.json');
+  return cachedRankings;
+}
+
+export function getRankingRow(canonicalModelId: string): RankingRow | undefined {
+  return getRankings().rows.find((row) => row.canonical_model_id === canonicalModelId);
+}
+
+export function getSubscriptions(): SubscriptionsDoc {
+  return readJsonSync<SubscriptionsDoc>('data/models/subscriptions.json');
+}
+
 export function computePeerAverageDims(target: ModelCard): (number | null)[] {
   const models = getAllModels();
   const targetScore = target.variants[0]?.composite_score ?? 60;
@@ -656,6 +842,13 @@ export function getGlobalSearchIndex(): SearchEntry[] {
       category: '栏目',
       href: '/models/',
       keywords: '模型对比 排行榜 雷达图 性价比 价格',
+    },
+    {
+      title: '三套模型榜单：纯 LLM 能力榜 · 综合榜 · 分项同源榜',
+      subtitle: '纯 LLM 35/35/30、综合榜去可靠性死维后重归一权重与 API + 官方订阅双轨性价比',
+      category: '栏目',
+      href: '/rankings/',
+      keywords: '榜单 排名 纯LLM 综合榜 分项 性价比 订阅 双轨',
     },
     {
       title: '模型异动日志',

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:37:43.941Z",
+  "generated_at": "2026-12-31T15:05:50.302Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
   "params": {
@@ -13,7 +13,10 @@
     "speed_formula": "0.4 * ttft_score + 0.6 * tps_score",
     "excluded_metrics": [
       "swe-bench-verified"
-    ]
+    ],
+    "context_scale": "log10_absolute",
+    "context_min_tokens": 32000,
+    "context_max_tokens": 2000000
   },
   "dimensions": [
     "reasoning",
@@ -78,7 +81,7 @@
         "coding_tools": 99,
         "language_instruction": 99,
         "multimodal": null,
-        "effective_context": 99,
+        "effective_context": 85.13,
         "reliability": 50,
         "speed": 10,
         "value": 23.9
@@ -123,8 +126,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1050000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -161,7 +165,7 @@
         "coding_tools": null,
         "language_instruction": 11.35,
         "multimodal": null,
-        "effective_context": 99,
+        "effective_context": 85.13,
         "reliability": 50,
         "speed": 10,
         "value": 33.22
@@ -206,8 +210,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1050000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -244,7 +249,7 @@
         "coding_tools": 75.88,
         "language_instruction": 17.7,
         "multimodal": null,
-        "effective_context": 99,
+        "effective_context": 85.13,
         "reliability": 50,
         "speed": 13.05,
         "value": 46.35
@@ -289,8 +294,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1050000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -327,7 +333,7 @@
         "coding_tools": 75.67,
         "language_instruction": 24.9,
         "multimodal": null,
-        "effective_context": 99,
+        "effective_context": 85.13,
         "reliability": 50,
         "speed": 22.79,
         "value": 61.08
@@ -372,8 +378,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1050000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -410,7 +417,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": null,
         "speed": 62.08,
         "value": 10
@@ -455,8 +462,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -493,7 +501,7 @@
         "coding_tools": 99,
         "language_instruction": 52.54,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": null,
         "value": null
@@ -538,8 +546,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -576,7 +585,7 @@
         "coding_tools": 79.14,
         "language_instruction": 79.03,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": 60.6,
         "value": 17.86
@@ -621,8 +630,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -659,7 +669,7 @@
         "coding_tools": 98.22,
         "language_instruction": 46.84,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": null,
         "value": null
@@ -704,8 +714,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -742,7 +753,7 @@
         "coding_tools": 56.15,
         "language_instruction": 53.25,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": 73.65,
         "value": 32.31
@@ -787,8 +798,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -825,7 +837,7 @@
         "coding_tools": 56.37,
         "language_instruction": 10,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": 96.3,
         "value": 35.86
@@ -870,8 +882,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -908,7 +921,7 @@
         "coding_tools": 78.92,
         "language_instruction": 58.99,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": 59.03,
         "value": 10
@@ -953,8 +966,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -991,7 +1005,7 @@
         "coding_tools": 78.48,
         "language_instruction": 90.62,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 68.95,
         "value": 29.13
@@ -1036,8 +1050,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1074,7 +1089,7 @@
         "coding_tools": 87.81,
         "language_instruction": 98.83,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 50.55,
         "value": 54.66
@@ -1119,8 +1134,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1157,7 +1173,7 @@
         "coding_tools": 55.93,
         "language_instruction": 78.54,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 88.05,
         "value": 42.89
@@ -1202,8 +1218,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1240,7 +1257,7 @@
         "coding_tools": null,
         "language_instruction": 92.58,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": null,
         "value": null
@@ -1285,8 +1302,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1323,7 +1341,7 @@
         "coding_tools": 53.11,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 99,
         "value": 99
@@ -1368,8 +1386,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1406,7 +1425,7 @@
         "coding_tools": 62.87,
         "language_instruction": 46.45,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": null,
         "value": null
@@ -1451,8 +1470,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1489,7 +1509,7 @@
         "coding_tools": 17.76,
         "language_instruction": 45.6,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 15.17,
         "value": 39.98
@@ -1534,8 +1554,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1572,7 +1593,7 @@
         "coding_tools": 10,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": 28.67,
         "value": 74.61
@@ -1617,8 +1638,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1655,7 +1677,7 @@
         "coding_tools": 38.15,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 36.13,
         "value": null
@@ -1700,8 +1722,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1738,7 +1761,7 @@
         "coding_tools": 37.71,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 60.4,
         "value": 73.92
@@ -1783,8 +1806,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1821,7 +1845,7 @@
         "coding_tools": 28.61,
         "language_instruction": 19.48,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": null,
         "value": 80.03
@@ -1866,8 +1890,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1904,7 +1929,7 @@
         "coding_tools": 30.34,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": null,
         "value": null
@@ -1949,8 +1974,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -1983,17 +2009,17 @@
       "display_name": "Tencent Hy4",
       "reasoning_tier": "high",
       "dimensions": {
-        "reasoning": 21.9,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 38.81,
         "value": 80.51
       },
       "raw": {
-        "reasoning": 32,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2008,12 +2034,10 @@
       },
       "source_metrics": {
         "reasoning": {
-          "metric": "aa_intelligence_index@openrouter_snapshot",
-          "value": 32,
-          "source": "openrouter",
-          "reasoning_tier": null,
-          "measured_at": "2026-12-30",
-          "alternate_source": true
+          "metric": "livebench_reasoning",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "coding_tools": {
           "metric": "livebench_coding",
@@ -2034,8 +2058,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -2068,17 +2093,17 @@
       "display_name": "Step 5",
       "reasoning_tier": "max",
       "dimensions": {
-        "reasoning": 34.84,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 84.08,
         "reliability": 50,
         "speed": 42.13,
         "value": 50.86
       },
       "raw": {
-        "reasoning": 37,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2093,12 +2118,10 @@
       },
       "source_metrics": {
         "reasoning": {
-          "metric": "aa_intelligence_index@openrouter_snapshot",
-          "value": 37,
-          "source": "openrouter",
-          "reasoning_tier": null,
-          "measured_at": "2026-12-30",
-          "alternate_source": true
+          "metric": "livebench_reasoning",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "coding_tools": {
           "metric": "livebench_coding",
@@ -2119,8 +2142,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1000000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -2157,7 +2181,7 @@
         "coding_tools": 10,
         "language_instruction": 67.85,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 32.32,
         "value": 99
@@ -2202,8 +2226,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -2240,7 +2265,7 @@
         "coding_tools": 16.25,
         "language_instruction": 10.03,
         "multimodal": null,
-        "effective_context": 10,
+        "effective_context": 69.16,
         "reliability": 50,
         "speed": null,
         "value": 16.94
@@ -2285,8 +2310,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 500000,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -2319,17 +2345,17 @@
       "display_name": "ERNIE-5.5-Flash-Preview",
       "reasoning_tier": "high",
       "dimensions": {
-        "reasoning": 14.14,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 71.66,
         "value": 95.28
       },
       "raw": {
-        "reasoning": 29,
+        "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
@@ -2344,12 +2370,10 @@
       },
       "source_metrics": {
         "reasoning": {
-          "metric": "aa_intelligence_index@openrouter_snapshot",
-          "value": 29,
-          "source": "openrouter",
-          "reasoning_tier": null,
-          "measured_at": "2026-12-30",
-          "alternate_source": true
+          "metric": "livebench_reasoning",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "coding_tools": {
           "metric": "livebench_coding",
@@ -2370,8 +2394,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {
@@ -2408,7 +2433,7 @@
         "coding_tools": 67.21,
         "language_instruction": 74.83,
         "multimodal": null,
-        "effective_context": 96.52,
+        "effective_context": 85.1,
         "reliability": 50,
         "speed": 99,
         "value": 29.58
@@ -2453,8 +2478,9 @@
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
         "effective_context": {
-          "metric": "log1p(context_window)",
+          "metric": "log10_absolute_context_window",
           "context_window": 1048576,
+          "score_method": "log10_absolute_32k_to_2m_to_10_99",
           "source": "models_dev"
         },
         "reliability": {

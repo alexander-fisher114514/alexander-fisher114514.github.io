@@ -22,6 +22,7 @@ import {
   validateWithSchema,
 } from './data-foundation-lib.mjs';
 import { NORMALIZATION_PARAMS, buildNormalized } from './normalize-models.mjs';
+import { buildRankings } from './ranking-lib.mjs';
 
 const STRICT_POSITIVE_METRICS = new Set(['ttft_ms', 'tps', 'agent_tps', 'cost_per_task_usd']);
 const BANNED_PATTERNS = [
@@ -381,6 +382,76 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
     }),
   );
 
+  const [subscriptionsDoc, rankingConfig, rankingsDoc] = await Promise.all([
+    readJson(path.join(DATA_DIR, 'subscriptions.json')),
+    readJson(path.join(DATA_DIR, 'ranking-weights.json')),
+    readJson(path.join(DATA_DIR, 'rankings.json')),
+  ]);
+
+  checks.push(
+    check('subscriptions_schema', () => {
+      if (subscriptionsDoc.schema_version !== 1) fail('subscriptions schema_version must be 1');
+      if (!Array.isArray(subscriptionsDoc.plans) || subscriptionsDoc.plans.length !== 68) {
+        fail(`expected 68 official first-party plans, got ${subscriptionsDoc.plans?.length}`);
+      }
+      const ids = new Set();
+      for (const plan of subscriptionsDoc.plans) {
+        if (ids.has(plan.id)) fail(`duplicate subscription plan id ${plan.id}`);
+        ids.add(plan.id);
+        for (const key of ['provider', 'plan_name', 'official_url', 'verified_at']) {
+          if (!plan[key]) fail(`${plan.id}: missing ${key}`);
+        }
+        if (plan.monthly_usd_equiv !== null && !(plan.monthly_usd_equiv >= 0)) fail(`${plan.id}: negative price`);
+        if (plan.price_usd_monthly !== null && !(plan.price_usd_monthly >= 0)) fail(`${plan.id}: negative USD price`);
+        if (plan.price_cny_monthly !== null && !(plan.price_cny_monthly >= 0)) fail(`${plan.id}: negative CNY price`);
+      }
+      if (subscriptionsDoc.fx_cny_per_usd !== 7.2) fail('fx_cny_per_usd must stay documented at 7.2');
+      return { plans: subscriptionsDoc.plans.length };
+    }),
+  );
+
+  checks.push(
+    check('rankings_schema', () => {
+      const llmSum = Object.values(rankingConfig.llm.weights).reduce((sum, value) => sum + value, 0);
+      const overallSum = Object.values(rankingConfig.overall.weights).reduce((sum, value) => sum + value, 0);
+      if (Math.abs(llmSum - 1) > 0.0001) fail(`llm weights sum to ${llmSum}`);
+      if (Math.abs(overallSum - 1) > 0.0001) fail(`overall weights sum to ${overallSum}`);
+      if (rankingsDoc.rows.length !== normalizedDoc.rows.length) fail('rankings row count mismatch');
+      const llmRanked = rankingsDoc.rankings.llm.length;
+      const overallRanked = rankingsDoc.rankings.overall.length;
+      if (llmRanked + rankingsDoc.rankings.llm_pending.length !== rankingsDoc.rows.length) fail('llm ranked+pending mismatch');
+      if (overallRanked + rankingsDoc.rankings.overall_pending.length !== rankingsDoc.rows.length) fail('overall ranked+pending mismatch');
+      for (const [id, gateKey, presentKey] of [
+        ['llm', 'min_present_of_3', 'llm'],
+        ['overall', 'min_present_of_8', 'overall'],
+      ]) {
+        const gate = rankingConfig[id].eligibility[gateKey];
+        for (const row of rankingsDoc.rows) {
+          if (row[presentKey].eligible !== (row[presentKey].present >= gate)) fail(`${row.model_key}: ${id} gate mismatch`);
+          if (row[presentKey].eligible && row[presentKey].rank === null) fail(`${row.model_key}: eligible but unranked`);
+          if (!row[presentKey].eligible && row[presentKey].score !== null) fail(`${row.model_key}: ineligible but scored`);
+        }
+      }
+      for (const [key, view] of Object.entries(rankingsDoc.by_dimension)) {
+        if (!view.source_name) fail(`by_dimension ${key} lacks a source name`);
+        if (view.ranked.length + view.pending.length !== rankingsDoc.rows.length) fail(`by_dimension ${key} row count mismatch`);
+        const overlap = view.ranked.filter((item) => view.pending.some((p) => p.canonical_model_id === item.canonical_model_id));
+        if (overlap.length > 0) fail(`by_dimension ${key}: pending rows also ranked`);
+      }
+      if (Object.keys(rankingsDoc.by_dimension).length !== 7) fail('expected 7 by-dimension views');
+      const recomputed = buildRankings({
+        normalizedDoc,
+        cards: cardFiles.map(({ card }) => card),
+        subscriptionsDoc,
+        config: rankingConfig,
+        generatedAt: rankingsDoc.generated_at,
+        snapshotDate: rankingsDoc.snapshot_date,
+      });
+      if (JSON.stringify(recomputed) !== JSON.stringify(rankingsDoc)) fail('rankings.json does not match a fresh recomputation');
+      return { llm_ranked: llmRanked, overall_ranked: overallRanked, by_dimension: 7 };
+    }),
+  );
+
   checks.push(
     check('swe_bench_verified_excluded', () => {
       const metricNames = [
@@ -419,6 +490,7 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
       const requiredFiles = [
         'index.html',
         'models/index.html',
+        'rankings/index.html',
         'news/index.html',
         'news/changes/index.html',
         'news/archive/index.html',

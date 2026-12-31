@@ -53,8 +53,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1050000,
       "max_output_tokens": 128000,
-      "composite_score": 71.15,
-      "value_score": 23.9,
+      "composite_score": 81.79,
+      "value_score": 40.56,
       "est_cost_per_task_usd": 16.969231,
       "ttft_ms": null,
       "tps": 40.9
@@ -110,9 +110,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 99,
+      "score": 85.13,
       "highlights": [
-        "P5–P95 分位归一化得分 99，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1.05M，按 log10 绝对标度（32K→10 分，2M→99 分）计 85.13 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -230,8 +230,8 @@
   },
   "relations": {
     "alternatives": [
-      "google-gemini-4-neon",
-      "google-gemini-helium",
+      "anthropic-claude-opus-5-6",
+      "google-gemini-4-carbon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -245,6 +245,20 @@
       "news-20261220-aa-v1-endpoint-deprecation",
       "news-20261211-gpt-63-astra-release"
     ]
+  },
+  "ranking": {
+    "llm_score": 92.33,
+    "llm_rank": 1,
+    "llm_eligible": true,
+    "overall_score": 81.79,
+    "overall_rank": 3,
+    "overall_eligible": true,
+    "context_score": 85.13,
+    "dual_value_score": 40.56,
+    "api_value_score": 23.9,
+    "subscription_value_score": 65.55,
+    "subscription_status": "paid",
+    "subscription_min_monthly_usd": 20
   },
   "last_verified_at": "2026-12-29",
   "sources": [

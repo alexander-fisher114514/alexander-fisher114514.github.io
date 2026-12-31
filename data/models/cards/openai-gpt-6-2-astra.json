@@ -52,8 +52,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1050000,
       "max_output_tokens": 128000,
-      "composite_score": 41.82,
-      "value_score": 33.22,
+      "composite_score": 34.81,
+      "value_score": 46.15,
       "est_cost_per_task_usd": 12.2,
       "ttft_ms": null,
       "tps": 24
@@ -101,9 +101,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 99,
+      "score": 85.13,
       "highlights": [
-        "P5–P95 分位归一化得分 99，处于同批领先梯队（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1.05M，按 log10 绝对标度（32K→10 分，2M→99 分）计 85.13 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -221,8 +221,8 @@
   },
   "relations": {
     "alternatives": [
-      "stepfun-step-5",
-      "qwen-qwen4-max",
+      "anthropic-claude-haiku-5-5",
+      "mistralai-mistral-large-4-0",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -232,6 +232,20 @@
       "promptfoo"
     ],
     "changelog_ids": []
+  },
+  "ranking": {
+    "llm_score": null,
+    "llm_rank": null,
+    "llm_eligible": false,
+    "overall_score": 34.81,
+    "overall_rank": 22,
+    "overall_eligible": true,
+    "context_score": 85.13,
+    "dual_value_score": 46.15,
+    "api_value_score": 33.22,
+    "subscription_value_score": 65.55,
+    "subscription_status": "paid",
+    "subscription_min_monthly_usd": 20
   },
   "last_verified_at": "2026-12-29",
   "sources": [

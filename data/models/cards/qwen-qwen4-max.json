@@ -52,8 +52,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 131072,
-      "composite_score": 47.22,
-      "value_score": 74.61,
+      "composite_score": 60.79,
+      "value_score": 84.37,
       "est_cost_per_task_usd": 2.815385,
       "ttft_ms": null,
       "tps": 58.6
@@ -105,9 +105,9 @@
       "source_refs": []
     },
     "effective_context": {
-      "score": 10,
+      "score": 84.08,
       "highlights": [
-        "P5–P95 分位归一化得分 10，属于基础够用或偏科区间（信源：models.dev · 2026-12-29）。"
+        "上下文窗口 1M，按 log10 绝对标度（32K→10 分，2M→99 分）计 84.08 分；信源：models.dev · 2026-12-29。"
       ],
       "pitfalls": [
         "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
@@ -208,8 +208,8 @@
   },
   "relations": {
     "alternatives": [
-      "mistralai-mistral-large-4-0",
-      "xiaomi-mimo-v2-6-pro",
+      "openai-gpt-6-2-sol",
+      "openai-gpt-6-1-terra",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -221,6 +221,20 @@
     "changelog_ids": [
       "news-20261216-livebench-december-refresh"
     ]
+  },
+  "ranking": {
+    "llm_score": 54.5,
+    "llm_rank": 16,
+    "llm_eligible": true,
+    "overall_score": 60.79,
+    "overall_rank": 13,
+    "overall_eligible": true,
+    "context_score": 84.08,
+    "dual_value_score": 84.37,
+    "api_value_score": 74.61,
+    "subscription_value_score": 99,
+    "subscription_status": "paid",
+    "subscription_min_monthly_usd": 2.64
   },
   "last_verified_at": "2026-12-29",
   "sources": [
