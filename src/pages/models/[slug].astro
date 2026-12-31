@@ -19,6 +19,7 @@ import {
   type ModelCard,
 } from '../../lib/hub-data';
 import { axisIndexes, radarPoint, radarShape } from '../../lib/radar';
+import { getLive2dModel } from '../../lib/live2d';
 import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../../lib/icons';
 
 export function getStaticPaths() {
@@ -40,6 +41,7 @@ const allNews = getAllNews();
 const radarWeights = getRadarWeights();
 
 const primaryVariant = model.variants[0];
+const live2dModel = getLive2dModel(model.slug);
 const validDimsCount = countValidDimensions(model);
 const peerAvgDims = computePeerAverageDims(model);
 const modelDims = DIMENSION_KEYS.map((k) => model.dimensions[k]?.score ?? null);
@@ -191,35 +193,51 @@ const CHANNEL_TYPE_LABELS = {
   </div>
 
   <!-- 首屏综合档案卡：插槽 [01] + [02] + [03] -->
-  <section class="panel md-hero-panel" data-reveal>
-    <!-- [01] 1:1 虚拟二创形象预留槽 -->
-    <div class="md-avatar-wrap" data-slot="01">
-      <div class="md-avatar-slot">
-        {model.avatar.image_url ? (
-          <img
-            class="md-avatar-img"
-            src={model.avatar.image_url}
-            alt={`${model.display_name} 角色形象`}
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-          />
-        ) : null}
-        <div
-          class="md-avatar-crest"
-          style={model.avatar.image_url ? 'display:none' : undefined}
-          aria-label={`${model.display_name} 几何标识 ${model.avatar.placeholder_code}`}
-        >
-          <span class="md-crest-corners"></span>
-          <Fragment set:html={vendorLogoHtml(model.provider, 34)} />
-          <span class="md-crest-code">{model.avatar.placeholder_code}</span>
-          <span class="md-crest-sub">1:1 CREST · {model.provider}</span>
-        </div>
-      </div>
-      {model.avatar.image_url && (model.avatar.creator_credit || model.avatar.license_note) ? (
-        <div class="md-avatar-credit">
-          {model.avatar.creator_credit} {model.avatar.license_note ? `· ${model.avatar.license_note}` : ''}
-        </div>
+  <section
+    class:list={['panel', 'md-hero-panel', live2dModel && 'md-hero-panel--live2d']}
+    data-reveal
+  >
+    <!-- [01] 1:1 虚拟二创形象预留槽（6 个原型角色用 llm-live2d 真 Live2D，其余保留原槽位） -->
+    <div class:list={['md-avatar-wrap', live2dModel && 'md-avatar-wrap--live2d']} data-slot="01">
+      {live2dModel ? (
+        <>
+          <div class="md-avatar-slot md-avatar-slot--live2d" data-live2d-model={live2dModel}>
+            <llm-live2d model={live2dModel}></llm-live2d>
+          </div>
+          <div class="md-avatar-credit">
+            Live2D 角色 · {live2dModel} · 视线跟随 / 点击互动
+          </div>
+        </>
       ) : (
-        <div class="md-avatar-credit">形象槽位 ID：{model.avatar.placeholder_code}</div>
+        <>
+          <div class="md-avatar-slot">
+            {model.avatar.image_url ? (
+              <img
+                class="md-avatar-img"
+                src={model.avatar.image_url}
+                alt={`${model.display_name} 角色形象`}
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+            ) : null}
+            <div
+              class="md-avatar-crest"
+              style={model.avatar.image_url ? 'display:none' : undefined}
+              aria-label={`${model.display_name} 几何标识 ${model.avatar.placeholder_code}`}
+            >
+              <span class="md-crest-corners"></span>
+              <Fragment set:html={vendorLogoHtml(model.provider, 34)} />
+              <span class="md-crest-code">{model.avatar.placeholder_code}</span>
+              <span class="md-crest-sub">1:1 CREST · {model.provider}</span>
+            </div>
+          </div>
+          {model.avatar.image_url && (model.avatar.creator_credit || model.avatar.license_note) ? (
+            <div class="md-avatar-credit">
+              {model.avatar.creator_credit} {model.avatar.license_note ? `· ${model.avatar.license_note}` : ''}
+            </div>
+          ) : (
+            <div class="md-avatar-credit">形象槽位 ID：{model.avatar.placeholder_code}</div>
+          )}
+        </>
       )}
     </div>
 
@@ -341,6 +359,8 @@ const CHANNEL_TYPE_LABELS = {
       </div>
     </aside>
   </section>
+
+  {live2dModel && <script is:inline src="/live2d/llm-live2d.js"></script>}
 
   <!-- 中段 38% / 62% 双栏：插槽 [04] 独立雷达与三结论 + 插槽 [05] 八维深度解析 -->
   <div class="md-mid-grid">
