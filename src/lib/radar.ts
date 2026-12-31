@@ -31,20 +31,40 @@ export function axisIndexes(withMultimodal: boolean): number[] {
   return RADAR_AXES.map((_, i) => i).filter((i) => withMultimodal || i !== MULTIMODAL_AXIS);
 }
 
+export interface RadarVertex {
+  axis: number;
+  position: number;
+  /** Measured 0-100 value, or null when this axis is still pending (未测). */
+  value: number | null;
+  /** True for a pending axis: drawn at the geometric center (radius 0) only. */
+  pending: boolean;
+  point: Point;
+}
+
 /**
- * Outline of one model over the given axes. Missing axes get no vertex; the edge
- * that bridges them is flagged `skipped` so it can be drawn dashed.
+ * Outline of one model over the given axes. Every axis keeps a vertex so the
+ * polygon connects cleanly: a null (待测) dimension is plotted at the geometric
+ * center (radius 0) and flagged `pending`, so labels and tooltips can say
+ * 「待测」 instead of implying a measured 0. The data layer keeps null.
  */
 export function radarShape(dims: (number | null)[], axes: number[]) {
-  const vertices = axes.flatMap((axis, position) => {
-    const value = dims[axis];
-    return value === null ? [] : [{ axis, position, value, point: valuePoint(position, axes.length, value) }];
+  const vertices: RadarVertex[] = axes.map((axis, position) => {
+    const raw = dims[axis];
+    const pending = !(typeof raw === 'number' && Number.isFinite(raw));
+    const value = pending ? null : (raw as number);
+    return {
+      axis,
+      position,
+      value,
+      pending,
+      point: valuePoint(position, axes.length, value ?? 0),
+    };
   });
   const edges = vertices.map((from, i) => {
     const to = vertices[(i + 1) % vertices.length];
-    return { from: from.point, to: to.point, skipped: to.position !== (from.position + 1) % axes.length };
+    return { from: from.point, to: to.point };
   });
-  const missing = axes.flatMap((axis, position) => (dims[axis] === null ? [{ axis, position }] : []));
+  const missing = vertices.filter((v) => v.pending).map(({ axis, position }) => ({ axis, position }));
   return { vertices, edges, missing };
 }
 
