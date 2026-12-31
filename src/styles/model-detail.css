@@ -153,7 +153,7 @@
 
 .md-core-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
   gap: 14px;
   padding-top: 18px;
   margin-top: 18px;
@@ -535,5 +535,94 @@
   }
   .md-dim-detail {
     grid-column: 1 / -1;
+  }
+}
+
+/* [05B] API + 官方订阅双轨性价比 */
+.md-subs-panel {
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.md-subs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 4px 0 14px;
+}
+
+.md-subs-track {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0b0b0b;
+  min-width: 0;
+}
+
+.md-subs-track--sub {
+  border-color: rgba(80, 224, 189, 0.32);
+}
+
+.md-subs-track--formula {
+  border-color: var(--line-strong);
+}
+
+.md-subs-track small {
+  display: block;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+
+.md-subs-track strong {
+  display: block;
+  margin: 6px 0 6px;
+  font: 700 clamp(22px, 2.2vw, 28px) / 1.1 var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.md-subs-track p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.md-subs-table-wrap {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.md-subs-table-wrap .rk-subs-table td {
+  min-width: 130px;
+}
+
+.md-subs-table-wrap .rk-subs-table td:first-child {
+  min-width: 160px;
+}
+
+.md-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+@media (max-width: 1023px) {
+  .md-subs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .md-subs-panel {
+    padding: 16px 14px;
+  }
+
+  .md-subs-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
