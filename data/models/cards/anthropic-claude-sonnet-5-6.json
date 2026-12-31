@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 128000,
-      "composite_score": 58.58,
+      "composite_score": 58.5,
       "value_score": null,
       "est_cost_per_task_usd": null,
       "ttft_ms": null,
@@ -61,9 +61,9 @@
   ],
   "dimensions": {
     "reasoning": {
-      "score": 71.76,
+      "score": 71.73,
       "highlights": [
-        "P5–P95 分位归一化得分 71.76，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 71.73，处于主流稳健区间（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "高思考档位会生成额外思维链 Token，简单分类任务直接启用会推高耗时与账单。"
@@ -74,9 +74,9 @@
       ]
     },
     "coding_tools": {
-      "score": 98.6,
+      "score": 98.22,
       "highlights": [
-        "P5–P95 分位归一化得分 98.6，处于同批领先梯队（信源：LiveBench 2026-12 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 98.22，处于同批领先梯队（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
@@ -87,9 +87,9 @@
       ]
     },
     "language_instruction": {
-      "score": 46.79,
+      "score": 46.84,
       "highlights": [
-        "P5–P95 分位归一化得分 46.79，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 46.84，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
       "pitfalls": [
         "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
@@ -205,7 +205,7 @@
   "relations": {
     "alternatives": [
       "openai-gpt-6-2-sol",
-      "moonshotai-kimi-k3-2-flash",
+      "openai-gpt-6-1-terra",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [

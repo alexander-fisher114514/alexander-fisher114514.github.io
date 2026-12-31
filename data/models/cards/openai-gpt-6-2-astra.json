@@ -35,7 +35,7 @@
     "license_note": null
   },
   "positioning": {
-    "summary_one_liner": "OpenAI 商用模型，主打工程编码，支持 1.1M 上下文（xhigh 档）。",
+    "summary_one_liner": "OpenAI 商用模型，主打综合通用处理，支持 1.1M 上下文（xhigh 档）。",
     "tags": [
       "OpenAI",
       "xhigh 思考档",
@@ -52,8 +52,8 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1050000,
       "max_output_tokens": 128000,
-      "composite_score": 52.95,
-      "value_score": 33.45,
+      "composite_score": 41.82,
+      "value_score": 33.22,
       "est_cost_per_task_usd": 12.2,
       "ttft_ms": null,
       "tps": 24
@@ -70,22 +70,18 @@
       "source_refs": []
     },
     "coding_tools": {
-      "score": 93.1,
-      "highlights": [
-        "P5–P95 分位归一化得分 93.1，处于同批领先梯队（信源：AI 十项全能 · 2026-12-29）。"
-      ],
+      "score": null,
+      "highlights": [],
       "pitfalls": [
-        "长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
       "best_for": "工程代码编写、修 Bug 与多步工具调用 Agent",
-      "source_refs": [
-        "ai_decathlon"
-      ]
+      "source_refs": []
     },
     "language_instruction": {
-      "score": 11.37,
+      "score": 11.35,
       "highlights": [
-        "P5–P95 分位归一化得分 11.37，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 11.35，属于基础够用或偏科区间（信源：Arena.ai 同日榜单 · 2026-12-29）。"
       ],
       "pitfalls": [
         "严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。"
@@ -144,9 +140,9 @@
       ]
     },
     "value": {
-      "score": 33.45,
+      "score": 33.22,
       "highlights": [
-        "P5–P95 分位归一化得分 33.45，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
+        "P5–P95 分位归一化得分 33.22，属于基础够用或偏科区间（信源：AI 十项全能 · 2026-12-29）。"
       ],
       "pitfalls": [
         "长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。"
@@ -158,7 +154,7 @@
     }
   },
   "verdict": {
-    "replacement_for": "适合替代常规中等模型攻克跨文件重构、复杂算法验证与高精度结构化指令。",
+    "replacement_for": "适合作为同厂商生态或指定上下文规格下的标准化主力接口。",
     "avoid_when": [
       "缺少公开商用视觉横向分值：上线高敏识图/OCR 业务前需先用 Promptfoo 跑自有图片样本。",
       "单任务等效成本偏高（约 $12.20）：切勿用于海量简单分类、无缓存长循环或行内实时补全。"
@@ -225,15 +221,15 @@
   },
   "relations": {
     "alternatives": [
-      "anthropic-claude-sonnet-5-5",
-      "baidu-ernie-5-5-flash-preview",
+      "stepfun-step-5",
+      "qwen-qwen4-max",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
-      "cline",
-      "continue",
       "cherry-studio",
-      "litellm"
+      "dify",
+      "lobechat",
+      "promptfoo"
     ],
     "changelog_ids": []
   },
