@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T18:19:56.995Z",
+  "generated_at": "2026-12-31T04:19:06.512Z",
   "checked_at": "2026-12-29",
   "commercial_mode": true,
   "params": {
@@ -2397,6 +2397,89 @@
           "metric": "-ln(cost_per_task_usd)",
           "cost_per_task_usd": 1.353846,
           "source": "ai_decathlon"
+        }
+      },
+      "commercial_ok": true,
+      "is_fixture_example": false
+    },
+    {
+      "model_key": "google/gemini-helium@default",
+      "canonical_model_id": "google/gemini-helium",
+      "display_name": "Gemini Helium",
+      "reasoning_tier": "default",
+      "dimensions": {
+        "reasoning": null,
+        "coding_tools": null,
+        "language_instruction": null,
+        "multimodal": null,
+        "effective_context": null,
+        "reliability": null,
+        "speed": null,
+        "value": null
+      },
+      "raw": {
+        "reasoning": null,
+        "coding_tools": null,
+        "language_instruction": null,
+        "multimodal": null,
+        "effective_context": null,
+        "reliability": null,
+        "speed": null,
+        "value": null
+      },
+      "coverage": {
+        "speed": "none",
+        "multimodal": false
+      },
+      "source_metrics": {
+        "reasoning": {
+          "metric": "livebench_reasoning",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
+        },
+        "coding_tools": {
+          "metric": "livebench_coding",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
+        },
+        "language_instruction": {
+          "metric": "arena_elo",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
+        },
+        "multimodal": {
+          "metric": "multimodal_benchmark",
+          "value": null,
+          "source": null,
+          "note": "No commercial multimodal benchmark is included in PR-1."
+        },
+        "effective_context": {
+          "metric": "log1p(context_window)",
+          "context_window": null,
+          "source": "models_dev"
+        },
+        "reliability": {
+          "metric": "uptime_pct",
+          "value": null,
+          "source": null
+        },
+        "speed": {
+          "metric": "0.4*ttft_score+0.6*tps_score",
+          "ttft_ms": null,
+          "tps": null,
+          "ttft_score": null,
+          "tps_score": null,
+          "ttft_source": null,
+          "tps_source": null,
+          "coverage": "none"
+        },
+        "value": {
+          "metric": "-ln(cost_per_task_usd)",
+          "cost_per_task_usd": null,
+          "source": null
         }
       },
       "commercial_ok": true,

@@ -1493,6 +1493,46 @@
         "epoch": null,
         "litellm": "cysuo/ernie-5.5-flash-preview"
       }
+    },
+    {
+      "canonical_model_id": "google/gemini-helium",
+      "display_name": "Gemini Helium",
+      "vendor": "Google",
+      "reasoning_tiers": [
+        "default"
+      ],
+      "primary_reasoning_tier": "default",
+      "context_window": null,
+      "max_output_tokens": null,
+      "open_weights": null,
+      "release_date": "2026-12-18",
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ],
+        "is_text_only": false
+      },
+      "capabilities": {
+        "reasoning": null,
+        "tool_calling": null,
+        "structured_output": null,
+        "prompt_caching": null,
+        "batch_api": null
+      },
+      "sources": [],
+      "commercial_ok": true,
+      "is_fixture_example": false,
+      "aliases": {},
+      "data_status": "placeholder",
+      "data_note": "预留占位槽位：评分、定价、推理档位与实测数据均保持 null，待 Cue 另找信源注入；不编造任何数值。"
     }
   ]
 }
