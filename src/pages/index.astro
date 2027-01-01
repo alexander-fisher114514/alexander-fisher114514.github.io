@@ -1,22 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
-import {
-  DIMENSION_KEYS,
-  NEWS_CATEGORY_LABELS,
-  PERK_CATEGORY_LABELS,
-  SITE_NAME,
-  SITE_SUBTITLE,
-  countValidDimensions,
-  formatContextWindow,
-  formatMetricOrNull,
-  getActive10dNews,
-  getAllModels,
-  getAllTools,
-  getBundles,
-  getClassifiedPerks,
-  getRadarWeights,
-} from '../lib/hub-data';
+import { countValidDimensions, DIMENSION_KEYS, formatContextWindow, formatMetricOrNull, getActive10dNews, getAllModels, getAllTools, getBundles, getClassifiedPerks, getRadarWeights, getSnapshotDate, NEWS_CATEGORY_LABELS, PERK_CATEGORY_LABELS, SITE_NAME, SITE_SUBTITLE } from '../lib/hub-data';
 import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../lib/icons';
 
 const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
@@ -28,7 +13,7 @@ const topPerks = [...limited, ...evergreen].slice(0, 4);
 const topTools = getAllTools().slice(0, 4);
 const bundles = getBundles();
 
-const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+const snapshotDate = getSnapshotDate();
 
 // 3 Spotlight Cards: 1. 综合能力领先, 2. 性价比标杆, 3. 最新入库 / 异动焦点
 const topCompositeModel = models[0];
@@ -279,11 +264,11 @@ const homeJsonLd = [
         <div class="rp-head">
           <div class="s-label" style="margin-bottom:0">
             <h2>多维雷达预览</h2>
-            <small>02 / 8D RADAR</small>
+            <small>02 / 7D RADAR</small>
           </div>
           <div class="pill-bar" id="home-axis-mode">
-            <button type="button" data-home-mode="8d" class="active">8 维全轴</button>
-            <button type="button" data-home-mode="7d">7 维（去多模态）</button>
+            <button type="button" data-home-mode="full" class="active">7 维全轴</button>
+            <button type="button" data-home-mode="text">6 维（去多模态）</button>
           </div>
         </div>
 
@@ -316,7 +301,7 @@ const homeJsonLd = [
         <a
           class="btn primary btn--sm"
           id="home-enter-workbench-link"
-          href={`/models/?tab=radar&compare=${previewSlugs.join(',')}&preset=balanced&mode=8d`}
+          href={`/models/?tab=radar&compare=${previewSlugs.join(',')}&preset=balanced&mode=full`}
         >
           <span>带当前参数进入对比台</span>
           <Fragment set:html={svgIcon('arrow', 14)} />
@@ -559,7 +544,7 @@ const homeJsonLd = [
 
       // 2. Interactive Homepage Radar Preview (8D / 7D + Scenario Presets)
       let activePreset = 'balanced';
-      let activeMode = '8d';
+      let activeMode = 'full';
       let focusSlug = '';
 
       const svgEl = document.getElementById('home-radar-svg');
@@ -571,8 +556,8 @@ const homeJsonLd = [
         let sum = 0;
         let wSum = 0;
         axesSpec.forEach((ax, idx) => {
-          if (activeMode === '7d' && ax.omit_for_text_only) return;
-          const v = dims[idx];
+          if (activeMode === 'text' && ax.omit_for_text_only) return;
+          const v = dims[ax.dim_index];
           const w = preset.weights[ax.key] || 0;
           if (typeof v === 'number' && w > 0) {
             sum += v * w;
@@ -591,7 +576,7 @@ const homeJsonLd = [
         if (!svgEl) return;
         const activeAxes = axesSpec
           .map((ax, idx) => ({ ...ax, idx }))
-          .filter((ax) => activeMode === '8d' || !ax.omit_for_text_only);
+          .filter((ax) => activeMode === 'full' || !ax.omit_for_text_only);
         const N = activeAxes.length;
 
         const rings = [1, 2, 3, 4, 5]
@@ -624,34 +609,52 @@ const homeJsonLd = [
 
         const series = previewModels
           .map((m) => {
-            const verts = [];
-            activeAxes.forEach((ax, p) => {
-              const score = m.dims[ax.idx];
-              if (typeof score === 'number') {
-                verts.push({ p, score, label: ax.label_zh, coord: pt(p, N, Math.min(score, 100) * 1.28) });
-              }
+            const verts = activeAxes.map((ax, p) => {
+              const score = m.dims[ax.dim_index];
+              const pending = typeof score !== 'number';
+              return {
+                p,
+                pending,
+                score: pending ? null : score,
+                label: ax.label_zh,
+                coord: pending ? null : pt(p, N, Math.min(score, 100) * 1.28),
+              };
             });
-            if (verts.length < 2) return '';
+            const measured = verts.filter((v) => !v.pending);
+            if (!measured.length) return '';
             const dimmed = focusSlug && focusSlug !== m.slug;
-            const polyPts = verts.map((v) => v.coord.join(',')).join(' ');
-            const edges = verts
-              .map((v, i) => {
-                const nxt = verts[(i + 1) % verts.length];
-                const skipped = nxt.p !== (v.p + 1) % N;
-                return `<line x1="${v.coord[0]}" y1="${v.coord[1]}" x2="${nxt.coord[0]}" y2="${nxt.coord[1]}" stroke="${m.color}" stroke-width="${
-                  focusSlug === m.slug ? 2.6 : 2
-                }" ${skipped ? 'stroke-dasharray="3 4"' : ''} />`;
-              })
+            // Start right after a missing axis so runs never wrap across a gap.
+            const firstGap = verts.findIndex((v) => v.pending);
+            const ordered = firstGap < 0 ? verts : [...verts.slice(firstGap + 1), ...verts.slice(0, firstGap + 1)];
+            const runs = [];
+            let run = [];
+            for (const v of ordered) {
+              if (v.coord) run.push(v.coord);
+              else if (run.length) { runs.push(run); run = []; }
+            }
+            if (run.length) runs.push(run);
+            const closed = runs.length === 1 && runs[0].length === N;
+            const fill = closed
+              ? `<polygon points="${runs[0].map((c) => c.join(',')).join(' ')}" fill="${m.color}" fill-opacity="${
+                  focusSlug === m.slug ? 0.2 : 0.08
+                }" />`
+              : '';
+            const edges = runs
+              .map((points) =>
+                points.length > 1
+                  ? `<polyline points="${points.map((c) => c.join(',')).join(' ')}" fill="none" stroke="${m.color}" stroke-width="${
+                      focusSlug === m.slug ? 2.6 : 2
+                    }" stroke-linejoin="round" />`
+                  : `<circle cx="${points[0][0]}" cy="${points[0][1]}" r="2.6" fill="${m.color}" />`
+              )
               .join('');
-            const dots = verts
+            const dots = measured
               .map(
                 (v) =>
                   `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="${m.color}" stroke="#0d0d0d" stroke-width="1"><title>${m.name} · ${v.label}: ${v.score}</title></circle>`
               )
               .join('');
-            return `<g opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .2s"><polygon points="${polyPts}" fill="${m.color}" fill-opacity="${
-              focusSlug === m.slug ? 0.2 : 0.08
-            }" />${edges}${dots}</g>`;
+            return `<g opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .2s">${fill}${edges}${dots}</g>`;
           })
           .join('');
 
@@ -716,7 +719,7 @@ const homeJsonLd = [
       document.getElementById('home-axis-mode')?.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-home-mode]');
         if (!btn) return;
-        activeMode = btn.getAttribute('data-home-mode') || '8d';
+        activeMode = btn.getAttribute('data-home-mode') || 'full';
         document
           .querySelectorAll('[data-home-mode]')
           .forEach((b) => b.classList.toggle('active', b === btn));

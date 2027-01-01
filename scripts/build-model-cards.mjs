@@ -22,7 +22,7 @@ const DIMENSION_COPY = {
   language_instruction: '中文表达质感、长文结构约束与复杂指令遵循',
   multimodal: '图表识读、界面截图分析与跨模态问答',
   effective_context: '长文档跨章节检索、历史会话保持与防遗忘',
-  reliability: '事实一致性、低幻觉输出与在线服务可用性',
+  reliability: '服务在线率（OpenRouter 近 1 天 uptime），归入「规格与成本」，不计入能力分',
   speed: '交互式首字响应与流式高吞吐生成',
   value: '同等任务完成质量下的单次真实调用账单',
 };
@@ -33,7 +33,7 @@ const DIMENSION_PITFALLS = {
   language_instruction: '严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。',
   multimodal: '当前商用公开多模态统一基准尚未纳入自动镜像，图文任务上线前建议用自有样本盲测。',
   effective_context: '标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。',
-  reliability: '专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源，不可免除人工抽检。',
+  reliability: '在线率只反映服务可用性，不等于事实准确性；专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源。',
   speed: '高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。',
   value: '长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。',
 };

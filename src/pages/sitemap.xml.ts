@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
-import { getAllModels, getAllTools } from '../lib/hub-data';
+import { getAllModels, getAllTools, getSnapshotDate } from '../lib/hub-data';
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
   const models = getAllModels();
   const tools = getAllTools();
-  const lastmod = models[0]?.last_verified_at || '2026-12-29';
+  const lastmod = getSnapshotDate();
 
   // Strictly exclude /go/* and /404
   const paths = [

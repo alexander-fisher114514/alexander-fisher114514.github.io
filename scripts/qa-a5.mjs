@@ -9,6 +9,8 @@ import {
   HISTORICAL_SOURCE_IDS,
   NORMALIZATION_DIMENSIONS,
   PRESET_IDS,
+  RADAR_AXIS_DIMENSIONS,
+  RADAR_EXCLUDED_DIMENSIONS,
   ROOT,
   SCHEMA_FILES,
   THINKING_TIERS,
@@ -186,15 +188,28 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
     check('radar_weights_schema', () => {
       validateWithSchema('radar_metrics', radarWeights);
       const keys = radarWeights.axes.map((axis) => axis.key);
-      if (JSON.stringify(keys) !== JSON.stringify(NORMALIZATION_DIMENSIONS)) {
-        fail(`radar axes must be ${NORMALIZATION_DIMENSIONS.join(', ')}`);
+      if (JSON.stringify(keys) !== JSON.stringify(RADAR_AXIS_DIMENSIONS)) {
+        fail(`radar axes must be ${RADAR_AXIS_DIMENSIONS.join(', ')}`);
+      }
+      // Every axis must read from the matching normalization dimension, and the
+      // excluded spec/cost dimensions must be declared instead of silently dropped.
+      for (const axis of radarWeights.axes) {
+        const expected = NORMALIZATION_DIMENSIONS.indexOf(axis.key);
+        if (axis.dim_index !== expected) fail(`${axis.key}: dim_index must be ${expected}`);
+      }
+      const excluded = (radarWeights.excluded_axes ?? []).map((axis) => axis.key);
+      if (JSON.stringify(excluded) !== JSON.stringify(RADAR_EXCLUDED_DIMENSIONS)) {
+        fail(`excluded_axes must be ${RADAR_EXCLUDED_DIMENSIONS.join(', ')}`);
+      }
+      for (const key of RADAR_EXCLUDED_DIMENSIONS) {
+        if (keys.includes(key)) fail(`${key} must not be a radar axis`);
       }
       const presetIds = radarWeights.presets.map((preset) => preset.id);
       if (JSON.stringify(presetIds) !== JSON.stringify(PRESET_IDS)) fail(`radar presets must be ${PRESET_IDS.join(', ')}`);
       for (const preset of radarWeights.presets) {
         const weightKeys = Object.keys(preset.weights);
-        if (weightKeys.length !== NORMALIZATION_DIMENSIONS.length) fail(`${preset.id}: weight count mismatch`);
-        for (const key of NORMALIZATION_DIMENSIONS) {
+        if (weightKeys.length !== RADAR_AXIS_DIMENSIONS.length) fail(`${preset.id}: weight count mismatch`);
+        for (const key of RADAR_AXIS_DIMENSIONS) {
           if (typeof preset.weights[key] !== 'number') fail(`${preset.id}: missing weight ${key}`);
         }
         const total = Object.values(preset.weights).reduce((sum, value) => sum + value, 0);

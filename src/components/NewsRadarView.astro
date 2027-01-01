@@ -1,14 +1,7 @@
 ---
 import '../styles/content-hubs.css';
 import PageHeader from './PageHeader.astro';
-import {
-  NEWS_CATEGORY_LABELS,
-  WECHAT_OA_NAME,
-  getAllModels,
-  getAllTools,
-  getChangelogNews,
-  type NewsItem,
-} from '../lib/hub-data';
+import { getAllModels, getAllTools, getChangelogNews, getSnapshotDate, NEWS_CATEGORY_LABELS, type NewsItem, WECHAT_OA_NAME } from '../lib/hub-data';
 import { svgIcon } from '../lib/icons';
 
 interface Props {
@@ -23,7 +16,7 @@ const { mode, title, kicker, description, items } = Astro.props;
 const models = getAllModels();
 const tools = getAllTools();
 const quickChanges = getChangelogNews().slice(0, 5);
-const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+const snapshotDate = getSnapshotDate();
 
 const modelNameMap = new Map(models.map((m) => [m.slug, m.display_name]));
 const toolNameMap = new Map(tools.map((t) => [t.slug, t.name]));

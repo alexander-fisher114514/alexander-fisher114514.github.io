@@ -1,19 +1,12 @@
 import type { APIRoute } from 'astro';
-import {
-  SITE_NAME,
-  SITE_SUBTITLE,
-  WECHAT_OA_NAME,
-  getAllModels,
-  getAllTools,
-  getClassifiedPerks,
-} from '../lib/hub-data';
+import { getAllModels, getAllTools, getClassifiedPerks, getSnapshotDate, SITE_NAME, SITE_SUBTITLE, WECHAT_OA_NAME } from '../lib/hub-data';
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
   const models = getAllModels();
   const tools = getAllTools();
   const { evergreen, limited } = getClassifiedPerks();
-  const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+  const snapshotDate = getSnapshotDate();
 
   const lines = [
     `# ${SITE_NAME} · ${SITE_SUBTITLE}`,
@@ -23,7 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     '## 核心栏目索引',
     `- [首页](${base}/): 今日模型速览、八维雷达预览、近 10 天要闻与场景省钱起步套装`,
     `- [模型库对比总台](${base}/models/): ${models.length} 款模型八维雷达工作台、场景权重切换与月成本测算`,
-    `- [三套模型榜单](${base}/rankings/): 纯 LLM 能力榜（推理 35% + 代码 35% + 语言 30%）、综合榜（硬能力 73.7% + 对数上下文 10.5% + 速度 5.3% + 双轨性价比 10.5%，可靠性权重 0 仅展示）与七个分项同源原始榜（每维单一主源 + 已测覆盖数）；性价比按 API + 官方订阅双轨计分`,
+    `- [三套模型榜单](${base}/rankings/): 纯 LLM 能力榜（推理 35% + 代码 35% + 语言 30%）、实验性综合榜（硬能力 73.7% + 对数上下文 10.5% + 速度 5.3% + 双轨性价比 10.5%，服务在线率权重 0 仅展示）与七个分项同源原始榜（每维单一主源 + 已测覆盖数）；性价比按 API + 官方订阅双轨计分`,
     `- [AI 动态雷达](${base}/news/): 近 10 天高信号动态与实操迁移建议`,
     `- [模型异动日志](${base}/news/changes/): 降价、新权重释出与旧接口退场时间轴`,
     `- [GitHub 开源工具库](${base}/tools/): ${tools.length} 个精选开源项目及部署算力配套`,

@@ -7,6 +7,8 @@ import {
   DATA_DIR,
   NORMALIZATION_DIMENSIONS,
   PRESET_IDS,
+  RADAR_AXIS_DIMENSIONS,
+  RADAR_EXCLUDED_DIMENSIONS,
   SCHEMA_FILES,
   THINKING_TIERS,
   alternateRowsToCarry,
@@ -72,9 +74,18 @@ test('all six reference schemas compile with their exact filenames', () => {
   ]);
 });
 
-test('radar weights use the eight reference axes and four presets', () => {
+test('radar draws the seven capability axes and keeps 服务在线率 out of the radar', () => {
   validateWithSchema('radar_metrics', radarWeights);
-  assert.deepEqual(radarWeights.axes.map((axis) => axis.key), NORMALIZATION_DIMENSIONS);
+  assert.deepEqual(radarWeights.axes.map((axis) => axis.key), RADAR_AXIS_DIMENSIONS);
+  assert.deepEqual((radarWeights.excluded_axes ?? []).map((axis) => axis.key), RADAR_EXCLUDED_DIMENSIONS);
+  // the excluded dimension is still tracked in the data, it just has no radar axis
+  for (const key of RADAR_EXCLUDED_DIMENSIONS) {
+    assert.ok(NORMALIZATION_DIMENSIONS.includes(key));
+    assert.equal(radarWeights.axes.some((axis) => axis.key === key), false);
+  }
+  for (const axis of radarWeights.axes) {
+    assert.equal(axis.dim_index, NORMALIZATION_DIMENSIONS.indexOf(axis.key), `${axis.key} dim_index`);
+  }
   assert.deepEqual(radarWeights.presets.map((preset) => preset.id), PRESET_IDS);
   for (const preset of radarWeights.presets) {
     const total = Object.values(preset.weights).reduce((sum, value) => sum + value, 0);

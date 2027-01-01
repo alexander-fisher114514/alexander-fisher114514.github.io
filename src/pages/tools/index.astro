@@ -9,6 +9,7 @@ import {
   daysBetween,
   getAllTools,
   getOssToolCount,
+  getSnapshotDate,
   getToolCategories,
 } from '../../lib/hub-data';
 import { svgIcon, toolLogoHtml } from '../../lib/icons';
@@ -17,7 +18,7 @@ const categories = getToolCategories();
 const tools = getAllTools();
 const ossCount = getOssToolCount().toLocaleString('en-US');
 const catMap = new Map(categories.map((c) => [c.id, c.label_zh]));
-const snapshotDate = tools[0]?.last_verified_at || '2026-12-29';
+const snapshotDate = getSnapshotDate();
 
 const enrichedTools = tools.map((t) => ({
   ...t,

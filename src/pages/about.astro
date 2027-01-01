@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import '../styles/models.css';
 import '../styles/content-hubs.css';
-import { SITE_NAME, WECHAT_OA_NAME, getAllModels, getRadarWeights } from '../lib/hub-data';
+import { getAllModels, getRadarWeights, getSnapshotDate, SITE_NAME, WECHAT_OA_NAME } from '../lib/hub-data';
 
 const radarWeights = getRadarWeights();
 const models = getAllModels();
-const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+const snapshotDate = getSnapshotDate();
 ---
 
 <BaseLayout
@@ -62,8 +62,8 @@ const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
       <h3 style="margin-top:22px;font-size:15px">三套榜单权重与参评门槛</h3>
       <ul>
         <li><strong>纯 LLM 能力榜</strong>：推理 35% + 代码与工具 35% + 语言与指令 30%；三维中 ≥2 维有公开实测才参评。</li>
-        <li><strong>综合榜</strong>：硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；可靠性权重 0（全员常数 50，仅展示不计分），其余六维按原比例重归一。八维中 ≥5 维有公开实测才参评（门槛按八维计数，含可靠性实测）。</li>
-        <li><strong>分项同源榜</strong>：七个单维视图各按单一信源排序（推理 / 代码 LiveBench、语言 Arena.ai、上下文 models.dev、速度与 API 性价比 AI 十项全能、可靠性 OpenRouter），缺测模型沉底标「待测」，每维标出已测覆盖数。</li>
+        <li><strong>综合榜</strong>：硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；服务在线率权重 0（归入「规格与成本」，仅展示不计分），其余六维按原比例重归一。八维中 ≥5 维有公开实测才参评（门槛按八维计数，含服务在线率实测）。</li>
+        <li><strong>分项同源榜</strong>：七个单维视图各按单一信源排序（推理 / 代码 LiveBench、语言 Arena.ai、上下文 models.dev、速度与 API 性价比 AI 十项全能、服务在线率 OpenRouter 近 1 天 uptime），缺测模型沉底标「待测」，每维标出已测覆盖数。</li>
         <li>通过门槛的模型只对实际可得维度权重重归一化求和，并标注覆盖数（如 6/8 维实测）；未过门槛的进「待补数据 / 暂不参评」，不给名次也不给分数。</li>
       </ul>
       <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">权重与标度全部在仓库 <code>data/models/ranking-weights.json</code>，改完重跑 <code>pnpm data:rankings</code> 即重算；榜单页见 <a href="/rankings/" style="text-decoration:underline">/rankings/</a>。</p>

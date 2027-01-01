@@ -113,6 +113,7 @@ sources:
       repo: "https://github.com/LiveBench/LiveBench"
       gh_pages_repo: "https://github.com/LiveBench/livebench.github.io"
       table: "https://livebench.ai/data/20261216/table.csv"
+    release: "20261216"
     license: "Apache-2.0"
     commercial_ok: true
     attribution_required: true

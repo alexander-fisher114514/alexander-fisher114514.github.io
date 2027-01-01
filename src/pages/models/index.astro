@@ -2,21 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import '../../styles/models.css';
-import {
-  DIMENSION_KEYS,
-  SITE_NAME,
-  countValidDimensions,
-  getAllModels,
-  getRadarWeights,
-  hasPromptCachePrice,
-  isCnDirectModel,
-  resolveOutboundAction,
-} from '../../lib/hub-data';
+import { countValidDimensions, DIMENSION_KEYS, getAllModels, getRadarWeights, getSnapshotDate, hasPromptCachePrice, isCnDirectModel, resolveOutboundAction, SITE_NAME } from '../../lib/hub-data';
 import { svgIcon, vendorLogoHtml } from '../../lib/icons';
+import { MULTIMODAL_DIM_INDEX } from '../../lib/radar';
 
 const models = getAllModels();
 const radarWeights = getRadarWeights();
-const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+const snapshotDate = getSnapshotDate();
+const multimodalDimIndex = MULTIMODAL_DIM_INDEX;
 
 const clientModels = models.map((m) => {
   const v = m.variants[0];
@@ -105,7 +98,7 @@ const defaultCompare = [
   <a class="mc-rankings-link" href="/rankings/" id="mc-rankings-link">
     <span class="mc-rankings-link-k">NEW / 三套榜单</span>
     <strong>纯 LLM 能力榜 · 综合榜 · 分项同源榜 →</strong>
-    <span class="mc-rankings-link-d">权重重调（硬能力 35/35/30 · 综合去可靠性死维后重归一）、对数上下文、API + 官方订阅双轨性价比</span>
+    <span class="mc-rankings-link-d">权重重调（硬能力 35/35/30 · 实验性综合榜，服务在线率移出计分）、对数上下文、API + 官方订阅双轨性价比</span>
   </a>
 
   <!-- 顶部视图 Tab 与筛选组 -->
@@ -163,10 +156,10 @@ const defaultCompare = [
     <div class="panel mc-stage" id="mc-radar-stage">
       <div>
         <div class="mc-panel-head">
-          <h2><span class="mc-idx">[02]</span>八维能力画像</h2>
+          <h2><span class="mc-idx">[02]</span>七维能力画像</h2>
           <div class="mc-stage-actions">
-            <button type="button" class="btn btn--sm ghost" id="mc-toggle-mode-btn" title="切换 8 维 / 7 维模式">
-              8 维模式
+            <button type="button" class="btn btn--sm ghost" id="mc-toggle-mode-btn" title="切换 7 维 / 6 维模式">
+              7 维模式
             </button>
             <button type="button" class="btn btn--sm" id="mc-export-png-btn" title="导出高清 PNG 对比卡片">
               <Fragment set:html={svgIcon('download', 14)} />
@@ -179,12 +172,12 @@ const defaultCompare = [
           </div>
         </div>
 
-        <!-- 纯文本 / 缺测多模态 7 维切换提示条 -->
+        <!-- 纯文本 / 缺测多模态 6 维切换提示条 -->
         <div class="mc-7d-banner" id="mc-7d-banner" hidden>
           <span id="mc-7d-banner-text">
-            检测到纯文本模型与多模态模型同屏对比（或所选模型暂缺公开多模态实测），可切换至 7 维模式聚焦核心文本与推理能力。
+            检测到纯文本模型与多模态模型同屏对比（或所选模型暂缺公开多模态实测），可切换至 6 维模式聚焦核心文本与推理能力。
           </span>
-          <button type="button" id="mc-7d-quick-btn">一键切至 7 维</button>
+          <button type="button" id="mc-7d-quick-btn">一键切至 6 维</button>
         </div>
       </div>
 
@@ -201,7 +194,7 @@ const defaultCompare = [
       <div>
         <div class="mc-legend-row" id="mc-legend-row"></div>
         <small class="mc-radar-pending-note">
-          待测维度（暂无公开实测）在图上落圆心 0 绘制，标签与悬浮提示均标「待测」，不写成实测 0 分，也不计入加权均分与排名。
+          待测维度（暂无公开实测）在图上直接断开、不画到圆心，标签与悬浮提示均标「待测」，不写成实测 0 分，也不计入加权均分与排名。
         </small>
 
         <div class="mc-preset-footer">
@@ -336,6 +329,7 @@ const defaultCompare = [
       presetsSpec: radarWeights.presets,
       defaultCompare,
       snapshotDate,
+      multimodalDimIndex,
     }}
   >
     (function () {
@@ -347,7 +341,7 @@ const defaultCompare = [
         compare: [...defaultCompare],
         preset: 'balanced',
         tier: 'all', // 'all' | 'standard' | 'high'
-        mode: '8d', // '8d' | '7d'
+        mode: 'full', // 'full' (7 axes) | 'text' (6 axes, multimodal dropped)
         filter: 'all',
         query: '',
         sortField: 'composite',
@@ -374,7 +368,10 @@ const defaultCompare = [
         const tier = p.get('tier');
         if (tier && ['all', 'standard', 'high'].includes(tier)) state.tier = tier;
         const mode = p.get('mode');
-        if (mode && ['8d', '7d'].includes(mode)) state.mode = mode;
+        // legacy links: mode=8d meant "all axes", mode=7d meant "without multimodal"
+        const legacyMode = { '8d': 'full', '7d': 'text' };
+        if (mode && legacyMode[mode]) state.mode = legacyMode[mode];
+        if (mode === 'full' || mode === 'text') state.mode = mode;
         const filter = p.get('filter');
         if (filter && ['all', 'open', 'multimodal', 'text', 'cache', 'cn', 'watched'].includes(filter)) {
           state.filter = filter;
@@ -405,8 +402,8 @@ const defaultCompare = [
         let sum = 0;
         let wTotal = 0;
         axesSpec.forEach((ax, idx) => {
-          if (state.mode === '7d' && ax.omit_for_text_only) return;
-          const v = m.dims[idx];
+          if (state.mode === 'text' && ax.omit_for_text_only) return;
+          const v = m.dims[ax.dim_index];
           const w = preset.weights[ax.key] || 0;
           if (typeof v === 'number' && w > 0) {
             sum += v * w;
@@ -488,7 +485,7 @@ const defaultCompare = [
       function buildRadarSvgString(selected, mode, focusSlug) {
         const activeAxes = axesSpec
           .map((ax, idx) => ({ ...ax, idx }))
-          .filter((ax) => mode === '8d' || !ax.omit_for_text_only);
+          .filter((ax) => mode === 'full' || !ax.omit_for_text_only);
         const N = activeAxes.length;
 
         const rings = [1, 2, 3, 4, 5]
@@ -524,41 +521,57 @@ const defaultCompare = [
           .map((m) => {
             const c = slotColor(m.slug);
             const verts = activeAxes.map((ax, p) => {
-              const val = m.dims[ax.idx];
+              const val = m.dims[ax.dim_index];
               const pending = typeof val !== 'number';
               return {
                 p,
                 val: pending ? null : val,
                 pending,
                 label: ax.label_zh,
-                coord: pt(p, N, pending ? 0 : Math.min(val, 100) * 1.31),
+                coord: pending ? null : pt(p, N, Math.min(val, 100) * 1.31),
               };
             });
-            const measured = verts.filter((v) => !v.pending).length;
-            if (measured < 2) return '';
+            const measured = verts.filter((v) => !v.pending);
+            if (!measured.length) return '';
             const dimmed = focusSlug && focusSlug !== m.slug;
             const focused = focusSlug === m.slug || selected.length === 1;
-            const poly = verts.map((v) => v.coord.join(',')).join(' ');
-            // Pending (null) axes are plotted at the center (radius 0) so the
-            // polygon closes cleanly; tooltip still says 「待测」, never 0 分.
-            const edges = verts
-              .map((v, i) => {
-                const nxt = verts[(i + 1) % verts.length];
-                return `<line x1="${v.coord[0]}" y1="${v.coord[1]}" x2="${nxt.coord[0]}" y2="${nxt.coord[1]}" stroke="${c}" stroke-width="${
-                  focused ? 2.6 : 2
-                }" />`;
-              })
-              .join('');
-            const dots = verts
-              .map((v) =>
-                v.pending
-                  ? `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="#0b0b0b" stroke="${c}" stroke-width="1.3" data-pending="true"><title>${m.name} · ${v.label}：待测（暂无公开实测，落圆心 0 绘制）</title></circle>`
-                  : `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="${c}" stroke="#0b0b0b" stroke-width="1"><title>${m.name} · ${v.label}：${v.val}</title></circle>`
+            // A missing axis gets no vertex: the outline breaks there instead of
+            // closing through the center, so 待测 is never drawn as a 0 score.
+            const firstGap = verts.findIndex((v) => v.pending);
+            const ordered = firstGap < 0 ? verts : [...verts.slice(firstGap + 1), ...verts.slice(0, firstGap + 1)];
+            const runs = [];
+            let run = [];
+            for (const v of ordered) {
+              if (v.coord) run.push(v.coord);
+              else if (run.length) { runs.push(run); run = []; }
+            }
+            if (run.length) runs.push(run);
+            const closed = runs.length === 1 && runs[0].length === N;
+            const fill = closed
+              ? `<polygon points="${runs[0].map((pt2) => pt2.join(',')).join(' ')}" fill="${c}" fill-opacity="${
+                  focused ? 0.2 : 0.075
+                }" />`
+              : '';
+            const edges = runs
+              .map((points) =>
+                points.length > 1
+                  ? `<polyline points="${points.map((pt2) => pt2.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${
+                      focused ? 2.6 : 2
+                    }" stroke-linejoin="round" />`
+                  : `<circle cx="${points[0][0]}" cy="${points[0][1]}" r="2.8" fill="${c}" />`
               )
               .join('');
-            return `<g data-series="${m.slug}" data-pending-count="${verts.length - measured}" opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .18s"><polygon points="${poly}" fill="${c}" fill-opacity="${
-              focused ? 0.2 : 0.075
-            }" />${edges}${dots}</g>`;
+            const dots = measured
+              .map(
+                (v) =>
+                  `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="${c}" stroke="#0b0b0b" stroke-width="1"><title>${m.name} · ${v.label}：${v.val}</title></circle>`
+              )
+              .join('');
+            const pendingNote = verts
+              .filter((v) => v.pending)
+              .map((v) => v.label)
+              .join('、');
+            return `<g data-series="${m.slug}" data-pending-count="${verts.length - measured.length}" data-pending-axes="${pendingNote}" opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .18s">${fill}${edges}${dots}</g>`;
           })
           .join('');
 
@@ -578,27 +591,27 @@ const defaultCompare = [
         if (counterEl) counterEl.textContent = `已选 ${selected.length} / 4`;
 
         const modeBtn = document.getElementById('mc-toggle-mode-btn');
-        if (modeBtn) modeBtn.textContent = state.mode === '8d' ? '当前：8 维模式' : '当前：7 维（去多模态）';
+        if (modeBtn) modeBtn.textContent = state.mode === 'full' ? '当前：7 维模式' : '当前：6 维（去多模态）';
 
         // Check if text-only mixes with multimodal OR if multimodal is missing
         const hasTextOnly = selected.some((m) => m.isTextOnly);
         const hasMultiCapable = selected.some((m) => !m.isTextOnly);
-        const allMissingMultimodal = selected.every((m) => m.dims[3] === null);
+        const allMissingMultimodal = selected.every((m) => m.dims[multimodalDimIndex] === null);
         const banner = document.getElementById('mc-7d-banner');
         const bannerTxt = document.getElementById('mc-7d-banner-text');
         const bannerBtn = document.getElementById('mc-7d-quick-btn');
         if (banner && bannerTxt && bannerBtn) {
-          if (state.mode === '8d' && selected.length >= 2 && ((hasTextOnly && hasMultiCapable) || allMissingMultimodal)) {
+          if (state.mode === 'full' && selected.length >= 2 && ((hasTextOnly && hasMultiCapable) || allMissingMultimodal)) {
             banner.hidden = false;
             bannerTxt.textContent =
               hasTextOnly && hasMultiCapable
-                ? '已选包含纯文本模型与多模态模型同屏对比；可切换至 7 维模式剔除多模态轴进行公平横比。'
-                : '当前所选模型多模态轴暂无商用公开实测（已落圆心「待测」，绝不补 0 分），可一键切至 7 维紧凑视图。';
-            bannerBtn.textContent = '切换至 7 维模式';
-          } else if (state.mode === '7d') {
+                ? '已选包含纯文本模型与多模态模型同屏对比；可切换至 6 维模式剔除多模态轴进行公平横比。'
+                : '当前所选模型多模态轴暂无商用公开实测（该轴断开「待测」，绝不补 0 分），可一键切至 6 维紧凑视图。';
+            bannerBtn.textContent = '切换至 6 维模式';
+          } else if (state.mode === 'text') {
             banner.hidden = false;
-            bannerTxt.textContent = '当前处于 7 维模式（已隐藏多模态轴）。';
-            bannerBtn.textContent = '恢复 8 维全轴';
+            bannerTxt.textContent = '当前处于 6 维模式（已隐藏多模态轴）。';
+            bannerBtn.textContent = '恢复 7 维全轴';
           } else {
             banner.hidden = true;
           }
@@ -991,12 +1004,12 @@ const defaultCompare = [
       });
 
       document.getElementById('mc-toggle-mode-btn')?.addEventListener('click', () => {
-        state.mode = state.mode === '8d' ? '7d' : '8d';
+        state.mode = state.mode === 'full' ? 'text' : 'full';
         renderAll();
       });
 
       document.getElementById('mc-7d-quick-btn')?.addEventListener('click', () => {
-        state.mode = state.mode === '8d' ? '7d' : '8d';
+        state.mode = state.mode === 'full' ? 'text' : 'full';
         renderAll();
       });
 
