@@ -1,0 +1,288 @@
+name: deepseek-agent
+
+# 自主改代码工作流：OpenCode 2 CLI（@opencode/cli@2.7.0）+ DeepSeek。
+# - 只允许仓库 owner 手动触发，或在普通 Issue 里由 owner 评论 `/ds 任务内容` 触发。
+# - 绝不使用 pull_request_target，绝不在 fork PR 上运行。
+# - agent 的改动只推到独立分支 agent/deepseek-<run_id> 并开 Draft PR，绝不直推或合并 main。
+# - DEEPSEEK_API_KEY 只在 OpenCode 运行 step 注入（不在 job 级 env）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: '自然语言任务（必填）：希望 DeepSeek agent 在仓库里完成的改动'
+        required: true
+        type: string
+      model:
+        description: 'DeepSeek 模型（白名单）'
+        required: false
+        default: 'deepseek-flash'
+        type: choice
+        options:
+          - deepseek-flash
+          - deepseek-v4-pro
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: deepseek-agent
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    name: DeepSeek agent (OpenCode 2 CLI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # 严格守卫：仅 workflow_dispatch，或 owner 在非 PR 的 Issue 上以 /ds 开头的评论。
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issue_comment' &&
+       !github.event.issue.pull_request &&
+       !github.event.comment.user.bot &&
+       github.event.comment.user.login == github.repository_owner &&
+       startsWith(github.event.comment.body, '/ds'))
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prepare public partner links outside the site directory
+        env:
+          PARTNER_LINKS: ${{ vars.TRISS_PUBLIC_PARTNER_LINKS }}
+        run: |
+          if [ -n "$PARTNER_LINKS" ]; then
+            printf '%s' "$PARTNER_LINKS" > "$RUNNER_TEMP/partners.json"
+            echo "AFFILIATE_CONFIG_PATH=$RUNNER_TEMP/partners.json" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install OpenCode 2 CLI (pinned)
+        run: npm install --global @opencode/cli@2.7.0
+
+      - name: Resolve task and model
+        id: task
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TASK: ${{ inputs.task }}
+          INPUT_MODEL: ${{ inputs.model }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          WORK_DIR="$RUNNER_TEMP/deepseek-agent"
+          mkdir -p "$WORK_DIR"
+          TASK_FILE="$WORK_DIR/task.txt"
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            task="$INPUT_TASK"
+            model="${INPUT_MODEL:-deepseek-flash}"
+          else
+            task="${COMMENT_BODY#/ds}"
+            model="deepseek-flash"
+          fi
+
+          # 去掉首尾空白，保留内部换行
+          task="$(printf '%s' "$task" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          model="$(printf '%s' "$model" | tr -d '[:space:]')"
+
+          case "$model" in
+            deepseek-flash|deepseek-v4-pro) ;;
+            *)
+              echo "::error::model 不在白名单（仅 deepseek-flash / deepseek-v4-pro）：${model}"
+              exit 1
+              ;;
+          esac
+
+          if [ -z "$task" ]; then
+            echo "::error::任务为空：workflow_dispatch 的 task 必填；issue_comment 需以 /ds 开头并附带任务内容。"
+            exit 1
+          fi
+
+          printf '%s\n' "$task" > "$TASK_FILE"
+          {
+            echo "model=$model"
+            echo "task_file=$TASK_FILE"
+            echo "task_chars=$(printf '%s' "$task" | wc -c | tr -d ' ')"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run OpenCode 2 CLI with DeepSeek
+        id: opencode
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MODEL: ${{ steps.task.outputs.model }}
+        run: |
+          set -euo pipefail
+          WORK_DIR="$RUNNER_TEMP/deepseek-agent"
+          LOG_FILE="$RUNNER_TEMP/opencode.log"
+
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::notice title=DEEPSEEK_API_KEY 未配置::已跳过 OpenCode 运行（不发起请求、不建分支、不开 PR）。"
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          PROMPT_FILE="$WORK_DIR/prompt.md"
+          cat > "$PROMPT_FILE" <<'PROMPT_EOF'
+          你是本仓库的自主改代码助手。请在当前仓库工作目录中直接完成用户任务。
+
+          硬性约束：
+          1. 先阅读并遵循仓库根目录 AGENTS.md。
+          2. 直接修改仓库文件完成实现。
+          3. 完成后必须跑通：pnpm run test、pnpm run check、pnpm run build。
+          4. 不要执行 git commit / git push，不要创建或合并 PR，不要调用 gh api。
+          5. 不要修改 .github/workflows/ 下的任何文件，不要修改 opencode.jsonc。
+          6. 遇歧义按最小改动处理，并在最终回复中列明你的判断与改动摘要。
+
+          用户任务：
+          PROMPT_EOF
+          printf '\n' >> "$PROMPT_FILE"
+          cat "$WORK_DIR/task.txt" >> "$PROMPT_FILE"
+
+          echo "ran=true" >> "$GITHUB_OUTPUT"
+          set +e
+          opencode run --standalone --archived --auto --format json --model "deepseek/${MODEL}" "$(cat "$PROMPT_FILE")" > "$LOG_FILE" 2>&1
+          status=$?
+          set -e
+          echo "OpenCode exit code: $status"
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::OpenCode 退出码 ${status}；详情见脱敏后的 deepseek-agent-diagnostics artifact。"
+            exit "$status"
+          fi
+
+      - name: Gate — test, check and build
+        if: steps.opencode.outputs.ran == 'true'
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          COMMERCIAL_MODE: 'true'
+        run: |
+          set -euo pipefail
+          {
+            pnpm run test
+            pnpm run check
+            pnpm run build
+          } 2>&1 | tee "$RUNNER_TEMP/gate.log"
+
+      - name: Guard changed paths and open draft PR
+        if: steps.opencode.outputs.ran == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL: ${{ steps.task.outputs.model }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          CHANGED_FILE="$RUNNER_TEMP/changed-files.txt"
+          git diff --cached --name-only > "$CHANGED_FILE"
+          if [ ! -s "$CHANGED_FILE" ]; then
+            echo "::notice title=无改动::OpenCode 运行结束但没有产生任何文件改动，不创建分支与 PR。"
+            exit 0
+          fi
+
+          if grep -Eq '^\.github/workflows/|opencode\.jsonc$' "$CHANGED_FILE"; then
+            echo "::error title=命中禁止改动::改动触及 .github/workflows/ 或 opencode.jsonc，已拒绝提交与建 PR："
+            grep -E '^\.github/workflows/|opencode\.jsonc$' "$CHANGED_FILE" || true
+            exit 1
+          fi
+
+          BRANCH="agent/deepseek-${RUN_ID}"
+          if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "master" ]; then
+            echo "::error::拒绝写入 main。"
+            exit 1
+          fi
+
+          git commit -m "chore(agent): DeepSeek ${MODEL} agent run ${RUN_ID}"
+          git push origin "HEAD:refs/heads/${BRANCH}"
+
+          TITLE="feat(agent): DeepSeek ${MODEL} 自动改动（run ${RUN_ID}）"
+          BODY_FILE="$RUNNER_TEMP/deepseek-agent-pr-body.md"
+          {
+            echo "## DeepSeek agent 自动改动（Draft，待人工审核）"
+            echo ""
+            echo "- 模型：\`${MODEL}\`"
+            echo "- 运行：${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}"
+            echo "- 分支：\`${BRANCH}\`（只推本分支，**不会自动合并 main**）"
+            echo "- 独立门禁：\`pnpm run test\`、\`pnpm run check\`、\`pnpm run build\` 已通过"
+            echo ""
+            echo "### 改动文件"
+            echo '```'
+            cat "$CHANGED_FILE"
+            echo '```'
+            echo ""
+            echo "### 任务内容"
+            echo '```text'
+            sed 's/```/~~~ /g' "$RUNNER_TEMP/deepseek-agent/task.txt"
+            echo '```'
+            echo ""
+            echo "> 由 \`.github/workflows/deepseek-agent.yml\` 自动创建；请人工审阅后再决定是否合并。"
+          } > "$BODY_FILE"
+
+          gh pr create --draft --base main --head "$BRANCH" --title "$TITLE" --body-file "$BODY_FILE"
+
+      - name: Prepare sanitized diagnostics
+        if: always()
+        env:
+          MODEL: ${{ steps.task.outputs.model }}
+        run: |
+          set -uo pipefail
+          DIAG="$RUNNER_TEMP/deepseek-agent-diag"
+          rm -rf "$DIAG"
+          mkdir -p "$DIAG"
+
+          if [ -f "$RUNNER_TEMP/opencode.log" ]; then
+            tail -c 2000000 "$RUNNER_TEMP/opencode.log" > "$DIAG/opencode.log" || true
+          fi
+          if [ -f "$RUNNER_TEMP/gate.log" ]; then
+            tail -c 2000000 "$RUNNER_TEMP/gate.log" > "$DIAG/gate.log" || true
+          fi
+          if [ -f "$RUNNER_TEMP/deepseek-agent/task.txt" ]; then
+            cp "$RUNNER_TEMP/deepseek-agent/task.txt" "$DIAG/task.txt" || true
+          fi
+
+          {
+            echo "event=${GITHUB_EVENT_NAME:-}"
+            echo "run_id=${GITHUB_RUN_ID:-}"
+            echo "model=${MODEL:-}"
+            git status --porcelain 2>/dev/null || true
+            echo '--- diff --stat ---'
+            git diff --stat 2>/dev/null || true
+          } > "$DIAG/summary.txt" 2>&1 || true
+
+          # 脱敏：若环境存在密钥值则整段替换（本 step 不注入密钥，正常为空）；
+          # 再用正则擦除任何 sk-… 形态的密钥与 Bearer 令牌。
+          if [ -n "${DEEPSEEK_API_KEY:-}" ]; then
+            grep -rlF -- "$DEEPSEEK_API_KEY" "$DIAG" 2>/dev/null | while IFS= read -r f; do
+              sed -i "s|${DEEPSEEK_API_KEY}|[REDACTED]|g" "$f" || true
+            done
+          fi
+          find "$DIAG" -type f -print0 | xargs -0 -r sed -i -E \
+            -e 's/sk-[A-Za-z0-9_-]{20,}/[REDACTED]/g' \
+            -e 's/Bearer [A-Za-z0-9._~+\/-]{10,}=*/Bearer [REDACTED]/g' || true
+
+      - name: Upload diagnostics artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepseek-agent-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/deepseek-agent-diag/
+          retention-days: 7
+          if-no-files-found: warn
