@@ -70,23 +70,35 @@ v1 → v1.1（2027-01-01），标尺和权重未变：
 - 站点非商用：无返佣、无广告、无赞助、无付费收录，外链一律直达官方页面。
 - 禁止编造数据，禁止在代码或测试中写死模型名次。
 
-## 数据来源判定（2027-01-01 验收）
+## 数据来源判定（2027-01-02 复核，取代 2027-01-01 版）
 
-| 来源 | 判定 | 原因 |
+| 来源 | 判定 | 依据（已独立复核） |
 |---|---|---|
-| LiveBench 推理、代码、Agent | 采用 | 23/29，档位已查明 |
-| Arena `text_style_control` 中文 | 单独成榜 | 偏好分 |
-| Epoch：FrontierMath | 仅展示 | 20/29，头部饱和，缺 Claude Opus 5.6 |
+| LiveBench 推理、代码、Agent | 采用（计分） | 23/29，档位已查明 |
+| LMArena `text_style_control` · `chinese`（HF `lmarena-ai/leaderboard-dataset`，rev `8226a72a`，2026-12-28） | **采用·单独成榜（不计分）** | 408 行全量；主榜命中 18/23；数据集 CC BY 4.0 可商用（须署名 + 标明改动）；抽查 4 行数值与报告逐位一致 |
+| arena.ai 网页抓取 | 禁止 | Terms of Use 禁抓取、禁商业利用；只用 HF 数据集管道 |
+| Epoch：FrontierMath T1–3 / T4 | 仅展示 | 20/29，头部饱和（95.09% / 100%） |
 | Epoch：SimpleQA Verified | 仅展示，候选计分 | 23/29，区分度好 |
-| Arena `text_factuality` | 弃用 | 75% 权重仍是用户偏好 |
-| MathArena | 弃用 | 数据集许可禁止商用 |
-| LiveBench Spatial 子项 | 弃用 | 最低 88 分，区分度不足 |
-| CritPt v2、AA-Omniscience | 仅外链 | Epoch 只是转录，原始来源 Artificial Analysis 的网站条款限非商业使用；取得书面许可后再议 |
+| Epoch：OTIS Mock AIME | 弃用 | 判分含 LLM 抽取；19 款中 13 款 100% 饱和；缺 DeepSeek V4.1 Flash 1214；Fable 5.2 / Haiku 5.5 档位不对应 |
+| MathArena ArXivMath 2026-11 | 弃用 | LLM judge 判等价；7/23 |
+| MathArena AIME/HMMT/SmallMath | 弃用 | CC BY-NC-SA，且 0/23 |
+| LiveBench v1 数学子项 | 弃用 | 旧版 v1，4/23；LiveBench 2.0 无数学子项 |
+| **数学维度** | **不上榜** | 无单一来源同时满足 规则客观判分 + 覆盖 ≥70% 含头部 + 许可注明 + 型号档位严格对应 |
+| ReLE 高考客观子榜（87 款，含三款目标 3/3） | **仅展示（不计分）** | 纯规则客观准确率；但仓库 `license: null`（许可未找到）、无样本数与误差；只用高考客观子表，整榜综合分含主观维不用 |
+| Kaggle Global-MMLU-Lite Chinese、CMB-Exam | 弃用 | 目标型号 0/3，均已停更 |
+| OpenCompass 司南、SciHorizon | 仅外链 | 判分含评审模型/非客观；许可禁商用 |
+| Roboflow Vision Evals（RF-OCRv2 + RF-ODv2，2026-12-23） | **仅展示（实验性专项，不计分）** | 17/23，确定性规则判分无 LLM judge；可引用（须署名 + 读取日期），仓库 Apache-2.0。但任务是 OCR/检测，不是通用多模态；单次运行无误差 |
+| Epoch Furniture Assembly | 弃用 | LLM grader；IKEA 题面权利链未清 |
+| Surge GDP.pdf、Vals SWE-bench MM、OnDeck Vision Index | 弃用 | LLM judge / 禁再分发 / 混合判分无许可 |
+| AA MMMU-Pro | 弃用 | 9/23；仅非商用 |
+| Arena `text_factuality` | 弃用 | 偏好 + 原子事实复合分，不是答对率 |
+| LiveBench Spatial 子项 | 弃用 | 最低 88 分、多款 100，饱和；且与官方页面核验冲突 |
+| CritPt v2、AA-Omniscience | 仅外链 | 原始来源条款限非商业使用；取得书面许可后再议 |
 | SuperCLUE、OpenCompass | 仅外链 | 许可不明，覆盖太少 |
 
-- ReLE 高考榜须先取得书面商用授权，之后也只展示、不计分。
-- WorkBuddy、Kaggle 中文榜、CMB 不采用。
-- 客观中文测试暂无可用来源。
+- 多模态维度仍不计分：Roboflow 只是视觉 OCR/检测专项，雷达保持 7 轴，多模态留 null。
+- 客观中文测试仍无「可计分」来源；ReLE 只展示，转正须先有明确许可。
+- 「仅展示」的来源一律不进能力分、不进雷达、不参与梯队与名次区间。
 
 Epoch 数据包中文件名带 `_external` 的是外部转录数据，许可随原始来源，不得按 CC BY 直接使用。
 
@@ -129,9 +141,19 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 测试：删掉旧榜断言（含上下文 log10 与在线率），新增“旧榜必须消失”“卡片带能力分”断言；雷达测试改 7 轴。
 - [x] 验证：`npm run test` 69 passed / 0 failed；`npm run build` A5 PASS（cards=29 measurements=414 nulls=152 leaderboards=177），57 页；`npm run check` 0 errors / 0 warnings / 17 hints。
 
-### 第三批：暂不开工
+### 第三批：外部参考（2027-01-02 验收后开工）
 
-数学、事实可靠性和新雷达图，等查找结果验收后再写任务单。
+查找结果已验收，判定见「数据来源判定」表。本批**不新增计分维度**，冻结规则 v1.2 的标尺、权重、门槛全部不动。
+
+- [ ] Arena 中文偏好榜单独成榜：新页面 `/rankings/arena-chinese/`，数据取 HF `lmarena-ai/leaderboard-dataset` 的 `text_style_control` / `latest` / `category=chinese`，快照文件须记 revision SHA 与 `leaderboard_publish_date`。显示 rating、95% CI、票数、榜内名次、模型许可、数据集许可与署名。主榜命中 18 款，缺 5 款（DeepSeek V4.1 Flash 1214、Qwen4 Max、GLM-5.4、Kimi K3.2 Flash、Muse Ember 1.1）写「未上榜」，不估算、不用近名版本顶替。页面注明「偏好投票，不是客观准确率」且不计入能力分。
+- [ ] 只抓 HF 数据集，不抓 arena.ai 网页。
+- [ ] 仅展示区（不计分、不进雷达）：ReLE 高考客观子榜（标「许可未找到，仅引用公开数值并署名链接」「无样本数与误差」）、Roboflow Vision Evals（标「仅视觉 OCR/检测，非通用多模态」「单次运行无误差」「须署名 + 读取日期」）。
+- [ ] 数学：页面写明「暂无同时满足客观判分、覆盖 ≥70%、许可注明的公开数学基准，故不计入」；不得用 OTIS / FrontierMath / MathArena 代替。
+- [ ] 测试覆盖：缺测写未上榜、仅展示来源不影响能力分与梯队、署名与许可字段存在、旧版/Preview 不顶替正式型号。
+
+### 第四批：暂不开工
+
+事实可靠性（SimpleQA Verified 计分）、多模态计分、新雷达图，等下一轮查找结果。
 
 ## 查找任务单
 
