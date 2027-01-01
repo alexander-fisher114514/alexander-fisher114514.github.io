@@ -2,7 +2,6 @@
   "schema_version": 1,
   "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
-  "commercial_mode": true,
   "currency": "USD",
   "unit": "per_million_tokens",
   "rows": [
@@ -18,7 +17,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -62,7 +60,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -106,7 +103,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -150,7 +146,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -194,7 +189,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -220,7 +214,6 @@
       "cost_per_task_source": null,
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -255,7 +248,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -290,7 +282,6 @@
       "cost_per_task_source": null,
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -325,7 +316,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -360,7 +350,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -395,7 +384,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -430,7 +418,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -474,7 +461,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -518,7 +504,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -562,7 +547,6 @@
       "cost_per_task_source": null,
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -606,7 +590,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -650,7 +633,6 @@
       "cost_per_task_source": null,
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -694,7 +676,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -738,7 +719,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -773,7 +753,6 @@
       "cost_per_task_source": null,
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -808,7 +787,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -843,7 +821,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -878,7 +855,6 @@
       "cost_per_task_source": null,
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -922,7 +898,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -966,7 +941,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -1010,7 +984,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -1054,7 +1027,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -1089,7 +1061,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {
@@ -1133,7 +1104,6 @@
       "cost_per_task_source": "ai_decathlon",
       "checked_at": "2026-12-29",
       "source_url": "https://models.dev/api.json?type=all",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "offers": [
         {

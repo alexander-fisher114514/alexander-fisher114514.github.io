@@ -2,7 +2,6 @@
   "schema_version": 1,
   "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
-  "commercial_mode": true,
   "rows": [
     {
       "model_key": "openai/gpt-6.3-astra@xhigh",
@@ -28,7 +27,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -53,7 +51,6 @@
         "research": "86.8",
         "design": "84.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -78,7 +75,6 @@
         "research": "86.8",
         "design": "84.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -103,7 +99,6 @@
         "research": "86.8",
         "design": "84.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -128,7 +123,6 @@
         "research": "86.8",
         "design": "84.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -153,7 +147,6 @@
         "research": "86.8",
         "design": "84.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -249,7 +242,6 @@
           "nested-os": 1
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -280,7 +272,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -299,7 +290,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -330,7 +320,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -349,7 +338,6 @@
         "provider_count": 5,
         "uptime_samples": 5
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -380,7 +368,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -396,7 +383,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -412,7 +398,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -440,7 +425,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -456,7 +440,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_livebench_release"
     },
@@ -472,7 +455,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_livebench_release"
     },
@@ -488,7 +470,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_livebench_release"
     },
@@ -504,7 +485,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_livebench_release"
     },
@@ -520,7 +500,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_livebench_release"
     },
@@ -616,7 +595,6 @@
           "nested-os": 7
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -647,7 +625,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -666,7 +643,6 @@
         "provider_count": 6,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -697,7 +673,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -716,7 +691,6 @@
         "provider_count": 6,
         "uptime_samples": 6
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -747,7 +721,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -763,7 +736,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -779,7 +751,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -807,7 +778,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -832,7 +802,6 @@
         "research": "90.1",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -857,7 +826,6 @@
         "research": "90.1",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -882,7 +850,6 @@
         "research": "90.1",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -907,7 +874,6 @@
         "research": "90.1",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -932,7 +898,6 @@
         "research": "90.1",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1028,7 +993,6 @@
           "nested-os": 5
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1059,7 +1023,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1078,7 +1041,6 @@
         "provider_count": 6,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -1109,7 +1071,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1128,7 +1089,6 @@
         "provider_count": 6,
         "uptime_samples": 6
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1159,7 +1119,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1175,7 +1134,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -1191,7 +1149,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -1219,7 +1176,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1244,7 +1200,6 @@
         "research": "79.1",
         "design": "81.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1269,7 +1224,6 @@
         "research": "79.1",
         "design": "81.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1294,7 +1248,6 @@
         "research": "79.1",
         "design": "81.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1319,7 +1272,6 @@
         "research": "79.1",
         "design": "81.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1344,7 +1296,6 @@
         "research": "79.1",
         "design": "81.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1440,7 +1391,6 @@
           "nested-os": 20
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1471,7 +1421,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1490,7 +1439,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -1521,7 +1469,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1540,7 +1487,6 @@
         "provider_count": 5,
         "uptime_samples": 5
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1571,7 +1517,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1587,7 +1532,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -1603,7 +1547,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -1619,7 +1562,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -1635,7 +1577,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -1651,7 +1592,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -1667,7 +1607,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -1683,7 +1622,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -1699,7 +1637,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -1795,7 +1732,6 @@
           "nested-os": 2
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1826,7 +1762,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1845,7 +1780,6 @@
         "provider_count": 0,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -1876,7 +1810,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1895,7 +1828,6 @@
         "provider_count": 0,
         "uptime_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_uptime_last_1d_null"
     },
@@ -1926,7 +1858,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -1942,7 +1873,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -1958,7 +1888,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -1986,7 +1915,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2011,7 +1939,6 @@
         "research": "93.4",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2036,7 +1963,6 @@
         "research": "93.4",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2061,7 +1987,6 @@
         "research": "93.4",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2086,7 +2011,6 @@
         "research": "93.4",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2111,7 +2035,6 @@
         "research": "93.4",
         "design": "83.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2127,7 +2050,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_aiarb_snapshot"
     },
@@ -2143,7 +2065,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_tps_missing"
     },
@@ -2162,7 +2083,6 @@
         "provider_count": 4,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -2178,7 +2098,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_throughput_measurement"
     },
@@ -2197,7 +2116,6 @@
         "provider_count": 4,
         "uptime_samples": 4
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2213,7 +2131,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_cost_per_task_measurement"
     },
@@ -2229,7 +2146,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -2245,7 +2161,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -2273,7 +2188,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2298,7 +2212,6 @@
         "research": "88.9",
         "design": "84.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2323,7 +2236,6 @@
         "research": "88.9",
         "design": "84.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2348,7 +2260,6 @@
         "research": "88.9",
         "design": "84.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2373,7 +2284,6 @@
         "research": "88.9",
         "design": "84.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2398,7 +2308,6 @@
         "research": "88.9",
         "design": "84.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2494,7 +2403,6 @@
           "nested-os": 13
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2525,7 +2433,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2544,7 +2451,6 @@
         "provider_count": 6,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -2575,7 +2481,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2594,7 +2499,6 @@
         "provider_count": 6,
         "uptime_samples": 6
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2625,7 +2529,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2641,7 +2544,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -2657,7 +2559,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -2685,7 +2586,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2710,7 +2610,6 @@
         "research": "86.3",
         "design": "84.9"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2735,7 +2634,6 @@
         "research": "86.3",
         "design": "84.9"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2760,7 +2658,6 @@
         "research": "86.3",
         "design": "84.9"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2785,7 +2682,6 @@
         "research": "86.3",
         "design": "84.9"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2810,7 +2706,6 @@
         "research": "86.3",
         "design": "84.9"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2826,7 +2721,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_aiarb_snapshot"
     },
@@ -2842,7 +2736,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_tps_missing"
     },
@@ -2861,7 +2754,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -2877,7 +2769,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_throughput_measurement"
     },
@@ -2896,7 +2787,6 @@
         "provider_count": 5,
         "uptime_samples": 5
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2912,7 +2802,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_cost_per_task_measurement"
     },
@@ -2928,7 +2817,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -2944,7 +2832,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -2972,7 +2859,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -2997,7 +2883,6 @@
         "research": "88.0",
         "design": "81.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3022,7 +2907,6 @@
         "research": "88.0",
         "design": "81.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3047,7 +2931,6 @@
         "research": "88.0",
         "design": "81.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3072,7 +2955,6 @@
         "research": "88.0",
         "design": "81.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3097,7 +2979,6 @@
         "research": "88.0",
         "design": "81.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3193,7 +3074,6 @@
           "nested-os": 6
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3224,7 +3104,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3243,7 +3122,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -3274,7 +3152,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3293,7 +3170,6 @@
         "provider_count": 5,
         "uptime_samples": 5
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3324,7 +3200,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3340,7 +3215,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -3356,7 +3230,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -3384,7 +3257,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3409,7 +3281,6 @@
         "research": "84.3",
         "design": "79.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3434,7 +3305,6 @@
         "research": "84.3",
         "design": "79.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3459,7 +3329,6 @@
         "research": "84.3",
         "design": "79.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3484,7 +3353,6 @@
         "research": "84.3",
         "design": "79.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3509,7 +3377,6 @@
         "research": "84.3",
         "design": "79.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3605,7 +3472,6 @@
           "nested-os": 15
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3636,7 +3502,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3655,7 +3520,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -3686,7 +3550,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3705,7 +3568,6 @@
         "provider_count": 5,
         "uptime_samples": 5
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3736,7 +3598,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3752,7 +3613,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -3768,7 +3628,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -3796,7 +3655,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3821,7 +3679,6 @@
         "research": "94.5",
         "design": "86.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3846,7 +3703,6 @@
         "research": "94.5",
         "design": "86.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3871,7 +3727,6 @@
         "research": "94.5",
         "design": "86.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3896,7 +3751,6 @@
         "research": "94.5",
         "design": "86.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -3921,7 +3775,6 @@
         "research": "94.5",
         "design": "86.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4017,7 +3870,6 @@
           "nested-os": 12
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4048,7 +3900,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4067,7 +3918,6 @@
         "provider_count": 4,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -4098,7 +3948,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4117,7 +3966,6 @@
         "provider_count": 4,
         "uptime_samples": 4
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4148,7 +3996,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4164,7 +4011,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -4180,7 +4026,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -4208,7 +4053,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4233,7 +4077,6 @@
         "research": "94.5",
         "design": "81.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4258,7 +4101,6 @@
         "research": "94.5",
         "design": "81.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4283,7 +4125,6 @@
         "research": "94.5",
         "design": "81.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4308,7 +4149,6 @@
         "research": "94.5",
         "design": "81.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4333,7 +4173,6 @@
         "research": "94.5",
         "design": "81.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4430,7 +4269,6 @@
           "nested-os": 3
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4462,7 +4300,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4481,7 +4318,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -4513,7 +4349,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4532,7 +4367,6 @@
         "provider_count": 5,
         "uptime_samples": 5
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4564,7 +4398,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4580,7 +4413,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -4596,7 +4428,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -4624,7 +4455,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4649,7 +4479,6 @@
         "research": "92.5",
         "design": "80.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4674,7 +4503,6 @@
         "research": "92.5",
         "design": "80.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4699,7 +4527,6 @@
         "research": "92.5",
         "design": "80.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4724,7 +4551,6 @@
         "research": "92.5",
         "design": "80.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4749,7 +4575,6 @@
         "research": "92.5",
         "design": "80.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4854,7 +4679,6 @@
           "nested-os": 8
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4886,7 +4710,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4905,7 +4728,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -4937,7 +4759,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4956,7 +4777,6 @@
         "provider_count": 5,
         "uptime_samples": 4
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -4988,7 +4808,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5004,7 +4823,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -5020,7 +4838,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -5048,7 +4865,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5073,7 +4889,6 @@
         "research": "86.8",
         "design": "77.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5098,7 +4913,6 @@
         "research": "86.8",
         "design": "77.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5123,7 +4937,6 @@
         "research": "86.8",
         "design": "77.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5148,7 +4961,6 @@
         "research": "86.8",
         "design": "77.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5173,7 +4985,6 @@
         "research": "86.8",
         "design": "77.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5278,7 +5089,6 @@
           "nested-os": 11
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5310,7 +5120,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5329,7 +5138,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -5361,7 +5169,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5380,7 +5187,6 @@
         "provider_count": 5,
         "uptime_samples": 5
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5412,7 +5218,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5428,7 +5233,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -5444,7 +5248,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -5472,7 +5275,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5488,7 +5290,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -5504,7 +5305,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -5520,7 +5320,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -5536,7 +5335,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -5552,7 +5350,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -5568,7 +5365,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_aiarb_snapshot"
     },
@@ -5584,7 +5380,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_tps_missing"
     },
@@ -5603,7 +5398,6 @@
         "provider_count": 2,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -5619,7 +5413,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_throughput_measurement"
     },
@@ -5638,7 +5431,6 @@
         "provider_count": 2,
         "uptime_samples": 2
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5654,7 +5446,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_cost_per_task_measurement"
     },
@@ -5670,7 +5461,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -5686,7 +5476,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -5702,7 +5491,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -5727,7 +5515,6 @@
         "research": "82.4",
         "design": "77.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5752,7 +5539,6 @@
         "research": "82.4",
         "design": "77.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5777,7 +5563,6 @@
         "research": "82.4",
         "design": "77.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5802,7 +5587,6 @@
         "research": "82.4",
         "design": "77.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5827,7 +5611,6 @@
         "research": "82.4",
         "design": "77.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5934,7 +5717,6 @@
           "nested-os": 14
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5968,7 +5750,6 @@
           "credits": 9000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -5987,7 +5768,6 @@
         "provider_count": 73,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -6021,7 +5801,6 @@
           "credits": 9000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6040,7 +5819,6 @@
         "provider_count": 73,
         "uptime_samples": 73
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6074,7 +5852,6 @@
           "credits": 9000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6090,7 +5867,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -6106,7 +5882,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -6134,7 +5909,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6159,7 +5933,6 @@
         "research": "92.6",
         "design": "75.2"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6184,7 +5957,6 @@
         "research": "92.6",
         "design": "75.2"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6209,7 +5981,6 @@
         "research": "92.6",
         "design": "75.2"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6234,7 +6005,6 @@
         "research": "92.6",
         "design": "75.2"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6259,7 +6029,6 @@
         "research": "92.6",
         "design": "75.2"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6275,7 +6044,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "model_not_in_aiarb_snapshot"
     },
@@ -6291,7 +6059,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_tps_missing"
     },
@@ -6310,7 +6077,6 @@
         "provider_count": 1,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -6326,7 +6092,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_throughput_measurement"
     },
@@ -6345,7 +6110,6 @@
         "provider_count": 1,
         "uptime_samples": 1
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6361,7 +6125,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_cost_per_task_measurement"
     },
@@ -6377,7 +6140,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -6393,7 +6155,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -6421,7 +6182,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6446,7 +6206,6 @@
         "research": "82.1",
         "design": "76.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6471,7 +6230,6 @@
         "research": "82.1",
         "design": "76.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6496,7 +6254,6 @@
         "research": "82.1",
         "design": "76.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6521,7 +6278,6 @@
         "research": "82.1",
         "design": "76.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6546,7 +6302,6 @@
         "research": "82.1",
         "design": "76.3"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6643,7 +6398,6 @@
           "nested-os": 18
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6675,7 +6429,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6694,7 +6447,6 @@
         "provider_count": 47,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -6726,7 +6478,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6745,7 +6496,6 @@
         "provider_count": 47,
         "uptime_samples": 47
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6777,7 +6527,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6793,7 +6542,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -6809,7 +6557,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -6825,7 +6572,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -6850,7 +6596,6 @@
         "research": "84.7",
         "design": "79.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6875,7 +6620,6 @@
         "research": "84.7",
         "design": "79.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6900,7 +6644,6 @@
         "research": "84.7",
         "design": "79.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6925,7 +6668,6 @@
         "research": "84.7",
         "design": "79.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -6950,7 +6692,6 @@
         "research": "84.7",
         "design": "79.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7069,7 +6810,6 @@
           "nested-os": 31
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7101,7 +6841,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7120,7 +6859,6 @@
         "provider_count": 2,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -7152,7 +6890,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7171,7 +6908,6 @@
         "provider_count": 2,
         "uptime_samples": 2
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7203,7 +6939,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7219,7 +6954,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -7235,7 +6969,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -7251,7 +6984,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -7276,7 +7008,6 @@
         "research": "86.0",
         "design": "75.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7301,7 +7032,6 @@
         "research": "86.0",
         "design": "75.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7326,7 +7056,6 @@
         "research": "86.0",
         "design": "75.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7351,7 +7080,6 @@
         "research": "86.0",
         "design": "75.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7376,7 +7104,6 @@
         "research": "86.0",
         "design": "75.8"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7496,7 +7223,6 @@
           "nested-os": 25
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7529,7 +7255,6 @@
           "credits": 260000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7548,7 +7273,6 @@
         "provider_count": 29,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -7581,7 +7305,6 @@
           "credits": 260000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7600,7 +7323,6 @@
         "provider_count": 29,
         "uptime_samples": 29
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7633,7 +7355,6 @@
           "credits": 260000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_cost_per_task_measurement"
     },
@@ -7649,7 +7370,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -7665,7 +7385,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -7681,7 +7400,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -7706,7 +7424,6 @@
         "research": "86.8",
         "design": "78.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7731,7 +7448,6 @@
         "research": "86.8",
         "design": "78.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7756,7 +7472,6 @@
         "research": "86.8",
         "design": "78.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7781,7 +7496,6 @@
         "research": "86.8",
         "design": "78.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7806,7 +7520,6 @@
         "research": "86.8",
         "design": "78.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7924,7 +7637,6 @@
           "nested-os": 22
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7955,7 +7667,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -7974,7 +7685,6 @@
         "provider_count": 3,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -8005,7 +7715,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8024,7 +7733,6 @@
         "provider_count": 3,
         "uptime_samples": 3
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8055,7 +7763,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8071,7 +7778,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -8087,7 +7793,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -8115,7 +7820,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8140,7 +7844,6 @@
         "research": "80.3",
         "design": "80.1"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8165,7 +7868,6 @@
         "research": "80.3",
         "design": "80.1"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8190,7 +7892,6 @@
         "research": "80.3",
         "design": "80.1"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8215,7 +7916,6 @@
         "research": "80.3",
         "design": "80.1"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8240,7 +7940,6 @@
         "research": "80.3",
         "design": "80.1"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8337,7 +8036,6 @@
           "nested-os": 26
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8369,7 +8067,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_tps_missing"
     },
@@ -8388,7 +8085,6 @@
         "provider_count": 1,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -8420,7 +8116,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_throughput_measurement"
     },
@@ -8439,7 +8134,6 @@
         "provider_count": 1,
         "uptime_samples": 1
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8471,7 +8165,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8487,7 +8180,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -8503,7 +8195,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -8519,7 +8210,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -8544,7 +8234,6 @@
         "research": "90.9",
         "design": "70.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8569,7 +8258,6 @@
         "research": "90.9",
         "design": "70.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8594,7 +8282,6 @@
         "research": "90.9",
         "design": "70.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8619,7 +8306,6 @@
         "research": "90.9",
         "design": "70.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8644,7 +8330,6 @@
         "research": "90.9",
         "design": "70.7"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8775,7 +8460,6 @@
           "nested-os": null
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_status_testing"
     },
@@ -8801,7 +8485,6 @@
         "tps": null,
         "plan": null
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_tps_missing"
     },
@@ -8820,7 +8503,6 @@
         "provider_count": 3,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -8846,7 +8528,6 @@
         "tps": null,
         "plan": null
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_throughput_measurement"
     },
@@ -8865,7 +8546,6 @@
         "provider_count": 3,
         "uptime_samples": 3
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -8891,7 +8571,6 @@
         "tps": null,
         "plan": null
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_cost_per_task_measurement"
     },
@@ -8907,7 +8586,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -8923,7 +8601,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -8939,7 +8616,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -8955,7 +8631,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -8971,7 +8646,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -8987,7 +8661,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9003,7 +8676,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9019,7 +8691,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9139,7 +8810,6 @@
           "nested-os": 19
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9172,7 +8842,6 @@
           "credits": 9000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9191,7 +8860,6 @@
         "provider_count": 4,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -9224,7 +8892,6 @@
           "credits": 9000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9243,7 +8910,6 @@
         "provider_count": 4,
         "uptime_samples": 4
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9276,7 +8942,6 @@
           "credits": 9000
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9292,7 +8957,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -9308,7 +8972,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -9324,7 +8987,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -9340,7 +9002,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9356,7 +9017,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9372,7 +9032,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9388,7 +9047,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9404,7 +9062,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -9509,7 +9166,6 @@
           "nested-os": 23
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9541,7 +9197,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9560,7 +9215,6 @@
         "provider_count": 2,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -9592,7 +9246,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9611,7 +9264,6 @@
         "provider_count": 2,
         "uptime_samples": 2
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9643,7 +9295,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9659,7 +9310,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -9675,7 +9325,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -9703,7 +9352,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9728,7 +9376,6 @@
         "research": "84.8",
         "design": "73.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9753,7 +9400,6 @@
         "research": "84.8",
         "design": "73.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9778,7 +9424,6 @@
         "research": "84.8",
         "design": "73.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9803,7 +9448,6 @@
         "research": "84.8",
         "design": "73.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9828,7 +9472,6 @@
         "research": "84.8",
         "design": "73.5"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9964,7 +9607,6 @@
           "nested-os": 34
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -9996,7 +9638,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10015,7 +9656,6 @@
         "provider_count": 4,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -10047,7 +9687,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10066,7 +9705,6 @@
         "provider_count": 4,
         "uptime_samples": 4
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10098,7 +9736,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10114,7 +9751,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -10130,7 +9766,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -10158,7 +9793,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10183,7 +9817,6 @@
         "research": "89.5",
         "design": "75.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10208,7 +9841,6 @@
         "research": "89.5",
         "design": "75.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10233,7 +9865,6 @@
         "research": "89.5",
         "design": "75.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10258,7 +9889,6 @@
         "research": "89.5",
         "design": "75.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10283,7 +9913,6 @@
         "research": "89.5",
         "design": "75.4"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10416,7 +10045,6 @@
           "nested-os": 27
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10448,7 +10076,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_tps_missing"
     },
@@ -10467,7 +10094,6 @@
         "provider_count": 6,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -10499,7 +10125,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_throughput_measurement"
     },
@@ -10518,7 +10143,6 @@
         "provider_count": 6,
         "uptime_samples": 6
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10550,7 +10174,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10566,7 +10189,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -10582,7 +10204,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -10598,7 +10219,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_arena_alias"
     },
@@ -10614,7 +10234,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -10630,7 +10249,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -10646,7 +10264,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -10662,7 +10279,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -10678,7 +10294,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "no_livebench_alias"
     },
@@ -10804,7 +10419,6 @@
           "nested-os": 21
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10836,7 +10450,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10855,7 +10468,6 @@
         "provider_count": 1,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -10887,7 +10499,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10906,7 +10517,6 @@
         "provider_count": 1,
         "uptime_samples": 1
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10938,7 +10548,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -10954,7 +10563,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -10970,7 +10578,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -10995,7 +10602,6 @@
         "aa_raw_value": 60,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11024,7 +10630,6 @@
         "aa_raw_value": 57,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11053,7 +10658,6 @@
         "aa_raw_value": 45,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11082,7 +10686,6 @@
         "aa_raw_value": 44,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11111,7 +10714,6 @@
         "aa_raw_value": 46,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11140,7 +10742,6 @@
         "aa_raw_value": 32,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11169,7 +10770,6 @@
         "aa_raw_value": 37,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11198,7 +10798,6 @@
         "aa_raw_value": 29,
         "alternate_source": true
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "replaces": {
@@ -11230,7 +10829,6 @@
         "category": "overall",
         "leaderboard_publish_date": "2026-12-28"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11255,7 +10853,6 @@
         "research": "91.4",
         "design": "76.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11280,7 +10877,6 @@
         "research": "91.4",
         "design": "76.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11305,7 +10901,6 @@
         "research": "91.4",
         "design": "76.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11330,7 +10925,6 @@
         "research": "91.4",
         "design": "76.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11355,7 +10949,6 @@
         "research": "91.4",
         "design": "76.0"
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11452,7 +11045,6 @@
           "nested-os": 3
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11484,7 +11076,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11503,7 +11094,6 @@
         "provider_count": 5,
         "ttft_samples": 0
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "openrouter_latency_last_30m_null"
     },
@@ -11535,7 +11125,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11554,7 +11143,6 @@
         "provider_count": 5,
         "uptime_samples": 4
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11586,7 +11174,6 @@
           "period": "month"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null
     },
@@ -11602,7 +11189,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     },
@@ -11618,7 +11204,6 @@
       "measured_at": "2026-12-29",
       "source_url": "https://artificialanalysis.ai/api/v2/language/models",
       "source_record": null,
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "missing_api_key:ARTIFICIAL_ANALYSIS_API_KEY"
     }

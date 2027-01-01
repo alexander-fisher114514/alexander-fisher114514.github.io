@@ -177,10 +177,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/mistralai/mistral-large-4-0",
-      "promo_note": "前缀缓存命中输入仅 $0.07/M"
+      "official_url": "https://openrouter.ai/mistralai/mistral-large-4-0"
     },
     {
       "channel_name": "Mistral La Plateforme",
@@ -194,10 +191,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://models.dev/",
-      "promo_note": "前缀缓存命中输入仅 $0.07/M"
+      "official_url": "https://models.dev/"
     },
     {
       "channel_name": "本地 / 云 GPU 自托管 (vLLM · Ollama)",
@@ -211,10 +205,7 @@
       "quantization": "BF16 / FP8 / AWQ",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "runpod",
-      "official_url": "https://github.com/vllm-project/vllm",
-      "promo_note": "开放权重可私有部署，成本取决于 GPU 时长与并发利用率"
+      "official_url": "https://github.com/vllm-project/vllm"
     }
   ],
   "external_notes": {

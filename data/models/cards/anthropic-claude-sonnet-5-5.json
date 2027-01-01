@@ -182,10 +182,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 136.6,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/anthropic/claude-sonnet-5.5",
-      "promo_note": "前缀缓存命中输入仅 $0.1/M"
+      "official_url": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
     },
     {
       "channel_name": "GitHub Models / Copilot",
@@ -199,10 +196,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 136.6,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://github.com/marketplace/models",
-      "promo_note": "前缀缓存命中输入仅 $0.1/M"
+      "official_url": "https://github.com/marketplace/models"
     }
   ],
   "external_notes": {

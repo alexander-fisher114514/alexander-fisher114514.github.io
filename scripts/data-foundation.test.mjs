@@ -43,29 +43,23 @@ const radarWeights = await readJson(path.join(DATA_DIR, 'radar-weights.json'));
 const cardFiles = (await fs.readdir(CARDS_DIR)).filter((file) => file.endsWith('.json'));
 const cards = await Promise.all(cardFiles.map((file) => readJson(path.join(CARDS_DIR, file))));
 
-test('sources.yaml matches the reference registry: 16 sources, 11 commercial, 5 blocked', () => {
-  assert.equal(sourcesDoc.commercial_mode_default, true);
+test('sources.yaml matches the reference registry: 16 sources, ids unique', () => {
   assert.equal(sourcesDoc.sources.length, 16);
-  assert.equal(sourcesDoc.sources.filter((source) => source.commercial_ok === true).length, 11);
-  assert.deepEqual(
-    sourcesDoc.sources.filter((source) => source.commercial_ok === false).map((source) => source.id).sort(),
-    ['aiping', 'benchlm', 'datalearner', 'modeldial_live_status', 'superclue'],
-  );
+  const ids = sourcesDoc.sources.map((source) => source.id);
+  assert.equal(new Set(ids).size, ids.length);
   assert.equal(sources.get('arenagalleri').tier, 'P2');
-  assert.equal(sources.get('arenagalleri').commercial_ok, true);
   assert.equal(sources.get('swebench').tier, 'P3');
   assert.match(sources.get('swebench').caveat, /Verified/);
 });
 
 test('blocked and historical sources can never be fetched', () => {
-  assert.throws(() => assertFetchableSource(sources.get('benchlm')), /commercial_ok|blocked/);
-  assert.throws(() => assertFetchableSource(sources.get('superclue')), /commercial_ok|web_reference/);
+  assert.throws(() => assertFetchableSource(sources.get('benchlm')), /blocked/);
+  assert.throws(() => assertFetchableSource(sources.get('superclue')), /blocked|web_reference/);
   assert.throws(() => assertFetchableSource(sources.get('swebench')), /historical/);
 });
 
 test('all six reference schemas compile with their exact filenames', () => {
   assert.deepEqual(Object.values(SCHEMA_FILES).sort(), [
-    'affiliate-link.schema.json',
     'model-card.schema.json',
     'news-item.schema.json',
     'perk-item.schema.json',

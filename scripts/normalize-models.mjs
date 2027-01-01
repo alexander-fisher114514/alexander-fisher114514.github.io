@@ -237,7 +237,6 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
         multimodal: false,
       },
       source_metrics: sourceMetrics,
-      commercial_ok: true,
       is_fixture_example: false,
     };
   });
@@ -265,7 +264,6 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
 
   return {
     schema_version: 1,
-    commercial_mode: true,
     params: NORMALIZATION_PARAMS,
     dimensions: [...NORMALIZATION_DIMENSIONS],
     distributions,

@@ -4,7 +4,11 @@
     "slug": "cherry-studio",
     "name": "Cherry Studio",
     "category_id": "chat-rag",
-    "subtags": ["桌面客户端", "多模型管理", "MCP 支持"],
+    "subtags": [
+      "桌面客户端",
+      "多模型管理",
+      "MCP 支持"
+    ],
     "one_liner": "统一管理多平台 API 密钥，在桌面端切换模型与检索本地知识库。",
     "highlights": [
       "把多家 OpenAI 兼容模型与本地 Ollama 放进同一工作区随时切换",
@@ -27,18 +31,6 @@
       "anthropic-claude-sonnet-5-6",
       "openai-gpt-6-3-astra"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "OpenRouter 多模型统一网关",
-        "reason": "用一把密钥在 Cherry Studio 中同时调用 Claude、GPT 与 Gemini 系列模型",
-        "go_slug": "openrouter"
-      },
-      {
-        "label": "阿里云百炼国内直连 API",
-        "reason": "国内免代理直连 Qwen 与 DeepSeek 托管节点，适合高频知识库问答",
-        "go_slug": "aliyun"
-      }
-    ],
     "caveat": "导入超长 PDF 前建议先调整分段大小；连接云端模型时，命中的本地知识片段会随请求发往对应服务商。",
     "last_verified_at": "2026-12-29"
   },
@@ -47,7 +39,11 @@
     "slug": "dify",
     "name": "Dify",
     "category_id": "coding-agent",
-    "subtags": ["Agent 编排", "可视化画布", "团队知识库"],
+    "subtags": [
+      "Agent 编排",
+      "可视化画布",
+      "团队知识库"
+    ],
     "one_liner": "用可视化画布串联模型、知识库与业务接口，快速发布 AI 工作流。",
     "highlights": [
       "节点式可视化调试多步 Agent、条件分支与外部 HTTP 工具",
@@ -70,18 +66,6 @@
       "deepseek-deepseek-v4-1-flash-1214",
       "google-gemini-4-carbon"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "阿里云轻量服务器与百炼 API",
-        "reason": "同机房部署 Docker 容器并内网调用国内模型 API，降低网络抖动",
-        "go_slug": "aliyun"
-      },
-      {
-        "label": "OpenRouter 多节点容灾网关",
-        "reason": "为线上工作流配置主备模型自动切换，防止单一厂商限流中断业务",
-        "go_slug": "openrouter"
-      }
-    ],
     "caveat": "自托管升级大版本前务必备份 PostgreSQL 与向量库卷；商业多租户 SaaS 场景需先核对其商用许可附加条款。",
     "last_verified_at": "2026-12-29"
   },
@@ -90,7 +74,11 @@
     "slug": "ollama",
     "name": "Ollama",
     "category_id": "local-inference",
-    "subtags": ["本地推理", "量化运行", "OpenAI 兼容接口"],
+    "subtags": [
+      "本地推理",
+      "量化运行",
+      "OpenAI 兼容接口"
+    ],
     "one_liner": "一条命令在本机离线运行开源权重模型，提供标准本地推理接口。",
     "highlights": [
       "自动匹配 Apple Silicon 统一内存或 NVIDIA/AMD 显卡加速",
@@ -113,13 +101,6 @@
       "qwen-qwen4-max",
       "mistralai-mistral-large-4-0"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "RunPod 按需云端 GPU 容器",
-        "reason": "本机显存不足以跑 70B+ 大权重时，可按小时租用单卡容器远程挂载",
-        "go_slug": "runpod"
-      }
-    ],
     "caveat": "Ollama 默认上下文长度偏保守（常为 2048/4096），处理长文档前需显式调大 num_ctx 并留意显存暴涨。",
     "last_verified_at": "2026-12-29"
   },
@@ -128,7 +109,11 @@
     "slug": "vllm",
     "name": "vLLM",
     "category_id": "local-inference",
-    "subtags": ["高并发推理", "PagedAttention", "生产级服务"],
+    "subtags": [
+      "高并发推理",
+      "PagedAttention",
+      "生产级服务"
+    ],
     "one_liner": "通过 PagedAttention 优化显存利用率，面向高并发提供生产级推理服务。",
     "highlights": [
       "连续批处理与 PagedAttention 大幅提升多并发吞吐（TPS）",
@@ -151,18 +136,6 @@
       "meta-muse-ember-1-1",
       "z-ai-glm-5-4"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "RunPod H100 / A100 算力节点",
-        "reason": "免运维 CUDA 镜像一键拉起 vLLM 高吞吐端点，用完即停不占固定成本",
-        "go_slug": "runpod"
-      },
-      {
-        "label": "阿里云 GPU 实例与镜像加速",
-        "reason": "国内业务低延迟自建推理集群，兼顾数据不出境合规要求",
-        "go_slug": "aliyun"
-      }
-    ],
     "caveat": "高并发长上下文会让 KV Cache 迅速吃满显存，上线前务必通过 --max-model-len 限制上限并做压测。",
     "last_verified_at": "2026-12-29"
   },
@@ -171,7 +144,11 @@
     "slug": "open-webui",
     "name": "Open WebUI",
     "category_id": "chat-rag",
-    "subtags": ["自托管面板", "团队共享", "语音与文档"],
+    "subtags": [
+      "自托管面板",
+      "团队共享",
+      "语音与文档"
+    ],
     "one_liner": "自托管全功能 AI 对话工作台，无缝连接 Ollama 与云端多模型服务。",
     "highlights": [
       "开箱支持多成员账号权限分配、对话归档与模型白名单",
@@ -193,13 +170,6 @@
       "google-gemini-4-carbon",
       "anthropic-claude-sonnet-5-6"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "Cloudflare 域名与零信任隧道",
-        "reason": "免暴露服务器公网端口，配合 Access 为自托管面板套上单点登录保护",
-        "go_slug": "cloudflare"
-      }
-    ],
     "caveat": "公网部署完成首个管理员注册后，请立即关闭公开注册开关；超过规定人数商业化分发前请核对新版品牌授权条款。",
     "last_verified_at": "2026-12-29"
   },
@@ -208,7 +178,11 @@
     "slug": "continue",
     "name": "Continue",
     "category_id": "coding-agent",
-    "subtags": ["IDE 插件", "自带密钥", "代码补全"],
+    "subtags": [
+      "IDE 插件",
+      "自带密钥",
+      "代码补全"
+    ],
     "one_liner": "在 VS Code 与 JetBrains 中接入自选模型，实现代码补全与工程级重构。",
     "highlights": [
       "彻底解耦编辑器与模型绑定，可按 Chat / Edit / Autocomplete 分别指定高低配模型",
@@ -230,13 +204,6 @@
       "openai-gpt-6-3-astra",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "OpenRouter ZDR 零数据留存路由",
-        "reason": "开启 Zero Data Retention 节点过滤，降低商业代码库在第三方渠道留存风险",
-        "go_slug": "openrouter"
-      }
-    ],
     "caveat": "请勿用高单价慢思考模型充当实时 Tab 补全引擎，否则每次敲击都会触发高延迟与高额账单。",
     "last_verified_at": "2026-12-29"
   },
@@ -245,7 +212,11 @@
     "slug": "cline",
     "name": "Cline",
     "category_id": "coding-agent",
-    "subtags": ["自主编程 Agent", "终端协同", "人机审批"],
+    "subtags": [
+      "自主编程 Agent",
+      "终端协同",
+      "人机审批"
+    ],
     "one_liner": "驻留 VS Code 的开源自主编程 Agent，支持多文件改写、命令执行与浏览器验收。",
     "highlights": [
       "每一步文件读写与终端命令均提供可视化 Diff 与人工审批开关",
@@ -267,13 +238,6 @@
       "anthropic-claude-opus-5-6",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "OpenRouter 缓存透传渠道",
-        "reason": "多步 Agent 循环高度依赖 Prompt 缓存折价，选对缓存节点可省下过半输入成本",
-        "go_slug": "openrouter"
-      }
-    ],
     "caveat": "长链路重构超过 15 轮后上下文体积会滚雪球，完成独立子任务后应及时新建会话以控制成本与防遗忘。",
     "last_verified_at": "2026-12-29"
   },
@@ -282,7 +246,11 @@
     "slug": "litellm",
     "name": "LiteLLM",
     "category_id": "eval-monitoring",
-    "subtags": ["AI 网关", "预算限流", "故障转移"],
+    "subtags": [
+      "AI 网关",
+      "预算限流",
+      "故障转移"
+    ],
     "one_liner": "将百余家大模型接口统一为单一网关，按项目分配预算、限流与自动容灾。",
     "highlights": [
       "一套 OpenAI 标准协议透明转发至 Anthropic、Google、阿里云、DeepSeek 等后端",
@@ -304,13 +272,6 @@
       "google-gemini-4-hydrogen",
       "openai-gpt-6-1-terra"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "腾讯云 / 阿里云双活 API 接入",
-        "reason": "在网关层同时挂载多家国内直连供应商，高峰限流时毫秒级无感切流",
-        "go_slug": "tencent-cloud"
-      }
-    ],
     "caveat": "生产环境务必妥善保管 LITELLM_MASTER_KEY，并在日志配置中关闭敏感 Prompt 明文落盘。",
     "last_verified_at": "2026-12-29"
   },
@@ -319,7 +280,11 @@
     "slug": "langfuse",
     "name": "Langfuse",
     "category_id": "eval-monitoring",
-    "subtags": ["调用链追踪", "Prompt 版本", "质量回归"],
+    "subtags": [
+      "调用链追踪",
+      "Prompt 版本",
+      "质量回归"
+    ],
     "one_liner": "开源 LLM 可观测与评测平台，追踪每次调用延迟、Token 成本与提示词回归。",
     "highlights": [
       "树状还原复杂 Agent 每一跳的模型输入输出、首字延迟与分步花费",
@@ -341,13 +306,6 @@
       "openai-gpt-6-2-sol",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "七牛云存储与日志归档配套",
-        "reason": "自托管大规模调用链追踪时，将冷数据与多模态附件低成本卸载至对象存储",
-        "go_slug": "qiniu"
-      }
-    ],
     "caveat": "接入生产流量前务必开启手机号、密钥与客户隐私字段的客户端脱敏规则。",
     "last_verified_at": "2026-12-29"
   },
@@ -356,7 +314,11 @@
     "slug": "comfyui",
     "name": "ComfyUI",
     "category_id": "multimodal-create",
-    "subtags": ["节点生图", "视频工作流", "参数复现"],
+    "subtags": [
+      "节点生图",
+      "视频工作流",
+      "参数复现"
+    ],
     "one_liner": "模块化节点式多模态生成引擎，精准编排图像生成、重绘放大与视频流程。",
     "highlights": [
       "智能显存卸载调度，低显存设备也能流畅跑通复杂多模型串联管线",
@@ -377,13 +339,6 @@
       "google-gemini-4-neon",
       "openai-gpt-6-3-astra"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "RunPod 预装 ComfyUI 云显卡",
-        "reason": "免本地折腾几十 GB 依赖与权重，按出图时长付费跑满血显卡",
-        "go_slug": "runpod"
-      }
-    ],
     "caveat": "自定义第三方节点拥有任意 Python 执行权限，安装陌生插件前务必审查仓库源码与维护者信誉。",
     "last_verified_at": "2026-12-29"
   },
@@ -392,7 +347,11 @@
     "slug": "mineru",
     "name": "MinerU",
     "category_id": "productivity-scripts",
-    "subtags": ["PDF 解析", "公式表格", "RAG 清洗"],
+    "subtags": [
+      "PDF 解析",
+      "公式表格",
+      "RAG 清洗"
+    ],
     "one_liner": "将复杂双栏论文、财报 PDF 中的公式、跨页表格与插图精准还原为 Markdown。",
     "highlights": [
       "自动剔除页眉页脚与乱序排版，准确还原多栏阅读顺序",
@@ -414,13 +373,6 @@
       "moonshotai-kimi-k3-1-pro",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "RunPod 批量文档清洗算力",
-        "reason": "上万份历史 PDF 一次性批量转 Markdown，跑完即销毁实例最省钱",
-        "go_slug": "runpod"
-      }
-    ],
     "caveat": "低清歪斜扫描件中的密集财务小数点仍可能出现 OCR 偏差，入库核心报表前需做抽样校验。",
     "last_verified_at": "2026-12-29"
   },
@@ -429,7 +381,11 @@
     "slug": "n8n",
     "name": "n8n",
     "category_id": "productivity-scripts",
-    "subtags": ["工作流自动化", "定时触发", "400+ 集成"],
+    "subtags": [
+      "工作流自动化",
+      "定时触发",
+      "400+ 集成"
+    ],
     "one_liner": "可视化节点连接定时任务、Webhook、数据库与大模型，自动化日常业务流。",
     "highlights": [
       "内置 AI Agent、记忆与向量检索节点，与 400+ 常用办公与开发服务直连",
@@ -451,13 +407,6 @@
       "baidu-ernie-5-5-flash-preview",
       "xiaomi-mimo-v2-6-pro"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "Cloudflare DNS 与反向代理防护",
-        "reason": "安全暴露 Webhook 回调域名并过滤恶意扫描流量",
-        "go_slug": "cloudflare"
-      }
-    ],
     "caveat": "n8n 采用 Sustainable Use License（Fair-code），内部自用免费，但不可直接包装成收费托管平台对外转售。",
     "last_verified_at": "2026-12-29"
   },
@@ -466,7 +415,11 @@
     "slug": "lobechat",
     "name": "LobeChat",
     "category_id": "chat-rag",
-    "subtags": ["Web 免部署", "角色市场", "多端同步"],
+    "subtags": [
+      "Web 免部署",
+      "角色市场",
+      "多端同步"
+    ],
     "one_liner": "现代感十足的浏览器 AI 助手工作台，支持在线即开即用与一键服务端部署。",
     "highlights": [
       "提供丰富的预设助手角色、Artifacts 实时渲染预览与多模态插件生态",
@@ -488,13 +441,6 @@
       "anthropic-claude-sonnet-5-6",
       "qwen-qwen4-max"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "OpenRouter 按量 API 密钥",
-        "reason": "免月租按实际提问扣费，轻松体验多款旗舰模型",
-        "go_slug": "openrouter"
-      }
-    ],
     "caveat": "纯浏览器本地存储模式下更换设备不会自动同步历史记录，多端同步需配置服务端数据库与对象存储。",
     "last_verified_at": "2026-12-29"
   },
@@ -503,7 +449,11 @@
     "slug": "promptfoo",
     "name": "Promptfoo",
     "category_id": "eval-monitoring",
-    "subtags": ["基准盲测", "红队安全", "CI 门禁"],
+    "subtags": [
+      "基准盲测",
+      "红队安全",
+      "CI 门禁"
+    ],
     "one_liner": "用声明式 YAML 批量跑多模型同题对比与红队注入测试，拒绝凭感觉换模型。",
     "highlights": [
       "一条 CLI 命令对多款候选模型并行跑自有业务题集并输出并排对比矩阵",
@@ -525,13 +475,6 @@
       "openai-gpt-6-2-sol",
       "tencent-hy4"
     ],
-    "companion_affiliate_slots": [
-      {
-        "label": "OpenRouter 批量横评路由",
-        "reason": "同一配置文件一次横评十余家模型，直接算出自家题集上的最优性价比解",
-        "go_slug": "openrouter"
-      }
-    ],
     "caveat": "跑数百条用例乘以多款高价模型时账单增长很快，建议先用 10 条小样本调通断言再全量并发。",
     "last_verified_at": "2026-12-29"
   },
@@ -540,7 +483,11 @@
     "slug": "markitdown",
     "name": "MarkItDown",
     "category_id": "productivity-scripts",
-    "subtags": ["文档转 Markdown", "轻量命令行", "Office 全家桶"],
+    "subtags": [
+      "文档转 Markdown",
+      "轻量命令行",
+      "Office 全家桶"
+    ],
     "one_liner": "微软开源的轻量文档清洗工具，将 Word、Excel、PPT 与网页快速转为干净 Markdown。",
     "highlights": [
       "无需 GPU，纯 CPU 毫秒级转换 docx / xlsx / pptx / html / zip 等常见办公格式",
@@ -559,13 +506,6 @@
     "recommended_models": [
       "moonshotai-kimi-k3-2-flash",
       "google-gemini-4-hydrogen"
-    ],
-    "companion_affiliate_slots": [
-      {
-        "label": "七牛云文件批处理存储",
-        "reason": "搭配对象存储归档原始 Office 文档与清洗后的 Markdown 语料",
-        "go_slug": "qiniu"
-      }
     ],
     "caveat": "适合原生电子版 Office 文档；若是纯图片扫描版 PDF，请改用带视觉版面识别的 MinerU。",
     "last_verified_at": "2026-12-29"

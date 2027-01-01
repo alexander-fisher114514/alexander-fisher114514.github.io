@@ -8,7 +8,6 @@ import {
   RAW_DIR,
   ROOT,
   alternateRowsToCarry,
-  assertCommercialMode,
   assertFetchableSource,
   assertUrlAllowed,
   compileAllSchemas,
@@ -335,7 +334,6 @@ function buildCatalogEntry(registryEntry, modelsDev, openRouter, usedSources) {
     },
     capabilities,
     sources: unique(usedSources),
-    commercial_ok: true,
     is_fixture_example: false,
     aliases: registryEntry.aliases || {},
   };
@@ -355,7 +353,6 @@ function buildMeasurementRow({ registryEntry, metric, value, unit, sourceId, sou
     measured_at: measuredAt || CHECKED_AT,
     source_url: sourceUrl,
     source_record: sourceRecord ?? null,
-    commercial_ok: true,
     is_fixture_example: false,
     missing_reason: cleanValue === null ? missingReason || 'source_value_missing' : null,
   };
@@ -364,7 +361,6 @@ function buildMeasurementRow({ registryEntry, metric, value, unit, sourceId, sou
 async function main() {
   await compileAllSchemas();
   const sourcesDoc = await loadSources();
-  assertCommercialMode(sourcesDoc);
   const sources = sourceMap(sourcesDoc);
   const registry = await readJson(path.join(DATA_DIR, 'model-registry.json'));
   const http = createHttpClient();
@@ -689,7 +685,6 @@ async function main() {
       cost_per_task_source: costPerTask === null ? null : modelDialCost !== null ? 'modeldial_radar' : 'ai_decathlon',
       checked_at: CHECKED_AT,
       source_url: priceSource === 'models_dev' ? modelsDevUrl : priceSource === 'openrouter' ? openRouterUrl : litellmUrl,
-      commercial_ok: true,
       is_fixture_example: false,
       offers,
     });
@@ -709,7 +704,6 @@ async function main() {
         leaderboard_publish_date: arenaRow.leaderboard_publish_date,
         same_date_comparison_required: true,
         source_url: arenaUrl,
-        commercial_ok: true,
         is_fixture_example: false,
         missing_reason: null,
         metadata: {
@@ -739,7 +733,6 @@ async function main() {
           leaderboard_publish_date: null,
           same_date_comparison_required: false,
           source_url: livebenchUrl,
-          commercial_ok: true,
           is_fixture_example: false,
           missing_reason: Number.isFinite(value) ? null : 'source_value_missing',
           metadata: { release: livebenchSource.release, column },
@@ -761,7 +754,6 @@ async function main() {
         leaderboard_publish_date: null,
         same_date_comparison_required: false,
         source_url: aiarbScoresUrl,
-        commercial_ok: true,
         is_fixture_example: false,
         missing_reason: aiarbTotal === null ? `source_status_${aiarbScore.status}` : null,
         metadata: {
@@ -790,7 +782,6 @@ async function main() {
         leaderboard_publish_date: null,
         same_date_comparison_required: false,
         source_url: epochUrl,
-        commercial_ok: true,
         is_fixture_example: false,
         missing_reason: Number.isFinite(compute) && compute > 0 ? null : 'epoch_training_compute_not_published',
         metadata: {
@@ -814,21 +805,18 @@ async function main() {
     schema_version: 1,
     generated_at: generatedAt,
     checked_at: CHECKED_AT,
-    commercial_mode: true,
     models: catalog,
   };
   const measurementDoc = {
     schema_version: 1,
     generated_at: generatedAt,
     checked_at: CHECKED_AT,
-    commercial_mode: true,
     rows: measurements,
   };
   const pricingDoc = {
     schema_version: 1,
     generated_at: generatedAt,
     checked_at: CHECKED_AT,
-    commercial_mode: true,
     currency: 'USD',
     unit: 'per_million_tokens',
     rows: pricing,
@@ -837,7 +825,6 @@ async function main() {
     schema_version: 1,
     generated_at: generatedAt,
     checked_at: CHECKED_AT,
-    commercial_mode: true,
     citations: {
       'epoch_ai': epochSource.citation || null,
       'modeldial_radar': {
@@ -858,7 +845,6 @@ async function main() {
     schema_version: 1,
     generated_at: generatedAt,
     checked_at: CHECKED_AT,
-    commercial_mode: true,
     model_count: catalog.length,
     measurement_rows: measurements.length,
     pricing_rows: pricing.length,

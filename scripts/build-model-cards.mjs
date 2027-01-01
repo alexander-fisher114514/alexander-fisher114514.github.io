@@ -248,14 +248,6 @@ function channelWebUrl(providerKey, model) {
   return VENDOR_OFFICIAL_WEB[model.vendor] || 'https://models.dev/';
 }
 
-function affiliateSlugForChannel(providerKey) {
-  const raw = String(providerKey || '').toLowerCase();
-  if (raw.includes('openrouter')) return 'openrouter';
-  if (raw.includes('alibaba') || raw.includes('bailian')) return 'aliyun';
-  if (raw.includes('tencent')) return 'tencent-cloud';
-  return null;
-}
-
 function buildChannels({ model, pricing, normalized }) {
   const speed = normalized.source_metrics.speed;
   const offers = Array.isArray(pricing?.offers) && pricing.offers.length > 0
@@ -280,7 +272,6 @@ function buildChannels({ model, pricing, normalized }) {
 
     const canonicalProvider = model.canonical_model_id.split('/')[0];
     const isOfficial = offer.source_id === 'models_dev' && rawKey === canonicalProvider;
-    const goSlug = !isOfficial ? affiliateSlugForChannel(rawKey) : null;
     const cnDirect =
       CN_DIRECT_VENDORS.has(model.vendor) ||
       /alibaba|huawei|tencent|baidu|xiaomi|moonshot|minimax|zhipu/i.test(rawKey);
@@ -297,14 +288,7 @@ function buildChannels({ model, pricing, normalized }) {
       quantization: model.open_weights ? 'FP16 / FP8' : null,
       ttft_ms: speed?.ttft_ms ?? null,
       tps: speed?.tps ?? null,
-      is_affiliate: Boolean(goSlug),
-      go_slug: goSlug,
       official_url: channelWebUrl(rawKey, model),
-      promo_note: offer.cache_read_per_mtok
-        ? `前缀缓存命中输入仅 $${offer.cache_read_per_mtok}/M`
-        : isOfficial
-          ? '厂商官方直连计费基准'
-          : '支持统一兼容协议与多节点路由',
     });
   }
 
@@ -321,10 +305,7 @@ function buildChannels({ model, pricing, normalized }) {
       quantization: 'BF16 / FP8 / AWQ',
       ttft_ms: null,
       tps: null,
-      is_affiliate: true,
-      go_slug: 'runpod',
       official_url: 'https://github.com/vllm-project/vllm',
-      promo_note: '开放权重可私有部署，成本取决于 GPU 时长与并发利用率',
     });
   }
 

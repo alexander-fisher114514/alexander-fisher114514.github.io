@@ -14,12 +14,10 @@ const multimodalDimIndex = MULTIMODAL_DIM_INDEX;
 const clientModels = models.map((m) => {
   const v = m.variants[0];
   const primaryChannel =
-    m.channels.find((ch) => ch.is_affiliate) ||
+    m.channels.find((ch) => ch.channel_type === 'official') ||
     m.channels.find((ch) => ch.channel_type === 'official') ||
     m.channels[0];
   const outbound = resolveOutboundAction({
-    isAffiliate: primaryChannel?.is_affiliate,
-    goSlug: primaryChannel?.go_slug,
     officialUrl: primaryChannel?.official_url,
     srcPage: '/models/',
     slot: 'pricing_table',
@@ -90,7 +88,7 @@ const defaultCompare = [
     snapshotDate={snapshotDate}
     extraMeta={[
       `已收录 ${models.length} 款模型快照`,
-      '排序与商业合作 100% 解耦',
+      '非商用项目 · 无广告无返佣',
     ]}
   />
 
@@ -664,7 +662,7 @@ const defaultCompare = [
                 m.estCostPerTask !== null ? `$${m.estCostPerTask.toFixed(2)}/任务` : '单任务价暂无实测';
               const tryLink = m.tryHref
                 ? `<a href="${m.tryHref}" target="_blank" rel="${m.tryRel}">${
-                    m.trySponsored ? '去体验 (推广) ↗' : '官方直达 ↗'
+                    '官方直达 ↗'
                   }</a>`
                 : '';
               return `
@@ -839,7 +837,7 @@ const defaultCompare = [
                     ${
                       m.tryHref
                         ? `<a class="btn btn--sm" href="${m.tryHref}" target="_blank" rel="${m.tryRel}">${
-                            m.trySponsored ? '去体验·推广' : '去体验'
+                            '去体验'
                           }</a>`
                         : ''
                     }
@@ -937,7 +935,7 @@ const defaultCompare = [
 
           ctx.fillStyle = '#6e6e6e';
           ctx.font = '15px monospace';
-          ctx.fillText('出处：公众号「小特效率库」 · 商业合作不参与任何打分排序', 64, 976);
+          ctx.fillText('出处：公众号「小特效率库」 · 非商用项目作不参与任何打分排序', 64, 976);
 
           const a = document.createElement('a');
           a.download = `小特效率库-模型对比-${snapshotDate}.png`;

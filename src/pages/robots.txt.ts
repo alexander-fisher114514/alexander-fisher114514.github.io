@@ -7,7 +7,6 @@ export const GET: APIRoute = ({ site }) => {
     '# Keep Allow: / so crawlers can fetch the page and read the noindex directive.',
     'User-agent: *',
     'Allow: /',
-    'Disallow: /go/',
     '',
     `Sitemap: ${base}/sitemap.xml`,
     '',

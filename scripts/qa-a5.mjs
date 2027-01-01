@@ -14,7 +14,6 @@ import {
   ROOT,
   SCHEMA_FILES,
   THINKING_TIERS,
-  assertCommercialMode,
   compileAllSchemas,
   loadSources,
   readJson,
@@ -105,7 +104,6 @@ function assertAllowedSources(sourceIds, sources, label) {
   for (const sourceId of sourceIds) {
     const source = sources.get(sourceId);
     if (!source) fail(`${label}: unknown source ${sourceId}`);
-    if (source.commercial_ok !== true) fail(`${label}: non-commercial source ${sourceId}`);
     if (BLOCKED_SOURCE_IDS.includes(sourceId)) fail(`${label}: blocked source ${sourceId}`);
     if (HISTORICAL_SOURCE_IDS.includes(sourceId)) fail(`${label}: historical-only source ${sourceId}`);
   }
@@ -146,24 +144,8 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
   const checks = [];
 
   checks.push(
-    check('commercial_mode', () => {
-      assertCommercialMode(sourcesDoc);
-      const commercial = sourcesDoc.sources.filter((source) => source.commercial_ok === true);
-      const blocked = sourcesDoc.sources.filter((source) => source.commercial_ok === false);
-      if (commercial.length !== 11 || blocked.length !== 5) fail('expected 11 commercial + 5 blocked sources');
-      return { commercial: commercial.length, blocked: blocked.length };
-    }),
-  );
-
-  checks.push(
     check('sources_policy', () => {
       validateSourcesDoc(sourcesDoc);
-      for (const id of COMMERCIAL_SOURCE_IDS) {
-        if (sources.get(id).commercial_ok !== true) fail(`${id} must be commercial_ok`);
-      }
-      for (const id of BLOCKED_SOURCE_IDS) {
-        if (sources.get(id).commercial_ok !== false) fail(`${id} must be commercial_ok:false`);
-      }
       if (!sources.get('epoch_ai').citation?.bibtex?.includes('@')) {
         fail('epoch_ai must carry BibTeX attribution');
       }
@@ -248,18 +230,6 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
         assertAllowedSources(card.sources.map((source) => source.source_id), sources, file);
       }
       return { cards: cardFiles.length };
-    }),
-  );
-
-  const affiliateLinks = await readJson(path.join(ROOT, 'data', 'affiliate-links.json'));
-  checks.push(
-    check('affiliate_links_schema', () => {
-      validateWithSchema('affiliate_link', affiliateLinks);
-      for (const link of affiliateLinks.links) {
-        if (link.is_crypto_free !== true) fail(`${link.slug}: affiliate link must stay crypto-free`);
-        if (link.status === 'active' && !link.target_url) fail(`${link.slug}: active link needs a target`);
-      }
-      return { links: affiliateLinks.links.length };
     }),
   );
 
@@ -499,7 +469,6 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
   checks.push(
     await checkAsync('go_disclosure_and_robots', async () => {
       const robotsSource = await readText(path.join(ROOT, 'src', 'pages', 'robots.txt.ts'));
-      if (!robotsSource.includes('Disallow: /go/')) fail('robots.txt source lacks Disallow: /go/');
       if (!checkDist) return { dist_checked: false };
       const distDir = path.join(ROOT, 'dist');
       const requiredFiles = [
@@ -528,30 +497,9 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
         }
       }
       const robots = await readText(path.join(distDir, 'robots.txt'));
-      if (!robots.includes('Disallow: /go/')) fail('dist robots.txt lacks Disallow: /go/');
       const sitemapXml = await readText(path.join(distDir, 'sitemap.xml'));
       if (sitemapXml.includes('/go/')) fail('sitemap.xml must exclude /go/*');
-      const goDir = path.join(distDir, 'go');
-      const entries = await fs.readdir(goDir, { withFileTypes: true });
-      const pages = entries.filter((entry) => entry.isDirectory());
-      if (pages.length < 2) fail('expected at least two /go/ landing pages');
-      for (const page of pages) {
-        const html = await readText(path.join(goDir, page.name, 'index.html'));
-        if (!html.includes('data-affiliate-go-slot')) fail(`${page.name}: missing go slot marker`);
-        if (!/noindex/i.test(html)) fail(`${page.name}: missing noindex`);
-        if (!html.includes('/disclosure/')) fail(`${page.name}: missing disclosure link`);
-        if (!html.includes('推广')) fail(`${page.name}: missing Chinese affiliate disclosure`);
-        const site = new URL(process.env.SITE_URL || 'https://alexander-fisher114514.github.io');
-        for (const [anchor] of html.matchAll(/<a\s[^>]*>/gi)) {
-          const href = anchor.match(/\shref\s*=\s*["']([^"']+)["']/i)?.[1];
-          if (!href || new URL(href, site).origin === site.origin) continue;
-          const rel = anchor.match(/\srel\s*=\s*["']([^"']+)["']/i)?.[1] ?? '';
-          if (!rel.toLowerCase().split(/\s+/).includes('sponsored') || !html.includes('推广链接')) {
-            fail(`${page.name}: external affiliate link lacks sponsored disclosure`);
-          }
-        }
-      }
-      return { dist_checked: true, go_pages: pages.length };
+
     }),
   );
 

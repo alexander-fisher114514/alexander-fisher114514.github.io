@@ -8,7 +8,6 @@ import {
   SITE_NAME,
   formatContextWindow,
   formatMetricOrNull,
-  getAffiliateLinks,
   getAllModels,
   getAllTools,
   getToolCategories,
@@ -33,23 +32,10 @@ const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.gi
 const categories = getToolCategories();
 const categoryLabel = categories.find((c) => c.id === tool.category_id)?.label_zh || tool.category_id;
 const allModels = getAllModels();
-const affiliateRegistry = getAffiliateLinks();
 
 const recommendedModels = (tool.recommended_models || [])
   .map((s) => allModels.find((m) => m.slug === s))
   .filter((m): m is NonNullable<typeof m> => Boolean(m));
-
-const companionSlots = (tool.companion_affiliate_slots || []).map((slot) => {
-  const partner = affiliateRegistry.find((a) => a.slug === slot.go_slug);
-  const action = resolveOutboundAction({
-    isAffiliate: true,
-    goSlug: slot.go_slug,
-    officialUrl: partner?.official_url || null,
-    srcPage: `/tools/${tool.slug}/`,
-    slot: 'tool_addon',
-  });
-  return { ...slot, partner, action };
-});
 
 const maint = tool.maintenance_status || 'active';
 
@@ -233,44 +219,6 @@ const jsonLd = [
         </div>
       </section>
 
-      <section class="panel side-box">
-        <div class="kicker">INFRA & API ADD-ONS</div>
-        <h3>运行此工具的省钱配套</h3>
-        <p style="font-size:12px;color:var(--muted);line-height:1.6">
-          以下为与该工具运行环境匹配的 API 网关或云算力方案。若包含商业返佣将明确标注推广，未配置返佣时直达对应官网。
-        </p>
-
-        {companionSlots.map((slot) => (
-          <div class="addon-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-              <strong>{slot.label}</strong>
-              {slot.action.isSponsored ? (
-                <span class="tag tag--sponsored">{slot.action.disclosureLabel}</span>
-              ) : (
-                <span class="tag">官方直链</span>
-              )}
-            </div>
-            <p>{slot.reason}</p>
-            {!slot.action.hidden && slot.action.href && (
-              <a
-                class="btn btn--sm"
-                style="width:100%"
-                href={slot.action.href}
-                target="_blank"
-                rel={slot.action.rel}
-              >
-                <span>{slot.action.isSponsored ? '查看配套方案（推广）' : '前往服务官网'}</span>
-                <Fragment set:html={svgIcon('up', 13)} />
-              </a>
-            )}
-          </div>
-        ))}
-
-        <div style="margin-top:12px;display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--dim)">
-          <a href="/perks/bundles/">查看完整省钱套装 →</a>
-          <a href="/disclosure/">返佣披露说明</a>
-        </div>
-      </section>
     </aside>
   </div>
 </BaseLayout>

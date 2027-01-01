@@ -174,10 +174,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 67.5,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/z-ai/glm-5.4",
-      "promo_note": "前缀缓存命中输入仅 $0.26/M"
+      "official_url": "https://openrouter.ai/z-ai/glm-5.4"
     },
     {
       "channel_name": "zai 接口",
@@ -191,10 +188,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 67.5,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://open.bigmodel.cn/",
-      "promo_note": "前缀缓存命中输入仅 $0.26/M"
+      "official_url": "https://open.bigmodel.cn/"
     },
     {
       "channel_name": "本地 / 云 GPU 自托管 (vLLM · Ollama)",
@@ -208,10 +202,7 @@
       "quantization": "BF16 / FP8 / AWQ",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "runpod",
-      "official_url": "https://github.com/vllm-project/vllm",
-      "promo_note": "开放权重可私有部署，成本取决于 GPU 时长与并发利用率"
+      "official_url": "https://github.com/vllm-project/vllm"
     }
   ],
   "external_notes": {

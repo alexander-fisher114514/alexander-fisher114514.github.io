@@ -2,7 +2,6 @@
   "schema_version": 1,
   "generated_at": "2026-12-31T15:05:50.302Z",
   "checked_at": "2026-12-29",
-  "commercial_mode": true,
   "params": {
     "winsor_p_low": 5,
     "winsor_p_high": 95,
@@ -152,7 +151,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -236,7 +234,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -320,7 +317,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -404,7 +400,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -488,7 +483,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -572,7 +566,6 @@
           "source": null
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -656,7 +649,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -740,7 +732,6 @@
           "source": null
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -824,7 +815,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -908,7 +898,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -992,7 +981,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1076,7 +1064,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1160,7 +1147,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1244,7 +1230,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1328,7 +1313,6 @@
           "source": null
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1412,7 +1396,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1496,7 +1479,6 @@
           "source": null
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1580,7 +1562,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1664,7 +1645,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1748,7 +1728,6 @@
           "source": null
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1832,7 +1811,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -1916,7 +1894,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -2000,7 +1977,6 @@
           "source": null
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -2084,7 +2060,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -2168,7 +2143,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -2252,7 +2226,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -2336,7 +2309,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -2420,7 +2392,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     },
     {
@@ -2504,7 +2475,6 @@
           "source": "ai_decathlon"
         }
       },
-      "commercial_ok": true,
       "is_fixture_example": false
     }
   ]

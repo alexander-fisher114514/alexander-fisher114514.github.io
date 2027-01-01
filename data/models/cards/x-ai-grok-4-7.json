@@ -178,10 +178,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/x-ai/grok-4.7",
-      "promo_note": "前缀缓存命中输入仅 $0.5/M"
+      "official_url": "https://openrouter.ai/x-ai/grok-4.7"
     },
     {
       "channel_name": "xai 接口",
@@ -195,10 +192,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://docs.x.ai/",
-      "promo_note": "前缀缓存命中输入仅 $0.5/M"
+      "official_url": "https://docs.x.ai/"
     }
   ],
   "external_notes": {

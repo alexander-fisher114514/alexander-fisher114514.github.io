@@ -182,10 +182,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 45.3,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.moonshot.cn/",
-      "promo_note": "前缀缓存命中输入仅 $0.2/M"
+      "official_url": "https://platform.moonshot.cn/"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -199,10 +196,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 45.3,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "promo_note": "前缀缓存命中输入仅 $0.15/M"
+      "official_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
     },
     {
       "channel_name": "moonshot 接口",
@@ -216,10 +210,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 45.3,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.moonshot.cn/",
-      "promo_note": "前缀缓存命中输入仅 $0.2/M"
+      "official_url": "https://platform.moonshot.cn/"
     },
     {
       "channel_name": "本地 / 云 GPU 自托管 (vLLM · Ollama)",
@@ -233,10 +224,7 @@
       "quantization": "BF16 / FP8 / AWQ",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "runpod",
-      "official_url": "https://github.com/vllm-project/vllm",
-      "promo_note": "开放权重可私有部署，成本取决于 GPU 时长与并发利用率"
+      "official_url": "https://github.com/vllm-project/vllm"
     }
   ],
   "external_notes": {

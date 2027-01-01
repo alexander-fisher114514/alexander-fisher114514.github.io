@@ -73,10 +73,7 @@ export interface ModelChannel {
   quantization: string | null;
   ttft_ms: number | null;
   tps: number | null;
-  is_affiliate: boolean;
-  go_slug: string | null;
   official_url: string | null;
-  promo_note: string | null;
 }
 
 export interface ModelCard {
@@ -199,7 +196,6 @@ export interface ToolCategory {
   id: string;
   label_zh: string;
   description: string;
-  default_affiliate_type: string;
 }
 
 export interface ToolItem {
@@ -224,11 +220,6 @@ export interface ToolItem {
   deploy_difficulty: 'web_ready' | 'desktop_app' | 'docker_selfhost' | 'gpu_required';
   prerequisites?: string[];
   recommended_models?: string[];
-  companion_affiliate_slots?: {
-    label: string;
-    reason: string;
-    go_slug: string;
-  }[];
   caveat: string | null;
   last_verified_at: string;
 }
@@ -251,8 +242,6 @@ export interface PerkItem {
     region_note: string;
   };
   caveat?: string;
-  is_affiliate: boolean;
-  go_slug: string | null;
   official_url: string | null;
   last_verified_at: string;
 }
@@ -275,19 +264,6 @@ export interface BundleSpec {
     href: string;
   }[];
   steps: string[];
-}
-
-export interface AffiliateLinkEntry {
-  slug: string;
-  partner_name: string;
-  partner_type: 'api_aggregator' | 'cloud_gpu' | 'vps_infra' | 'saas_subscription' | 'storage_productivity';
-  status: 'pending_config' | 'active' | 'fallback_official' | 'disabled';
-  target_url: string | null;
-  official_url: string | null;
-  promo_code: string | null;
-  disclosure_label: string;
-  is_crypto_free: boolean;
-  notes?: string;
 }
 
 export interface ResolvedOutboundAction {
@@ -744,110 +720,29 @@ export function getBundles(): BundleSpec[] {
   return readJsonSync<BundleSpec[]>('data/perks/bundles.json');
 }
 
-interface ExternalPartnerOverride {
-  entries?: Record<
-    string,
-    {
-      enabled?: boolean;
-      href?: string;
-      disclosure_label?: string;
-    }
-  >;
-}
-
-let cachedAffiliateMap: Map<string, AffiliateLinkEntry> | null = null;
-export function getAffiliateLinks(): AffiliateLinkEntry[] {
-  if (!cachedAffiliateMap) {
-    const doc = readJsonSync<{ version: string; links: AffiliateLinkEntry[] }>('data/affiliate-links.json');
-    let overrides: ExternalPartnerOverride | null = null;
-    const extPath = process.env.AFFILIATE_CONFIG_PATH?.trim();
-    if (extPath && fs.existsSync(extPath)) {
-      try {
-        overrides = JSON.parse(fs.readFileSync(extPath, 'utf-8')) as ExternalPartnerOverride;
-      } catch {
-        overrides = null;
-      }
-    }
-    cachedAffiliateMap = new Map();
-    for (const item of doc.links) {
-      const ov = overrides?.entries?.[item.slug];
-      if (ov?.enabled && typeof ov.href === 'string' && ov.href.startsWith('https://')) {
-        cachedAffiliateMap.set(item.slug, {
-          ...item,
-          status: 'active',
-          target_url: ov.href,
-          disclosure_label: ov.disclosure_label || item.disclosure_label,
-        });
-      } else {
-        cachedAffiliateMap.set(item.slug, item);
-      }
-    }
-  }
-  return [...cachedAffiliateMap.values()];
-}
-
+// 站点为非商用项目：不接返佣、不做推广跳转，外链一律直达官方地址。
 export function resolveOutboundAction(opts: {
-  isAffiliate?: boolean;
-  goSlug?: string | null;
   officialUrl?: string | null;
-  srcPage: string;
-  slot: 'model_hero_cta' | 'pricing_table' | 'tool_addon' | 'perk_card' | 'bundle_card';
+  srcPage?: string;
+  slot?: string;
 }): ResolvedOutboundAction {
-  const { isAffiliate, goSlug, officialUrl, srcPage, slot } = opts;
-  const cleanOfficial =
-    typeof officialUrl === 'string' && officialUrl.startsWith('https://') ? officialUrl : null;
-
-  if (!isAffiliate || !goSlug) {
-    return {
-      href: cleanOfficial,
-      isSponsored: false,
-      rel: 'noopener noreferrer',
-      disclosureLabel: null,
-      hidden: !cleanOfficial,
-    };
-  }
-
-  const entry = getAffiliateLinks().find((l) => l.slug === goSlug);
-  if (!entry) {
-    return {
-      href: cleanOfficial,
-      isSponsored: false,
-      rel: 'noopener noreferrer',
-      disclosureLabel: null,
-      hidden: !cleanOfficial,
-    };
-  }
-
-  if (entry.status === 'active' && entry.target_url && entry.target_url.startsWith('https://')) {
-    const params = new URLSearchParams({ src: srcPage, slot });
-    return {
-      href: `/go/${entry.slug}/?${params.toString()}`,
-      isSponsored: true,
-      rel: 'sponsored nofollow noopener noreferrer',
-      disclosureLabel: entry.disclosure_label || '推广 · 含返佣',
-      hidden: false,
-    };
-  }
-
-  // Graceful degradation for pending_config / fallback_official / disabled:
-  // Fall back directly to official_url and strip promotional badge; hide if no official_url
-  const fallback = cleanOfficial || (entry.official_url?.startsWith('https://') ? entry.official_url : null);
+  const href =
+    typeof opts.officialUrl === 'string' && opts.officialUrl.startsWith('https://')
+      ? opts.officialUrl
+      : null;
   return {
-    href: fallback,
+    href,
     isSponsored: false,
     rel: 'noopener noreferrer',
     disclosureLabel: null,
-    hidden: !fallback,
+    hidden: !href,
   };
 }
 
-export function getSourcesRegistry(): { commercialMode: boolean; allowed: SourceEntry[]; blocked: SourceEntry[] } {
-  const commercialMode = (process.env.COMMERCIAL_MODE ?? 'true').toLowerCase() !== 'false';
+export function getSourcesRegistry(): { allowed: SourceEntry[]; blocked: SourceEntry[] } {
   const raw = fs.readFileSync(path.join(ROOT_DIR, 'sources.yaml'), 'utf-8');
   const parsed = parseYaml(raw) as { sources: SourceEntry[] };
-  const allowed = parsed.sources.filter((s) => !commercialMode || s.commercial_ok === true);
-  const blocked = parsed.sources.filter((s) => commercialMode && s.commercial_ok === false);
-  return { commercialMode, allowed, blocked };
+  return { allowed: parsed.sources, blocked: [] };
 }
 
 export function getTickerSummary() {
@@ -942,11 +837,11 @@ export function getGlobalSearchIndex(): SearchEntry[] {
       keywords: '关于 口径 公式 方法论',
     },
     {
-      title: '数据许可署名与返佣披露',
+      title: '非商用声明与数据署名',
       subtitle: '上游商用协议清单与榜单绝对中立承诺',
       category: '栏目',
       href: '/disclosure/',
-      keywords: '披露 合规 返佣 许可证 MIT CC-BY',
+      keywords: '披露 非商用 许可证 MIT CC-BY',
     },
   ];
 }

@@ -174,10 +174,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.moonshot.cn/",
-      "promo_note": "前缀缓存命中输入仅 $0.006/M"
+      "official_url": "https://platform.moonshot.cn/"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -191,10 +188,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
-      "promo_note": "前缀缓存命中输入仅 $0.006/M"
+      "official_url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
     },
     {
       "channel_name": "opencode_go 接口",
@@ -208,10 +202,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.moonshot.cn/",
-      "promo_note": "前缀缓存命中输入仅 $0.006/M"
+      "official_url": "https://platform.moonshot.cn/"
     }
   ],
   "external_notes": {

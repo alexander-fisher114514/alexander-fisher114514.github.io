@@ -178,10 +178,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 106.6,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/minimax/minimax-m4",
-      "promo_note": "前缀缓存命中输入仅 $0.05/M"
+      "official_url": "https://openrouter.ai/minimax/minimax-m4"
     },
     {
       "channel_name": "腾讯云混元 API",
@@ -195,10 +192,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 106.6,
-      "is_affiliate": true,
-      "go_slug": "tencent-cloud",
-      "official_url": "https://cloud.tencent.com/product/hunyuan",
-      "promo_note": "前缀缓存命中输入仅 $0.05/M"
+      "official_url": "https://cloud.tencent.com/product/hunyuan"
     }
   ],
   "external_notes": {

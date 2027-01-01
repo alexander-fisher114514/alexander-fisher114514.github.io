@@ -17,8 +17,6 @@
       "region_note": "仅限官方支持地区网络访问；免费层输入可能用于服务改进，切勿传入商业机密"
     },
     "caveat": "免费层与付费层的数据隐私条款不同：涉及客户隐私或企业代码时必须升级至计费项目以关闭训练留存。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "last_verified_at": "2026-12-29"
   },
@@ -40,8 +38,6 @@
       "region_note": "国内直接访问，支持支付宝/企业实名认证与人民币增值税发票"
     },
     "caveat": "免费额度用尽或到期后若未开启「仅用免费额度」限额开关，将自动转入按量后付费，开通时请顺手设置账单告警。",
-    "is_affiliate": true,
-    "go_slug": "aliyun",
     "official_url": "https://bailian.console.aliyun.com/",
     "last_verified_at": "2026-12-29"
   },
@@ -63,8 +59,6 @@
       "region_note": "全球可用；绑定自定义域名需将 NS 解析切换至 Cloudflare 或配置 CNAME"
     },
     "caveat": "免费计划仅供合规网页与应用托管，严禁用于大体积视频图床分发或代理隧道滥用，否则可能触发账号风控。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.cloudflare.com/plans/free/",
     "last_verified_at": "2026-12-29"
   },
@@ -86,8 +80,6 @@
       "region_note": "需真实在读学生或教职工身份证明，严禁购买黑号或伪造证件（必封号）"
     },
     "caveat": "权益仅限本人学习与非商业教学使用；授权到期后需重新核验在读状态，各合作方的子权益有效期以兑换页为准。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://education.github.com/pack",
     "last_verified_at": "2026-12-29"
   },
@@ -109,8 +101,6 @@
       "region_note": "支持国内高校 edu.cn 邮箱或学信网证明申请，每年到期可续审"
     },
     "caveat": "教育与开源免费许可证严禁用于商业公司日常盈利研发；AI Assistant 附加高阶额度需单独核对套餐说明。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.jetbrains.com/community/education/",
     "last_verified_at": "2026-12-29"
   },
@@ -132,8 +122,6 @@
       "region_note": "拥有常规 GitHub 个人账号即可开通，配额按自然月自动刷新"
     },
     "caveat": "重度全天写代码通常一周内会触及 2000 次补全上限，主力生产可搭配自带 API Key 的开源插件控制成本。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://github.com/features/copilot/plans",
     "last_verified_at": "2026-12-29"
   },
@@ -155,8 +143,6 @@
       "region_note": "国内实名账号直连可用，2027-01-01 00:00（北京时间）起自动恢复目录原价"
     },
     "caveat": "距恢复原价仅剩最后窗口期，跨年常驻脚本请按恢复后的 ¥6 / ¥18 目录价重新核算月度预算。",
-    "is_affiliate": true,
-    "go_slug": "tencent-cloud",
     "official_url": "https://cloud.tencent.com/document/product/1729/97731",
     "last_verified_at": "2026-12-29"
   },
@@ -178,8 +164,6 @@
       "region_note": "需验证开发者邮箱，国际版密钥积分有效期 30 天且限 30 RPM"
     },
     "caveat": "仅适合基准测试与原型评估，30 RPM 速率上限不可直接挂载至面向C端用户的线上生产环境。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.amd.com/en/developer.html",
     "last_verified_at": "2026-12-29"
   },
@@ -201,8 +185,6 @@
       "region_note": "活动已结束"
     },
     "caveat": "已过期归档，不可再申领。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": null,
     "last_verified_at": "2026-12-05"
   },
@@ -224,8 +206,6 @@
       "region_note": "活动已结束"
     },
     "caveat": "已过期归档，不可再申领。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": null,
     "last_verified_at": "2026-12-16"
   },
@@ -247,8 +227,6 @@
       "region_note": "全球（claude.ai 可用地区）"
     },
     "caveat": "API 不免费（Sonnet 5.6 $2/百万输入、$10/百万输出）；免费版不享 2 倍用量上限。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
     "last_verified_at": "2026-12-30"
   },
@@ -270,8 +248,6 @@
       "region_note": "全球（英文站）"
     },
     "caveat": "30 一次性免费积分、免绑卡；Gemini 摘要提到的「Holiday offer 至 2027-01-05」在官网页面未检出，活动截止与积分有效期以官网为准（待核细节）。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://wyberai.com/",
     "last_verified_at": "2026-12-30"
   },
@@ -293,8 +269,6 @@
       "region_note": "全球开源项目；绑卡要求官网未披露（相关标签仅为默认值）"
     },
     "caveat": "仅面向开源项目的提名资助（本期 14 个项目、$52,200，2026-12-22 公布），个人不可自助领取。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://elevenlabs.io/blog/elevenlabs-engineers-oss-fund-cycle-2",
     "last_verified_at": "2026-12-30"
   },
@@ -316,8 +290,6 @@
       "region_note": "全球学生；绑卡要求官网未披露"
     },
     "caveat": "活动 2026-12-19 至 12-27 已结束，仅作记录；奖品发放截止 2027-01-15。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.forgehacks.dev/",
     "last_verified_at": "2026-12-30"
   },
@@ -339,8 +311,6 @@
       "region_note": "全球（App Store / Google Play / Web）"
     },
     "caveat": "AI Autopilot 免费公测已于 2026-12-08 结束，现为付费附加包；500 免费积分是否仍向新账户发放未实测，仅按官方新闻稿记录。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://zorosocial.com/press",
     "last_verified_at": "2026-12-30"
   },
@@ -362,8 +332,6 @@
       "region_note": "仅限韩国参盟高校在校生；2027 年 3 月春季学期上线"
     },
     "caveat": "待核验：暂无官网原始公告链接，仅有新闻转述；2027 年春季学期才上线。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": null,
     "last_verified_at": "2026-12-30"
   },
@@ -385,8 +353,6 @@
       "region_note": "绑卡与新户要求未核实（相关标签仅为默认值），以官方页面为准"
     },
     "caveat": "免费试用额度 2027-01-05 04:11 CST 到期。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://man.openorange.cloud/v1/models",
     "last_verified_at": "2026-12-30"
   },
@@ -408,8 +374,6 @@
       "region_note": "绑卡与新户要求未核实（相关标签仅为默认值），以官方页面为准"
     },
     "caveat": "495 次抓取额度，2027-01-08 到期。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://iproyal.com/pricing/",
     "last_verified_at": "2026-12-30"
   },
@@ -431,8 +395,6 @@
       "region_note": "绑卡与新户要求未核实（相关标签仅为默认值），以官方页面为准"
     },
     "caveat": "国家超算互联网 BW-1 DCU 共享型首月 50 小时，具体配额以平台订单页为准。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.scnet.cn/ui/mall/",
     "last_verified_at": "2026-12-30"
   },
@@ -454,8 +416,6 @@
       "region_note": "绑卡与新户要求未核实（相关标签仅为默认值），以官方页面为准"
     },
     "caveat": "魔搭免费 GPU 36 小时（8C / 32G RAM / 24G VRAM），用完为止。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.modelscope.cn/",
     "last_verified_at": "2026-12-30"
   },
@@ -477,8 +437,6 @@
       "region_note": "限新用户；绑卡要求未核实（相关标签仅为默认值），以官方页面为准"
     },
     "caveat": "额度按所用模型实际用量扣减，使用前可在 Billing 页查看余额与每日配额。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://app.all-hands.dev/",
     "last_verified_at": "2026-12-30"
   },
@@ -500,8 +458,6 @@
       "region_note": "绑卡与新户要求未核实（相关标签仅为默认值），以官方页面为准"
     },
     "caveat": "每日上限 5 平台点，北京时间 0 点重置，可调用 DeepSeek-V4-Flash 等模型。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://developer.amd.com.cn/radeon/tokenfactory",
     "last_verified_at": "2026-12-30"
   },
@@ -523,8 +479,6 @@
       "region_note": "待核验"
     },
     "caveat": "待核验：目前仅有提及，尚无领用或额度记录。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://colab.research.google.com/",
     "last_verified_at": "2026-12-30"
   },
@@ -546,8 +500,6 @@
       "region_note": "全球；新 Deepgram 账户，无需信用卡；按量计费（Pay as you go）"
     },
     "caveat": "免费额度是一次性 $200 credit 不是每月刷新；用完后按量计费，注册后不要在未设限额的情况下挂生产流量。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://deepgram.com/pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -569,8 +521,6 @@
       "region_note": "全球；新账户，无需信用卡"
     },
     "caveat": "LLM Gateway 不在 $50 额度内，从第一条请求起按账户余额计费；免费档流式并发限每分钟 5 条新连接；一次性额度用完需绑卡充值。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.assemblyai.com/docs/billing-and-pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -592,8 +542,6 @@
       "region_note": "全球；注册建 API Key 即得，无需信用卡；不注册也可用无 key 公开池（每 IP 每小时 1,000 次，限额可能调整）"
     },
     "caveat": "用一次性/隐私邮箱（如 Proton、Tuta）注册只给 1,000 次/月，需在控制台存卡（不扣费）才拿满 10 万次；免费额度按组织激活日每月重置，用超后从预付余额扣。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://docs.keenable.ai/pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -615,8 +563,6 @@
       "region_note": "全球；新账户，无需信用卡"
     },
     "caveat": "$1 是一次性注册额度（约 125 次 Tavily 搜索），用完需充值；每次 run 前先用 inspect 看实时价格。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://monid.ai/",
     "last_verified_at": "2026-12-31"
   },
@@ -638,8 +584,6 @@
       "region_note": "全球；官网文档未写明 Free 必须绑卡，但团队 2026-12-30 实测：不绑卡不能建 VM（未绑卡配额减半 100 vCPU-hrs / 25 GB / 5 台），绑卡过 $1 验卡（自动全额退款）后翻倍到 200 vCPU-hrs / 50 GB / 10 台（12-30 实测口径，公开文档未写明）"
     },
     "caveat": "Free 为硬上限，月度额度用尽 VM 会被暂停到下月重置；单机最高 4 vCPU / 8 GiB / 32 GB，并发与保存 VM 上限 10 台；绑卡要求以 12-30 实测为准（公开文档未写明），$1 验卡不抵套餐费，银行入账退款需数日。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.freestyle.sh/docs/vms/pricing-and-limits",
     "last_verified_at": "2026-12-31"
   },
@@ -661,8 +605,6 @@
       "region_note": "仅限全日制在校大学生；需学校邮箱验证，每年可续期；一人一号"
     },
     "caveat": "$100 额度 12 个月有效且不能用于 Azure Marketplace 商品；12 个月免费服务只对新 Azure 客户；额度用尽不自动转按量，会邮件询问是否升级。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://azure.microsoft.com/en-us/free/students/",
     "last_verified_at": "2026-12-31"
   },
@@ -684,8 +626,6 @@
       "region_note": "限中国大陆及港澳台高校在校生（专科/本科/硕士/博士/在职研究生），需阿里云实名+学生认证"
     },
     "caveat": "券只能抵扣部分公共云产品且同商品通常仅抵一次，不可叠加、转让或提现；每日数量有限先到先得；到期未用作废。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://university.aliyun.com/",
     "last_verified_at": "2026-12-31"
   },
@@ -707,8 +647,6 @@
       "region_note": "中国站（developer.amd.com.cn），手机/邮箱注册+验证；一人一号，禁止代注册与转售"
     },
     "caveat": "积分不过期，但兑换出的算力卡券自兑换起 30 天内必须充值使用，过期作废；每日最高兑换 100 积分；卡券不记名，泄露不补。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://developer.amd.com.cn/developer-program-intro",
     "last_verified_at": "2026-12-31"
   },
@@ -730,8 +668,6 @@
       "region_note": "全球；Kaggle 账号并完成手机验证后开启 GPU/TPU"
     },
     "caveat": "官方口径每周约 30 小时或视供需略高（实测有 45h/周），用完等下周；交互会话空闲 60 分钟自动断开，记得手动停会话省时长。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.kaggle.com/docs/efficient-gpu-usage",
     "last_verified_at": "2026-12-31"
   },
@@ -753,8 +689,6 @@
       "region_note": "所有 GitHub 个人账号（组织/企业计划不含）；按月重置"
     },
     "caveat": "超出额度且未绑支付方式会直接停用 Codespaces，等下月重置；2 核以上机型按倍率扣时长（4 核 1 小时扣 2 小时额度）。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
     "last_verified_at": "2026-12-31"
   },
@@ -776,8 +710,6 @@
       "region_note": "全球 GitHub 账号；公开仓库免费，私有仓库按账户计划含额度"
     },
     "caveat": "私有仓库用超且无支付方式会直接停跑；macOS/Windows Runner 消耗倍率更高；大仓库别把产物和缓存堆满 10 GB/仓库上限。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
     "last_verified_at": "2026-12-31"
   },
@@ -799,8 +731,6 @@
       "region_note": "全球；Cloudflare 账号 Workers Free 计划即可"
     },
     "caveat": "Free 超额是硬停（报错 3036 / HTTP 429），不自动转付费，等次日 00:00 UTC；部分前沿模型（如 kimi-k2.6、glm-5.3、deepseek-v4 系列）需要 Workers Paid 或预付 AI Gateway credits 才能调。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "last_verified_at": "2026-12-31"
   },
@@ -822,8 +752,6 @@
       "region_note": "全球；免费计划最多 2 个活跃项目（全账号共享），无需信用卡"
     },
     "caveat": "免费项目闲置 1 周会被自动暂停（数据保留，控制台可恢复）；无自动备份与时间点恢复；不含图像变换。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://supabase.com/pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -845,8 +773,6 @@
       "region_note": "全球；免费档无需信用卡；计算闲置 5 分钟自动 scale to zero 且不可关闭"
     },
     "caveat": "每项目计算或出站用超会被挂起（HTTP 402）直到下月重置；存储是持续上限，到顶后写入失败只能删数据。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://neon.com/docs/introduction/plans",
     "last_verified_at": "2026-12-31"
   },
@@ -868,8 +794,6 @@
       "region_note": "全球；Hobby 仅限个人/非商业用途（服务条款 2026-10-19 版仍保留此限制）"
     },
     "caveat": "ToS 禁止商业使用（带广告/变现的站点有被停风险）；超额度 Hobby 会暂停功能，通常要等 30 天恢复且不会自动解封。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://vercel.com/docs/plans/hobby",
     "last_verified_at": "2026-12-31"
   },
@@ -891,8 +815,6 @@
       "region_note": "全球（除美国政府云区域）；资源只能在 home region 创建；官方 FAQ 写明注册需信用卡或可当信用卡用的借记卡做身份验证（不接受虚拟卡/预付卡/带 PIN 的借记卡）"
     },
     "caveat": "验卡只做临时授权冻结、不实际扣费（银行通常 3-5 天解除）；Ampere A1 免费额度已从早期宣传的 4 OCPU/24 GB 下调到 2 OCPU/12 GB，网上旧教程按 4+24 开机会失败；热门区 ARM 库存常显示 Out of capacity，需蹲点或换区；升级付费账户后 Always Free 仍免费但超额会计费。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
     "last_verified_at": "2026-12-31"
   },
@@ -914,8 +836,6 @@
       "region_note": "全球 Google 账号；免费版 GPU 在高峰期常不可用"
     },
     "caveat": "官方不公开免费 GPU 的具体小时数，限额动态浮动且不保证；免费版 GPU 资源被重度限制，重活别指望免费版；空闲会超时断开。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://research.google.com/colaboratory/faq.html",
     "last_verified_at": "2026-12-31"
   },
@@ -937,8 +857,6 @@
       "region_note": "全球；个人邮箱注册；仅限学习/培训等非商业用途"
     },
     "caveat": "无 GPU、无经典计算集群、部分企业功能锁定；官方保留用你的数据训练模型的权利，别放敏感数据。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.databricks.com/try-databricks",
     "last_verified_at": "2026-12-31"
   },
@@ -960,8 +878,6 @@
       "region_note": "全球；建议用工作邮箱拿满试用权益；4 周自激活起算"
     },
     "caveat": "试用从激活起倒计时 4 周，别提前开通空烧；若接自己的 AWS/Azure/GCP，底层云资源费另计，不包含在 $400 里；勿走 AWS Marketplace。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.databricks.com/try-databricks",
     "last_verified_at": "2026-12-31"
   },
@@ -983,8 +899,6 @@
       "region_note": "国际站；新用户首单首月 $0，已关闭自动续费"
     },
     "caveat": "首月 $0 仅限新用户首单（官网文档：Launch 与 Launch AI 各可免费用 1 个月，以订阅页为准）；到期后不续费会停用，数据保留 14 天后释放。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://lightvela.ai/docs/plans/",
     "last_verified_at": "2026-12-31"
   },
@@ -1006,8 +920,6 @@
       "region_note": "全球 9 个区域（美/欧/亚）；官方帮助写明 Always Free 无需信用卡、无到期日；但托管需先关联 Matador 账号，且免费档在首次付费前需绑定手机号"
     },
     "caveat": "Always Free 只有 1 个服务器槽位，4 GB 内存全部分给这一台；绑手机号不等于绑卡，但不想留手机号的要想清楚；超额按 GB 和百万次操作计费；同平台另有 Altare Go 临时机（每次最长 12 小时，最多 3 台）。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://altare.gg/en/",
     "last_verified_at": "2026-12-31"
   },
@@ -1029,8 +941,6 @@
       "region_note": "免费档节点在欧盟（Free-EU-RO）；无需信用卡"
     },
     "caveat": "每 14 天必须登录面板一次否则停服，记得设日历保活；免费档资源小，只适合探针/轻量服务。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://wispbyte.com/kb/getting-started",
     "last_verified_at": "2026-12-31"
   },
@@ -1052,8 +962,6 @@
       "region_note": "全球；免费档无需绑卡；默认跑在 Uppcoder 自有基础设施"
     },
     "caveat": "每天仅 500 CPU-seconds（约 8 分钟满核），跑重活会超；禁止代理/VPN/隧道；改规则会提前 60 天邮件通知；还没注册，按需再开。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://portal.uppcoder.com/pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -1075,8 +983,6 @@
       "region_note": "全球；免费机不能用 VPN/代理/机房 IP 启动；满员时排队；绑卡要求官网未写明（credit_card 取默认值 none）"
     },
     "caveat": "免费机不因闲置删除，但主机磁盘到 90% 可能被无快照删除，且付费/优先/CI VM 可顶掉免费槽位；实测排队 #4,637 且当前出口是机房 IP 禁止启动，性价比低。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://devsky.cloud/pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -1098,8 +1004,6 @@
       "region_note": "全球；Free 档绑卡要求官网未写明（credit_card 取默认值 none）；云桌面按唤醒时间 200 credits/小时计费"
     },
     "caveat": "两组 credits 各自 30 天有效（2026-12-26 08:00 UTC 前发放的是 90 天）；连续休眠 14 天会被删机；休眠超 3 天 /opt 等目录可能丢失，文件放 /home/user 或 /workspace；8 vCPU/16 GB 与住宅 IP 需付费。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://box.simular.ai/docs/pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -1121,8 +1025,6 @@
       "region_note": "全球；新账户，无需信用卡（部分账号会被要求 $5 一次性验卡，计入额度且不退）"
     },
     "caveat": "$100 是一次性额度，用完后按秒计费另付；Hobby 会话最长 1 小时，长任务需自行续期或升级 Pro。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://e2b.dev/pricing",
     "last_verified_at": "2026-12-31"
   },
@@ -1144,8 +1046,6 @@
       "region_note": "全球；新账户注册即领，无需信用卡"
     },
     "caveat": "免费 tokens 有效期 90 天（2027-03-30 到期），日限 6,000 次请求；第三方称限首 10,000 用户（未核实）；它是决策模型，不能当通用对话模型用。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://www.articul8.ai/bivia",
     "last_verified_at": "2026-12-31"
   },
@@ -1167,8 +1067,6 @@
       "region_note": "全球；公开仓库免费；本网站 Triss-Tools 目前就托管在此"
     },
     "caveat": "官方禁止拿它当商业电商/SaaS 的免费主机，软带宽超了可能被限流或要求迁走；发布站上限 1 GB；源仓库建议 ≤1 GB。",
-    "is_affiliate": false,
-    "go_slug": null,
     "official_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
     "last_verified_at": "2026-12-31"
   }
