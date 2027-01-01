@@ -351,8 +351,7 @@
           "channel_type",
           "input_price_per_m",
           "output_price_per_m",
-          "cn_accessible",
-          "is_affiliate"
+          "cn_accessible"
         ],
         "properties": {
           "channel_name": {
@@ -421,22 +420,7 @@
               "null"
             ]
           },
-          "is_affiliate": {
-            "type": "boolean"
-          },
-          "go_slug": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
           "official_url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "promo_note": {
             "type": [
               "string",
               "null"

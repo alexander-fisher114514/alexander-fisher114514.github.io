@@ -174,10 +174,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/anthropic/claude-opus-5.6",
-      "promo_note": "前缀缓存命中输入仅 $0.2/M"
+      "official_url": "https://openrouter.ai/anthropic/claude-opus-5.6"
     },
     {
       "channel_name": "GitHub Models / Copilot",
@@ -191,10 +188,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://github.com/marketplace/models",
-      "promo_note": "前缀缓存命中输入仅 $0.2/M"
+      "official_url": "https://github.com/marketplace/models"
     }
   ],
   "external_notes": {

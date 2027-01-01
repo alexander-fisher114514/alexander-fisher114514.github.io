@@ -13,8 +13,7 @@
     "stock_verified",
     "is_crypto_excluded_checked",
     "requirements",
-    "is_affiliate",
-    "last_verified_at"
+        "last_verified_at"
   ],
   "properties": {
     "is_fixture_example": {
@@ -99,15 +98,6 @@
     },
     "caveat": {
       "type": "string"
-    },
-    "is_affiliate": {
-      "type": "boolean"
-    },
-    "go_slug": {
-      "type": [
-        "string",
-        "null"
-      ]
     },
     "official_url": {
       "type": [

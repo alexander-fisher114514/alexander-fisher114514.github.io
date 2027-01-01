@@ -50,7 +50,7 @@ const {
 // ============================================================================
 // 全站 noindex 总开关（低调测试期：true）
 // 正式上线转正时只需把这一行改成 false 并重新构建部署，即可恢复普通内容页可收录；
-// /404.html 与 /go/* 自带永久 noindex，不受此开关影响。
+// /404.html 自带永久 noindex，不受此开关影响。
 // ============================================================================
 const SITE_NOINDEX = true;
 
@@ -240,10 +240,10 @@ const allSchemas = breadcrumbJsonLd ? [breadcrumbJsonLd, ...jsonLd] : jsonLd;
             <span>{SITE_NAME} · {SITE_SUBTITLE}</span>
           </div>
           <p class="foot-pledge">
-            榜单绝对中立承诺：全站综合能力分、性价比分与七维能力雷达完全由公开基准与官方单价分位归一化驱动，商业返佣合作绝不参与任何打分或排序加权。缺失数据统一标注「暂无公开实测」。
+            非商用声明：本站不接返佣、不挂广告、不做推广跳转，所有分数与雷达图形只由公开基准与官方单价按固定公式算出，没有付费收录，也没有可干预名次的入口。缺失数据统一标注「暂无公开实测」。
           </p>
           <div class="foot-sources">
-            <span>合规商用数据源署名：</span>
+            <span>数据源署名：</span>
             <a href="https://models.dev/" target="_blank" rel="noopener noreferrer">models.dev (MIT)</a>
             <a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">OpenRouter</a>
             <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener noreferrer">LiteLLM (MIT)</a>
@@ -257,7 +257,7 @@ const allSchemas = breadcrumbJsonLd ? [breadcrumbJsonLd, ...jsonLd] : jsonLd;
         <div class="foot-right">
           <div class="foot-links">
             <a href="/about/">评测口径与公式</a>
-            <a href="/disclosure/">数据署名与返佣披露</a>
+            <a href="/disclosure/">非商用声明与数据署名</a>
             <button type="button" data-open-subscribe>公众号「{WECHAT_OA_NAME}」</button>
             <a href="/rss.xml">RSS 订阅</a>
             <a href="/llms.txt">llms.txt</a>
@@ -382,7 +382,7 @@ const allSchemas = breadcrumbJsonLd ? [breadcrumbJsonLd, ...jsonLd] : jsonLd;
           <Fragment set:html={svgIcon('right', 16)} />
         </a>
         <a href="/disclosure/">
-          <span>数据署名与返佣披露</span>
+          <span>非商用声明与数据署名</span>
           <Fragment set:html={svgIcon('right', 16)} />
         </a>
         <button type="button" data-open-subscribe>

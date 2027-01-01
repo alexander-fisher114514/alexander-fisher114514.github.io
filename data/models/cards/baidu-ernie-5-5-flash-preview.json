@@ -168,10 +168,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 131.6,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://cloud.baidu.com/product/wenxinworkshop",
-      "promo_note": "前缀缓存命中输入仅 $0.028/M"
+      "official_url": "https://cloud.baidu.com/product/wenxinworkshop"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -185,10 +182,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 131.6,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview",
-      "promo_note": "前缀缓存命中输入仅 $0.028/M"
+      "official_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
     },
     {
       "channel_name": "cysuo 接口",
@@ -202,10 +196,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 131.6,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://cloud.baidu.com/product/wenxinworkshop",
-      "promo_note": "前缀缓存命中输入仅 $0.014914/M"
+      "official_url": "https://cloud.baidu.com/product/wenxinworkshop"
     },
     {
       "channel_name": "本地 / 云 GPU 自托管 (vLLM · Ollama)",
@@ -219,10 +210,7 @@
       "quantization": "BF16 / FP8 / AWQ",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "runpod",
-      "official_url": "https://github.com/vllm-project/vllm",
-      "promo_note": "开放权重可私有部署，成本取决于 GPU 时长与并发利用率"
+      "official_url": "https://github.com/vllm-project/vllm"
     }
   ],
   "external_notes": {

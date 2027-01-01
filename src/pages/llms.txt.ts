@@ -23,7 +23,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [福利专区](${base}/perks/): 常青 ${evergreen.length} 项 + 限时 ${limited.length} 项已核实库存权益（严禁币圈）`,
     `- [场景省钱套装](${base}/perks/bundles/): 三类用户画像的模型+工具+福利控本组合`,
     `- [评测口径与公式](${base}/about/): 七维能力 P5–P95 分位数映射公式与缺测 null 处理原则`,
-    `- [数据署名与返佣披露](${base}/disclosure/): 商用数据源协议清单与榜单绝对中立承诺`,
+    `- [非商用声明与数据署名](${base}/disclosure/): 站点非商用声明、数据源协议清单与榜单绝对中立承诺`,
     '',
     '## 代表模型档案',
     ...models.slice(0, 12).map(

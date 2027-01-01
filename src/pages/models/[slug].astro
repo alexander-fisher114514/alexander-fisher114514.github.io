@@ -102,8 +102,6 @@ const bestChannel =
   )[0] || model.channels[0];
 
 const heroAction = resolveOutboundAction({
-  isAffiliate: bestChannel?.is_affiliate,
-  goSlug: bestChannel?.go_slug,
   officialUrl: bestChannel?.official_url,
   srcPage: `/models/${model.slug}/`,
   slot: 'model_hero_cta',
@@ -112,8 +110,6 @@ const heroAction = resolveOutboundAction({
 const resolvedChannels = model.channels.map((ch) => ({
   ...ch,
   outbound: resolveOutboundAction({
-    isAffiliate: ch.is_affiliate,
-    goSlug: ch.go_slug,
     officialUrl: ch.official_url,
     srcPage: `/models/${model.slug}/`,
     slot: 'pricing_table',
@@ -395,7 +391,7 @@ const CHANNEL_TYPE_LABELS = {
         </div>
         <small style="font:11px var(--mono);color:var(--dim)">每百万输入 / 输出 Token (USD)</small>
         <p class="md-cta-note" style="margin-top:8px">
-          {bestChannel?.promo_note || '支持标准 API 接入，实际花费视上下文与缓存命中率而定。'}
+          支持标准 API 接入，实际花费视上下文与缓存命中率而定。
         </p>
       </div>
 
@@ -407,7 +403,7 @@ const CHANNEL_TYPE_LABELS = {
             target="_blank"
             rel={heroAction.rel}
           >
-            <span>{heroAction.isSponsored ? '前往推荐渠道（推广）' : '前往渠道官网'}</span>
+            <span>前往渠道官网</span>
             <Fragment set:html={svgIcon('up', 15)} />
           </a>
         )}
@@ -754,7 +750,7 @@ const CHANNEL_TYPE_LABELS = {
     <div class="mc-panel-head">
       <h2><span class="mc-idx">[06]</span>分档位多渠道比价与月成本测算</h2>
       <a href="/disclosure/" style="font:12px var(--mono);color:var(--muted)">
-        价格独立核验 · 返佣披露说明 →
+        价格独立核验 · 非商用声明 →
       </a>
     </div>
 
@@ -817,9 +813,6 @@ const CHANNEL_TYPE_LABELS = {
                       {ch.outbound.disclosureLabel}
                     </span>
                   )}
-                  {ch.promo_note && (
-                    <div style="font-size:11.5px;color:var(--muted);margin-top:2px">{ch.promo_note}</div>
-                  )}
                 </td>
                 <td>
                   <span class="tag">{CHANNEL_TYPE_LABELS[ch.channel_type]}</span>
@@ -858,7 +851,7 @@ const CHANNEL_TYPE_LABELS = {
                       target="_blank"
                       rel={ch.outbound.rel}
                     >
-                      <span>{ch.outbound.isSponsored ? '前往 (推广)' : '官方直达'}</span>
+                      <span>官方直达</span>
                       <Fragment set:html={svgIcon('up', 13)} />
                     </a>
                   ) : (

@@ -178,10 +178,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 58.6,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/qwen/qwen4-max",
-      "promo_note": "前缀缓存命中输入仅 $0.07125/M"
+      "official_url": "https://openrouter.ai/qwen/qwen4-max"
     },
     {
       "channel_name": "dashscope 接口",
@@ -195,10 +192,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 58.6,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://bailian.console.aliyun.com/",
-      "promo_note": "前缀缓存命中输入仅 $0.075/M"
+      "official_url": "https://bailian.console.aliyun.com/"
     }
   ],
   "external_notes": {

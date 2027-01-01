@@ -5,7 +5,7 @@ import '../styles/models.css';
 import '../styles/content-hubs.css';
 import { getAllModels, getSnapshotDate, getSourcesRegistry, SITE_NAME, WECHAT_OA_NAME } from '../lib/hub-data';
 
-const { commercialMode, allowed, blocked } = getSourcesRegistry();
+const { allowed } = getSourcesRegistry();
 const models = getAllModels();
 const snapshotDate = getSnapshotDate();
 
@@ -25,37 +25,40 @@ const SOURCE_LINKS: Record<string, string> = {
 ---
 
 <BaseLayout
-  title={`数据许可署名与返佣合规披露 | ${SITE_NAME}`}
-  description="小特效率库联盟返佣声明、榜单绝对中立承诺、上游数据源商用许可署名清单（COMMERCIAL_MODE=true）及纠错反馈通道。"
+  title={`非商用声明与数据署名 | ${SITE_NAME}`}
+  description="小特效率库非商用声明：不接返佣、不挂广告、不做推广跳转，榜单绝对中立，附上游数据源许可署名清单与纠错反馈通道。"
   canonicalPath="/disclosure/"
   lastVerifiedAt={snapshotDate}
   breadcrumbs={[
     { label: '首页', href: '/' },
-    { label: '数据署名与返佣披露', href: '/disclosure/' },
+    { label: '非商用声明与数据署名', href: '/disclosure/' },
   ]}
 >
   <PageHeader
-    kicker="COMPLIANCE & DISCLOSURE"
-    title="数据许可署名与返佣透明披露"
-    description="榜单排序与商业返佣 100% 解耦；默认开启商业合规过滤（COMMERCIAL_MODE = true），仅接入具备合法商用授权或公开条款的数据源。"
+    kicker="NON-COMMERCIAL & DISCLOSURE"
+    title="非商用声明与数据署名"
+    description="本站是个人练习项目，不商用、不接返佣、不挂广告、不做推广跳转；榜单只由公开数据按固定公式算出，附上游数据源许可署名。"
     snapshotDate={snapshotDate}
   />
 
   <div class="prose-grid">
     <section class="panel prose-panel" data-reveal>
-      <h2>一、联盟返佣透明披露声明</h2>
+      <h2>一、非商用声明</h2>
       <p>
-        为支撑服务器托管、每日数据核验与持续免费开放访问，{SITE_NAME} 在部分云算力、API 聚合网关或开发基础设施入口处挂载了合作伙伴推广链接（统一经由 <code>/go/[slug]/</code> 中转，并强制附带 <code>rel="sponsored nofollow noopener noreferrer"</code> 与醒目「推广 · 含返佣」标签）。
+        {SITE_NAME} 是个人练习项目，用于练手与自用，不追求盈利。因此本站：
       </p>
       <ul>
         <li>
-          <strong>不增加用户成本：</strong>通过本站推广链接注册或消费不会提高你的官方结算价格，部分合作渠道还会附带新人体验金或折扣。
+          <strong>不接返佣：</strong>全站没有任何联盟推广链接、推广码或中转跳转（原 <code>/go/[slug]/</code> 路由与返佣配置已整体删除）。
         </li>
         <li>
-          <strong>未配置自动降级：</strong>当某一渠道尚未绑定推广参数（<code>pending_config</code>）时，前端会自动去除推广标签并直达该服务官方直链，绝不产生空链接诱导。
+          <strong>不挂广告、不接受赞助：</strong>没有广告位、没有付费收录、没有赞助内容。
         </li>
         <li>
-          <strong>官方直连常驻：</strong>在所有模型比价表与开源工具页中，厂商官方直链与 GitHub 原始仓库地址始终并列可见。
+          <strong>外链直达官方：</strong>所有模型、工具与福利条目只链接厂商官网或原始仓库，不经过任何中转页。
+        </li>
+        <li>
+          <strong>不承诺长期在线：</strong>站点可能随时调整、下线或停止更新；数据以构建快照为准。
         </li>
       </ul>
     </section>
@@ -64,17 +67,17 @@ const SOURCE_LINKS: Record<string, string> = {
       <h2>二、榜单绝对中立与业务合规红线</h2>
       <ul>
         <li>
-          <strong>排序与商业彻底解耦：</strong><code>/models/</code> 的综合能力分、性价比分与七维能力雷达图形完全由上游公开数据按固定公式算出（服务在线率单列展示，不进雷达、不计入雷达加权分），任何商业合作均不可购买名次、加权或干预结论。
+          <strong>排序不受任何外部影响：</strong>所有分数与雷达图形完全由上游公开数据按固定公式算出，没有付费收录，也没有可干预名次的入口。
         </li>
         <li>
-          <strong>严禁币圈与黑灰产：</strong>全站拒收任何币圈衍生品、投机盘推广、盗版激活码、共享拼车黑号及伪造学生资质教程。
+          <strong>不收录币圈与黑灰产：</strong>全站不收录币圈衍生品、投机盘、盗版激活码、共享拼车黑号及伪造学生资质教程。
         </li>
       </ul>
     </section>
 
     <section class="panel prose-panel" data-reveal>
-      <h2>三、上游数据源商用许可清单（COMMERCIAL_MODE = {String(commercialMode)}）</h2>
-      <p>以下数据源在构建期通过商用许可校验并予以正式署名回链：</p>
+      <h2>三、上游数据源许可清单</h2>
+      <p>以下数据源为本站数据来源，按各自许可要求署名回链：</p>
       <div class="mc-table-scroll" style="margin-top:12px">
         <table class="mc-table">
           <thead>
@@ -117,10 +120,6 @@ const SOURCE_LINKS: Record<string, string> = {
         Arena.ai 约束：CC BY 4.0，仅在同一榜单发布日期快照内做横向对比。
       </div>
 
-      <p style="margin-top:14px;font-size:13px;color:var(--muted)">
-        <strong>商业模式下自动拦截的非商用自动镜像源（{blocked.length} 项）：</strong>{' '}
-        {blocked.map((b) => `${b.id} (${b.license})`).join('、')} —— 构建与采集脚本已强制禁用自动拉取镜像。
-      </p>
     </section>
 
     <section class="panel prose-panel" data-reveal>

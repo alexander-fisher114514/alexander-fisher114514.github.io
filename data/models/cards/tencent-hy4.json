@@ -169,10 +169,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 71,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://cloud.tencent.com/product/hunyuan",
-      "promo_note": "前缀缓存命中输入仅 $0.042/M"
+      "official_url": "https://cloud.tencent.com/product/hunyuan"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -186,10 +183,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 71,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/tencent/hy4",
-      "promo_note": "前缀缓存命中输入仅 $0.021/M"
+      "official_url": "https://openrouter.ai/tencent/hy4"
     },
     {
       "channel_name": "腾讯云混元 API",
@@ -203,10 +197,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 71,
-      "is_affiliate": true,
-      "go_slug": "tencent-cloud",
-      "official_url": "https://cloud.tencent.com/product/hunyuan",
-      "promo_note": "前缀缓存命中输入仅 $0.021/M"
+      "official_url": "https://cloud.tencent.com/product/hunyuan"
     },
     {
       "channel_name": "本地 / 云 GPU 自托管 (vLLM · Ollama)",
@@ -220,10 +211,7 @@
       "quantization": "BF16 / FP8 / AWQ",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "runpod",
-      "official_url": "https://github.com/vllm-project/vllm",
-      "promo_note": "开放权重可私有部署，成本取决于 GPU 时长与并发利用率"
+      "official_url": "https://github.com/vllm-project/vllm"
     }
   ],
   "external_notes": {

@@ -101,28 +101,6 @@
         "type": "string"
       }
     },
-    "companion_affiliate_slots": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "label",
-          "reason",
-          "go_slug"
-        ],
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "reason": {
-            "type": "string"
-          },
-          "go_slug": {
-            "type": "string"
-          }
-        }
-      }
-    },
     "caveat": {
       "type": [
         "string",

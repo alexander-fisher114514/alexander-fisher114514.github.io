@@ -7,7 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   const tools = getAllTools();
   const lastmod = getSnapshotDate();
 
-  // Strictly exclude /go/* and /404
+  // Strictly exclude /404
   const paths = [
     '/',
     '/models/',

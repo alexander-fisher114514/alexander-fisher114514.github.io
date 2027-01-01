@@ -12,7 +12,6 @@ export const RAW_DIR = path.join(ROOT, 'data', 'raw');
 export const SCHEMA_DIR = path.join(ROOT, 'schemas');
 export const SOURCES_PATH = path.join(ROOT, 'sources.yaml');
 
-export const COMMERCIAL_MODE_ENV = 'COMMERCIAL_MODE';
 
 export const COMMERCIAL_SOURCE_IDS = [
   'models_dev',
@@ -76,7 +75,6 @@ export const SCHEMA_FILES = {
   tool_item: 'tool-item.schema.json',
   perk_item: 'perk-item.schema.json',
   news_item: 'news-item.schema.json',
-  affiliate_link: 'affiliate-link.schema.json',
 };
 
 export function round(value, digits = 4) {
@@ -120,7 +118,6 @@ export async function loadSources({ validate = true } = {}) {
 
 export function validateSourcesDoc(doc) {
   if (!doc || typeof doc !== 'object') throw new Error('sources.yaml must be an object');
-  if (doc.commercial_mode_default !== true) throw new Error('sources.yaml commercial_mode_default must be true');
   const sources = Array.isArray(doc.sources) ? doc.sources : [];
   if (sources.length !== 16) throw new Error(`sources.yaml must list 16 sources, got ${sources.length}`);
   const ids = sources.map((source) => source.id);
@@ -128,21 +125,7 @@ export function validateSourcesDoc(doc) {
   for (const id of ALL_SOURCE_IDS) {
     if (!ids.includes(id)) throw new Error(`sources.yaml is missing ${id}`);
   }
-  const commercial = sources.filter((source) => source.commercial_ok === true);
-  const blocked = sources.filter((source) => source.commercial_ok === false);
-  if (commercial.length !== 11) throw new Error(`expected 11 commercial_ok sources, got ${commercial.length}`);
-  if (blocked.length !== 5) throw new Error(`expected 5 blocked sources, got ${blocked.length}`);
-  for (const id of BLOCKED_SOURCE_IDS) {
-    const source = sources.find((item) => item.id === id);
-    if (source.commercial_ok !== false) throw new Error(`${id} must stay commercial_ok:false`);
-  }
-  for (const id of COMMERCIAL_SOURCE_IDS) {
-    const source = sources.find((item) => item.id === id);
-    if (source.commercial_ok !== true) throw new Error(`${id} must stay commercial_ok:true`);
-    if (/NC|NonCommercial|No-Commercial/i.test(source.license || '')) {
-      throw new Error(`${id} is commercial_ok with a non-commercial licence`);
-    }
-  }
+  // 站点非商用：许可只记录不拦截，非商用许可的来源同样允许采集与展示。
   const live = sources.find((source) => source.id === 'modeldial_live_status');
   if (!String(live.endpoints?.live_status || '').includes('/api/status/summary')) {
     throw new Error('modeldial_live_status must record /api/status/summary');
@@ -158,11 +141,9 @@ export function validateSourcesDoc(doc) {
   const superclue = sources.find((source) => source.id === 'superclue');
   if (superclue.access !== 'web_reference') throw new Error('superclue must stay link-only web_reference');
   const gallery = sources.find((source) => source.id === 'arenagalleri');
-  if (gallery.tier !== 'P2' || gallery.commercial_ok !== true) {
-    throw new Error('arenagalleri must stay P2 commercial_ok demo link-out');
-  }
+  if (gallery.tier !== 'P2') throw new Error('arenagalleri must stay P2 demo link-out');
   const swebench = sources.find((source) => source.id === 'swebench');
-  if (swebench.tier !== 'P3' || swebench.commercial_ok !== true || !/Verified/.test(swebench.caveat || '')) {
+  if (swebench.tier !== 'P3' || !/Verified/.test(swebench.caveat || '')) {
     throw new Error('swebench must stay P3 historical-only with Verified excluded');
   }
   return true;
@@ -238,20 +219,8 @@ export function sourceEndpoint(source, key) {
   return url;
 }
 
-export function assertCommercialMode(sourcesDoc, env = process.env) {
-  const envValue = env[COMMERCIAL_MODE_ENV];
-  if (envValue !== undefined && String(envValue).toLowerCase() !== 'true') {
-    throw new Error(`${COMMERCIAL_MODE_ENV}=${envValue} is not allowed; commercial mode must stay true`);
-  }
-  if (sourcesDoc.commercial_mode_default !== true && sourcesDoc.commercial_mode !== true) {
-    throw new Error('sources.yaml must default to commercial mode');
-  }
-  return true;
-}
-
 export function assertFetchableSource(source) {
   if (!source) throw new Error('unknown source');
-  if (source.commercial_ok !== true) throw new Error(`source ${source.id} is not commercial_ok and must never be fetched`);
   if (BLOCKED_SOURCE_IDS.includes(source.id)) throw new Error(`source ${source.id} is blocked`);
   if (HISTORICAL_SOURCE_IDS.includes(source.id)) throw new Error(`source ${source.id} is historical-only`);
   if (source.access === 'web_reference') throw new Error(`source ${source.id} is link-only and must not be fetched`);

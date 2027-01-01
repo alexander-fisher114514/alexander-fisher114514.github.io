@@ -18,8 +18,6 @@ const snapshotDate = getSnapshotDate();
 const resolvedEvergreen = evergreen.map((p) => ({
   ...p,
   action: resolveOutboundAction({
-    isAffiliate: p.is_affiliate,
-    goSlug: p.go_slug,
     officialUrl: p.official_url,
     srcPage: '/perks/',
     slot: 'perk_card',
@@ -29,8 +27,6 @@ const resolvedEvergreen = evergreen.map((p) => ({
 const resolvedLimited = limited.map((p) => ({
   ...p,
   action: resolveOutboundAction({
-    isAffiliate: p.is_affiliate,
-    goSlug: p.go_slug,
     officialUrl: p.official_url,
     srcPage: '/perks/',
     slot: 'perk_card',
@@ -153,7 +149,7 @@ const resolvedLimited = limited.map((p) => ({
                 target="_blank"
                 rel={item.action.rel}
               >
-                <span>{item.action.isSponsored ? '前往领取（推广）' : '前往官方页面'}</span>
+                <span>前往官方页面</span>
                 <Fragment set:html={svgIcon('up', 15)} />
               </a>
             )}
@@ -226,7 +222,7 @@ const resolvedLimited = limited.map((p) => ({
                 target="_blank"
                 rel={item.action.rel}
               >
-                <span>{item.action.isSponsored ? '领取（推广）' : '查看官方方案'}</span>
+                <span>查看官方方案</span>
                 <Fragment set:html={svgIcon('up', 13)} />
               </a>
             ) : (

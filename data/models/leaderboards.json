@@ -2,7 +2,6 @@
   "schema_version": 1,
   "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
-  "commercial_mode": true,
   "citations": {
     "epoch_ai": {
       "text": "Epoch AI, Notable AI Models (2026). Citation required.",
@@ -29,7 +28,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -54,7 +52,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -74,7 +71,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -94,7 +90,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -114,7 +109,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -134,7 +128,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -155,7 +148,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -181,7 +173,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -205,7 +196,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -231,7 +221,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -257,7 +246,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -281,7 +269,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -306,7 +293,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -326,7 +312,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -346,7 +331,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -366,7 +350,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -386,7 +369,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -407,7 +389,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -433,7 +414,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -457,7 +437,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -482,7 +461,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -502,7 +480,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -522,7 +499,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -542,7 +518,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -562,7 +537,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -583,7 +557,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -609,7 +582,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -635,7 +607,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -659,7 +630,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -684,7 +654,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -704,7 +673,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -724,7 +692,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -744,7 +711,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -764,7 +730,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -785,7 +750,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -810,7 +774,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -830,7 +793,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -850,7 +812,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -870,7 +831,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -890,7 +850,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -911,7 +870,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -937,7 +895,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -961,7 +918,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -986,7 +942,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1006,7 +961,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1026,7 +980,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1046,7 +999,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1066,7 +1018,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1087,7 +1038,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1112,7 +1062,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1132,7 +1081,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1152,7 +1100,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1172,7 +1119,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1192,7 +1138,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1213,7 +1158,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1239,7 +1183,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -1263,7 +1206,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1288,7 +1230,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1308,7 +1249,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1328,7 +1268,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1348,7 +1287,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1368,7 +1306,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1389,7 +1326,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1415,7 +1351,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1440,7 +1375,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1460,7 +1394,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1480,7 +1413,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1500,7 +1432,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1520,7 +1451,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1541,7 +1471,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1567,7 +1496,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -1591,7 +1519,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1616,7 +1543,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1636,7 +1562,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1656,7 +1581,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1676,7 +1600,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1696,7 +1619,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1717,7 +1639,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1743,7 +1664,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -1767,7 +1687,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1792,7 +1711,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1812,7 +1730,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1832,7 +1749,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1852,7 +1768,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1872,7 +1787,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1893,7 +1807,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1919,7 +1832,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -1943,7 +1855,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1968,7 +1879,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -1988,7 +1898,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2008,7 +1917,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2028,7 +1936,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2048,7 +1955,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2069,7 +1975,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2095,7 +2000,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -2119,7 +2023,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2145,7 +2048,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -2168,7 +2070,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2188,7 +2089,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2208,7 +2108,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2228,7 +2127,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2248,7 +2146,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2269,7 +2166,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2295,7 +2191,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2321,7 +2216,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2346,7 +2240,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2366,7 +2259,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2386,7 +2278,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2406,7 +2297,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2426,7 +2316,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2447,7 +2336,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2472,7 +2360,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2492,7 +2379,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2512,7 +2398,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2532,7 +2417,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2552,7 +2436,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2573,7 +2456,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2599,7 +2481,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -2622,7 +2503,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2642,7 +2522,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2662,7 +2541,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2682,7 +2560,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2702,7 +2579,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2723,7 +2599,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2749,7 +2624,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -2772,7 +2646,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2792,7 +2665,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2812,7 +2684,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2832,7 +2703,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2852,7 +2722,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2873,7 +2742,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2899,7 +2767,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2924,7 +2791,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2944,7 +2810,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2964,7 +2829,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -2984,7 +2848,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3004,7 +2867,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3025,7 +2887,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3051,7 +2912,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3074,7 +2934,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3094,7 +2953,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3114,7 +2972,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3134,7 +2991,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3154,7 +3010,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3175,7 +3030,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "source_status_testing",
       "metadata": {
@@ -3201,7 +3055,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3227,7 +3080,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -3251,7 +3103,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3277,7 +3128,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3302,7 +3152,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3322,7 +3171,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3342,7 +3190,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3362,7 +3209,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3382,7 +3228,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3403,7 +3248,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3429,7 +3273,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -3453,7 +3296,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3478,7 +3320,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3498,7 +3339,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3518,7 +3358,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3538,7 +3377,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3558,7 +3396,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3579,7 +3416,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3605,7 +3441,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://epoch.ai/data/notable_ai_models.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": "epoch_training_compute_not_published",
       "metadata": {
@@ -3629,7 +3464,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3655,7 +3489,6 @@
       "leaderboard_publish_date": "2026-12-28",
       "same_date_comparison_required": true,
       "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3680,7 +3513,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3700,7 +3532,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3720,7 +3551,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3740,7 +3570,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3760,7 +3589,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3781,7 +3609,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://raw.githubusercontent.com/Wendystar0628/AI-All-Round-Bench/main/website/topics/decathlon/data/scores.json",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3806,7 +3633,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3826,7 +3652,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3846,7 +3671,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3866,7 +3690,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
@@ -3886,7 +3709,6 @@
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "commercial_ok": true,
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {

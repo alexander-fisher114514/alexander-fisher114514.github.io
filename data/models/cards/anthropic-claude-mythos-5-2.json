@@ -166,10 +166,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 110,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/anthropic/claude-mythos-5.2",
-      "promo_note": "前缀缓存命中输入仅 $0.2/M"
+      "official_url": "https://openrouter.ai/anthropic/claude-mythos-5.2"
     }
   ],
   "external_notes": {

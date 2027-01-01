@@ -2,7 +2,6 @@
   "schema_version": 1,
   "generated_at": "2026-12-31T05:22:48.958Z",
   "checked_at": "2026-12-29",
-  "commercial_mode": true,
   "models": [
     {
       "canonical_model_id": "openai/gpt-6.3-astra",
@@ -49,7 +48,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "GPT-6.3 Astra (Max)",
@@ -103,7 +101,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "GPT-6.2 Astra (Max)",
@@ -158,7 +155,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "GPT-6.2 Sol (Max)",
@@ -212,7 +208,6 @@
         "livebench",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "GPT-6.1 Terra (Max)",
@@ -264,7 +259,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -317,7 +311,6 @@
         "arena_ai",
         "livebench"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Claude Opus 5.6 (Medium)",
@@ -372,7 +365,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Claude Opus 5.5 (High)",
@@ -425,7 +417,6 @@
         "arena_ai",
         "livebench"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Claude Sonnet 5.6 (Medium)",
@@ -480,7 +471,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Claude Sonnet 5.5 (xHigh)",
@@ -534,7 +524,6 @@
         "livebench",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Claude Haiku 5.5 (High)",
@@ -589,7 +578,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Claude Fable 5.2 (Max)",
@@ -645,7 +633,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Gemini 4 Neon (xHigh)",
@@ -700,7 +687,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Gemini 4 Carbon (High)",
@@ -756,7 +742,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Gemini 4 Hydrogen (xHigh)",
@@ -809,7 +794,6 @@
         "arena_ai",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Gemini 4 Argon (High)",
@@ -859,7 +843,6 @@
         "livebench",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -911,7 +894,6 @@
         "litellm_prices",
         "arena_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Kimi K3.2 Flash (Max)",
@@ -963,7 +945,6 @@
         "livebench",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Kimi K3.1 Pro (Max)",
@@ -1015,7 +996,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -1067,7 +1047,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -1120,7 +1099,6 @@
         "livebench",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -1170,7 +1148,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Mistral Large 4",
@@ -1225,7 +1202,6 @@
         "livebench",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -1277,7 +1253,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -1329,7 +1304,6 @@
         "litellm_prices",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -1381,7 +1355,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "MiMo-V2.6-Pro",
@@ -1435,7 +1408,6 @@
         "ai_decathlon",
         "epoch_ai"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Grok 4.7 (xHigh)",
@@ -1483,7 +1455,6 @@
         "litellm_prices",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": null,
@@ -1538,7 +1509,6 @@
         "livebench",
         "ai_decathlon"
       ],
-      "commercial_ok": true,
       "is_fixture_example": false,
       "aliases": {
         "arena": "Gemini Helium (xHigh)",

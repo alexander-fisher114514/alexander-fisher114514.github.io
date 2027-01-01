@@ -7,8 +7,7 @@
     "name": "LiveBench",
     "release": "20261216",
     "table_url": "https://livebench.ai/data/20261216/table.csv",
-    "license": "Apache-2.0",
-    "commercial_ok": true
+    "license": "Apache-2.0"
   },
   "dimensions": [
     {

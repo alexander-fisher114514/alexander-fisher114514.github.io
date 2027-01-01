@@ -172,10 +172,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://www.llama.com/",
-      "promo_note": "前缀缓存命中输入仅 $0.002/M"
+      "official_url": "https://www.llama.com/"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -189,10 +186,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/meta/muse-ember-1.1",
-      "promo_note": "前缀缓存命中输入仅 $0.002/M"
+      "official_url": "https://openrouter.ai/meta/muse-ember-1.1"
     }
   ],
   "external_notes": {

@@ -174,10 +174,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 24,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.openai.com/docs/models",
-      "promo_note": "前缀缓存命中输入仅 $0.4/M"
+      "official_url": "https://platform.openai.com/docs/models"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -191,10 +188,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 24,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/openai/gpt-6.2-astra",
-      "promo_note": "前缀缓存命中输入仅 $0.4/M"
+      "official_url": "https://openrouter.ai/openai/gpt-6.2-astra"
     },
     {
       "channel_name": "gpt-6.2-astra 接口",
@@ -208,10 +202,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 24,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.openai.com/docs/models",
-      "promo_note": "前缀缓存命中输入仅 $0.4/M"
+      "official_url": "https://platform.openai.com/docs/models"
     }
   ],
   "external_notes": {

@@ -170,10 +170,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 75.6,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.stepfun.com/",
-      "promo_note": "前缀缓存命中输入仅 $0.10504/M"
+      "official_url": "https://platform.stepfun.com/"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -187,10 +184,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 75.6,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/stepfun/step-5",
-      "promo_note": "前缀缓存命中输入仅 $0.1/M"
+      "official_url": "https://openrouter.ai/stepfun/step-5"
     },
     {
       "channel_name": "empiriolabs 接口",
@@ -204,10 +198,7 @@
       "quantization": null,
       "ttft_ms": null,
       "tps": 75.6,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.stepfun.com/",
-      "promo_note": "前缀缓存命中输入仅 $0.1/M"
+      "official_url": "https://platform.stepfun.com/"
     }
   ],
   "external_notes": {

@@ -177,10 +177,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 219.7,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://platform.deepseek.com/",
-      "promo_note": "前缀缓存命中输入仅 $0.003/M"
+      "official_url": "https://platform.deepseek.com/"
     },
     {
       "channel_name": "OpenRouter 统一网关",
@@ -194,10 +191,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 219.7,
-      "is_affiliate": true,
-      "go_slug": "openrouter",
-      "official_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-      "promo_note": "前缀缓存命中输入仅 $0.0003/M"
+      "official_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "channel_name": "华为云 MaaS",
@@ -211,10 +205,7 @@
       "quantization": "FP16 / FP8",
       "ttft_ms": null,
       "tps": 219.7,
-      "is_affiliate": false,
-      "go_slug": null,
-      "official_url": "https://www.huaweicloud.com/product/modelarts.html",
-      "promo_note": "前缀缓存命中输入仅 $0.006/M"
+      "official_url": "https://www.huaweicloud.com/product/modelarts.html"
     },
     {
       "channel_name": "本地 / 云 GPU 自托管 (vLLM · Ollama)",
@@ -228,10 +219,7 @@
       "quantization": "BF16 / FP8 / AWQ",
       "ttft_ms": null,
       "tps": null,
-      "is_affiliate": true,
-      "go_slug": "runpod",
-      "official_url": "https://github.com/vllm-project/vllm",
-      "promo_note": "开放权重可私有部署，成本取决于 GPU 时长与并发利用率"
+      "official_url": "https://github.com/vllm-project/vllm"
     }
   ],
   "external_notes": {
