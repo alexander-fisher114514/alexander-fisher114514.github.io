@@ -1,16 +1,16 @@
 /** Radar geometry, ported from mcRadar() in the 黑白远峰 prototype's models.js. */
 export const RADAR_AXES = [
   '逻辑推理',
-  '代码工具',
-  '语言指令',
+  '代码',
+  'Arena 偏好',
   '多模态',
-  '有效上下文',
-  '响应速度',
+  'Agent 长任务',
+  '速度',
   '性价比',
 ] as const;
 
 /** Radar axis position -> index into DIMENSION_KEYS (data/models dimension order). */
-export const RADAR_AXIS_DIM_INDEX = [0, 1, 2, 3, 4, 6, 7];
+export const RADAR_AXIS_DIM_INDEX = [0, 1, 2, 3, 4, 5, 6];
 
 /** DIMENSION_KEYS index of the multimodal dimension. */
 export const MULTIMODAL_DIM_INDEX = 3;

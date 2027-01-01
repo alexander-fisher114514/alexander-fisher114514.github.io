@@ -10,7 +10,6 @@ import {
   NORMALIZATION_DIMENSIONS,
   PRESET_IDS,
   RADAR_AXIS_DIMENSIONS,
-  RADAR_EXCLUDED_DIMENSIONS,
   ROOT,
   SCHEMA_FILES,
   THINKING_TIERS,
@@ -173,17 +172,13 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
       if (JSON.stringify(keys) !== JSON.stringify(RADAR_AXIS_DIMENSIONS)) {
         fail(`radar axes must be ${RADAR_AXIS_DIMENSIONS.join(', ')}`);
       }
-      // Every axis must read from the matching normalization dimension, and the
-      // excluded spec/cost dimensions must be declared instead of silently dropped.
+      // Every axis must read from the matching normalization dimension.
       for (const axis of radarWeights.axes) {
         const expected = NORMALIZATION_DIMENSIONS.indexOf(axis.key);
         if (axis.dim_index !== expected) fail(`${axis.key}: dim_index must be ${expected}`);
       }
       const excluded = (radarWeights.excluded_axes ?? []).map((axis) => axis.key);
-      if (JSON.stringify(excluded) !== JSON.stringify(RADAR_EXCLUDED_DIMENSIONS)) {
-        fail(`excluded_axes must be ${RADAR_EXCLUDED_DIMENSIONS.join(', ')}`);
-      }
-      for (const key of RADAR_EXCLUDED_DIMENSIONS) {
+      for (const key of excluded) {
         if (keys.includes(key)) fail(`${key} must not be a radar axis`);
       }
       const presetIds = radarWeights.presets.map((preset) => preset.id);
@@ -397,33 +392,16 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
 
   checks.push(
     check('rankings_schema', () => {
-      const llmSum = Object.values(rankingConfig.llm.weights).reduce((sum, value) => sum + value, 0);
-      const overallSum = Object.values(rankingConfig.overall.weights).reduce((sum, value) => sum + value, 0);
-      if (Math.abs(llmSum - 1) > 0.0001) fail(`llm weights sum to ${llmSum}`);
-      if (Math.abs(overallSum - 1) > 0.0001) fail(`overall weights sum to ${overallSum}`);
+      if (rankingsDoc.rankings) fail('composite boards must be retired (v1.2)');
+      if (rankingConfig.llm || rankingConfig.overall) fail('composite board config must be retired (v1.2)');
       if (rankingsDoc.rows.length !== normalizedDoc.rows.length) fail('rankings row count mismatch');
-      const llmRanked = rankingsDoc.rankings.llm.length;
-      const overallRanked = rankingsDoc.rankings.overall.length;
-      if (llmRanked + rankingsDoc.rankings.llm_pending.length !== rankingsDoc.rows.length) fail('llm ranked+pending mismatch');
-      if (overallRanked + rankingsDoc.rankings.overall_pending.length !== rankingsDoc.rows.length) fail('overall ranked+pending mismatch');
-      for (const [id, gateKey, presentKey] of [
-        ['llm', 'min_present_of_3', 'llm'],
-        ['overall', 'min_present_of_8', 'overall'],
-      ]) {
-        const gate = rankingConfig[id].eligibility[gateKey];
-        for (const row of rankingsDoc.rows) {
-          if (row[presentKey].eligible !== (row[presentKey].present >= gate)) fail(`${row.model_key}: ${id} gate mismatch`);
-          if (row[presentKey].eligible && row[presentKey].rank === null) fail(`${row.model_key}: eligible but unranked`);
-          if (!row[presentKey].eligible && row[presentKey].score !== null) fail(`${row.model_key}: ineligible but scored`);
-        }
-      }
       for (const [key, view] of Object.entries(rankingsDoc.by_dimension)) {
         if (!view.source_name) fail(`by_dimension ${key} lacks a source name`);
         if (view.ranked.length + view.pending.length !== rankingsDoc.rows.length) fail(`by_dimension ${key} row count mismatch`);
         const overlap = view.ranked.filter((item) => view.pending.some((p) => p.canonical_model_id === item.canonical_model_id));
         if (overlap.length > 0) fail(`by_dimension ${key}: pending rows also ranked`);
       }
-      if (Object.keys(rankingsDoc.by_dimension).length !== 7) fail('expected 7 by-dimension views');
+      if (Object.keys(rankingsDoc.by_dimension).length !== 6) fail('expected 6 by-dimension views');
       const recomputed = buildRankings({
         normalizedDoc,
         cards: cardFiles.map(({ card }) => card),
@@ -433,7 +411,7 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
         snapshotDate: rankingsDoc.snapshot_date,
       });
       if (JSON.stringify(recomputed) !== JSON.stringify(rankingsDoc)) fail('rankings.json does not match a fresh recomputation');
-      return { llm_ranked: llmRanked, overall_ranked: overallRanked, by_dimension: 7 };
+      return { by_dimension: Object.keys(rankingsDoc.by_dimension).length };
     }),
   );
 

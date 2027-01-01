@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T15:05:50.302Z",
+  "generated_at": "2027-01-01T19:22:43.129Z",
   "checked_at": "2026-12-29",
   "params": {
     "winsor_p_low": 5,
@@ -22,8 +22,7 @@
     "coding_tools",
     "language_instruction",
     "multimodal",
-    "effective_context",
-    "reliability",
+    "agentic",
     "speed",
     "value"
   ],
@@ -48,15 +47,10 @@
       "p95": null,
       "n": 0
     },
-    "effective_context": {
-      "p5": 13.815511557963774,
-      "p95": 13.864301674514206,
-      "n": 29
-    },
-    "reliability": {
-      "p5": 100,
-      "p95": 100,
-      "n": 28
+    "agentic": {
+      "p5": 36.63,
+      "p95": 82.33999999999999,
+      "n": 23
     },
     "speed": {
       "p5": 3.243210244468456,
@@ -80,8 +74,7 @@
         "coding_tools": 99,
         "language_instruction": 99,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": 83.54,
         "speed": 10,
         "value": 23.9
       },
@@ -90,8 +83,7 @@
         "coding_tools": 88.6,
         "language_instruction": 1546.8237007064977,
         "multimodal": null,
-        "effective_context": 13.864301674514206,
-        "reliability": 100,
+        "agentic": 74.4,
         "speed": 3.240245850604393,
         "value": -2.83140176295714
       },
@@ -124,16 +116,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1050000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 74.4,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -163,8 +150,7 @@
         "coding_tools": null,
         "language_instruction": 11.35,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": null,
         "speed": 10,
         "value": 33.22
       },
@@ -173,8 +159,7 @@
         "coding_tools": null,
         "language_instruction": 1402.8182189001373,
         "multimodal": null,
-        "effective_context": 13.864301674514206,
-        "reliability": 100,
+        "agentic": null,
         "speed": 2.734367509419583,
         "value": -2.501435951739211
       },
@@ -207,16 +192,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1050000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -246,8 +226,7 @@
         "coding_tools": 75.88,
         "language_instruction": 17.7,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": 62.51,
         "speed": 13.05,
         "value": 46.35
       },
@@ -256,8 +235,7 @@
         "coding_tools": 77.8,
         "language_instruction": 1412.8889193347,
         "multimodal": null,
-        "effective_context": 13.864301674514206,
-        "reliability": 100,
+        "agentic": 63.6,
         "speed": 3.299533727885655,
         "value": -2.03621274688805
       },
@@ -290,16 +268,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1050000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 63.6,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -329,8 +302,7 @@
         "coding_tools": 75.67,
         "language_instruction": 24.9,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": 46.35,
         "speed": 22.79,
         "value": 61.08
       },
@@ -339,8 +311,7 @@
         "coding_tools": 77.7,
         "language_instruction": 1424.2956065900541,
         "multimodal": null,
-        "effective_context": 13.864301674514206,
-        "reliability": 100,
+        "agentic": 55.3,
         "speed": 3.479392229247212,
         "value": -1.5142816007914626
       },
@@ -373,16 +344,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1050000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 55.3,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -412,8 +378,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": null,
+        "agentic": null,
         "speed": 62.08,
         "value": 10
       },
@@ -422,8 +387,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": null,
+        "agentic": null,
         "speed": 4.204692619390966,
         "value": -3.4824228357691385
       },
@@ -456,16 +420,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
+        "agentic": {
+          "metric": "livebench_long_agentic",
           "value": null,
-          "source": null
+          "source": null,
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -495,8 +454,7 @@
         "coding_tools": 99,
         "language_instruction": 52.54,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 94.44,
         "speed": null,
         "value": null
       },
@@ -505,8 +463,7 @@
         "coding_tools": 88.5,
         "language_instruction": 1468.1163012850882,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": 80,
         "speed": null,
         "value": null
       },
@@ -539,16 +496,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 80,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -578,8 +530,7 @@
         "coding_tools": 79.14,
         "language_instruction": 79.03,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 80.43,
         "speed": 60.6,
         "value": 17.86
       },
@@ -588,8 +539,7 @@
         "coding_tools": 79.3,
         "language_instruction": 1510.1069900033967,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": 72.8,
         "speed": 4.177459468932607,
         "value": -3.0456207391314685
       },
@@ -622,16 +572,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 72.8,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -661,8 +606,7 @@
         "coding_tools": 98.22,
         "language_instruction": 46.84,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 85.68,
         "speed": null,
         "value": null
       },
@@ -671,8 +615,7 @@
         "coding_tools": 88.1,
         "language_instruction": 1459.0737331428086,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": 75.5,
         "speed": null,
         "value": null
       },
@@ -705,16 +648,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 75.5,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -744,8 +682,7 @@
         "coding_tools": 56.15,
         "language_instruction": 53.25,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 60.37,
         "speed": 73.65,
         "value": 32.31
       },
@@ -754,8 +691,7 @@
         "coding_tools": 68.7,
         "language_instruction": 1469.2313249801753,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": 62.5,
         "speed": 4.418358563921272,
         "value": -2.533696813957432
       },
@@ -788,16 +724,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 62.5,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -827,8 +758,7 @@
         "coding_tools": 56.37,
         "language_instruction": 10,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 31.94,
         "speed": 96.3,
         "value": 35.86
       },
@@ -837,8 +767,7 @@
         "coding_tools": 68.8,
         "language_instruction": 1399.8490368784376,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": 47.9,
         "speed": 4.836599316889074,
         "value": -2.4076378412963577
       },
@@ -871,16 +800,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 47.9,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -910,8 +834,7 @@
         "coding_tools": 78.92,
         "language_instruction": 58.99,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 99,
         "speed": 59.03,
         "value": 10
       },
@@ -920,8 +843,7 @@
         "coding_tools": 79.2,
         "language_instruction": 1478.3273187869715,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": 82.9,
         "speed": 4.148517041110494,
         "value": -3.351252721318405
       },
@@ -954,16 +876,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 82.9,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -993,8 +910,7 @@
         "coding_tools": 78.48,
         "language_instruction": 90.62,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 99,
         "speed": 68.95,
         "value": 29.13
       },
@@ -1003,8 +919,7 @@
         "coding_tools": 79,
         "language_instruction": 1528.4726309336163,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 82.6,
         "speed": 4.331522502500113,
         "value": -2.6461747973841225
       },
@@ -1037,16 +952,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 82.6,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1076,8 +986,7 @@
         "coding_tools": 87.81,
         "language_instruction": 98.83,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 78.48,
         "speed": 50.55,
         "value": 54.66
       },
@@ -1086,8 +995,7 @@
         "coding_tools": 83.3,
         "language_instruction": 1541.4908405481317,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 71.8,
         "speed": 3.9919426286040194,
         "value": -1.7418147388034408
       },
@@ -1120,16 +1028,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 71.8,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1159,8 +1062,7 @@
         "coding_tools": 55.93,
         "language_instruction": 78.54,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 59.01,
         "speed": 88.05,
         "value": 42.89
       },
@@ -1169,8 +1071,7 @@
         "coding_tools": 68.6,
         "language_instruction": 1509.326681496613,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 61.8,
         "speed": 4.684166192214589,
         "value": -2.158892304958084
       },
@@ -1203,16 +1104,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 61.8,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1242,8 +1138,7 @@
         "coding_tools": null,
         "language_instruction": 92.58,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": null,
         "speed": null,
         "value": null
       },
@@ -1252,8 +1147,7 @@
         "coding_tools": null,
         "language_instruction": 1531.5830145271095,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": null,
         "speed": null,
         "value": null
       },
@@ -1286,16 +1180,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1325,8 +1214,7 @@
         "coding_tools": 53.11,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 27.85,
         "speed": 99,
         "value": 99
       },
@@ -1335,8 +1223,7 @@
         "coding_tools": 67.3,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 45.8,
         "speed": 4.888994828112567,
         "value": -0.15634626775909546
       },
@@ -1369,16 +1256,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 45.8,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1408,8 +1290,7 @@
         "coding_tools": 62.87,
         "language_instruction": 46.45,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 14.03,
         "speed": null,
         "value": null
       },
@@ -1418,8 +1299,7 @@
         "coding_tools": 71.8,
         "language_instruction": 1458.4611379746143,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 38.7,
         "speed": null,
         "value": null
       },
@@ -1452,16 +1332,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 38.7,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1491,8 +1366,7 @@
         "coding_tools": 17.76,
         "language_instruction": 45.6,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 14.03,
         "speed": 15.17,
         "value": 39.98
       },
@@ -1501,8 +1375,7 @@
         "coding_tools": 51,
         "language_instruction": 1457.1103467762152,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 38.7,
         "speed": 3.338612506470534,
         "value": -2.2617630984737906
       },
@@ -1535,16 +1408,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 38.7,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1574,8 +1442,7 @@
         "coding_tools": 10,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 29.41,
         "speed": 28.67,
         "value": 74.61
       },
@@ -1584,8 +1451,7 @@
         "coding_tools": 47.1,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": 46.6,
         "speed": 3.5879535355239756,
         "value": -1.0350990195577965
       },
@@ -1618,16 +1484,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 46.6,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1657,8 +1518,7 @@
         "coding_tools": 38.15,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 19.09,
         "speed": 36.13,
         "value": null
       },
@@ -1667,8 +1527,7 @@
         "coding_tools": 60.4,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 41.3,
         "speed": 3.725693427236653,
         "value": null
       },
@@ -1701,16 +1560,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 41.3,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1740,8 +1594,7 @@
         "coding_tools": 37.71,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 37.78,
         "speed": 60.4,
         "value": 73.92
       },
@@ -1750,8 +1603,7 @@
         "coding_tools": 60.2,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 50.9,
         "speed": 4.173771695853422,
         "value": -1.0593914421814863
       },
@@ -1784,16 +1636,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 50.9,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1823,8 +1670,7 @@
         "coding_tools": 28.61,
         "language_instruction": 19.48,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 10,
         "speed": null,
         "value": 80.03
       },
@@ -1833,8 +1679,7 @@
         "coding_tools": 56,
         "language_instruction": 1415.7113677450252,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 24.7,
         "speed": null,
         "value": -0.8428926000318695
       },
@@ -1867,16 +1712,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 24.7,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1906,8 +1746,7 @@
         "coding_tools": 30.34,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 16.76,
         "speed": null,
         "value": null
       },
@@ -1916,8 +1755,7 @@
         "coding_tools": 56.8,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 40.1,
         "speed": null,
         "value": null
       },
@@ -1950,16 +1788,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 40.1,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -1989,8 +1822,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": null,
         "speed": 38.81,
         "value": 80.51
       },
@@ -1999,8 +1831,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": null,
         "speed": 3.775057150354989,
         "value": -0.8261975199969347
       },
@@ -2033,16 +1864,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -2072,8 +1898,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": null,
         "speed": 42.13,
         "value": 50.86
       },
@@ -2082,8 +1907,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.815511557963774,
-        "reliability": 100,
+        "agentic": null,
         "speed": 3.8364370184715506,
         "value": -1.8765247005200751
       },
@@ -2116,16 +1940,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1000000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -2155,8 +1974,7 @@
         "coding_tools": 10,
         "language_instruction": 67.85,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 10,
         "speed": 32.32,
         "value": 99
       },
@@ -2165,8 +1983,7 @@
         "coding_tools": 42,
         "language_instruction": 1492.3721142218033,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 36.4,
         "speed": 3.6553226705850936,
         "value": 0.3677243356809716
       },
@@ -2199,16 +2016,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 36.4,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -2238,8 +2050,7 @@
         "coding_tools": 16.25,
         "language_instruction": 10.03,
         "multimodal": null,
-        "effective_context": 69.16,
-        "reliability": 50,
+        "agentic": 26.88,
         "speed": null,
         "value": 16.94
       },
@@ -2248,8 +2059,7 @@
         "coding_tools": 50.3,
         "language_instruction": 1400.7210496554621,
         "multimodal": null,
-        "effective_context": 13.122365377402328,
-        "reliability": 100,
+        "agentic": 45.3,
         "speed": null,
         "value": -3.078020995509561
       },
@@ -2282,16 +2092,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 500000,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 45.3,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -2321,8 +2126,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": null,
         "speed": 71.66,
         "value": 95.28
       },
@@ -2331,8 +2135,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": null,
         "speed": 4.3815265096322,
         "value": -0.30294943094619936
       },
@@ -2365,16 +2168,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": null,
+          "source": null,
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",
@@ -2404,8 +2202,7 @@
         "coding_tools": 67.21,
         "language_instruction": 74.83,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 78.87,
         "speed": 99,
         "value": 29.58
       },
@@ -2414,8 +2211,7 @@
         "coding_tools": 73.8,
         "language_instruction": 1503.4425261566125,
         "multimodal": null,
-        "effective_context": 13.862944564872768,
-        "reliability": 100,
+        "agentic": 72,
         "speed": 5.404207741805469,
         "value": -2.6302272446237493
       },
@@ -2448,16 +2244,11 @@
           "source": null,
           "note": "No commercial multimodal benchmark is included in PR-1."
         },
-        "effective_context": {
-          "metric": "log10_absolute_context_window",
-          "context_window": 1048576,
-          "score_method": "log10_absolute_32k_to_2m_to_10_99",
-          "source": "models_dev"
-        },
-        "reliability": {
-          "metric": "uptime_pct",
-          "value": 100,
-          "source": "openrouter"
+        "agentic": {
+          "metric": "livebench_long_agentic",
+          "value": 72,
+          "source": "livebench",
+          "reasoning_tier": null
         },
         "speed": {
           "metric": "0.4*ttft_score+0.6*tps_score",

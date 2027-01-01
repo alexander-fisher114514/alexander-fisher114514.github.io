@@ -24,8 +24,7 @@ export type DimensionKey =
   | 'coding_tools'
   | 'language_instruction'
   | 'multimodal'
-  | 'effective_context'
-  | 'reliability'
+  | 'agentic'
   | 'speed'
   | 'value';
 
@@ -34,8 +33,7 @@ export const DIMENSION_KEYS: DimensionKey[] = [
   'coding_tools',
   'language_instruction',
   'multimodal',
-  'effective_context',
-  'reliability',
+  'agentic',
   'speed',
   'value',
 ];
@@ -126,6 +124,17 @@ export interface ModelCard {
     recommended_tools?: string[];
     changelog_ids?: string[];
   };
+  ranking?: {
+    capability_score: number | null;
+    capability_se: number | null;
+    capability_tier: number | null;
+    capability_rank_interval: [number, number] | null;
+    dual_value_score: number | null;
+    api_value_score: number | null;
+    subscription_value_score: number | null;
+    subscription_status: string;
+    subscription_min_monthly_usd: number | null;
+  };
   last_verified_at: string;
   sources: {
     source_id: string;
@@ -162,7 +171,7 @@ export interface RadarWeightsDoc {
   normalization_method: string;
   axes: RadarAxisSpec[];
   presets: RadarPresetSpec[];
-  /** Dimensions that are tracked but never drawn as radar axes (e.g. 服务在线率). */
+  /** Dimensions tracked but not drawn as radar axes (currently empty). */
   excluded_axes?: RadarExcludedAxis[];
 }
 
@@ -382,8 +391,6 @@ export interface RankingRow {
   raw: Record<string, number | null>;
   sources: Record<string, string | null>;
   value: RankingValueInfo;
-  llm: { eligible: boolean; gate: number; present: number; missing: string[]; score: number | null; rank: number | null };
-  overall: { eligible: boolean; gate: number; present: number; missing: string[]; score: number | null; rank: number | null };
   subscription: RankingSubscriptionProfile;
 }
 
@@ -444,13 +451,6 @@ export interface RankingsDoc {
   snapshot_date: string;
   config_version: string;
   formulas: {
-    context_scale: {
-      min_tokens: number;
-      max_tokens: number;
-      score_min: number;
-      score_max: number;
-      description: string;
-    };
     dual_value: {
       api_weight: number;
       subscription_weight: number;
@@ -461,22 +461,8 @@ export interface RankingsDoc {
       fx_cny_per_usd: number;
       description: string;
     };
-    llm: { id: string; label_zh: string; weights: Record<string, number>; eligibility: { min_present_of_3: number }; description: string };
-    overall: {
-      id: string;
-      label_zh: string;
-      weights: Record<string, number>;
-      eligibility: { min_present_of_8: number };
-      description: string;
-    };
   };
   rows: RankingRow[];
-  rankings: {
-    llm: RankingEntry[];
-    llm_pending: RankingPendingEntry[];
-    overall: RankingEntry[];
-    overall_pending: RankingPendingEntry[];
-  };
   by_dimension: Record<string, RankingDimensionView>;
 }
 
@@ -809,11 +795,11 @@ export function getGlobalSearchIndex(): SearchEntry[] {
       keywords: '模型对比 排行榜 雷达图 性价比 价格',
     },
     {
-      title: '三套模型榜单：纯 LLM 能力榜 · 综合榜 · 分项同源榜',
-      subtitle: '纯 LLM 35/35/30、实验性综合榜（服务在线率移出计分）与 API + 官方订阅双轨性价比',
+      title: '模型榜单：能力主榜 · 分项同源榜',
+      subtitle: '能力主榜（LiveBench 三项 · 固定标尺 · 含误差与梯队）与六个单维分项同源榜',
       category: '栏目',
       href: '/rankings/',
-      keywords: '榜单 排名 纯LLM 综合榜 分项 性价比 订阅 双轨',
+      keywords: '榜单 排名 能力分 分项 性价比 订阅 双轨',
     },
     {
       title: '模型异动日志',
@@ -831,7 +817,7 @@ export function getGlobalSearchIndex(): SearchEntry[] {
     },
     {
       title: '评测口径与归一化公式',
-      subtitle: '七维能力指标（另含服务在线率）来源与 P5–P95 分位计算方法',
+      subtitle: '七维能力指标来源、P5–P95 分位与能力主榜固定标尺',
       category: '栏目',
       href: '/about/',
       keywords: '关于 口径 公式 方法论',

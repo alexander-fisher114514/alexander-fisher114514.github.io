@@ -1,14 +1,6 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "updated_at": "2027-01-01",
-  "context_scale": {
-    "method": "log10_absolute",
-    "min_tokens": 32000,
-    "max_tokens": 2000000,
-    "score_min": 10,
-    "score_max": 99,
-    "description": "上下文按 log10 绝对标度计分：32K = 10 分、2M = 99 分（200K ≈ 49 分，1M ≈ 84 分），不再按样本分位数把 1,000,000 与 1,048,576 拉开成 10 分与 96.52 分。"
-  },
   "dual_value": {
     "api_weight": 0.6,
     "subscription_weight": 0.4,
@@ -19,92 +11,55 @@
     "fx_cny_per_usd": 7.2,
     "description": "双轨性价比 = 0.6 × API 单任务性价比分 + 0.4 × 官方订阅分（仅一条轨可得时按可得轨归一化）；官方订阅分按覆盖该模型的最低月付官方订阅价（CNY ÷ 7.2 折 USD）做 log10 标度：$5 → 99 分，$200 → 10 分。"
   },
-  "llm": {
-    "id": "llm",
-    "label_zh": "纯 LLM 能力榜",
-    "weights": {
-      "reasoning": 0.35,
-      "coding_tools": 0.35,
-      "language_instruction": 0.3
-    },
-    "eligibility": {
-      "min_present_of_3": 2
-    },
-    "description": "只看硬能力三维：推理 35% + 代码与工具 35% + 语言与指令 30%；三维中至少 2 维有公开实测才参评，其余进「待补数据 / 暂不参评」。"
-  },
-  "overall": {
-    "id": "overall",
-    "label_zh": "综合榜",
-    "weights": {
-      "reasoning": 0.25789474,
-      "coding_tools": 0.25789474,
-      "language_instruction": 0.22105263,
-      "effective_context": 0.10526316,
-      "speed": 0.05263158,
-      "value_dual": 0.10526315,
-      "reliability": 0
-    },
-    "eligibility": {
-      "min_present_of_8": 5
-    },
-    "description": "硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；服务在线率权重 0（归入「规格与成本」，仅展示不计分）。以上为去掉服务在线率后按原比例（24.5 / 24.5 / 21 / 10 / 5 / 10）重归一的有效权重，六维合计 100%；八维中至少 5 维有公开实测才参评（覆盖门槛仍按八维计数，含服务在线率实测）。"
-  },
   "by_dimension": [
     {
       "key": "reasoning",
       "label_zh": "逻辑推理",
       "source_name": "LiveBench",
-      "source_note": "单源锁定 LiveBench Reasoning，不由其它榜单补位（缺测保持待测；2026-12-31 方案 A 已移除 OpenRouter 快照兜底）",
-      "raw_label": "LiveBench 推理分",
+      "source_note": "LiveBench reasoning，同侪 P5–P95 分位归一",
+      "raw_label": "原始分",
       "raw_unit": "分"
     },
     {
       "key": "coding_tools",
-      "label_zh": "代码与工具",
+      "label_zh": "代码",
       "source_name": "LiveBench",
-      "source_note": "单源锁定 LiveBench Coding，不由其它榜单补位",
-      "raw_label": "LiveBench 代码分",
+      "source_note": "LiveBench coding，同侪 P5–P95 分位归一",
+      "raw_label": "原始分",
       "raw_unit": "分"
     },
     {
       "key": "language_instruction",
-      "label_zh": "语言与指令",
+      "label_zh": "Arena 偏好（不计入能力）",
       "source_name": "Arena.ai",
-      "source_note": "Arena.ai 同日榜单 Elo",
-      "raw_label": "Arena Elo",
-      "raw_unit": "Elo"
+      "source_note": "Arena 总榜 Elo，偏好投票，仅展示",
+      "raw_label": "Elo",
+      "raw_unit": "分"
     },
     {
-      "key": "effective_context",
-      "label_zh": "有效上下文",
-      "source_name": "models.dev",
-      "source_note": "models.dev 上下文窗口，按 log10 绝对标度计分（32K→10，2M→99）",
-      "raw_label": "上下文窗口",
-      "raw_unit": "tokens"
+      "key": "agentic",
+      "label_zh": "Agent 长任务",
+      "source_name": "LiveBench",
+      "source_note": "LiveBench long_agentic，同侪 P5–P95 分位归一",
+      "raw_label": "原始分",
+      "raw_unit": "分"
     },
     {
       "key": "speed",
-      "label_zh": "速度体验",
-      "source_name": "AI 十项全能",
-      "source_note": "AI 十项全能 TTFT / TPS 实测（0.4×ttft_score + 0.6×tps_score，log1p 压缩）",
-      "raw_label": "吞吐 TPS（实测）",
-      "raw_unit": "TPS"
+      "label_zh": "速度（规格）",
+      "source_name": "models.dev",
+      "source_note": "0.4×首字延迟分 + 0.6×吞吐分，属规格与成本",
+      "raw_label": "吞吐",
+      "raw_unit": "tokens/s"
     },
     {
       "key": "value",
-      "label_zh": "性价比",
-      "source_name": "AI 十项全能 + 官方订阅价",
-      "source_note": "API 轨：AI 十项全能单任务等效成本；订阅轨：各厂商官网 2026-12-31 核验订阅价",
-      "raw_label": "API 单任务估价",
-      "raw_unit": "USD/任务"
-    },
-    {
-      "key": "reliability",
-      "label_zh": "服务在线率",
-      "source_name": "OpenRouter",
-      "source_note": "OpenRouter 近 1 天 uptime（%），归入「规格与成本」，权重 0 仅展示",
-      "raw_label": "uptime（近 1 天）",
-      "raw_unit": "%"
+      "label_zh": "性价比（规格）",
+      "source_name": "LiteLLM 定价库",
+      "source_note": "单任务成本取对数，属规格与成本",
+      "raw_label": "单任务成本",
+      "raw_unit": "USD"
     }
-  ]
+  ],
+  "change_note": "v1.1.0 → v1.2.0：旧综合榜与纯 LLM 榜下线（用户决定不并行），只保留单维分项榜；服务在线率与有效上下文维度删除，新增 Agent 长任务维度；能力主榜标尺、权重、门槛未动。"
 }

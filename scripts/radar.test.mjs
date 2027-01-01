@@ -12,11 +12,9 @@ import { SAMPLE_RADAR_MODELS } from '../src/lib/radar-samples.ts';
 
 const [deepseek, claude, gpt, , qwen] = SAMPLE_RADAR_MODELS;
 
-test('the radar draws 7 axes and never draws the reliability/uptime dimension', () => {
+test('the radar draws one axis per dimension, in dimension order', () => {
   assert.equal(RADAR_AXES.length, 7);
-  assert.equal(RADAR_AXIS_DIM_INDEX.length, 7);
-  // DIMENSION_KEYS index 5 (reliability → 服务在线率) is not a radar axis
-  assert.equal(RADAR_AXIS_DIM_INDEX.includes(5), false);
+  assert.deepEqual([...RADAR_AXIS_DIM_INDEX], [0, 1, 2, 3, 4, 5, 6]);
   assert.deepEqual(axisIndexes(true), [0, 1, 2, 3, 4, 5, 6]);
 });
 
@@ -36,7 +34,7 @@ test('a missing dimension gets no vertex at all — the outline breaks, never pl
 });
 
 test('a fully measured model closes into a single fillable run', () => {
-  const { runs, closed, missing } = radarShape([50, 60, 70, 80, 90, 40, 30, 20], axisIndexes(true));
+  const { runs, closed, missing } = radarShape([50, 60, 70, 80, 90, 40, 30], axisIndexes(true));
   assert.equal(missing.length, 0);
   assert.equal(closed, true);
   assert.equal(runs.length, 1);
@@ -44,7 +42,7 @@ test('a fully measured model closes into a single fillable run', () => {
 });
 
 test('a real 0 is plotted as a measured vertex on the axis, only null is pending', () => {
-  const { vertices, runs } = radarShape([50, 50, 50, 0, 50, 50, 50, 50], axisIndexes(true));
+  const { vertices, runs } = radarShape([50, 50, 50, 0, 50, 50, 50], axisIndexes(true));
   assert.equal(vertices[3].pending, false);
   assert.equal(vertices[3].value, 0);
   assert.deepEqual(vertices[3].point, valuePoint(3, 7, 0));
@@ -52,15 +50,15 @@ test('a real 0 is plotted as a measured vertex on the axis, only null is pending
 });
 
 test('measured axes keep their own radius while missing axes break the outline', () => {
-  const dims = [null, null, 92.58, null, 96.52, 50, null, null];
+  const dims = [null, null, 92.58, null, 96.52, 50, null];
   const { vertices, runs, closed, missing } = radarShape(dims, axisIndexes(true));
   assert.equal(vertices.length, 7);
-  assert.equal(missing.length, 5);
+  assert.equal(missing.length, 4);
   assert.equal(closed, false);
-  // the two measured axes are not adjacent, so each becomes its own single-point run
+  // axis 2 stands alone; axes 4 and 5 are adjacent and share a run
   assert.equal(runs.length, 2);
   assert.equal(runs[0].length, 1);
-  assert.equal(runs[1].length, 1);
+  assert.equal(runs[1].length, 2);
   for (const v of vertices) {
     if (v.pending) {
       assert.equal(v.value, null);

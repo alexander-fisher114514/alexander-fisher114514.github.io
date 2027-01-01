@@ -21,8 +21,7 @@ const DIMENSION_COPY = {
   coding_tools: '工程代码编写、修 Bug 与多步工具调用 Agent',
   language_instruction: '中文表达质感、长文结构约束与复杂指令遵循',
   multimodal: '图表识读、界面截图分析与跨模态问答',
-  effective_context: '长文档跨章节检索、历史会话保持与防遗忘',
-  reliability: '服务在线率（OpenRouter 近 1 天 uptime），归入「规格与成本」，不计入能力分',
+  agentic: '长周期 Agent 任务：多轮工具调用、跨步骤计划与自纠错',
   speed: '交互式首字响应与流式高吞吐生成',
   value: '同等任务完成质量下的单次真实调用账单',
 };
@@ -32,8 +31,7 @@ const DIMENSION_PITFALLS = {
   coding_tools: '长链路超过 15 轮自动改文件时上下文易膨胀，建议按子模块拆分任务并配合单元测试。',
   language_instruction: '严格字数或 JSON Schema 约束场景建议同时开启结构化输出参数，避免散文式冗余。',
   multimodal: '当前商用公开多模态统一基准尚未纳入自动镜像，图文任务上线前建议用自有样本盲测。',
-  effective_context: '标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。',
-  reliability: '在线率只反映服务可用性，不等于事实准确性；专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源。',
+  agentic: 'Agent 长任务得分依赖官方脚手架与工具集，换用自建工具链时表现可能明显偏离榜单。',
   speed: '高峰时段聚合节点与官方直连的首字延迟存在波动，实时语音或补全场景需配置超时降级。',
   value: '长输入未命中前缀缓存（Prompt Caching）时实际账单可能翻倍，务必固定系统提示词前缀。',
 };
@@ -159,7 +157,6 @@ function dimensionCard(row, dimension, checkedAt) {
   if (meta?.source) refs.push(meta.source);
   if (meta?.ttft_source) refs.push(meta.ttft_source);
   if (meta?.tps_source) refs.push(meta.tps_source);
-  if (dimension === 'effective_context') refs.push('models_dev');
   const uniqueRefs = [...new Set(refs)];
   if (score === null) {
     return {
@@ -179,19 +176,6 @@ function dimensionCard(row, dimension, checkedAt) {
   const provenance = meta?.alternate_source
     ? `信源：OpenRouter 快照镜像 · alternate_source · ${meta.measured_at}`
     : `信源：${srcLabel} · ${checkedAt}`;
-  if (dimension === 'effective_context') {
-    const tokens = meta?.context_window;
-    const tokenText = tokens >= 1000000 ? `${round(tokens / 1000000, 2)}M` : `${Math.round(tokens / 1000)}K`;
-    return {
-      score,
-      highlights: [
-        `上下文窗口 ${tokenText}，按 log10 绝对标度（32K→10 分，2M→99 分）计 ${score} 分；${provenance}。`,
-      ],
-      pitfalls: [DIMENSION_PITFALLS[dimension]],
-      best_for: DIMENSION_COPY[dimension],
-      source_refs: uniqueRefs,
-    };
-  }
   return {
     score,
     highlights: [
@@ -397,6 +381,15 @@ export async function buildModelCards() {
     newsList = [];
   }
 
+  let capabilityDoc = null;
+  try {
+    capabilityDoc = await readJson(path.join(ROOT, 'data', 'models', 'capability.json'));
+  } catch {
+    capabilityDoc = null;
+  }
+  const capabilityIndex = new Map(
+    [...(capabilityDoc?.rows || []), ...(capabilityDoc?.pending || [])].map((row) => [row.model_key, row]),
+  );
   const sources = sourceMap(sourcesDoc);
   const normalizedIndex = new Map(normalizedDoc.rows.map((row) => [row.canonical_model_id, row]));
   const pricingIndex = new Map(pricingDoc.rows.map((row) => [row.canonical_model_id, row]));
@@ -423,10 +416,10 @@ export async function buildModelCards() {
     const dimensions = Object.fromEntries(
       NORMALIZATION_DIMENSIONS.map((dimension) => [dimension, dimensionCard(normalized, dimension, checkedAt)]),
     );
+    const capabilityRow = capabilityIndex.get(model.canonical_model_id) || null;
+    // composite_score 字段沿用旧名以兼容卡片 schema，值改为能力主榜能力分（缺项为 null）
+    const composite = capabilityRow?.score ?? null;
     const rankingRow = rankingByModel.get(model.canonical_model_id);
-    // composite_score = new 综合榜 score (null when below the ≥5/8 eligibility gate)
-    // value_score    = new API + official subscription dual-track value score
-    const composite = rankingRow?.overall?.score ?? null;
     const speed = normalized.source_metrics.speed;
     const aiarb = measurementIndex.get(`${model.canonical_model_id}@${model.primary_reasoning_tier}`)?.get('aiarb_total');
     const contextText = model.context_window
@@ -504,13 +497,11 @@ export async function buildModelCards() {
         changelog_ids: [],
       },
       ranking: {
-        llm_score: rankingRow?.llm?.score ?? null,
-        llm_rank: rankingRow?.llm?.rank ?? null,
-        llm_eligible: rankingRow?.llm?.eligible ?? false,
-        overall_score: rankingRow?.overall?.score ?? null,
-        overall_rank: rankingRow?.overall?.rank ?? null,
-        overall_eligible: rankingRow?.overall?.eligible ?? false,
-        context_score: rankingRow?.dims?.effective_context ?? null,
+        capability_score: capabilityRow?.score ?? null,
+        capability_se: capabilityRow?.standard_error ?? null,
+        capability_tier: capabilityRow?.tier ?? null,
+        capability_rank_interval:
+          capabilityRow?.rank_low != null ? [capabilityRow.rank_low, capabilityRow.rank_high] : null,
         dual_value_score: rankingRow?.value?.dual_score ?? null,
         api_value_score: rankingRow?.value?.api_score ?? null,
         subscription_value_score: rankingRow?.value?.subscription_score ?? null,

@@ -73,16 +73,7 @@ const modelPendingVertices = modelGeom.vertices.filter((v) => v.pending);
 const modelPendingLabels = modelPendingVertices.map((v) => radarWeights.axes[v.axis].label_zh);
 const hasModelShape = modelGeom.vertices.some((v) => !v.pending);
 const hasPeerShape = peerGeom.vertices.some((v) => !v.pending);
-// 服务在线率 is tracked as a spec/cost metric: it gets a row in the analysis list
-// but is never drawn as a radar axis.
-const analysisAxes = [
-  ...radarWeights.axes,
-  ...(radarWeights.excluded_axes ?? []).map((ax) => ({
-    key: ax.key,
-    label_zh: ax.label_zh,
-    description: ax.reason,
-  })),
-];
+const analysisAxes = [...radarWeights.axes];
 const labelMeta = radarAxes.map((_, pos) => {
   const angle = (pos * 2 * Math.PI) / radarAxes.length;
   const sx = Math.sin(angle);
@@ -194,7 +185,7 @@ const CHANNEL_TYPE_LABELS = {
 
 <BaseLayout
   title={`${model.display_name} 七维能力详评与多渠道 API 比价 | ${SITE_NAME}`}
-  description={`${model.provider} ${model.display_name}：${model.positioning.summary_one_liner} 查看七维能力分位得分与服务在线率、同档位均线对比、避雷边界与多渠道调用成本。`}
+  description={`${model.provider} ${model.display_name}：${model.positioning.summary_one_liner} 查看七维能力分位得分、同档位均线对比、避雷边界与多渠道调用成本。`}
   canonicalPath={`/models/${model.slug}/`}
   activeNav="models"
   lastVerifiedAt={model.last_verified_at}
@@ -222,7 +213,7 @@ const CHANNEL_TYPE_LABELS = {
       主键：{model.canonical_model_id} · 核验于 {model.last_verified_at}
     </span>
     <a class="md-back-link" href="/rankings/">
-      <span>三套榜单：纯 LLM 能力榜 / 综合榜 / 分项同源榜 →</span>
+      <span>榜单：能力主榜 / 分项同源榜 →</span>
     </a>
   </div>
 
@@ -310,30 +301,24 @@ const CHANNEL_TYPE_LABELS = {
 
       <div class="md-core-stats">
         <div class="md-stat-item">
-          <small>综合榜 · 综合分</small>
+          <small>能力分 · 冻结规则 v1.1</small>
           <strong>
-            {ranking && ranking.overall.eligible && ranking.overall.score !== null
-              ? formatMetricOrNull(ranking.overall.score, { digits: 1 })
+            {model.ranking?.capability_score !== null && model.ranking?.capability_score !== undefined
+              ? formatMetricOrNull(model.ranking.capability_score, { digits: 1 })
               : '暂不参评'}
           </strong>
           <span>
-            {ranking && ranking.overall.eligible
-              ? `综合榜 #${ranking.overall.rank} · ${ranking.overall.present}/8 维实测`
-              : `仅 ${ranking?.overall.present ?? 0}/8 维实测 · 门槛 ≥${ranking?.overall.gate ?? 5} 维`}
+            {model.ranking?.capability_score !== null && model.ranking?.capability_score !== undefined
+              ? `名次区间 #${model.ranking.capability_rank_interval?.[0]}–#${model.ranking.capability_rank_interval?.[1]} · 误差 ±${formatMetricOrNull(model.ranking.capability_se, { digits: 1 })}`
+              : '推理 / 代码 / Agent 三项缺一，不给总分与名次'}
           </span>
         </div>
         <div class="md-stat-item">
-          <small>纯 LLM 能力榜</small>
+          <small>能力梯队</small>
           <strong>
-            {ranking && ranking.llm.eligible && ranking.llm.score !== null
-              ? formatMetricOrNull(ranking.llm.score, { digits: 1 })
-              : '待补数据'}
+            {model.ranking?.capability_tier ? `第 ${model.ranking.capability_tier} 梯队` : '暂定榜'}
           </strong>
-          <span>
-            {ranking && ranking.llm.eligible
-              ? `纯 LLM 榜 #${ranking.llm.rank} · ${ranking.llm.present}/3 维`
-              : `硬能力仅 ${ranking?.llm.present ?? 0}/3 维 · 门槛 ≥${ranking?.llm.gate ?? 2} 维`}
-          </span>
+          <span>同一梯队表示现有数据分不出胜负</span>
         </div>
         <div class="md-stat-item">
           <small>双轨性价比 · API + 订阅</small>
@@ -347,12 +332,9 @@ const CHANNEL_TYPE_LABELS = {
           </span>
         </div>
         <div class="md-stat-item">
-          <small>有效上下文</small>
+          <small>上下文窗口（规格）</small>
           <strong>{formatContextWindow(primaryVariant?.context_window ?? null)}</strong>
-          <span>
-            上下文得分 {fmtOrDash(ranking?.dims.effective_context)}（log10 标度）· 最大输出{' '}
-            {formatContextWindow(primaryVariant?.max_output_tokens ?? null)}
-          </span>
+          <span>最大输出 {formatContextWindow(primaryVariant?.max_output_tokens ?? null)} · 规格项，不计入能力分</span>
         </div>
         <div class="md-stat-item">
           <small>生成吞吐 TPS</small>
@@ -420,7 +402,7 @@ const CHANNEL_TYPE_LABELS = {
 
   {live2dModel && <script is:inline defer src="/live2d/llm-live2d.js"></script>}
 
-  <!-- 中段 38% / 62% 双栏：插槽 [04] 独立雷达与三结论 + 插槽 [05] 七维能力 + 服务在线率深度解析 -->
+  <!-- 中段 38% / 62% 双栏：插槽 [04] 独立雷达与三结论 + 插槽 [05] 七维能力逐项解析 -->
   <div class="md-mid-grid">
     <!-- [04] 独立雷达（叠加同档位均线）与三结论 -->
     <section class="panel md-radar-panel" data-slot="04" data-reveal>
@@ -568,10 +550,10 @@ const CHANNEL_TYPE_LABELS = {
       </div>
     </section>
 
-    <!-- [05] 七维能力 + 服务在线率深度解析 -->
+    <!-- [05] 七维能力逐项解析 -->
     <section class="panel md-analysis-panel" data-slot="05" data-reveal>
       <div class="mc-panel-head">
-        <h2><span class="mc-idx">[05]</span>七维能力 + 服务在线率逐项解析</h2>
+        <h2><span class="mc-idx">[05]</span>七维能力逐项解析</h2>
         <small style="font:11.5px var(--mono);color:var(--muted)">P5–P95 归一化满分 100 · 缺测固定显示暂无公开实测</small>
       </div>
 
@@ -639,7 +621,7 @@ const CHANNEL_TYPE_LABELS = {
   <section class="panel md-subs-panel" id="subscription-section" data-slot="05b" data-reveal>
     <div class="mc-panel-head">
       <h2><span class="mc-idx">[05B]</span>API + 官方订阅双轨性价比</h2>
-      <a href="/rankings/?tab=overall" style="font:12px var(--mono);color:var(--muted)">在综合榜查看全部 →</a>
+      <a href="/rankings/#subscriptions" style="font:12px var(--mono);color:var(--muted)">查看官方订阅档位 →</a>
     </div>
 
     <div class="md-subs-grid">
@@ -881,7 +863,7 @@ const CHANNEL_TYPE_LABELS = {
               <div>
                 <strong>{alt.display_name}</strong>
                 <small>
-                  综合榜 {formatMetricOrNull(alt.variants[0]?.composite_score)} · 双轨性价比{' '}
+                  能力分 {formatMetricOrNull(alt.variants[0]?.composite_score)} · 双轨性价比{' '}
                   {formatMetricOrNull(alt.variants[0]?.value_score)}
                 </small>
               </div>

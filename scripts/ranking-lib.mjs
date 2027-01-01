@@ -5,13 +5,12 @@
 // data/models/subscriptions.json and data/models/ranking-weights.json. Nothing is
 // fabricated; null stays null and never becomes a 0 score.
 
-export const EIGHT_DIMENSIONS = [
+export const ALL_DIMENSIONS = [
   'reasoning',
   'coding_tools',
   'language_instruction',
   'multimodal',
-  'effective_context',
-  'reliability',
+  'agentic',
   'speed',
   'value',
 ];
@@ -22,10 +21,9 @@ export const OVERALL_DIMENSIONS = [
   'reasoning',
   'coding_tools',
   'language_instruction',
-  'effective_context',
+  'agentic',
   'speed',
   'value_dual',
-  'reliability',
 ];
 
 export const SOURCE_NAMES = {
@@ -215,8 +213,6 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
   const subIndex = indexSubscriptions(subscriptionsDoc);
   const cardsByModel = new Map((cards || []).map((card) => [card.canonical_model_id, card]));
   const dv = config.dual_value;
-  const llmGate = config.llm.eligibility.min_present_of_3;
-  const overallGate = config.overall.eligibility.min_present_of_8;
 
   const rows = normalizedDoc.rows.map((row) => {
     const card = cardsByModel.get(row.canonical_model_id);
@@ -224,8 +220,7 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
     const provider = card?.provider || null;
     const slug = card?.slug || String(row.canonical_model_id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const apiDims = { ...row.dimensions };
-    const contextWindow = row.source_metrics?.effective_context?.context_window ?? null;
-    const contextScore = contextLogScore(contextWindow, config.context_scale);
+    const contextWindow = null;
     const apiValueScore = apiDims.value ?? null;
     const sub = subscriptionProfile(row.canonical_model_id, provider, subscriptionsDoc, subIndex);
     const subScore = sub.min_monthly_usd === null ? null : subscriptionValueScore(sub.min_monthly_usd, dv);
@@ -236,20 +231,11 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
       coding_tools: apiDims.coding_tools ?? null,
       language_instruction: apiDims.language_instruction ?? null,
       multimodal: apiDims.multimodal ?? null,
-      effective_context: contextScore,
-      reliability: apiDims.reliability ?? null,
+      agentic: apiDims.agentic ?? null,
       speed: apiDims.speed ?? null,
       value: apiValueScore,
       value_dual: dualScore,
     };
-
-    const llmPresent = presentCount(dims, LLM_DIMENSIONS);
-    const llmEligible = llmPresent >= llmGate;
-    const overallPresent = presentCount(dims, EIGHT_DIMENSIONS.map((k) => (k === 'value' ? 'value_dual' : k)));
-    const overallEligible = overallPresent >= overallGate;
-
-    const llmScore = llmEligible ? weightedPresentScore(dims, config.llm.weights) : null;
-    const overallScore = overallEligible ? weightedPresentScore(dims, config.overall.weights) : null;
 
     return {
       slug,
@@ -263,8 +249,8 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
         reasoning: row.raw.reasoning ?? null,
         coding_tools: row.raw.coding_tools ?? null,
         language_instruction: row.raw.language_instruction ?? null,
-        effective_context: contextWindow,
-        reliability: row.raw.reliability ?? null,
+        multimodal: row.raw.multimodal ?? null,
+        agentic: row.raw.agentic ?? null,
         speed: row.raw.speed ?? null,
         value: row.raw.value ?? null,
         cost_per_task_usd: row.source_metrics?.value?.cost_per_task_usd ?? null,
@@ -275,8 +261,8 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
         reasoning: row.source_metrics?.reasoning?.source ?? null,
         coding_tools: row.source_metrics?.coding_tools?.source ?? null,
         language_instruction: row.source_metrics?.language_instruction?.source ?? null,
-        effective_context: 'models_dev',
-        reliability: row.source_metrics?.reliability?.source ?? null,
+        multimodal: row.source_metrics?.multimodal?.source ?? null,
+        agentic: row.source_metrics?.agentic?.source ?? null,
         speed: row.source_metrics?.speed?.tps_source ?? row.source_metrics?.speed?.ttft_source ?? null,
         value: row.source_metrics?.value?.source ?? null,
       },
@@ -288,61 +274,8 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
         min_monthly_usd: sub.min_monthly_usd,
         subscription_status: sub.status,
       },
-      llm: {
-        eligible: llmEligible,
-        gate: llmGate,
-        present: llmPresent,
-        missing: missingDims(dims, LLM_DIMENSIONS),
-        score: llmScore,
-        rank: null,
-      },
-      overall: {
-        eligible: overallEligible,
-        gate: overallGate,
-        present: overallPresent,
-        missing: missingDims(
-          Object.fromEntries(EIGHT_DIMENSIONS.map((k) => [k, k === 'value' ? dims.value_dual : dims[k]])),
-          EIGHT_DIMENSIONS,
-        ),
-        score: overallScore,
-        rank: null,
-      },
       subscription: sub,
     };
-  });
-
-  const rankSort = (a, b) => {
-    if (b.score !== a.score) return b.score - a.score;
-    if (b.present !== a.present) return b.present - a.present;
-    return String(a.display_name).localeCompare(String(b.display_name));
-  };
-
-  const llmRanked = rows
-    .filter((r) => r.llm.eligible && isNum(r.llm.score))
-    .sort((a, b) => rankSort({ ...a.llm, display_name: a.display_name }, { ...b.llm, display_name: b.display_name }));
-  llmRanked.forEach((row, index) => {
-    row.llm.rank = index + 1;
-  });
-  const llmPending = rows
-    .filter((r) => !r.llm.eligible)
-    .sort((a, b) => b.llm.present - a.llm.present || String(a.display_name).localeCompare(String(b.display_name)));
-  llmPending.forEach((row) => {
-    row.llm.rank = null;
-  });
-
-  const overallRanked = rows
-    .filter((r) => r.overall.eligible && isNum(r.overall.score))
-    .sort((a, b) =>
-      rankSort({ ...a.overall, display_name: a.display_name }, { ...b.overall, display_name: b.display_name }),
-    );
-  overallRanked.forEach((row, index) => {
-    row.overall.rank = index + 1;
-  });
-  const overallPending = rows
-    .filter((r) => !r.overall.eligible)
-    .sort((a, b) => b.overall.present - a.overall.present || String(a.display_name).localeCompare(String(b.display_name)));
-  overallPending.forEach((row) => {
-    row.overall.rank = null;
   });
 
   const byDimension = {};
@@ -353,9 +286,6 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
     if (key === 'value') {
       scoreOf = (row) => row.value.dual_score;
       rawOf = (row) => row.raw.cost_per_task_usd;
-    } else if (key === 'effective_context') {
-      scoreOf = (row) => row.dims.effective_context;
-      rawOf = (row) => row.raw.effective_context;
     } else if (key === 'speed') {
       scoreOf = (row) => row.dims.speed;
       rawOf = (row) => row.raw.tps;
@@ -414,54 +344,9 @@ export function buildRankings({ normalizedDoc, cards, subscriptionsDoc, config, 
     snapshot_date: snapshotDate,
     config_version: config.version,
     formulas: {
-      context_scale: config.context_scale,
       dual_value: config.dual_value,
-      llm: config.llm,
-      overall: config.overall,
     },
     rows,
-    rankings: {
-      llm: llmRanked.map((row) => ({
-        rank: row.llm.rank,
-        slug: row.slug,
-        canonical_model_id: row.canonical_model_id,
-        display_name: row.display_name,
-        provider: row.provider,
-        score: row.llm.score,
-        present: row.llm.present,
-        dims: { ...row.dims },
-        value: { ...row.value },
-      })),
-      llm_pending: llmPending.map((row) => ({
-        slug: row.slug,
-        canonical_model_id: row.canonical_model_id,
-        display_name: row.display_name,
-        provider: row.provider,
-        present: row.llm.present,
-        gate: row.llm.gate,
-        missing: row.llm.missing,
-      })),
-      overall: overallRanked.map((row) => ({
-        rank: row.overall.rank,
-        slug: row.slug,
-        canonical_model_id: row.canonical_model_id,
-        display_name: row.display_name,
-        provider: row.provider,
-        score: row.overall.score,
-        present: row.overall.present,
-        dims: { ...row.dims },
-        value: { ...row.value },
-      })),
-      overall_pending: overallPending.map((row) => ({
-        slug: row.slug,
-        canonical_model_id: row.canonical_model_id,
-        display_name: row.display_name,
-        provider: row.provider,
-        present: row.overall.present,
-        gate: row.overall.gate,
-        missing: row.overall.missing,
-      })),
-    },
     by_dimension: byDimension,
   };
 }

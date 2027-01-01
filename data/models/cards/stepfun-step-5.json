@@ -96,31 +96,14 @@
       "best_for": "图表识读、界面截图分析与跨模态问答",
       "source_refs": []
     },
-    "effective_context": {
-      "score": 84.08,
-      "highlights": [
-        "上下文窗口 1M，按 log10 绝对标度（32K→10 分，2M→99 分）计 84.08 分；信源：models.dev · 2026-12-29。"
-      ],
+    "agentic": {
+      "score": null,
+      "highlights": [],
       "pitfalls": [
-        "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
+        "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
-      "source_refs": [
-        "models_dev"
-      ]
-    },
-    "reliability": {
-      "score": 50,
-      "highlights": [
-        "P5–P95 分位归一化得分 50，属于基础够用或偏科区间（信源：OpenRouter API · 2026-12-29）。"
-      ],
-      "pitfalls": [
-        "在线率只反映服务可用性，不等于事实准确性；专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源。"
-      ],
-      "best_for": "服务在线率（OpenRouter 近 1 天 uptime），归入「规格与成本」，不计入能力分",
-      "source_refs": [
-        "openrouter"
-      ]
+      "best_for": "长周期 Agent 任务：多轮工具调用、跨步骤计划与自纠错",
+      "source_refs": []
     },
     "speed": {
       "score": 42.13,
@@ -208,8 +191,8 @@
   },
   "relations": {
     "alternatives": [
+      "openai-gpt-6-2-astra",
       "anthropic-claude-mythos-5-2",
-      "google-gemini-4-argon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -221,13 +204,10 @@
     "changelog_ids": []
   },
   "ranking": {
-    "llm_score": null,
-    "llm_rank": null,
-    "llm_eligible": false,
-    "overall_score": null,
-    "overall_rank": null,
-    "overall_eligible": false,
-    "context_score": 84.08,
+    "capability_score": null,
+    "capability_se": null,
+    "capability_tier": null,
+    "capability_rank_interval": null,
     "dual_value_score": 50.86,
     "api_value_score": 50.86,
     "subscription_value_score": null,

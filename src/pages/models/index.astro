@@ -92,18 +92,18 @@ const defaultCompare = [
     ]}
   />
 
-  <!-- 三套榜单入口：纯 LLM 能力榜 / 综合榜 / 分项同源榜 -->
+  <!-- 榜单入口：能力主榜 / 分项同源榜 -->
   <a class="mc-rankings-link" href="/rankings/" id="mc-rankings-link">
-    <span class="mc-rankings-link-k">NEW / 三套榜单</span>
-    <strong>纯 LLM 能力榜 · 综合榜 · 分项同源榜 →</strong>
-    <span class="mc-rankings-link-d">权重重调（硬能力 35/35/30 · 实验性综合榜，服务在线率移出计分）、对数上下文、API + 官方订阅双轨性价比</span>
+    <span class="mc-rankings-link-k">NEW / 榜单</span>
+    <strong>能力主榜 · 分项同源榜 →</strong>
+    <span class="mc-rankings-link-d">能力主榜（LiveBench 三项 · 固定标尺 · 含误差与梯队）+ 六个单维分项同源榜 + 双轨性价比</span>
   </a>
 
   <!-- 顶部视图 Tab 与筛选组 -->
   <div class="mc-toolbar">
     <div class="tabs" id="mc-view-tabs" role="tablist" aria-label="视图模式">
       <button type="button" data-mc-tab="radar" class="active">雷达对比</button>
-      <button type="button" data-mc-tab="score">综合能力排行</button>
+      <button type="button" data-mc-tab="score">能力分排行</button>
       <button type="button" data-mc-tab="value">性价比排行</button>
     </div>
 
@@ -267,7 +267,7 @@ const defaultCompare = [
             <th>模型与思考档位</th>
             <th class="mc-col-desktop">授权类型</th>
             <th>
-              <button type="button" data-mc-sort="composite" class="is-sorted">综合分 ↓</button>
+              <button type="button" data-mc-sort="composite" class="is-sorted">能力分 ↓</button>
             </th>
             <th>
               <button type="button" data-mc-sort="value">性价比</button>

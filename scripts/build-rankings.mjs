@@ -49,7 +49,7 @@ export async function writeRankings() {
   const doc = await buildRankingsDoc();
   await writeJson(path.join(DATA_DIR, 'rankings.json'), doc);
   console.info(
-    `data:rankings OK llm_ranked=${doc.rankings.llm.length} llm_pending=${doc.rankings.llm_pending.length} overall_ranked=${doc.rankings.overall.length} overall_pending=${doc.rankings.overall_pending.length} dims=${Object.keys(doc.by_dimension).length}`,
+    `data:rankings OK dims=${Object.keys(doc.by_dimension).length} rows=${doc.rows.length}`,
   );
   return doc;
 }

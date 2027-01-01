@@ -52,7 +52,7 @@
       "snapshot_date": "2026-12-29",
       "context_window": 1000000,
       "max_output_tokens": 128000,
-      "composite_score": 66.3,
+      "composite_score": 69.2,
       "value_score": 32.22,
       "est_cost_per_task_usd": 28.538462,
       "ttft_ms": null,
@@ -108,30 +108,17 @@
       "best_for": "图表识读、界面截图分析与跨模态问答",
       "source_refs": []
     },
-    "effective_context": {
-      "score": 84.08,
+    "agentic": {
+      "score": 99,
       "highlights": [
-        "上下文窗口 1M，按 log10 绝对标度（32K→10 分，2M→99 分）计 84.08 分；信源：models.dev · 2026-12-29。"
+        "P5–P95 分位归一化得分 99，处于同批领先梯队（信源：LiveBench 2026-12 · 2026-12-29）。"
       ],
       "pitfalls": [
-        "标称窗口上限不等于满载不掉点，超过 60% 窗口容量时建议将关键指令置于首尾两端。"
+        "Agent 长任务得分依赖官方脚手架与工具集，换用自建工具链时表现可能明显偏离榜单。"
       ],
-      "best_for": "长文档跨章节检索、历史会话保持与防遗忘",
+      "best_for": "长周期 Agent 任务：多轮工具调用、跨步骤计划与自纠错",
       "source_refs": [
-        "models_dev"
-      ]
-    },
-    "reliability": {
-      "score": 50,
-      "highlights": [
-        "P5–P95 分位归一化得分 50，属于基础够用或偏科区间（信源：OpenRouter API · 2026-12-29）。"
-      ],
-      "pitfalls": [
-        "在线率只反映服务可用性，不等于事实准确性；专业法规、财报数字与医疗结论仍需挂载原文 RAG 溯源。"
-      ],
-      "best_for": "服务在线率（OpenRouter 近 1 天 uptime），归入「规格与成本」，不计入能力分",
-      "source_refs": [
-        "openrouter"
+        "livebench"
       ]
     },
     "speed": {
@@ -206,8 +193,8 @@
   },
   "relations": {
     "alternatives": [
-      "google-gemini-4-hydrogen",
-      "moonshotai-kimi-k3-2-flash",
+      "google-gemini-4-neon",
+      "google-gemini-4-carbon",
       "deepseek-deepseek-v4-1-flash-1214"
     ],
     "recommended_tools": [
@@ -219,13 +206,13 @@
     "changelog_ids": []
   },
   "ranking": {
-    "llm_score": 69.15,
-    "llm_rank": 9,
-    "llm_eligible": true,
-    "overall_score": 66.3,
-    "overall_rank": 12,
-    "overall_eligible": true,
-    "context_score": 84.08,
+    "capability_score": 69.2,
+    "capability_se": 5.41,
+    "capability_tier": 1,
+    "capability_rank_interval": [
+      2,
+      12
+    ],
     "dual_value_score": 32.22,
     "api_value_score": 10,
     "subscription_value_score": 65.55,
