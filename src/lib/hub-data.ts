@@ -528,6 +528,54 @@ export function getRankingRow(canonicalModelId: string): RankingRow | undefined 
   return getRankings().rows.find((row) => row.canonical_model_id === canonicalModelId);
 }
 
+export interface CapabilityDimension {
+  key: string;
+  label_zh: string;
+  metric: string;
+  raw: number;
+  score: number;
+  standard_error: number;
+}
+
+export interface CapabilityRow {
+  model_key: string;
+  display_name: string;
+  status: 'ranked';
+  rank: number;
+  rank_low: number;
+  rank_high: number;
+  tier: number;
+  source_tier: string;
+  tier_source: string;
+  tier_release: string;
+  measured_at: string | null;
+  source_url: string | null;
+  score: number;
+  variance: number;
+  standard_error: number;
+  dimensions: CapabilityDimension[];
+}
+
+export interface CapabilityBoardDoc {
+  version: string;
+  rule_version: string;
+  generated_at: string;
+  source: { id: string; name: string; release: string; table_url: string; license: string; commercial_ok: boolean };
+  tiers_config: { release: string; label_zh: string; note: string; by_model: Record<string, string> };
+  tier_threshold: number;
+  simulation: { seed: number; iterations: number; low_quantile: number; high_quantile: number };
+  dimensions: { key: string; label_zh: string; metric: string; lower: number; upper: number; weight: number; n: number }[];
+  notes: string[];
+  rows: CapabilityRow[];
+  pending: { model_key: string; display_name: string; status: 'pending'; reasons: string[] }[];
+  tiers: { tier: number; label_zh: string; members: string[] }[];
+  summary: { ranked: number; pending: number; tier_sizes: number[] };
+}
+
+export function getCapabilityBoard(): CapabilityBoardDoc {
+  return readJsonSync<CapabilityBoardDoc>('data/models/capability.json');
+}
+
 export function getSubscriptions(): SubscriptionsDoc {
   return readJsonSync<SubscriptionsDoc>('data/models/subscriptions.json');
 }

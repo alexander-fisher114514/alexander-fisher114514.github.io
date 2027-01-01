@@ -12,6 +12,7 @@ export const GET: APIRoute = ({ site }) => {
     '/',
     '/models/',
     '/rankings/',
+    '/rankings/capability/',
     ...models.map((m) => `/models/${m.slug}/`),
     '/news/',
     '/news/changes/',

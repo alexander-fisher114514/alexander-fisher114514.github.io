@@ -1,0 +1,1191 @@
+{
+  "version": "1.1.0",
+  "rule_version": "v1.1",
+  "generated_at": "2027-01-01T18:25:52.641Z",
+  "source": {
+    "id": "livebench",
+    "name": "LiveBench",
+    "release": "20261216",
+    "table_url": "https://livebench.ai/data/20261216/table.csv",
+    "license": "Apache-2.0",
+    "commercial_ok": true
+  },
+  "tiers_config": {
+    "release": "20261216",
+    "label_zh": "来源实测档位",
+    "note": "每个分数标来源实测档位，不用 primary_reasoning_tier 代替；同一模型三项须来自同一档位，否则按缺测处理；换版本须重新核对。",
+    "by_model": {
+      "anthropic/claude-fable-5.2": "xhigh",
+      "google/gemini-4-hydrogen": "xhigh",
+      "google/gemini-4-neon": "xhigh",
+      "google/gemini-helium": "xhigh",
+      "x-ai/grok-4.7": "xhigh",
+      "qwen/qwen4-max": "xhigh",
+      "google/gemini-4-carbon": "high",
+      "xiaomi/mimo-v2.6-pro": "high",
+      "mistralai/mistral-large-4-0": "high",
+      "openai/gpt-6.3-astra": "max",
+      "openai/gpt-6.2-sol": "max",
+      "openai/gpt-6.1-terra": "max",
+      "anthropic/claude-opus-5.6": "max",
+      "anthropic/claude-opus-5.5": "max",
+      "anthropic/claude-sonnet-5.6": "max",
+      "anthropic/claude-sonnet-5.5": "max",
+      "anthropic/claude-haiku-5.5": "max",
+      "deepseek/deepseek-v4.1-flash-1214": "max",
+      "moonshotai/kimi-k3.2-flash": "max",
+      "moonshotai/kimi-k3.1-pro": "max",
+      "z-ai/glm-5.4": "max",
+      "minimax/minimax-m4": "max",
+      "meta/muse-ember-1.1": "max"
+    }
+  },
+  "tier_threshold": 0.9,
+  "simulation": {
+    "seed": 20270101,
+    "iterations": 5000,
+    "low_quantile": 0.05,
+    "high_quantile": 0.95
+  },
+  "dimensions": [
+    {
+      "key": "reasoning",
+      "label_zh": "推理",
+      "metric": "livebench_reasoning",
+      "lower": 70,
+      "upper": 100,
+      "weight": 0.5,
+      "n": 202
+    },
+    {
+      "key": "coding",
+      "label_zh": "代码",
+      "metric": "livebench_coding",
+      "lower": 30,
+      "upper": 100,
+      "weight": 0.25,
+      "n": 22
+    },
+    {
+      "key": "agentic",
+      "label_zh": "Agent 长任务",
+      "metric": "livebench_long_agentic",
+      "lower": 10,
+      "upper": 100,
+      "weight": 0.25,
+      "n": 18
+    }
+  ],
+  "notes": [
+    "主榜目前只有 LiveBench 一个来源。",
+    "推理不含独立数学成绩。",
+    "单维标准误按题量保守估算，不是来源公布的误差。",
+    "档位为各模型最高可用档。"
+  ],
+  "rows": [
+    {
+      "model_key": "anthropic/claude-opus-5.6",
+      "status": "ranked",
+      "tier": 1,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 77.2,
+      "variance": 22.764757736009184,
+      "standard_error": 4.77,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 92.1,
+          "score": 73.7,
+          "standard_error": 1.9
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 88.5,
+          "score": 83.6,
+          "standard_error": 6.8
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 80,
+          "score": 77.8,
+          "standard_error": 9.43
+        }
+      ],
+      "display_name": "Claude Opus 5.6",
+      "rank": 1,
+      "rank_low": 1,
+      "rank_high": 6,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "openai/gpt-6.3-astra",
+      "status": "ranked",
+      "tier": 1,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 72.3,
+      "variance": 26.286681464820724,
+      "standard_error": 5.13,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 90.1,
+          "score": 67,
+          "standard_error": 2.1
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 88.6,
+          "score": 83.7,
+          "standard_error": 6.78
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 74.4,
+          "score": 71.6,
+          "standard_error": 10.29
+        }
+      ],
+      "display_name": "GPT-6.3 Astra",
+      "rank": 2,
+      "rank_low": 1,
+      "rank_high": 10,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "anthropic/claude-opus-5.5",
+      "status": "ranked",
+      "tier": 1,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 72.1,
+      "variance": 27.894882568220293,
+      "standard_error": 5.28,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 92.2,
+          "score": 74,
+          "standard_error": 1.89
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 79.3,
+          "score": 70.4,
+          "standard_error": 8.64
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 72.8,
+          "score": 69.8,
+          "standard_error": 10.49
+        }
+      ],
+      "display_name": "Claude Opus 5.5",
+      "rank": 3,
+      "rank_low": 1,
+      "rank_high": 10,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "anthropic/claude-sonnet-5.6",
+      "status": "ranked",
+      "tier": 1,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 70.9,
+      "variance": 27.255165088819293,
+      "standard_error": 5.22,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 89.2,
+          "score": 64,
+          "standard_error": 2.18
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 88.1,
+          "score": 83,
+          "standard_error": 6.9
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 75.5,
+          "score": 72.8,
+          "standard_error": 10.14
+        }
+      ],
+      "display_name": "Claude Sonnet 5.6",
+      "rank": 4,
+      "rank_low": 1,
+      "rank_high": 11,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "google/gemini-4-carbon",
+      "status": "ranked",
+      "tier": 1,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 70.5,
+      "variance": 28.456088780174326,
+      "standard_error": 5.33,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 90.6,
+          "score": 68.7,
+          "standard_error": 2.05
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 83.3,
+          "score": 76.1,
+          "standard_error": 7.95
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 71.8,
+          "score": 68.7,
+          "standard_error": 10.61
+        }
+      ],
+      "display_name": "Gemini 4 Carbon",
+      "rank": 5,
+      "rank_low": 1,
+      "rank_high": 11,
+      "source_tier": "high"
+    },
+    {
+      "model_key": "google/gemini-4-neon",
+      "status": "ranked",
+      "tier": 1,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 70.3,
+      "variance": 28.593596132099993,
+      "standard_error": 5.35,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 89.6,
+          "score": 65.3,
+          "standard_error": 2.15
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 79,
+          "score": 70,
+          "standard_error": 8.68
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 82.6,
+          "score": 80.7,
+          "standard_error": 8.94
+        }
+      ],
+      "display_name": "Gemini 4 Neon",
+      "rank": 6,
+      "rank_low": 1,
+      "rank_high": 11,
+      "source_tier": "xhigh"
+    },
+    {
+      "model_key": "anthropic/claude-fable-5.2",
+      "status": "ranked",
+      "tier": 1,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 69.2,
+      "variance": 29.304362756286963,
+      "standard_error": 5.41,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 88.8,
+          "score": 62.7,
+          "standard_error": 2.22
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 79.2,
+          "score": 70.3,
+          "standard_error": 8.65
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 82.9,
+          "score": 81,
+          "standard_error": 8.87
+        }
+      ],
+      "display_name": "Claude Fable 5.2",
+      "rank": 7,
+      "rank_low": 2,
+      "rank_high": 12,
+      "source_tier": "xhigh"
+    },
+    {
+      "model_key": "google/gemini-helium",
+      "status": "ranked",
+      "tier": 2,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 66.5,
+      "variance": 32.007984103399,
+      "standard_error": 5.66,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 90.2,
+          "score": 67.3,
+          "standard_error": 2.09
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 73.8,
+          "score": 62.6,
+          "standard_error": 9.37
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 72,
+          "score": 68.9,
+          "standard_error": 10.58
+        }
+      ],
+      "display_name": "Gemini Helium",
+      "rank": 8,
+      "rank_low": 2,
+      "rank_high": 13,
+      "source_tier": "xhigh"
+    },
+    {
+      "model_key": "openai/gpt-6.2-sol",
+      "status": "ranked",
+      "tier": 2,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 66.3,
+      "variance": 31.64877218069503,
+      "standard_error": 5.63,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 90.6,
+          "score": 68.7,
+          "standard_error": 2.05
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 77.8,
+          "score": 68.3,
+          "standard_error": 8.86
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 63.6,
+          "score": 59.6,
+          "standard_error": 11.34
+        }
+      ],
+      "display_name": "GPT-6.2 Sol",
+      "rank": 9,
+      "rank_low": 2,
+      "rank_high": 14,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "anthropic/claude-sonnet-5.5",
+      "status": "ranked",
+      "tier": 2,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 64.4,
+      "variance": 33.09480805412364,
+      "standard_error": 5.75,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 91.6,
+          "score": 72,
+          "standard_error": 1.95
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 68.7,
+          "score": 55.3,
+          "standard_error": 9.89
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 62.5,
+          "score": 58.3,
+          "standard_error": 11.41
+        }
+      ],
+      "display_name": "Claude Sonnet 5.5",
+      "rank": 10,
+      "rank_low": 3,
+      "rank_high": 15,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "openai/gpt-6.1-terra",
+      "status": "ranked",
+      "tier": 2,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 60.8,
+      "variance": 34.425323220152706,
+      "standard_error": 5.87,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 88.7,
+          "score": 62.3,
+          "standard_error": 2.23
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 77.7,
+          "score": 68.1,
+          "standard_error": 8.87
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 55.3,
+          "score": 50.3,
+          "standard_error": 11.72
+        }
+      ],
+      "display_name": "GPT-6.1 Terra",
+      "rank": 11,
+      "rank_low": 5,
+      "rank_high": 16,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "google/gemini-4-hydrogen",
+      "status": "ranked",
+      "tier": 2,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 59.2,
+      "variance": 36.49793127460896,
+      "standard_error": 6.04,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 88.6,
+          "score": 62,
+          "standard_error": 2.24
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 68.6,
+          "score": 55.1,
+          "standard_error": 9.89
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 61.8,
+          "score": 57.6,
+          "standard_error": 11.45
+        }
+      ],
+      "display_name": "Gemini 4 Hydrogen",
+      "rank": 12,
+      "rank_low": 6,
+      "rank_high": 17,
+      "source_tier": "xhigh"
+    },
+    {
+      "model_key": "deepseek/deepseek-v4.1-flash-1214",
+      "status": "ranked",
+      "tier": 2,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 58.4,
+      "variance": 34.54981387767777,
+      "standard_error": 5.88,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 91.1,
+          "score": 70.3,
+          "standard_error": 2
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 67.3,
+          "score": 53.3,
+          "standard_error": 10
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 45.8,
+          "score": 39.8,
+          "standard_error": 11.74
+        }
+      ],
+      "display_name": "DeepSeek V4.1 Flash 1214",
+      "rank": 13,
+      "rank_low": 7,
+      "rank_high": 18,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "moonshotai/kimi-k3.2-flash",
+      "status": "ranked",
+      "tier": 2,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 56.4,
+      "variance": 34.17455657839028,
+      "standard_error": 5.85,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 90.1,
+          "score": 67,
+          "standard_error": 2.1
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 71.8,
+          "score": 59.7,
+          "standard_error": 9.59
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 38.7,
+          "score": 31.9,
+          "standard_error": 11.48
+        }
+      ],
+      "display_name": "Kimi K3.2 Flash",
+      "rank": 14,
+      "rank_low": 8,
+      "rank_high": 18,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "qwen/qwen4-max",
+      "status": "ranked",
+      "tier": 3,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 53.3,
+      "variance": 35.002294874706664,
+      "standard_error": 5.92,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 92.2,
+          "score": 74,
+          "standard_error": 1.89
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 47.1,
+          "score": 24.4,
+          "standard_error": 10.64
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 46.6,
+          "score": 40.7,
+          "standard_error": 11.76
+        }
+      ],
+      "display_name": "Qwen4 Max",
+      "rank": 15,
+      "rank_low": 10,
+      "rank_high": 20,
+      "source_tier": "xhigh"
+    },
+    {
+      "model_key": "meta/muse-ember-1.1",
+      "status": "ranked",
+      "tier": 3,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 52.3,
+      "variance": 36.23416257048357,
+      "standard_error": 6.02,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 90.6,
+          "score": 68.7,
+          "standard_error": 2.05
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 56.8,
+          "score": 38.3,
+          "standard_error": 10.56
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 40.1,
+          "score": 33.4,
+          "standard_error": 11.55
+        }
+      ],
+      "display_name": "Muse Ember 1.1",
+      "rank": 16,
+      "rank_low": 11,
+      "rank_high": 20,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "moonshotai/kimi-k3.1-pro",
+      "status": "ranked",
+      "tier": 3,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 50.6,
+      "variance": 35.80748109533177,
+      "standard_error": 5.98,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 91.1,
+          "score": 70.3,
+          "standard_error": 2
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 51,
+          "score": 30,
+          "standard_error": 10.66
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 38.7,
+          "score": 31.9,
+          "standard_error": 11.48
+        }
+      ],
+      "display_name": "Kimi K3.1 Pro",
+      "rank": 17,
+      "rank_low": 12,
+      "rank_high": 21,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "minimax/minimax-m4",
+      "status": "ranked",
+      "tier": 3,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 48.5,
+      "variance": 41.358622210325095,
+      "standard_error": 6.43,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 85.8,
+          "score": 52.7,
+          "standard_error": 2.46
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 60.2,
+          "score": 43.1,
+          "standard_error": 10.44
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 50.9,
+          "score": 45.4,
+          "standard_error": 11.78
+        }
+      ],
+      "display_name": "MiniMax M4",
+      "rank": 18,
+      "rank_low": 12.950000000000017,
+      "rank_high": 21,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "anthropic/claude-haiku-5.5",
+      "status": "ranked",
+      "tier": 3,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 45.1,
+      "variance": 43.08589422891017,
+      "standard_error": 6.56,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 82.4,
+          "score": 41.3,
+          "standard_error": 2.68
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 68.8,
+          "score": 55.4,
+          "standard_error": 9.88
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 47.9,
+          "score": 42.1,
+          "standard_error": 11.77
+        }
+      ],
+      "display_name": "Claude Haiku 5.5",
+      "rank": 19,
+      "rank_low": 14,
+      "rank_high": 22,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "z-ai/glm-5.4",
+      "status": "ranked",
+      "tier": 3,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 44.9,
+      "variance": 41.59955630940394,
+      "standard_error": 6.45,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 85.2,
+          "score": 50.7,
+          "standard_error": 2.5
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 60.4,
+          "score": 43.4,
+          "standard_error": 10.43
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 41.3,
+          "score": 34.8,
+          "standard_error": 11.61
+        }
+      ],
+      "display_name": "GLM-5.4",
+      "rank": 20,
+      "rank_low": 14,
+      "rank_high": 22,
+      "source_tier": "max"
+    },
+    {
+      "model_key": "mistralai/mistral-large-4-0",
+      "status": "ranked",
+      "tier": 4,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 38.7,
+      "variance": 39.59851350545108,
+      "standard_error": 6.29,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 85.2,
+          "score": 50.7,
+          "standard_error": 2.5
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 56,
+          "score": 37.1,
+          "standard_error": 10.58
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 24.7,
+          "score": 16.3,
+          "standard_error": 10.17
+        }
+      ],
+      "display_name": "Mistral Large 4",
+      "rank": 21,
+      "rank_low": 17,
+      "rank_high": 23,
+      "source_tier": "high"
+    },
+    {
+      "model_key": "x-ai/grok-4.7",
+      "status": "ranked",
+      "tier": 4,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 38.2,
+      "variance": 44.79018444172459,
+      "standard_error": 6.69,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 82.7,
+          "score": 42.3,
+          "standard_error": 2.66
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 50.3,
+          "score": 29,
+          "standard_error": 10.66
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 45.3,
+          "score": 39.2,
+          "standard_error": 11.73
+        }
+      ],
+      "display_name": "Grok 4.7",
+      "rank": 22,
+      "rank_low": 17,
+      "rank_high": 23,
+      "source_tier": "xhigh"
+    },
+    {
+      "model_key": "xiaomi/mimo-v2.6-pro",
+      "status": "ranked",
+      "tier": 4,
+      "tier_source": "livebench",
+      "tier_release": "20261216",
+      "measured_at": "2026-12-29",
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "score": 27.6,
+      "variance": 46.377277939434165,
+      "standard_error": 6.81,
+      "dimensions": [
+        {
+          "key": "reasoning",
+          "label_zh": "推理",
+          "metric": "livebench_reasoning",
+          "raw": 79.6,
+          "score": 32,
+          "standard_error": 2.84
+        },
+        {
+          "key": "coding",
+          "label_zh": "代码",
+          "metric": "livebench_coding",
+          "raw": 42,
+          "score": 17.1,
+          "standard_error": 10.52
+        },
+        {
+          "key": "agentic",
+          "label_zh": "Agent 长任务",
+          "metric": "livebench_long_agentic",
+          "raw": 36.4,
+          "score": 29.3,
+          "standard_error": 11.34
+        }
+      ],
+      "display_name": "MiMo-V2.6-Pro",
+      "rank": 23,
+      "rank_low": 21,
+      "rank_high": 23,
+      "source_tier": "high"
+    }
+  ],
+  "pending": [
+    {
+      "model_key": "anthropic/claude-mythos-5.2",
+      "status": "pending",
+      "reasons": [
+        "缺测：推理、代码、Agent 长任务",
+        "未注明 20261216 版来源实测档位"
+      ],
+      "display_name": "Claude Mythos 5.2"
+    },
+    {
+      "model_key": "baidu/ernie-5.5-flash-preview",
+      "status": "pending",
+      "reasons": [
+        "缺测：推理、代码、Agent 长任务",
+        "未注明 20261216 版来源实测档位"
+      ],
+      "display_name": "ERNIE-5.5-Flash-Preview"
+    },
+    {
+      "model_key": "google/gemini-4-argon",
+      "status": "pending",
+      "reasons": [
+        "缺测：推理、代码、Agent 长任务",
+        "未注明 20261216 版来源实测档位"
+      ],
+      "display_name": "Gemini 4 Argon"
+    },
+    {
+      "model_key": "openai/gpt-6.2-astra",
+      "status": "pending",
+      "reasons": [
+        "缺测：推理、代码、Agent 长任务",
+        "未注明 20261216 版来源实测档位"
+      ],
+      "display_name": "GPT-6.2 Astra"
+    },
+    {
+      "model_key": "stepfun/step-5",
+      "status": "pending",
+      "reasons": [
+        "缺测：推理、代码、Agent 长任务",
+        "未注明 20261216 版来源实测档位"
+      ],
+      "display_name": "Step 5"
+    },
+    {
+      "model_key": "tencent/hy4",
+      "status": "pending",
+      "reasons": [
+        "缺测：推理、代码、Agent 长任务",
+        "未注明 20261216 版来源实测档位"
+      ],
+      "display_name": "Tencent Hy4"
+    }
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "label_zh": "第 1 梯队",
+      "members": [
+        "anthropic/claude-opus-5.6",
+        "openai/gpt-6.3-astra",
+        "anthropic/claude-opus-5.5",
+        "anthropic/claude-sonnet-5.6",
+        "google/gemini-4-carbon",
+        "google/gemini-4-neon",
+        "anthropic/claude-fable-5.2"
+      ]
+    },
+    {
+      "tier": 2,
+      "label_zh": "第 2 梯队",
+      "members": [
+        "google/gemini-helium",
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6.1-terra",
+        "google/gemini-4-hydrogen",
+        "deepseek/deepseek-v4.1-flash-1214",
+        "moonshotai/kimi-k3.2-flash"
+      ]
+    },
+    {
+      "tier": 3,
+      "label_zh": "第 3 梯队",
+      "members": [
+        "qwen/qwen4-max",
+        "meta/muse-ember-1.1",
+        "moonshotai/kimi-k3.1-pro",
+        "minimax/minimax-m4",
+        "anthropic/claude-haiku-5.5",
+        "z-ai/glm-5.4"
+      ]
+    },
+    {
+      "tier": 4,
+      "label_zh": "第 4 梯队",
+      "members": [
+        "mistralai/mistral-large-4-0",
+        "x-ai/grok-4.7",
+        "xiaomi/mimo-v2.6-pro"
+      ]
+    }
+  ],
+  "summary": {
+    "ranked": 23,
+    "pending": 6,
+    "tier_sizes": [
+      7,
+      7,
+      6,
+      3
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
-import { countValidDimensions, DIMENSION_KEYS, formatContextWindow, formatMetricOrNull, getActive10dNews, getAllModels, getAllTools, getBundles, getClassifiedPerks, getRadarWeights, getSnapshotDate, NEWS_CATEGORY_LABELS, PERK_CATEGORY_LABELS, SITE_NAME, SITE_SUBTITLE } from '../lib/hub-data';
+import { countValidDimensions, DIMENSION_KEYS, formatContextWindow, formatMetricOrNull, getActive10dNews, getAllModels, getAllTools, getBundles, getClassifiedPerks, getCapabilityBoard, getRadarWeights, getSnapshotDate, NEWS_CATEGORY_LABELS, PERK_CATEGORY_LABELS, SITE_NAME, SITE_SUBTITLE } from '../lib/hub-data';
 import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../lib/icons';
 
 const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
@@ -12,6 +12,14 @@ const { evergreen, limited } = getClassifiedPerks();
 const topPerks = [...limited, ...evergreen].slice(0, 4);
 const topTools = getAllTools().slice(0, 4);
 const bundles = getBundles();
+
+const capability = getCapabilityBoard();
+const capabilityByKey = new Map(capability.rows.map((row) => [row.model_key, row]));
+const firstTier = (capability.tiers[0]?.members ?? []).map((key) => {
+  const row = capabilityByKey.get(key);
+  const model = models.find((m) => m.canonical_model_id === key);
+  return { key, name: row?.display_name ?? key, score: row?.score ?? null, slug: model?.slug ?? null };
+});
 
 const snapshotDate = getSnapshotDate();
 
@@ -28,8 +36,8 @@ const latestReleaseModel =
 
 const spotlightCards = [
   {
-    role: '01 / 综合能力领先',
-    badge: '分位总榜 #1',
+    role: '01 / 实验性综合榜',
+    badge: '实验性口径 · 仅参考',
     model: topCompositeModel,
     primaryLabel: '综合分',
     primaryScore: topCompositeModel.variants[0]?.composite_score,
@@ -182,6 +190,29 @@ const homeJsonLd = [
       在排行榜仅看关注 →
     </a>
   </div>
+
+  <!-- 能力主榜第一梯队（冻结规则 v1.1），不宣布单一冠军 -->
+  <section class="home-section tier-strip" data-reveal>
+    <div class="s-label">
+      <h2>能力主榜 · 第一梯队</h2>
+      <small>LIVEBENCH {capability.source.release} · 冻结规则 {capability.rule_version}</small>
+      <a class="s-more" href="/rankings/capability/">
+        <span>查看能力主榜</span>
+        <Fragment set:html={svgIcon('arrow', 15)} />
+      </a>
+    </div>
+    <p class="tier-strip-note">
+      同队表示现有数据分不出胜负；主榜目前只有 LiveBench 一个来源，推理不含独立数学成绩。
+    </p>
+    <ul class="tier-strip-list">
+      {firstTier.map((item) => (
+        <li>
+          {item.slug ? <a href={`/models/${item.slug}/`}>{item.name}</a> : <span>{item.name}</span>}
+          {item.score !== null && <em>{item.score.toFixed(1)}</em>}
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <!-- Layer 2: 今日选型速览 (3 列等宽) -->
   <section class="home-section" data-reveal>
