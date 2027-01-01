@@ -22,7 +22,7 @@ import {
   type ModelCard,
 } from '../../lib/hub-data';
 import { axisIndexes, radarPoint, radarShape } from '../../lib/radar';
-import { getLive2dModel } from '../../lib/live2d';
+import { getLive2dModel, getLive2dTextureHref } from '../../lib/live2d';
 import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../../lib/icons';
 
 export function getStaticPaths() {
@@ -45,6 +45,7 @@ const radarWeights = getRadarWeights();
 
 const primaryVariant = model.variants[0];
 const live2dModel = getLive2dModel(model.slug);
+const live2dTextureHref = live2dModel ? getLive2dTextureHref(live2dModel) : null;
 const validDimsCount = countValidDimensions(model);
 const peerAvgDims = computePeerAverageDims(model);
 const modelDims = DIMENSION_KEYS.map((k) => model.dimensions[k]?.score ?? null);
@@ -197,6 +198,14 @@ const CHANNEL_TYPE_LABELS = {
     { label: model.display_name, href: `/models/${model.slug}/` },
   ]}
   jsonLd={jsonLd}
+  preloadImages={live2dTextureHref ? [live2dTextureHref] : []}
+  preloadScripts={
+    live2dModel
+      ? ['/live2d/llm-live2d.js', 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js']
+      : []
+  }
+  preloadFetches={live2dModel ? [`/live2d/models/${live2dModel}/${live2dModel}.model3.json`] : []}
+  preconnectOrigins={live2dModel ? ['https://cubism.live2d.com'] : []}
 >
   <div class="md-back-row">
     <a class="md-back-link" href="/models/">
@@ -403,7 +412,7 @@ const CHANNEL_TYPE_LABELS = {
     </aside>
   </section>
 
-  {live2dModel && <script is:inline src="/live2d/llm-live2d.js"></script>}
+  {live2dModel && <script is:inline defer src="/live2d/llm-live2d.js"></script>}
 
   <!-- 中段 38% / 62% 双栏：插槽 [04] 独立雷达与三结论 + 插槽 [05] 八维深度解析 -->
   <div class="md-mid-grid">

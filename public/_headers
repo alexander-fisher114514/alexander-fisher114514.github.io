@@ -1,0 +1,35 @@
+# Cache policy template for Cloudflare Pages / Netlify-style hosts.
+#
+# IMPORTANT: GitHub Pages does NOT read this file. On GitHub Pages every response
+# (including /live2d/* and /_astro/*) is served with a fixed `Cache-Control: max-age=600`
+# and custom response headers cannot be configured. This file is a ready-to-use
+# template for when triss-tools.com is moved behind Cloudflare Pages/CDN; until then
+# it is an inert text file at the site root.
+#
+# When it does take effect:
+# - /_astro/* are content-hashed by Astro -> safe to cache for a year, immutable.
+# - Live2D textures are referenced as `texture_00.webp?v=<sha256[:8]>` from each
+#   model3.json, so a texture change produces a new URL -> safe to cache long-term.
+# - model3.json / moc3 / motions / expressions keep the 600s default (no version query),
+#   so model rig updates still propagate quickly.
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/live2d/models/*/texture_00.webp*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/live2d/models/*/*.model3.json
+  Cache-Control: public, max-age=600, must-revalidate
+
+/live2d/models/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/live2d/llm-live2d.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/*.html
+  Cache-Control: public, max-age=600, must-revalidate
