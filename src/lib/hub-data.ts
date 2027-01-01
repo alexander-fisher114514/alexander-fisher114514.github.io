@@ -631,7 +631,60 @@ export function getReferenceBoards(): ReferenceBoardsDoc {
   return readJsonSync<ReferenceBoardsDoc>('data/models/reference-boards.json');
 }
 
-export { matchArenaChineseRows, normalizeBoardName } from './board-match.js';
+export interface EpochDisplayRow {
+  model_version: string;
+  score: number;
+  mean_score: number;
+  stderr: number;
+  release_date: string;
+  organization: string;
+  log_url?: string;
+  started_at?: string;
+}
+
+export interface EpochDisplayDoc {
+  schema_version: number;
+  source: {
+    id: string;
+    name: string;
+    download_url: string;
+    page_url: string;
+    zip_sha256: string;
+    zip_bytes: number;
+    retrieved_at: string;
+    license: string;
+    license_url: string;
+    license_quote: string;
+    citation: string;
+    counted_in_capability: boolean;
+    note_zh: string;
+  };
+  factuality: {
+    board_id: string;
+    label_zh: string;
+    dataset_sha256: string;
+    dataset_rows: number;
+    metric: string;
+    grader_note: string;
+    coverage_note: string;
+    caveats: string[];
+    rows: EpochDisplayRow[];
+  };
+  math: {
+    board_id: string;
+    label_zh: string;
+    dataset_sha256: string;
+    dataset_rows: number;
+    metric: string;
+    rows: EpochDisplayRow[];
+  };
+}
+
+export function getEpochDisplay(): EpochDisplayDoc {
+  return readJsonSync<EpochDisplayDoc>('data/models/epoch-display.json');
+}
+
+export { matchArenaChineseRows, normalizeBoardName, matchEpochRows, normalizeEpochName } from './board-match.js';
 
 export function getSubscriptions(): SubscriptionsDoc {
   return readJsonSync<SubscriptionsDoc>('data/models/subscriptions.json');

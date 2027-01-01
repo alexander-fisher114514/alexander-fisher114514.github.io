@@ -1,0 +1,3724 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "epoch_ai",
+    "name": "Epoch AI · Capabilities & benchmarking",
+    "download_url": "https://epoch.ai/data/benchmark_data.zip",
+    "page_url": "https://epoch.ai/benchmarks",
+    "zip_sha256": "bd1e2ac20b267c6bc2339bd119780299d4b1b139251898e46f885cc0c5913275",
+    "zip_bytes": 2554738,
+    "retrieved_at": "2027-01-01",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.",
+    "citation": "Epoch AI, 'Capabilities & benchmarking'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/benchmarks' [online resource].",
+    "counted_in_capability": false,
+    "note_zh": "只做展示与判定：不进能力分、不进雷达、不参与梯队与名次区间。"
+  },
+  "factuality": {
+    "board_id": "simpleqa_verified_epoch",
+    "label_zh": "SimpleQA Verified（Epoch 自测）",
+    "dataset_sha256": "d97954609556c80d9ec09bd6f2e6459905c7938f0822f75f48e8c0be841ab998",
+    "dataset_rows": 128,
+    "metric": "Best score (across scorers)",
+    "grader_note": "判分由官方 GPT-4.1 autorater 按官方提示给出，属模型判分而非纯规则判分；Epoch 在官方提示上加了「不要弃答」的指令，因此数值与 Kaggle 官方榜不可直接比较。",
+    "coverage_note": "Epoch 数据包 128 行模型版本，本页只列与能力主榜严格同名的 18 款。",
+    "caveats": [
+      "来源每款只跑一次，误差取数据集 stderr 字段，本页不补算。",
+      "autorater 判分，不是纯规则客观判分；同一题集在 Kaggle 官方榜与 Epoch 的数值不可互换。",
+      "档位取 Model version 后缀（max / xhigh / high），与能力主榜的「最高可用档」需逐条核对。"
+    ],
+    "rows": [
+      {
+        "model_version": "kimi-k3.2-flash_max",
+        "score": 0.348,
+        "mean_score": 0.348,
+        "stderr": 0.0151,
+        "release_date": "2026-12-22",
+        "organization": "Moonshot",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXppLwXeBYxFqEdAcPUcLFh.eval",
+        "started_at": "2026-12-29T13:33:21.000Z"
+      },
+      {
+        "model_version": "claude-opus-5-6_max",
+        "score": 0.891,
+        "mean_score": 0.891,
+        "stderr": 0.0099,
+        "release_date": "2026-12-21",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fd5tsuHzE7Gu3UkKXDm6C5f.eval",
+        "started_at": "2026-12-21T23:14:58.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-5-6_max",
+        "score": 0.724,
+        "mean_score": 0.724,
+        "stderr": 0.0141,
+        "release_date": "2026-12-21",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPNnhoWpMf4AsU8n93S8T5X.eval",
+        "started_at": "2026-12-21T23:14:56.000Z"
+      },
+      {
+        "model_version": "gemini-helium_xhigh",
+        "score": 0.727,
+        "mean_score": 0.727,
+        "stderr": 0.0141,
+        "release_date": "2026-12-18",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkMhLupVGjSzXSGmQnomweN.eval",
+        "started_at": "2026-12-21T14:01:41.000Z"
+      },
+      {
+        "model_version": "Muse-Glimmer-1.5-30B-GGUF_xhigh",
+        "score": 0.118,
+        "mean_score": 0.118,
+        "stderr": 0.0102,
+        "release_date": "2026-12-18",
+        "organization": "Meta AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAcfp6rqiBPNcHJqMkTcMhH.eval",
+        "started_at": "2026-12-19T17:44:17.000Z"
+      },
+      {
+        "model_version": "Muse-Glimmer-1.5-30B_xhigh",
+        "score": 0.125,
+        "mean_score": 0.125,
+        "stderr": 0.0105,
+        "release_date": "2026-12-18",
+        "organization": "Meta AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3JATBPvynGjhzw5XU9Xk8w.eval",
+        "started_at": "2026-12-19T01:47:11.000Z"
+      },
+      {
+        "model_version": "mistral-5-0-flash_max",
+        "score": 0.296,
+        "mean_score": 0.296,
+        "stderr": 0.0144,
+        "release_date": "2026-12-17",
+        "organization": "Mistral AI,Nvidia",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKoWC628wMAhmW52pfPxxUf.eval",
+        "started_at": "2026-12-18T01:37:07.000Z"
+      },
+      {
+        "model_version": "mistral-5-0-nano_max",
+        "score": 0.147,
+        "mean_score": 0.147,
+        "stderr": 0.0112,
+        "release_date": "2026-12-17",
+        "organization": "Mistral AI,Nvidia",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F5mnPUXFdakBLboqhboWAsh.eval",
+        "started_at": "2026-12-18T01:36:43.000Z"
+      },
+      {
+        "model_version": "gpt-6.3-astra_max",
+        "score": 0.764,
+        "mean_score": 0.764,
+        "stderr": 0.0134,
+        "release_date": "2026-12-11",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-12-11T23:07:13.000Z"
+      },
+      {
+        "model_version": "gemma-4-31B-it-self-hosted",
+        "score": 0.109,
+        "mean_score": 0.109,
+        "stderr": 0.0099,
+        "release_date": "2026-04-02",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fb4oYaNUkP5yEZnyqT4H4k6.eval",
+        "started_at": "2026-12-11T12:20:58.000Z"
+      },
+      {
+        "model_version": "gemma-4-31B-it-qat-w4a16-ct",
+        "score": 0.102,
+        "mean_score": 0.102,
+        "stderr": 0.0096,
+        "release_date": "2026-06-05",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4HtbTZuCBojKkmLRUrxXMf.eval",
+        "started_at": "2026-12-10T22:59:00.000Z"
+      },
+      {
+        "model_version": "muse-ember-1.1_max",
+        "score": 0.296,
+        "mean_score": 0.296,
+        "stderr": 0.0144,
+        "release_date": "2026-12-08",
+        "organization": "Meta AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval",
+        "started_at": "2026-12-10T20:05:31.000Z"
+      },
+      {
+        "model_version": "hy4-fp8-modal_high",
+        "score": 0.613,
+        "mean_score": 0.613,
+        "stderr": 0.0154,
+        "release_date": "2026-11-04",
+        "organization": "Tencent",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiXaqvA7XHDizQV2i75TYwC.eval",
+        "started_at": "2026-12-09T22:56:48.000Z"
+      },
+      {
+        "model_version": "Qwen4-35B-A3B_xhigh",
+        "score": 0.129,
+        "mean_score": 0.129,
+        "stderr": 0.0106,
+        "release_date": "2026-12-04",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval",
+        "started_at": "2026-12-08T21:46:51.000Z"
+      },
+      {
+        "model_version": "flint",
+        "score": 0.069,
+        "mean_score": 0.069,
+        "stderr": 0.008,
+        "release_date": "2026-10-21",
+        "organization": "Recursive",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLf3T589zGDPoh8PrabxDPh.eval",
+        "started_at": "2026-12-03T20:09:00.000Z"
+      },
+      {
+        "model_version": "flint-int4-gguf",
+        "score": 0.073,
+        "mean_score": 0.073,
+        "stderr": 0.0082,
+        "release_date": "2026-10-21",
+        "organization": "Recursive",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY2mhcfQXzu7qru4Zew496b.eval",
+        "started_at": "2026-12-03T19:45:27.000Z"
+      },
+      {
+        "model_version": "glm-5.4_max",
+        "score": 0.37,
+        "mean_score": 0.37,
+        "stderr": 0.0153,
+        "release_date": "2026-11-23",
+        "organization": "Z.ai (Zhipu AI)",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJjagkYRRaBuoTJpLYDh9De.eval",
+        "started_at": "2026-12-03T16:41:52.000Z"
+      },
+      {
+        "model_version": "Ergo",
+        "score": 0.393,
+        "mean_score": 0.393,
+        "stderr": 0.0155,
+        "release_date": "2026-12-01",
+        "organization": "Amazon",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FauEB5bUpZzBCWLUf9rJyfv.eval",
+        "started_at": "2026-12-02T13:30:17.000Z"
+      },
+      {
+        "model_version": "qwen3.8-27b_xhigh",
+        "score": 0.097,
+        "mean_score": 0.097,
+        "stderr": 0.0094,
+        "release_date": "2026-08-14",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMm5YCJDDbSJ22vmf54BvCy.eval",
+        "started_at": "2026-12-01T16:20:36.000Z"
+      },
+      {
+        "model_version": "gpt-ada_max",
+        "score": 0.789,
+        "mean_score": 0.789,
+        "stderr": 0.0129,
+        "release_date": "2026-12-21",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-12-01T15:30:06.000Z"
+      },
+      {
+        "model_version": "gpt-6.2-sol_max",
+        "score": 0.708,
+        "mean_score": 0.708,
+        "stderr": 0.0144,
+        "release_date": "2026-11-17",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF59Jq8ubsUwmvwK7q7xUfq.eval",
+        "started_at": "2026-11-27T20:58:34.000Z"
+      },
+      {
+        "model_version": "inkling-2-mini_xhigh",
+        "score": 0.086,
+        "mean_score": 0.086,
+        "stderr": 0.0089,
+        "release_date": "2026-11-20",
+        "organization": "Thinking Machines",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBe4tQutqhefHtcCuqYBcbW.eval",
+        "started_at": "2026-11-25T20:52:51.000Z"
+      },
+      {
+        "model_version": "qwen4-max_xhigh",
+        "score": 0.541,
+        "mean_score": 0.541,
+        "stderr": 0.0158,
+        "release_date": "2026-11-16",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkJsZPr4qVFgYzKv39fBRk6.eval",
+        "started_at": "2026-11-20T18:07:43.000Z"
+      },
+      {
+        "model_version": "gemini-4-neon_xhigh",
+        "score": 0.752,
+        "mean_score": 0.752,
+        "stderr": 0.0137,
+        "release_date": "2026-11-18",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval",
+        "started_at": "2026-11-19T21:24:50.000Z"
+      },
+      {
+        "model_version": "gemini-4-hydrogen_xhigh",
+        "score": 0.709,
+        "mean_score": 0.709,
+        "stderr": 0.0144,
+        "release_date": "2026-11-12",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBTWvEjbekh8TC7kWurJnrR.eval",
+        "started_at": "2026-11-13T22:31:13.000Z"
+      },
+      {
+        "model_version": "seed-1.8_high",
+        "score": 0.208,
+        "mean_score": 0.208,
+        "stderr": 0.0128,
+        "release_date": "2025-12-18",
+        "organization": "ByteDance",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhEREnyDwz2qjvh2eKwHjJy.eval",
+        "started_at": "2026-11-09T20:09:48.000Z"
+      },
+      {
+        "model_version": "claude-fable-5-2_max",
+        "score": 0.94,
+        "mean_score": 0.94,
+        "stderr": 0.0075,
+        "release_date": "2026-11-09",
+        "organization": "Anthropic",
+        "log_url": "",
+        "started_at": "2026-11-06T01:14:45.000Z"
+      },
+      {
+        "model_version": "kimi-k3.1-pro-together_max",
+        "score": 0.622,
+        "mean_score": 0.622,
+        "stderr": 0.0153,
+        "release_date": "2026-10-23",
+        "organization": "Moonshot",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHumfsXVh5BZWuTo6Z8Gqnf.eval",
+        "started_at": "2026-11-06T00:59:23.000Z"
+      },
+      {
+        "model_version": "gemini-4-carbon_high",
+        "score": 0.777,
+        "mean_score": 0.777,
+        "stderr": 0.0132,
+        "release_date": "2026-11-10",
+        "organization": "Google DeepMind",
+        "log_url": "",
+        "started_at": "2026-11-02T23:17:42.000Z"
+      },
+      {
+        "model_version": "doubao-seed-evolving_high",
+        "score": 0.419,
+        "mean_score": 0.419,
+        "stderr": 0.0156,
+        "release_date": "2026-11-02",
+        "organization": "ByteDance",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPWieWgMJqvCcm7zkN9iYqH.eval",
+        "started_at": "2026-11-02T20:57:35.000Z"
+      },
+      {
+        "model_version": "mistral-large-4-0-oss_high",
+        "score": 0.224,
+        "mean_score": 0.224,
+        "stderr": 0.0132,
+        "release_date": "2026-10-29",
+        "organization": "Mistral AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJYSfRXRddi6hYzpnSD3G7V.eval",
+        "started_at": "2026-11-02T13:47:17.000Z"
+      },
+      {
+        "model_version": "seed-1.6",
+        "score": 0.174,
+        "mean_score": 0.174,
+        "stderr": 0.012,
+        "release_date": "2025-06-11",
+        "organization": "ByteDance",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fjn6ts6NmQFtBGauL9n5i82.eval",
+        "started_at": "2026-10-30T18:28:17.000Z"
+      },
+      {
+        "model_version": "doubao-seed-2.1-turbo-260628_high",
+        "score": 0.297,
+        "mean_score": 0.297,
+        "stderr": 0.0145,
+        "release_date": "2026-06-23",
+        "organization": "ByteDance",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9wS2NJacFaJp9tkq8FSRyF.eval",
+        "started_at": "2026-10-30T12:30:09.000Z"
+      },
+      {
+        "model_version": "doubao-seed-2.0-lite-260428_high",
+        "score": 0.315,
+        "mean_score": 0.315,
+        "stderr": 0.0147,
+        "release_date": "2026-04-28",
+        "organization": "ByteDance",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3rTiRa2THK8MWXtVJZQHxS.eval",
+        "started_at": "2026-10-28T23:55:56.000Z"
+      },
+      {
+        "model_version": "doubao-seed-2.0-pro-260215_high",
+        "score": 0.394,
+        "mean_score": 0.394,
+        "stderr": 0.0155,
+        "release_date": "2026-02-14",
+        "organization": "ByteDance",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGvNEYw523w8aUy63WpgovD.eval",
+        "started_at": "2026-10-28T23:55:39.000Z"
+      },
+      {
+        "model_version": "doubao-seed-2.1-pro-260628_high",
+        "score": 0.447,
+        "mean_score": 0.447,
+        "stderr": 0.0157,
+        "release_date": "2026-06-23",
+        "organization": "ByteDance",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7TdGnviq5zZhNSXK5nJSAL.eval",
+        "started_at": "2026-10-28T23:55:29.000Z"
+      },
+      {
+        "model_version": "gpt-6.2-astra_max",
+        "score": 0.785,
+        "mean_score": 0.785,
+        "stderr": 0.013,
+        "release_date": "2026-11-17",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-10-27T18:46:38.000Z"
+      },
+      {
+        "model_version": "gpt-6.1-terra_max",
+        "score": 0.573,
+        "mean_score": 0.573,
+        "stderr": 0.0156,
+        "release_date": "2026-10-26",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBixeio8A6SejZtUzFXFSXK.eval",
+        "started_at": "2026-10-26T20:00:37.000Z"
+      },
+      {
+        "model_version": "deepseek-v4.1-flash-1017_max",
+        "score": 0.425,
+        "mean_score": 0.425,
+        "stderr": 0.0156,
+        "release_date": "2026-10-17",
+        "organization": "DeepSeek",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEi4XWaCH5drYUnDRo2MYCW.eval",
+        "started_at": "2026-10-19T22:38:54.000Z"
+      },
+      {
+        "model_version": "Muse-Spark-Open-816B-A42B_xhigh",
+        "score": 0.566,
+        "mean_score": 0.566,
+        "stderr": 0.0157,
+        "release_date": "2026-10-15",
+        "organization": "Meta AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdNuxLdV4DWqfSvtTq6NnK8.eval",
+        "started_at": "2026-10-15T18:52:04.000Z"
+      },
+      {
+        "model_version": "gemini-4-argon_high",
+        "score": 0.76,
+        "mean_score": 0.76,
+        "stderr": 0.0135,
+        "release_date": "2026-10-13",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fiq4Y9tXpiyLP25yotySxJW.eval",
+        "started_at": "2026-10-13T17:15:14.000Z"
+      },
+      {
+        "model_version": "deepseek-v4.1-flash_max",
+        "score": 0.429,
+        "mean_score": 0.429,
+        "stderr": 0.0157,
+        "release_date": "2026-09-09",
+        "organization": "DeepSeek",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3JJ4ChNxMo8CGAh3HrKNrw.eval",
+        "started_at": "2026-10-13T12:59:33.000Z"
+      },
+      {
+        "model_version": "claude-haiku-5-5_max",
+        "score": 0.238,
+        "mean_score": 0.238,
+        "stderr": 0.0135,
+        "release_date": "2026-10-07",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNwnrUMtveqHDYB2Um4ycmA.eval",
+        "started_at": "2026-10-09T14:36:06.000Z"
+      },
+      {
+        "model_version": "mistral-large-4-0_high",
+        "score": 0.2,
+        "mean_score": 0.2,
+        "stderr": 0.0127,
+        "release_date": "2026-10-06",
+        "organization": "Mistral AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhvNNKdnzLvr9X8zVxWKcfk.eval",
+        "started_at": "2026-10-09T14:12:09.000Z"
+      },
+      {
+        "model_version": "gpt-6.1-sol_max",
+        "score": 0.739,
+        "mean_score": 0.739,
+        "stderr": 0.0139,
+        "release_date": "2026-09-29",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdfT5VD7cQug8XW6GQHyJUF.eval",
+        "started_at": "2026-09-29T22:00:34.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-5-5_max",
+        "score": 0.465,
+        "mean_score": 0.465,
+        "stderr": 0.0158,
+        "release_date": "2026-09-28",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval",
+        "started_at": "2026-09-29T15:15:14.000Z"
+      },
+      {
+        "model_version": "gpt-6-luna_max",
+        "score": 0.414,
+        "mean_score": 0.414,
+        "stderr": 0.0156,
+        "release_date": "2026-09-22",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHX9sRVWJtZiNvneALnVzs8.eval",
+        "started_at": "2026-09-22T22:14:05.000Z"
+      },
+      {
+        "model_version": "grok-4.7_xhigh",
+        "score": 0.56,
+        "mean_score": 0.56,
+        "stderr": 0.0157,
+        "release_date": "2026-09-21",
+        "organization": "xAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6izDCw5ygCLZJEKPS8jV5T.eval",
+        "started_at": "2026-09-22T21:49:22.000Z"
+      },
+      {
+        "model_version": "gpt-6-sol_max",
+        "score": 0.607,
+        "mean_score": 0.607,
+        "stderr": 0.0155,
+        "release_date": "2026-09-22",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdonMeEKBZZdqpQsojKWJEm.eval",
+        "started_at": "2026-09-22T19:59:24.000Z"
+      },
+      {
+        "model_version": "claude-opus-5-5_max",
+        "score": 0.722,
+        "mean_score": 0.722,
+        "stderr": 0.0142,
+        "release_date": "2026-09-22",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCgLfiGcNwMPVzxr8GdNUAK.eval",
+        "started_at": "2026-09-22T18:27:39.000Z"
+      },
+      {
+        "model_version": "qwen3.8-max-0902_xhigh",
+        "score": 0.473,
+        "mean_score": 0.473,
+        "stderr": 0.0158,
+        "release_date": "2026-09-01",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnBcLJJomVoeg2zh5F8Mnsu.eval",
+        "started_at": "2026-09-02T18:04:58.000Z"
+      },
+      {
+        "model_version": "gemini-3.8-flash_high",
+        "score": 0.697,
+        "mean_score": 0.697,
+        "stderr": 0.0145,
+        "release_date": "2026-09-02",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgZ4bwozTKtpmZTqnqX3a33.eval",
+        "started_at": "2026-09-02T17:15:36.000Z"
+      },
+      {
+        "model_version": "claude-fable-5-1_max",
+        "score": 0.708,
+        "mean_score": 0.708,
+        "stderr": 0.0144,
+        "release_date": "2026-09-01",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FExyL3GN8s34tizrXV3VmS3.eval",
+        "started_at": "2026-09-01T18:31:59.000Z"
+      },
+      {
+        "model_version": "gpt-4o-mini-2024-07-18",
+        "score": 0.083,
+        "mean_score": 0.083,
+        "stderr": 0.0087,
+        "release_date": "2024-07-18",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDLr586bZUHpghAf8m3GRSm.eval",
+        "started_at": "2026-08-31T22:02:07.000Z"
+      },
+      {
+        "model_version": "gpt-4o-2024-08-06",
+        "score": 0.26,
+        "mean_score": 0.26,
+        "stderr": 0.0139,
+        "release_date": "2024-08-06",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbDFqfWxMG7gLDq4Mz8PRTP.eval",
+        "started_at": "2026-08-31T22:02:02.000Z"
+      },
+      {
+        "model_version": "gpt-4.1-nano-2025-04-14",
+        "score": 0.06,
+        "mean_score": 0.06,
+        "stderr": 0.0075,
+        "release_date": "2025-04-14",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FA4JEeJR5LQfLR3Hb8z7kL2.eval",
+        "started_at": "2026-08-31T22:01:58.000Z"
+      },
+      {
+        "model_version": "gpt-4.1-mini-2025-04-14",
+        "score": 0.127,
+        "mean_score": 0.127,
+        "stderr": 0.0105,
+        "release_date": "2025-04-14",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgYV4CJTjSd7VonfzMmnwcw.eval",
+        "started_at": "2026-08-31T22:01:51.000Z"
+      },
+      {
+        "model_version": "gpt-4.1-2025-04-14",
+        "score": 0.311,
+        "mean_score": 0.311,
+        "stderr": 0.0146,
+        "release_date": "2025-04-14",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FavdYKfKUuY6EvfVdxftBE8.eval",
+        "started_at": "2026-08-31T22:01:48.000Z"
+      },
+      {
+        "model_version": "o3-mini-2025-01-31_high",
+        "score": 0.153,
+        "mean_score": 0.153,
+        "stderr": 0.0114,
+        "release_date": "2025-01-31",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUCba4H3NNtUiWXMisWnh9g.eval",
+        "started_at": "2026-08-31T22:01:45.000Z"
+      },
+      {
+        "model_version": "o1-2024-12-17_high",
+        "score": 0.411,
+        "mean_score": 0.411,
+        "stderr": 0.0156,
+        "release_date": "2024-12-17",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLQfu4ngArcgMEyQZxuR7r4.eval",
+        "started_at": "2026-08-31T22:01:34.000Z"
+      },
+      {
+        "model_version": "muse-spark-1.1",
+        "score": 0.5779,
+        "mean_score": 0.5779,
+        "stderr": 0.0157,
+        "release_date": "2026-07-09",
+        "organization": "Meta AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbCdwpRXgZtvQLYC4wA9JXr.eval",
+        "started_at": "2026-08-31T19:21:58.000Z"
+      },
+      {
+        "model_version": "claude-3-opus-20240229",
+        "score": 0.126,
+        "mean_score": 0.126,
+        "stderr": 0.0105,
+        "release_date": "2024-02-29",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNxVp4VF8uQbL5S6hx6HFRB.eval",
+        "started_at": "2026-08-31T18:18:52.000Z"
+      },
+      {
+        "model_version": "gpt-6-astra_max",
+        "score": 0.756,
+        "mean_score": 0.756,
+        "stderr": 0.0136,
+        "release_date": "2026-09-03",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPppwnX7EjXx2SeTcFN8Ujn.eval",
+        "started_at": "2026-08-30T14:57:43.000Z"
+      },
+      {
+        "model_version": "glm-5.3_max",
+        "score": 0.41,
+        "mean_score": 0.41,
+        "stderr": 0.0156,
+        "release_date": "2026-08-14",
+        "organization": "Z.ai (Zhipu AI)",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTY8R8FV7zCwByEipkqyg2P.eval",
+        "started_at": "2026-08-28T17:00:06.000Z"
+      },
+      {
+        "model_version": "qwen3.5-plus",
+        "score": 0.2535,
+        "mean_score": 0.2535,
+        "stderr": 0.0138,
+        "release_date": "2026-02-16",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjrawnM2wHFbVfJFJsap4kS.eval",
+        "started_at": "2026-08-27T21:29:42.000Z"
+      },
+      {
+        "model_version": "muse-spark-1.2_xhigh",
+        "score": 0.603,
+        "mean_score": 0.603,
+        "stderr": 0.0155,
+        "release_date": "2026-08-05",
+        "organization": "Meta AI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLLmVVvo6t23MM5yxq7ryW.eval",
+        "started_at": "2026-08-27T19:36:49.000Z"
+      },
+      {
+        "model_version": "Inkling_xhigh",
+        "score": 0.403,
+        "mean_score": 0.403,
+        "stderr": 0.0155,
+        "release_date": "2026-07-15",
+        "organization": "Thinking Machines",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbpnzC6CCi3hWuKCfqX4KEY.eval",
+        "started_at": "2026-08-27T19:36:45.000Z"
+      },
+      {
+        "model_version": "Qwen3-235B-A22B-Thinking-2507",
+        "score": 0.4044,
+        "mean_score": 0.4044,
+        "stderr": 0.0155,
+        "release_date": "2025-07-25",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4ACEC4x26HWRGiAepHGw43.eval",
+        "started_at": "2026-08-27T19:36:29.000Z"
+      },
+      {
+        "model_version": "glm-5.1",
+        "score": 0.34,
+        "mean_score": 0.34,
+        "stderr": 0.015,
+        "release_date": "2026-04-07",
+        "organization": "Z.ai (Zhipu AI)",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR2fMFAtRXah864hMifdQGV.eval",
+        "started_at": "2026-08-27T19:36:21.000Z"
+      },
+      {
+        "model_version": "inkling-small_xhigh",
+        "score": 0.191,
+        "mean_score": 0.191,
+        "stderr": 0.0124,
+        "release_date": "2026-07-15",
+        "organization": "Thinking Machines",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeJfbDKqeg9kNXFoxpeV7HG.eval",
+        "started_at": "2026-08-27T19:36:17.000Z"
+      },
+      {
+        "model_version": "kimi-k3_max",
+        "score": 0.506,
+        "mean_score": 0.506,
+        "stderr": 0.0158,
+        "release_date": "2026-07-16",
+        "organization": "Moonshot",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmZLWt2JSYvJyGhMvji7CT8.eval",
+        "started_at": "2026-08-27T19:36:12.000Z"
+      },
+      {
+        "model_version": "glm-5.2_max",
+        "score": 0.342,
+        "mean_score": 0.342,
+        "stderr": 0.015,
+        "release_date": "2026-06-16",
+        "organization": "Z.ai (Zhipu AI)",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWgjFZzojpiv54XqUhvfuUG.eval",
+        "started_at": "2026-08-27T19:36:05.000Z"
+      },
+      {
+        "model_version": "kimi-k2.7-code",
+        "score": 0.365,
+        "mean_score": 0.365,
+        "stderr": 0.0152,
+        "release_date": "2026-06-12",
+        "organization": "Moonshot",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F5AijYw5bFJtSuahnbzNo6Z.eval",
+        "started_at": "2026-08-27T19:36:03.000Z"
+      },
+      {
+        "model_version": "glm-4.7",
+        "score": 0.322,
+        "mean_score": 0.322,
+        "stderr": 0.0148,
+        "release_date": "2025-12-22",
+        "organization": "Z.ai (Zhipu AI)",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaYau6EG7CCaWVSyVq3vvQc.eval",
+        "started_at": "2026-08-27T19:36:02.000Z"
+      },
+      {
+        "model_version": "kimi-k2.5",
+        "score": 0.343,
+        "mean_score": 0.343,
+        "stderr": 0.015,
+        "release_date": "2026-01-27",
+        "organization": "Moonshot",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRbXXg4JEbTSBnzw3CMSHnD.eval",
+        "started_at": "2026-08-27T19:35:45.000Z"
+      },
+      {
+        "model_version": "qwen3.7-max",
+        "score": 0.5577,
+        "mean_score": 0.5577,
+        "stderr": 0.0157,
+        "release_date": "2026-05-19",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDMjUrG6eZEqwcQ4SqUoViu.eval",
+        "started_at": "2026-08-27T19:34:09.000Z"
+      },
+      {
+        "model_version": "qwen3.6-plus",
+        "score": 0.4414,
+        "mean_score": 0.4414,
+        "stderr": 0.0157,
+        "release_date": "2026-03-31",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4LWNorP8Fy8V8doxirNFcH.eval",
+        "started_at": "2026-08-27T19:34:06.000Z"
+      },
+      {
+        "model_version": "qwen3.6-max-preview",
+        "score": 0.52,
+        "mean_score": 0.52,
+        "stderr": 0.0158,
+        "release_date": "2026-04-20",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiyPiR8GUuyNNA6Fssziq32.eval",
+        "started_at": "2026-08-27T19:33:58.000Z"
+      },
+      {
+        "model_version": "qwen3.6-flash",
+        "score": 0.1592,
+        "mean_score": 0.1592,
+        "stderr": 0.0116,
+        "release_date": "2026-04-27",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFoMSS4FmH3VxpsvZiUJPCv.eval",
+        "started_at": "2026-08-27T19:33:42.000Z"
+      },
+      {
+        "model_version": "qwen3.5-flash",
+        "score": 0.2032,
+        "mean_score": 0.2032,
+        "stderr": 0.0127,
+        "release_date": "2026-02-25",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FK8zTckSXLKLesoLBv24TWc.eval",
+        "started_at": "2026-08-27T19:32:07.000Z"
+      },
+      {
+        "model_version": "qwen3-max-2025-09-23",
+        "score": 0.4875,
+        "mean_score": 0.4875,
+        "stderr": 0.0158,
+        "release_date": "2025-09-24",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfXG2GPt5F25tHRTPhAoZ4K.eval",
+        "started_at": "2026-08-27T19:32:02.000Z"
+      },
+      {
+        "model_version": "qwen3.8-max_xhigh",
+        "score": 0.458,
+        "mean_score": 0.458,
+        "stderr": 0.0158,
+        "release_date": "2026-08-02",
+        "organization": "Alibaba",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fbfftd5EzUK9yAekafEofvK.eval",
+        "started_at": "2026-08-27T19:30:55.000Z"
+      },
+      {
+        "model_version": "gemini-3.5-flash_high",
+        "score": 0.662,
+        "mean_score": 0.662,
+        "stderr": 0.015,
+        "release_date": "2026-05-19",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGJ6YsSuzyRD9YXe6SBwvsu.eval",
+        "started_at": "2026-08-27T19:30:35.000Z"
+      },
+      {
+        "model_version": "deepseek-v4-pro_max",
+        "score": 0.4699,
+        "mean_score": 0.4699,
+        "stderr": 0.0158,
+        "release_date": "2026-04-24",
+        "organization": "DeepSeek",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSq9xqkVTmFvELpQy9KH5TM.eval",
+        "started_at": "2026-08-27T19:30:29.000Z"
+      },
+      {
+        "model_version": "gemini-3.7-flash_high",
+        "score": 0.692,
+        "mean_score": 0.692,
+        "stderr": 0.0146,
+        "release_date": "2026-08-13",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F84ARuGyhQsjgh8umRmBvas.eval",
+        "started_at": "2026-08-27T19:30:25.000Z"
+      },
+      {
+        "model_version": "deepseek-v4-pro-0813_max",
+        "score": 0.5291,
+        "mean_score": 0.5291,
+        "stderr": 0.0158,
+        "release_date": "2026-08-13",
+        "organization": "DeepSeek",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2xfFf6KZAp2gUWYhHGkFgs.eval",
+        "started_at": "2026-08-27T19:30:20.000Z"
+      },
+      {
+        "model_version": "deepseek-v4-flash-0731_max",
+        "score": 0.3363,
+        "mean_score": 0.3363,
+        "stderr": 0.015,
+        "release_date": "2026-07-31",
+        "organization": "DeepSeek",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTqFmiGvqozt7TSZYmhgF8m.eval",
+        "started_at": "2026-08-27T19:30:16.000Z"
+      },
+      {
+        "model_version": "gemini-3.6-flash_high",
+        "score": 0.662,
+        "mean_score": 0.662,
+        "stderr": 0.015,
+        "release_date": "2026-07-21",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF83pa7Gfsb4UNVttTnS5Hk.eval",
+        "started_at": "2026-08-27T19:30:09.000Z"
+      },
+      {
+        "model_version": "gemini-3-flash-preview_high",
+        "score": 0.668,
+        "mean_score": 0.668,
+        "stderr": 0.0149,
+        "release_date": "2025-12-17",
+        "organization": "Google DeepMind",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7cc6cDCXjsPjtKt36bbeMR.eval",
+        "started_at": "2026-08-27T19:30:06.000Z"
+      },
+      {
+        "model_version": "grok-4.6_high",
+        "score": 0.493,
+        "mean_score": 0.493,
+        "stderr": 0.0158,
+        "release_date": "2026-08-12",
+        "organization": "xAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTpHYtuPG6kYZFvMK7Z6Hqj.eval",
+        "started_at": "2026-08-27T19:29:53.000Z"
+      },
+      {
+        "model_version": "grok-4.20-0309-reasoning",
+        "score": 0.302,
+        "mean_score": 0.302,
+        "stderr": 0.0145,
+        "release_date": "2026-02-17",
+        "organization": "xAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVm7khGvtdnQKGfkgAHD8q.eval",
+        "started_at": "2026-08-27T19:29:44.000Z"
+      },
+      {
+        "model_version": "grok-4.3_high",
+        "score": 0.332,
+        "mean_score": 0.332,
+        "stderr": 0.0149,
+        "release_date": "2026-04-17",
+        "organization": "xAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY39ZRp553ULpUDBV2XrBbc.eval",
+        "started_at": "2026-08-27T19:29:33.000Z"
+      },
+      {
+        "model_version": "grok-4.5_high",
+        "score": 0.483,
+        "mean_score": 0.483,
+        "stderr": 0.0158,
+        "release_date": "2026-07-08",
+        "organization": "xAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7HWW3sjRstKzb9JpcnvLaV.eval",
+        "started_at": "2026-08-27T19:29:30.000Z"
+      },
+      {
+        "model_version": "grok-4.6_xhigh",
+        "score": 0.489,
+        "mean_score": 0.489,
+        "stderr": 0.0158,
+        "release_date": "2026-08-12",
+        "organization": "xAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdKCWFaoGCWJTnD5CPWQGru.eval",
+        "started_at": "2026-08-27T19:29:19.000Z"
+      },
+      {
+        "model_version": "o4-mini-2025-04-16_low",
+        "score": 0.196,
+        "mean_score": 0.196,
+        "stderr": 0.0126,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDzky9brdTFbSoVd2zTKiUp.eval",
+        "started_at": "2026-08-27T19:29:17.000Z"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_low",
+        "score": 0.328,
+        "mean_score": 0.328,
+        "stderr": 0.0149,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCyw3GA9a64AmT4pqLAhtTF.eval",
+        "started_at": "2026-08-27T19:29:12.000Z"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_medium",
+        "score": 0.327,
+        "mean_score": 0.327,
+        "stderr": 0.0148,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fesr5dcSuHiVoteo6vZfHjP.eval",
+        "started_at": "2026-08-27T19:29:07.000Z"
+      },
+      {
+        "model_version": "o3-2025-04-16_high",
+        "score": 0.494,
+        "mean_score": 0.494,
+        "stderr": 0.0158,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCxHSa2gY7ySiPPGTZEZaRt.eval",
+        "started_at": "2026-08-27T19:28:51.000Z"
+      },
+      {
+        "model_version": "gpt-5.4-nano-2026-03-17_high",
+        "score": 0.117,
+        "mean_score": 0.117,
+        "stderr": 0.0102,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3QBsxKkbF2R2LEXTd6HDrJ.eval",
+        "started_at": "2026-08-27T19:28:50.000Z"
+      },
+      {
+        "model_version": "o4-mini-2025-04-16_high",
+        "score": 0.188,
+        "mean_score": 0.188,
+        "stderr": 0.0124,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgaGdPvvfvAw7MjP4HaVQCT.eval",
+        "started_at": "2026-08-27T19:28:50.000Z"
+      },
+      {
+        "model_version": "gpt-5-2025-08-07_high",
+        "score": 0.501,
+        "mean_score": 0.501,
+        "stderr": 0.0158,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgTLurbyKU63i2opsGkJGwh.eval",
+        "started_at": "2026-08-27T19:28:49.000Z"
+      },
+      {
+        "model_version": "gpt-5.4-mini-2026-03-17_high",
+        "score": 0.294,
+        "mean_score": 0.294,
+        "stderr": 0.0144,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZ3pjKgAULY9j9wmzQpdqZG.eval",
+        "started_at": "2026-08-27T19:28:49.000Z"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_high",
+        "score": 0.343,
+        "mean_score": 0.343,
+        "stderr": 0.015,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXp4qkZ32zjDeSYii2eQpnm.eval",
+        "started_at": "2026-08-27T19:28:37.000Z"
+      },
+      {
+        "model_version": "gpt-5.5_xhigh",
+        "score": 0.63,
+        "mean_score": 0.63,
+        "stderr": 0.0153,
+        "release_date": "2026-04-23",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTijCafTTJUFrJ6jPGvBbgq.eval",
+        "started_at": "2026-08-27T19:28:25.000Z"
+      },
+      {
+        "model_version": "gpt-5.4-pro-2026-03-05_xhigh",
+        "score": 0.463,
+        "mean_score": 0.463,
+        "stderr": 0.0158,
+        "release_date": "2026-03-05",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRfSJbuuuMkeVHQj7xrth4u.eval",
+        "started_at": "2026-08-27T19:28:24.000Z"
+      },
+      {
+        "model_version": "gpt-5.1-2025-11-13_high",
+        "score": 0.48,
+        "mean_score": 0.48,
+        "stderr": 0.0158,
+        "release_date": "2025-11-13",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQCLnRy69NBH9ip3VYtQneh.eval",
+        "started_at": "2026-08-27T19:28:24.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-4-5-20250929_59K",
+        "score": 0.307,
+        "mean_score": 0.307,
+        "stderr": 0.0146,
+        "release_date": "2025-09-29",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXQEGUQjpXupjdyKoGuSmum.eval",
+        "started_at": "2026-08-27T19:28:19.000Z"
+      },
+      {
+        "model_version": "gpt-5.4-2026-03-05_xhigh",
+        "score": 0.451,
+        "mean_score": 0.451,
+        "stderr": 0.0157,
+        "release_date": "2026-03-05",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAzCkm282PLhDdLJ8DnAQQc.eval",
+        "started_at": "2026-08-27T19:28:16.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-5_xhigh",
+        "score": 0.329,
+        "mean_score": 0.329,
+        "stderr": 0.0149,
+        "release_date": "2026-06-30",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQw4tGw38pk4sdsEehhrLSR.eval",
+        "started_at": "2026-08-27T19:28:11.000Z"
+      },
+      {
+        "model_version": "claude-opus-4-5-20251101_32K",
+        "score": 0.457,
+        "mean_score": 0.457,
+        "stderr": 0.0158,
+        "release_date": "2025-11-24",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCA5LW4phRnHSsZUGXEm8H6.eval",
+        "started_at": "2026-08-27T19:28:02.000Z"
+      },
+      {
+        "model_version": "claude-haiku-4-5-20251001_32K",
+        "score": 0.126,
+        "mean_score": 0.126,
+        "stderr": 0.0105,
+        "release_date": "2025-10-15",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVhBM9HgJ2RuSVwXriRXMVJ.eval",
+        "started_at": "2026-08-27T19:27:58.000Z"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_xhigh",
+        "score": 0.371,
+        "mean_score": 0.371,
+        "stderr": 0.0153,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE3325ytkSNYP8ez53VA4fE.eval",
+        "started_at": "2026-08-27T19:27:55.000Z"
+      },
+      {
+        "model_version": "claude-opus-4-6_max",
+        "score": 0.47,
+        "mean_score": 0.47,
+        "stderr": 0.0158,
+        "release_date": "2026-02-05",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F85fhMxLaebWtLoi6oLpTbi.eval",
+        "started_at": "2026-08-27T19:27:45.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-5_max",
+        "score": 0.337,
+        "mean_score": 0.337,
+        "stderr": 0.015,
+        "release_date": "2026-06-30",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval",
+        "started_at": "2026-08-27T19:27:42.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-4-6_max",
+        "score": 0.328,
+        "mean_score": 0.328,
+        "stderr": 0.0149,
+        "release_date": "2026-02-17",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZs5fCvNzaz8LhqgwDSAztU.eval",
+        "started_at": "2026-08-27T19:27:37.000Z"
+      },
+      {
+        "model_version": "claude-opus-4-7_xhigh",
+        "score": 0.517,
+        "mean_score": 0.517,
+        "stderr": 0.0158,
+        "release_date": "2026-04-16",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2c4rvmf5N7QXTugrFLMZ83.eval",
+        "started_at": "2026-08-27T19:27:26.000Z"
+      },
+      {
+        "model_version": "claude-opus-4-8_max",
+        "score": 0.53,
+        "mean_score": 0.53,
+        "stderr": 0.0158,
+        "release_date": "2026-05-28",
+        "organization": "Anthropic",
+        "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FViC6pxQZUVS3E9M9iEubF7.eval",
+        "started_at": "2026-08-27T19:27:24.000Z"
+      },
+      {
+        "model_version": "gpt-5.6-sol_max",
+        "score": 0.697,
+        "mean_score": 0.697,
+        "stderr": 0.0145,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-08-10T23:44:30.000Z"
+      },
+      {
+        "model_version": "gpt-5.6-terra_max",
+        "score": 0.432,
+        "mean_score": 0.432,
+        "stderr": 0.0157,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-08-10T23:44:21.000Z"
+      },
+      {
+        "model_version": "gpt-5.6-luna_max",
+        "score": 0.41,
+        "mean_score": 0.41,
+        "stderr": 0.0156,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-08-10T23:44:20.000Z"
+      },
+      {
+        "model_version": "claude-opus-5_max",
+        "score": 0.599,
+        "mean_score": 0.599,
+        "stderr": 0.0155,
+        "release_date": "2026-07-24",
+        "organization": "Anthropic",
+        "log_url": "",
+        "started_at": "2026-08-10T23:44:04.000Z"
+      },
+      {
+        "model_version": "claude-fable-5_xhigh",
+        "score": 0.707,
+        "mean_score": 0.707,
+        "stderr": 0.0144,
+        "release_date": "2026-06-09",
+        "organization": "Anthropic",
+        "log_url": "",
+        "started_at": "2026-08-10T23:44:03.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-4-6_high",
+        "score": 0.355,
+        "mean_score": 0.355,
+        "stderr": 0.0151,
+        "release_date": "2026-02-17",
+        "organization": "Anthropic",
+        "log_url": "",
+        "started_at": "2026-08-10T22:42:23.000Z"
+      },
+      {
+        "model_version": "claude-sonnet-4-5-20250929",
+        "score": 0.237,
+        "mean_score": 0.237,
+        "stderr": 0.0135,
+        "release_date": "2025-09-29",
+        "organization": "Anthropic",
+        "log_url": "",
+        "started_at": "2026-08-10T22:42:10.000Z"
+      },
+      {
+        "model_version": "gemini-3.1-pro-preview_high",
+        "score": 0.735,
+        "mean_score": 0.735,
+        "stderr": 0.014,
+        "release_date": "2026-02-19",
+        "organization": "Google DeepMind",
+        "log_url": "",
+        "started_at": "2026-08-10T21:35:39.000Z"
+      },
+      {
+        "model_version": "kimi-k2.6",
+        "score": 0.349,
+        "mean_score": 0.349,
+        "stderr": 0.0151,
+        "release_date": "2026-04-20",
+        "organization": "Moonshot",
+        "log_url": "",
+        "started_at": "2026-08-10T21:35:30.000Z"
+      },
+      {
+        "model_version": "gpt-5-mini-2025-08-07_high",
+        "score": 0.216,
+        "mean_score": 0.216,
+        "stderr": 0.013,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-08-10T21:35:29.000Z"
+      },
+      {
+        "model_version": "gpt-5-nano-2025-08-07_high",
+        "score": 0.117,
+        "mean_score": 0.117,
+        "stderr": 0.0102,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI",
+        "log_url": "",
+        "started_at": "2026-08-10T21:35:25.000Z"
+      }
+    ]
+  },
+  "math": {
+    "board_id": "otis_mock_aime_2024_2025",
+    "label_zh": "OTIS Mock AIME 2024–2025（Epoch 自测）",
+    "dataset_sha256": "51369d9e0f2e1c82c473c8f992f6d3b1431c77edf9982c98f21928c5b9dc9e0c",
+    "dataset_rows": 343,
+    "metric": "Best score (across scorers)",
+    "rows": [
+      {
+        "model_version": "claude-sonnet-5-6_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-12-21",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-5-6_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-12-21",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-helium_xhigh",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-12-18",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "Muse-Glimmer-1.5-30B-GGUF_xhigh",
+        "score": 0.9917,
+        "stderr": 0.0062,
+        "release_date": "2026-12-18",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "Muse-Glimmer-1.5-30B_xhigh",
+        "score": 0.9944,
+        "stderr": 0.0039,
+        "release_date": "2026-12-18",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "mistral-5-0-nano_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-12-17",
+        "organization": "Mistral AI,Nvidia"
+      },
+      {
+        "model_version": "mistral-5-0-flash_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-12-17",
+        "organization": "Mistral AI,Nvidia"
+      },
+      {
+        "model_version": "gpt-6.3-astra_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-12-11",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gemma-4-31B-it-self-hosted",
+        "score": 0.8444,
+        "stderr": 0.0488,
+        "release_date": "2026-04-02",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemma-4-31B-it-qat-w4a16-ct",
+        "score": 0.8167,
+        "stderr": 0.05,
+        "release_date": "2026-06-05",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "muse-ember-1.1_max",
+        "score": 0.9972,
+        "stderr": 0.0028,
+        "release_date": "2026-12-08",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "hy4-fp8-modal_high",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-11-04",
+        "organization": "Tencent"
+      },
+      {
+        "model_version": "Qwen4-35B-A3B_xhigh",
+        "score": 0.9667,
+        "stderr": 0.0156,
+        "release_date": "2026-12-04",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "inkling-2-mini_xhigh",
+        "score": 0.925,
+        "stderr": 0.0343,
+        "release_date": "2026-11-20",
+        "organization": "Thinking Machines"
+      },
+      {
+        "model_version": "flint",
+        "score": 0.825,
+        "stderr": 0.0479,
+        "release_date": "2026-10-21",
+        "organization": "Recursive"
+      },
+      {
+        "model_version": "flint-int4-gguf",
+        "score": 0.8306,
+        "stderr": 0.0472,
+        "release_date": "2026-10-21",
+        "organization": "Recursive"
+      },
+      {
+        "model_version": "glm-5.4_max",
+        "score": 0.9722,
+        "stderr": 0.0131,
+        "release_date": "2026-11-23",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "Ergo",
+        "score": 0.9722,
+        "stderr": 0.0137,
+        "release_date": "2026-12-01",
+        "organization": "Amazon"
+      },
+      {
+        "model_version": "qwen3.8-27b_xhigh",
+        "score": 0.8833,
+        "stderr": 0.0408,
+        "release_date": "2026-08-14",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-ada_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-12-21",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-6.2-sol_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-11-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "qwen4-max_xhigh",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-11-16",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gemini-4-neon_xhigh",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-11-18",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "muse-ember-1.0_max",
+        "score": 0.9889,
+        "stderr": 0.0054,
+        "release_date": "2026-11-09",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "gemini-4-hydrogen_xhigh",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-11-12",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "seed-1.8_high",
+        "score": 0.8472,
+        "stderr": 0.0451,
+        "release_date": "2025-12-18",
+        "organization": "ByteDance"
+      },
+      {
+        "model_version": "claude-fable-5-2_max",
+        "score": 0.9972,
+        "stderr": 0.0028,
+        "release_date": "2026-11-09",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "kimi-k3.1-pro-together_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-10-23",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "gemini-4-carbon_high",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-11-10",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "doubao-seed-evolving_high",
+        "score": 0.9917,
+        "stderr": 0.0047,
+        "release_date": "2026-11-02",
+        "organization": "ByteDance"
+      },
+      {
+        "model_version": "mistral-large-4-0-oss_high",
+        "score": 0.9944,
+        "stderr": 0.0039,
+        "release_date": "2026-10-29",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "seed-1.6",
+        "score": 0.6944,
+        "stderr": 0.0612,
+        "release_date": "2025-06-11",
+        "organization": "ByteDance"
+      },
+      {
+        "model_version": "doubao-seed-2.1-turbo-260628_high",
+        "score": 0.9611,
+        "stderr": 0.0248,
+        "release_date": "2026-06-23",
+        "organization": "ByteDance"
+      },
+      {
+        "model_version": "doubao-seed-2.0-pro-260215_high",
+        "score": 0.9389,
+        "stderr": 0.0274,
+        "release_date": "2026-02-14",
+        "organization": "ByteDance"
+      },
+      {
+        "model_version": "doubao-seed-2.0-lite-260428_high",
+        "score": 0.9111,
+        "stderr": 0.0361,
+        "release_date": "2026-04-28",
+        "organization": "ByteDance"
+      },
+      {
+        "model_version": "doubao-seed-2.1-pro-260628_high",
+        "score": 0.9556,
+        "stderr": 0.0292,
+        "release_date": "2026-06-23",
+        "organization": "ByteDance"
+      },
+      {
+        "model_version": "gpt-6.2-astra_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-11-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-6.1-terra_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-10-26",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "deepseek-v4.1-flash-1017_max",
+        "score": 0.9944,
+        "stderr": 0.0039,
+        "release_date": "2026-10-17",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "Muse-Spark-Open-816B-A42B_xhigh",
+        "score": 0.9806,
+        "stderr": 0.0125,
+        "release_date": "2026-10-15",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "gemini-4-argon_high",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-10-13",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "mistral-large-4-0_high",
+        "score": 0.9833,
+        "stderr": 0.0064,
+        "release_date": "2026-10-06",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "muse-wonder-1.0_max",
+        "score": 0.9944,
+        "stderr": 0.0039,
+        "release_date": "2026-10-12",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "deepseek-v4.1-flash_max",
+        "score": 0.9833,
+        "stderr": 0.0064,
+        "release_date": "2026-09-09",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "claude-haiku-5-5_xhigh",
+        "score": 0.9889,
+        "stderr": 0.0054,
+        "release_date": "2026-10-07",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-haiku-5-5_high",
+        "score": 0.9722,
+        "stderr": 0.0131,
+        "release_date": "2026-10-07",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gpt-6.1-sol_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-09-29",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-sonnet-5-5_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-09-28",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gpt-6-luna_max",
+        "score": 0.9889,
+        "stderr": 0.0067,
+        "release_date": "2026-09-22",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "grok-4.7_xhigh",
+        "score": 0.9806,
+        "stderr": 0.0143,
+        "release_date": "2026-09-21",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "gpt-6-sol_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-09-22",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-opus-5-5_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-09-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "muse-spark-1.3_xhigh",
+        "score": 0.9917,
+        "stderr": 0.0062,
+        "release_date": "2026-09-02",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "qwen3.8-max-0902_xhigh",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-09-01",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gemini-3.8-flash_high",
+        "score": 0.9889,
+        "stderr": 0.0087,
+        "release_date": "2026-09-02",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "claude-fable-5-1_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-09-01",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "granite-4.0-micro",
+        "score": 0.0278,
+        "stderr": 0.0143,
+        "release_date": "2025-10-02",
+        "organization": ""
+      },
+      {
+        "model_version": "granite-4.0-1b",
+        "score": 0.0083,
+        "stderr": 0.0047,
+        "release_date": "2025-10-28",
+        "organization": ""
+      },
+      {
+        "model_version": "qwen3.5-35b-a3b_none",
+        "score": 0.7,
+        "stderr": 0.06,
+        "release_date": "2026-02-24",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.5-35b-a3b",
+        "score": 0.5444,
+        "stderr": 0.0619,
+        "release_date": "2026-02-24",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "Qwen3-32B_none",
+        "score": 0.2306,
+        "stderr": 0.0515,
+        "release_date": "2025-04-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "Qwen3-32B",
+        "score": 0.6694,
+        "stderr": 0.0604,
+        "release_date": "2025-04-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-30b-a3b-thinking-2507",
+        "score": 0.7028,
+        "stderr": 0.0604,
+        "release_date": "2025-07-30",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-30b-a3b-instruct-2507",
+        "score": 0.6222,
+        "stderr": 0.0651,
+        "release_date": "2025-07-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "Qwen3-30B-A3B_none",
+        "score": 0.2556,
+        "stderr": 0.0521,
+        "release_date": "2025-04-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-14b_none",
+        "score": 0.2583,
+        "stderr": 0.0482,
+        "release_date": "2025-04-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen2.5-7b-instruct",
+        "score": 0.025,
+        "stderr": 0.0094,
+        "release_date": "2024-09-19",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "mistral-small-3.2-2506",
+        "score": 0.3028,
+        "stderr": 0.0578,
+        "release_date": "2025-06-20",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "mistral-small-3.1-2503",
+        "score": 0.0389,
+        "stderr": 0.0153,
+        "release_date": "2025-03-17",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "mistral-small-3-2501",
+        "score": 0.0667,
+        "stderr": 0.0268,
+        "release_date": "2025-01-30",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "Mistral-7B-Instruct-v0.3",
+        "score": 0.0028,
+        "stderr": 0.0028,
+        "release_date": "2024-05-27",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "magistral-small-2509",
+        "score": 0.2806,
+        "stderr": 0.0556,
+        "release_date": "2025-09-18",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "Llama-3.2-1B-Instruct",
+        "score": 0.0056,
+        "stderr": 0.0039,
+        "release_date": "2024-09-24",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "Meta-Llama-3-8B-Instruct",
+        "score": 0.0194,
+        "stderr": 0.0105,
+        "release_date": "2024-04-18",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "glm-4.7-flash",
+        "score": 0.5833,
+        "stderr": 0.0656,
+        "release_date": "",
+        "organization": ""
+      },
+      {
+        "model_version": "gpt-6-astra_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-09-03",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "deepseek-llm-67b-chat",
+        "score": 0.0083,
+        "stderr": 0.0047,
+        "release_date": "2023-11-29",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "seed-oss-36b-instruct",
+        "score": 0.675,
+        "stderr": 0.0632,
+        "release_date": "2025-08-20",
+        "organization": ""
+      },
+      {
+        "model_version": "qwen3.5-4b_none",
+        "score": 0.5583,
+        "stderr": 0.0616,
+        "release_date": "2026-02-24",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-4b-instruct-2507",
+        "score": 0.5222,
+        "stderr": 0.0659,
+        "release_date": "2025-08-06",
+        "organization": ""
+      },
+      {
+        "model_version": "Qwen3-30B-A3B",
+        "score": 0.6278,
+        "stderr": 0.0621,
+        "release_date": "2025-04-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-14b",
+        "score": 0.6639,
+        "stderr": 0.0619,
+        "release_date": "2025-04-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-1.7b_none",
+        "score": 0.0806,
+        "stderr": 0.0281,
+        "release_date": "2025-04-29",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gemma-4-26b-a4b-it_minimal",
+        "score": 0.8222,
+        "stderr": 0.0576,
+        "release_date": "2026-04-02",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "granite-4.0-350m",
+        "score": 0.0028,
+        "stderr": 0.0028,
+        "release_date": "2025-10-28",
+        "organization": ""
+      },
+      {
+        "model_version": "glm-4.7-flash_none",
+        "score": 0.25,
+        "stderr": 0.0495,
+        "release_date": "",
+        "organization": ""
+      },
+      {
+        "model_version": "gemma-3-4b-it",
+        "score": 0.075,
+        "stderr": 0.0276,
+        "release_date": "2025-03-12",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemma-3-1b-it",
+        "score": 0.0111,
+        "stderr": 0.0054,
+        "release_date": "2025-03-12",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemma-3-12b-it",
+        "score": 0.1667,
+        "stderr": 0.0424,
+        "release_date": "2025-03-12",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "DeepSeek-R1-Distill-Qwen-32B",
+        "score": 0.5556,
+        "stderr": 0.062,
+        "release_date": "2025-01-20",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "DeepSeek-R1-Distill-Qwen-14B",
+        "score": 0.5056,
+        "stderr": 0.0598,
+        "release_date": "2025-01-20",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "DeepSeek-R1-Distill-Qwen-1.5B",
+        "score": 0.2139,
+        "stderr": 0.0528,
+        "release_date": "2025-01-20",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "deepseek-r1-0528-qwen3-8b",
+        "score": 0.4389,
+        "stderr": 0.0677,
+        "release_date": "2025-05-28",
+        "organization": ""
+      },
+      {
+        "model_version": "QwQ-32B",
+        "score": 0.5917,
+        "stderr": 0.0635,
+        "release_date": "2025-03-05",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "Llama-3.1-8B-Instruct",
+        "score": 0.0167,
+        "stderr": 0.0094,
+        "release_date": "2024-07-23",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "qwen3.5-9B_none",
+        "score": 0.6167,
+        "stderr": 0.06,
+        "release_date": "2026-02-24",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.5-9B",
+        "score": 0.4278,
+        "stderr": 0.0653,
+        "release_date": "2026-02-24",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-8b_none",
+        "score": 0.2222,
+        "stderr": 0.0453,
+        "release_date": "2025-04-28",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3-8b",
+        "score": 0.5611,
+        "stderr": 0.0645,
+        "release_date": "2025-04-28",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gemma-3-27b-it",
+        "score": 0.225,
+        "stderr": 0.0528,
+        "release_date": "2025-03-12",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gpt-oss-20b_high",
+        "score": 0.5083,
+        "stderr": 0.0671,
+        "release_date": "2025-08-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-oss-20b_medium",
+        "score": 0.6528,
+        "stderr": 0.0593,
+        "release_date": "2025-08-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-oss-20b_low",
+        "score": 0.4028,
+        "stderr": 0.0632,
+        "release_date": "2025-08-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "glm-5.3-flash_max",
+        "score": 0.9389,
+        "stderr": 0.0216,
+        "release_date": "2026-08-20",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "glm-5.3_max",
+        "score": 0.9111,
+        "stderr": 0.0345,
+        "release_date": "2026-08-14",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "deepseek-v4-pro-0813_max",
+        "score": 0.9861,
+        "stderr": 0.0099,
+        "release_date": "2026-08-13",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "gemini-3.7-flash_high",
+        "score": 0.9722,
+        "stderr": 0.0186,
+        "release_date": "2026-08-13",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "inkling-small_xhigh",
+        "score": 0.9,
+        "stderr": 0.0396,
+        "release_date": "2026-07-15",
+        "organization": "Thinking Machines"
+      },
+      {
+        "model_version": "grok-4.6_xhigh",
+        "score": 0.9917,
+        "stderr": 0.0047,
+        "release_date": "2026-08-12",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "grok-4.6_high",
+        "score": 0.9778,
+        "stderr": 0.01,
+        "release_date": "2026-08-12",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "nemotron-3-ultra",
+        "score": 0.8667,
+        "stderr": 0.0512,
+        "release_date": "2026-06-04",
+        "organization": "Nvidia"
+      },
+      {
+        "model_version": "MiniMax-M3_none",
+        "score": 0.2667,
+        "stderr": 0.0667,
+        "release_date": "2026-06-01",
+        "organization": "MiniMax"
+      },
+      {
+        "model_version": "MiniMax-M3",
+        "score": 0.7111,
+        "stderr": 0.0683,
+        "release_date": "2026-06-01",
+        "organization": "MiniMax"
+      },
+      {
+        "model_version": "glm-5.2_none",
+        "score": 0.2889,
+        "stderr": 0.0683,
+        "release_date": "2026-06-16",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "glm-5.2_low",
+        "score": 0.7556,
+        "stderr": 0.0648,
+        "release_date": "2026-06-16",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "glm-5.1",
+        "score": 0.9333,
+        "stderr": 0.0376,
+        "release_date": "2026-04-07",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "gpt-5.4-mini-2026-03-17_xhigh",
+        "score": 0.8889,
+        "stderr": 0.0474,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.6-sol_none",
+        "score": 0.6889,
+        "stderr": 0.0698,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.5_none",
+        "score": 0.5778,
+        "stderr": 0.0745,
+        "release_date": "2026-04-23",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "kimi-k3_low",
+        "score": 0.6889,
+        "stderr": 0.0698,
+        "release_date": "2026-07-16",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "kimi-k3_high",
+        "score": 0.9333,
+        "stderr": 0.0376,
+        "release_date": "2026-07-16",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "gpt-5.6-terra_none",
+        "score": 0.5333,
+        "stderr": 0.0752,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.4-mini-2026-03-17_none",
+        "score": 0.2667,
+        "stderr": 0.0667,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "qwen3.6-max-preview",
+        "score": 0.9111,
+        "stderr": 0.0429,
+        "release_date": "2026-04-20",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-5.6-sol_low",
+        "score": 0.9556,
+        "stderr": 0.0311,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.5_low",
+        "score": 0.8444,
+        "stderr": 0.0546,
+        "release_date": "2026-04-23",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "qwen3.7-max",
+        "score": 0.9556,
+        "stderr": 0.0311,
+        "release_date": "2026-05-19",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "o3-2025-04-16_medium",
+        "score": 0.8444,
+        "stderr": 0.0546,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.1-2025-11-13_none",
+        "score": 0.3778,
+        "stderr": 0.0731,
+        "release_date": "2025-11-13",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "kimi-k2.7-code",
+        "score": 0.9556,
+        "stderr": 0.0311,
+        "release_date": "2026-06-12",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "gpt-5.6-terra_low",
+        "score": 0.8889,
+        "stderr": 0.0474,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.6-luna_none",
+        "score": 0.4,
+        "stderr": 0.0739,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "qwen3.6-plus",
+        "score": 0.9333,
+        "stderr": 0.0376,
+        "release_date": "2026-03-31",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "o4-mini-2025-04-16_medium",
+        "score": 0.7333,
+        "stderr": 0.0667,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "qwen3.6-27b",
+        "score": 0.9111,
+        "stderr": 0.0429,
+        "release_date": "2026-04-22",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.6-27b_none",
+        "score": 0.6667,
+        "stderr": 0.0711,
+        "release_date": "2026-04-22",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.5-397b-a17b",
+        "score": 0.8889,
+        "stderr": 0.0474,
+        "release_date": "2026-02-13",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.5-397b-a17b_none",
+        "score": 0.8222,
+        "stderr": 0.0576,
+        "release_date": "2026-02-13",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.5-plus",
+        "score": 0.8667,
+        "stderr": 0.0512,
+        "release_date": "2026-02-16",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gemini-3.6-flash_minimal",
+        "score": 0.8,
+        "stderr": 0.0603,
+        "release_date": "2026-07-21",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemini-3.6-flash_low",
+        "score": 0.8222,
+        "stderr": 0.0576,
+        "release_date": "2026-07-21",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "qwen3.6-35b-a3b",
+        "score": 0.8667,
+        "stderr": 0.0512,
+        "release_date": "2026-04-14",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.6-35b-a3b_none",
+        "score": 0.6889,
+        "stderr": 0.0698,
+        "release_date": "2026-04-14",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.7-plus",
+        "score": 0.9333,
+        "stderr": 0.0376,
+        "release_date": "2026-06-02",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.7-plus_none",
+        "score": 0.8,
+        "stderr": 0.0603,
+        "release_date": "2026-06-02",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.7-flash",
+        "score": 0.8667,
+        "stderr": 0.0512,
+        "release_date": "2026-07-27",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen3.7-flash_none",
+        "score": 0.7778,
+        "stderr": 0.0627,
+        "release_date": "2026-07-27",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-5.6-luna_low",
+        "score": 0.6667,
+        "stderr": 0.0711,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "qwen3.6-flash",
+        "score": 0.8444,
+        "stderr": 0.0546,
+        "release_date": "2026-04-27",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-5.4-nano-2026-03-17_none",
+        "score": 0.4667,
+        "stderr": 0.0752,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-3.5-turbo-0125",
+        "score": 0.0222,
+        "stderr": 0.0222,
+        "release_date": "2024-01-25",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "qwen3.5-flash",
+        "score": 0.8444,
+        "stderr": 0.0546,
+        "release_date": "2026-02-25",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-5-mini-2025-08-07_minimal",
+        "score": 0.5556,
+        "stderr": 0.0749,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.4-nano-2026-03-17_low",
+        "score": 0.6889,
+        "stderr": 0.0698,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gemma-4-31b-it_minimal",
+        "score": 0.7333,
+        "stderr": 0.0667,
+        "release_date": "2026-04-02",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemini-3.1-pro-preview_high",
+        "score": 0.9556,
+        "stderr": 0.0311,
+        "release_date": "2026-02-19",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "deepseek-v4-pro_none",
+        "score": 0.4667,
+        "stderr": 0.0752,
+        "release_date": "2026-04-24",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "deepseek-v4-pro_high",
+        "score": 0.9556,
+        "stderr": 0.0311,
+        "release_date": "2026-04-24",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "claude-opus-4-6_max",
+        "score": 0.9111,
+        "stderr": 0.0429,
+        "release_date": "2026-02-05",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-3.5-flash-lite_low",
+        "score": 0.6,
+        "stderr": 0.0739,
+        "release_date": "2026-07-21",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemini-3.5-flash-lite_minimal",
+        "score": 0.5111,
+        "stderr": 0.0754,
+        "release_date": "2026-07-21",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemini-3.5-flash-lite_high",
+        "score": 0.7111,
+        "stderr": 0.0683,
+        "release_date": "2026-07-21",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemini-3.5-flash_low",
+        "score": 0.8889,
+        "stderr": 0.0474,
+        "release_date": "2026-05-19",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemini-3.1-flash-lite_minimal",
+        "score": 0.3778,
+        "stderr": 0.0731,
+        "release_date": "2026-03-03",
+        "organization": "Google"
+      },
+      {
+        "model_version": "gemini-3.1-flash-lite_low",
+        "score": 0.4444,
+        "stderr": 0.0749,
+        "release_date": "2026-03-03",
+        "organization": "Google"
+      },
+      {
+        "model_version": "gemini-3.1-flash-lite_high",
+        "score": 0.8,
+        "stderr": 0.0603,
+        "release_date": "2026-03-03",
+        "organization": "Google"
+      },
+      {
+        "model_version": "gemini-3-flash-preview_high",
+        "score": 0.9556,
+        "stderr": 0.0311,
+        "release_date": "2025-12-17",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "claude-sonnet-5_max",
+        "score": 0.8,
+        "stderr": 0.0603,
+        "release_date": "2026-06-30",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-5_low",
+        "score": 0.9333,
+        "stderr": 0.0376,
+        "release_date": "2026-07-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-sonnet-4-6_max",
+        "score": 0.7111,
+        "stderr": 0.0683,
+        "release_date": "2026-02-17",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-5",
+        "score": 0.9778,
+        "stderr": 0.0222,
+        "release_date": "2026-07-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-8_none",
+        "score": 0.8444,
+        "stderr": 0.0546,
+        "release_date": "2026-05-28",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-8_low",
+        "score": 0.9778,
+        "stderr": 0.0222,
+        "release_date": "2026-05-28",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-7_max",
+        "score": 0.8667,
+        "stderr": 0.0512,
+        "release_date": "2026-04-16",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-fable-5_low",
+        "score": 0.9778,
+        "stderr": 0.0222,
+        "release_date": "2026-06-09",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-fable-5_high",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-06-09",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "magistral-small-2506",
+        "score": 0.3,
+        "stderr": 0.0592,
+        "release_date": "2025-06-10",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "Inkling_xhigh",
+        "score": 0.8889,
+        "stderr": 0.0392,
+        "release_date": "2026-07-15",
+        "organization": "Thinking Machines"
+      },
+      {
+        "model_version": "qwen3.8-max_xhigh",
+        "score": 0.9944,
+        "stderr": 0.0039,
+        "release_date": "2026-08-02",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-5.5-instant",
+        "score": 0.6806,
+        "stderr": 0.0621,
+        "release_date": "2026-05-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "deepseek-v4-flash-0731_max",
+        "score": 0.9444,
+        "stderr": 0.0209,
+        "release_date": "2026-07-31",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "gemini-3.6-flash_high",
+        "score": 0.9417,
+        "stderr": 0.0309,
+        "release_date": "2026-07-21",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "claude-opus-5_max",
+        "score": 0.9889,
+        "stderr": 0.0111,
+        "release_date": "2026-07-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "o3-mini-2025-01-31_low",
+        "score": 0.4444,
+        "stderr": 0.0749,
+        "release_date": "2025-01-31",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5-2025-08-07_minimal",
+        "score": 0.4667,
+        "stderr": 0.0752,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "kimi-k3_max",
+        "score": 0.9722,
+        "stderr": 0.0112,
+        "release_date": "2026-07-16",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "deepseek-chat",
+        "score": 0.4889,
+        "stderr": 0.0754,
+        "release_date": "2025-12-01",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "o1-2024-12-17_low",
+        "score": 0.5333,
+        "stderr": 0.0752,
+        "release_date": "2024-12-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "o1-2024-12-17_high",
+        "score": 0.7333,
+        "stderr": 0.0667,
+        "release_date": "2024-12-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "o3-2025-04-16_low",
+        "score": 0.6,
+        "stderr": 0.0739,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.4-2026-03-05_medium",
+        "score": 0.9556,
+        "stderr": 0.0311,
+        "release_date": "2026-03-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.4-2026-03-05_none",
+        "score": 0.5778,
+        "stderr": 0.0745,
+        "release_date": "2026-03-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.4-2026-03-05_high",
+        "score": 0.9778,
+        "stderr": 0.0222,
+        "release_date": "2026-03-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.4-2026-03-05_low",
+        "score": 0.8444,
+        "stderr": 0.0546,
+        "release_date": "2026-03-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gemini-3.5-flash_minimal",
+        "score": 0.8,
+        "stderr": 0.0603,
+        "release_date": "2026-05-19",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gpt-5-nano-2025-08-07_low",
+        "score": 0.4667,
+        "stderr": 0.0752,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-sonnet-4-6_high",
+        "score": 0.7556,
+        "stderr": 0.0648,
+        "release_date": "2026-02-17",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gpt-5-nano-2025-08-07_minimal",
+        "score": 0.3556,
+        "stderr": 0.0722,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_none",
+        "score": 0.6222,
+        "stderr": 0.0731,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-sonnet-4-6_medium",
+        "score": 0.8222,
+        "stderr": 0.0576,
+        "release_date": "2026-02-17",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "o4-mini-2025-04-16_low",
+        "score": 0.5778,
+        "stderr": 0.0745,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "grok-4.20-0309-reasoning",
+        "score": 0.9222,
+        "stderr": 0.0328,
+        "release_date": "2026-02-17",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "gpt-5.6-terra_max",
+        "score": 0.9972,
+        "stderr": 0.0028,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.6-luna_max",
+        "score": 0.9833,
+        "stderr": 0.0117,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.6-sol_max",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-07-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "grok-4.5_high",
+        "score": 0.9778,
+        "stderr": 0.0127,
+        "release_date": "2026-07-08",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "claude-sonnet-5_xhigh",
+        "score": 0.9472,
+        "stderr": 0.0226,
+        "release_date": "2026-06-30",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "glm-5.2_max",
+        "score": 0.8639,
+        "stderr": 0.0422,
+        "release_date": "2026-06-16",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "grok-4.3_high",
+        "score": 0.9333,
+        "stderr": 0.0304,
+        "release_date": "2026-04-17",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "deepseek-v4-pro_max",
+        "score": 0.9667,
+        "stderr": 0.02,
+        "release_date": "2026-04-24",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "claude-fable-5_max",
+        "score": 0.9972,
+        "stderr": 0.0028,
+        "release_date": "2026-06-09",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-8_max",
+        "score": 0.9833,
+        "stderr": 0.0141,
+        "release_date": "2026-05-28",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-3.5-flash_high",
+        "score": 0.9556,
+        "stderr": 0.0267,
+        "release_date": "2026-05-19",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "kimi-k2.6",
+        "score": 0.9611,
+        "stderr": 0.0238,
+        "release_date": "2026-04-20",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "gpt-5.5-pro-pre-release_xhigh",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-04-23",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.5-pre-release_xhigh",
+        "score": 1,
+        "stderr": 0,
+        "release_date": "2026-04-23",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-opus-4-7_xhigh",
+        "score": 0.978,
+        "stderr": 0.022,
+        "release_date": "2026-04-16",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gpt-5.4-mini-2026-03-17_high",
+        "score": 0.8722,
+        "stderr": 0.0425,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.4-nano-2026-03-17_high",
+        "score": 0.8778,
+        "stderr": 0.0394,
+        "release_date": "2026-03-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "muse-spark",
+        "score": 0.889,
+        "stderr": 0.047,
+        "release_date": "2026-04-08",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "gpt-5.4-2026-03-05_xhigh",
+        "score": 0.953,
+        "stderr": 0.032,
+        "release_date": "2026-03-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-sonnet-4-6_32K",
+        "score": 0.8579,
+        "stderr": 0.0454,
+        "release_date": "2026-02-17",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-3.1-pro-preview",
+        "score": 0.956,
+        "stderr": 0.031,
+        "release_date": "2026-02-19",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "glm-5",
+        "score": 0.8,
+        "stderr": 0.06,
+        "release_date": "2026-02-11",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "claude-opus-4-6_64K",
+        "score": 0.9444,
+        "stderr": 0.0282,
+        "release_date": "2026-02-05",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-6_32K",
+        "score": 0.9306,
+        "stderr": 0.0334,
+        "release_date": "2026-02-05",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "fireworks/kimi-k2p5",
+        "score": 0.922,
+        "stderr": 0.039,
+        "release_date": "2026-01-27",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "glm-4.7",
+        "score": 0.8333,
+        "stderr": 0.0477,
+        "release_date": "2025-12-22",
+        "organization": "Z.ai (Zhipu AI)"
+      },
+      {
+        "model_version": "gemini-3-flash-preview",
+        "score": 0.9278,
+        "stderr": 0.0352,
+        "release_date": "2025-12-17",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "deepseek-reasoner",
+        "score": 0.8782,
+        "stderr": 0.0413,
+        "release_date": "2025-12-01",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_xhigh",
+        "score": 0.961,
+        "stderr": 0.027,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "openai/gpt-oss-120b_high",
+        "score": 0.8889,
+        "stderr": 0.0446,
+        "release_date": "2025-08-05",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_medium",
+        "score": 0.9389,
+        "stderr": 0.0307,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_high",
+        "score": 0.9611,
+        "stderr": 0.026,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5.2-2025-12-11_low",
+        "score": 0.7889,
+        "stderr": 0.0501,
+        "release_date": "2025-12-11",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "Qwen3-235B-A22B-Thinking-2507",
+        "score": 0.8667,
+        "stderr": 0.0512,
+        "release_date": "2025-07-25",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-5.1-2025-11-13_low",
+        "score": 0.6389,
+        "stderr": 0.0588,
+        "release_date": "2025-11-13",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-opus-4-5-20251101",
+        "score": 0.4806,
+        "stderr": 0.0641,
+        "release_date": "2025-11-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-5-20251101_32K",
+        "score": 0.8611,
+        "stderr": 0.0426,
+        "release_date": "2025-11-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-5-20251101_16K",
+        "score": 0.8167,
+        "stderr": 0.0502,
+        "release_date": "2025-11-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-3-pro-preview",
+        "score": 0.9139,
+        "stderr": 0.0366,
+        "release_date": "2025-11-18",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gpt-5.1-2025-11-13_medium",
+        "score": 0.8556,
+        "stderr": 0.0439,
+        "release_date": "2025-11-13",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gemini-2.5-pro",
+        "score": 0.8472,
+        "stderr": 0.0481,
+        "release_date": "2025-06-17",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gpt-5.1-2025-11-13_high",
+        "score": 0.8861,
+        "stderr": 0.0405,
+        "release_date": "2025-11-13",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "kimi-k2-thinking-turbo",
+        "score": 0.8306,
+        "stderr": 0.0482,
+        "release_date": "2025-11-06",
+        "organization": "Moonshot"
+      },
+      {
+        "model_version": "gpt-5-nano-2025-08-07_high",
+        "score": 0.8111,
+        "stderr": 0.0463,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5-mini-2025-08-07_high",
+        "score": 0.8667,
+        "stderr": 0.0429,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5-2025-08-07_high",
+        "score": 0.9139,
+        "stderr": 0.0366,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-sonnet-4-5-20250929_59K",
+        "score": 0.7778,
+        "stderr": 0.0627,
+        "release_date": "2025-09-29",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-sonnet-4-5-20250929_16K",
+        "score": 0.7111,
+        "stderr": 0.0683,
+        "release_date": "2025-09-29",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gpt-4-0613",
+        "score": 0.0111,
+        "stderr": 0.0054,
+        "release_date": "2023-06-13",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-4-0314",
+        "score": 0.0056,
+        "stderr": 0.0039,
+        "release_date": "2023-03-14",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-haiku-4-5-20251001_32K",
+        "score": 0.6667,
+        "stderr": 0.0711,
+        "release_date": "2025-10-15",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-sonnet-4-5-20250929_32K",
+        "score": 0.7778,
+        "stderr": 0.0627,
+        "release_date": "2025-09-29",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-haiku-4-5-20251001",
+        "score": 0.3583,
+        "stderr": 0.0624,
+        "release_date": "2025-10-15",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "qwen3-max-2025-09-23",
+        "score": 0.7333,
+        "stderr": 0.0591,
+        "release_date": "2025-09-24",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "claude-sonnet-4-5-20250929",
+        "score": 0.3556,
+        "stderr": 0.0722,
+        "release_date": "2025-09-29",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gpt-5-2025-08-07_medium",
+        "score": 0.8722,
+        "stderr": 0.0388,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5-mini-2025-08-07_medium",
+        "score": 0.7833,
+        "stderr": 0.0479,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-5-nano-2025-08-07_medium",
+        "score": 0.7417,
+        "stderr": 0.0523,
+        "release_date": "2025-08-07",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-opus-4-1-20250805_27K",
+        "score": 0.6889,
+        "stderr": 0.0698,
+        "release_date": "2025-08-05",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-1-20250805_16K",
+        "score": 0.6444,
+        "stderr": 0.0722,
+        "release_date": "2025-08-05",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-1-20250805",
+        "score": 0.4,
+        "stderr": 0.0739,
+        "release_date": "2025-08-05",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gpt-4o-mini-2024-07-18",
+        "score": 0.0694,
+        "stderr": 0.0274,
+        "release_date": "2024-07-18",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "DeepSeek-R1-0528",
+        "score": 0.6639,
+        "stderr": 0.0491,
+        "release_date": "2025-05-28",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "claude-opus-4-20250514_27K",
+        "score": 0.6444,
+        "stderr": 0.0722,
+        "release_date": "2025-05-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-sonnet-4-20250514_59K",
+        "score": 0.6889,
+        "stderr": 0.0698,
+        "release_date": "2025-05-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-sonnet-4-20250514_32K",
+        "score": 0.7111,
+        "stderr": 0.0683,
+        "release_date": "2025-05-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-20250514_16K",
+        "score": 0.6,
+        "stderr": 0.0739,
+        "release_date": "2025-05-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-sonnet-4-20250514_16K",
+        "score": 0.5333,
+        "stderr": 0.0752,
+        "release_date": "2025-05-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-opus-4-20250514",
+        "score": 0.4222,
+        "stderr": 0.0745,
+        "release_date": "2025-05-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-sonnet-4-20250514",
+        "score": 0.2889,
+        "stderr": 0.0683,
+        "release_date": "2025-05-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-2.5-flash-preview-05-20",
+        "score": 0.7083,
+        "stderr": 0.0572,
+        "release_date": "2025-05-20",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "mistral-medium-2505",
+        "score": 0.3222,
+        "stderr": 0.0597,
+        "release_date": "2025-05-07",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "gemini-2.5-flash-preview-04-17",
+        "score": 0.7306,
+        "stderr": 0.0553,
+        "release_date": "2025-04-17",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "o4-mini-2025-04-16_high",
+        "score": 0.8167,
+        "stderr": 0.0469,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "o3-2025-04-16_high",
+        "score": 0.8389,
+        "stderr": 0.0438,
+        "release_date": "2025-04-16",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-4.1-nano-2025-04-14",
+        "score": 0.2889,
+        "stderr": 0.0597,
+        "release_date": "2025-04-14",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-4.1-mini-2025-04-14",
+        "score": 0.4472,
+        "stderr": 0.0615,
+        "release_date": "2025-04-14",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-4.1-2025-04-14",
+        "score": 0.3833,
+        "stderr": 0.0632,
+        "release_date": "2025-04-14",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "grok-3-mini-beta_low",
+        "score": 0.6222,
+        "stderr": 0.0731,
+        "release_date": "2025-04-09",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "grok-3-mini-beta_high",
+        "score": 0.7778,
+        "stderr": 0.0627,
+        "release_date": "2025-04-09",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "grok-3-beta",
+        "score": 0.5556,
+        "stderr": 0.0749,
+        "release_date": "2025-04-09",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+        "score": 0.2056,
+        "stderr": 0.0495,
+        "release_date": "2025-04-05",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "Llama-4-Scout-17B-16E-Instruct",
+        "score": 0.0778,
+        "stderr": 0.0301,
+        "release_date": "2025-04-05",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "qwen-turbo-2024-11-01",
+        "score": 0.0611,
+        "stderr": 0.0223,
+        "release_date": "2024-11-01",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen-plus-2025-01-25",
+        "score": 0.1778,
+        "stderr": 0.0436,
+        "release_date": "2025-01-25",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "qwen-max-2025-01-25",
+        "score": 0.1611,
+        "stderr": 0.041,
+        "release_date": "2025-01-25",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "Hermes-2-Theta-Llama-3-70B",
+        "score": 0.025,
+        "stderr": 0.0123,
+        "release_date": "2024-06-20",
+        "organization": "Nous Research,Arcee AI"
+      },
+      {
+        "model_version": "DeepSeek-V3-0324",
+        "score": 0.3778,
+        "stderr": 0.0624,
+        "release_date": "2025-03-24",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "mistral-small-2501",
+        "score": 0.0528,
+        "stderr": 0.0259,
+        "release_date": "2025-01-25",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "mistral-small-2503",
+        "score": 0.0583,
+        "stderr": 0.0227,
+        "release_date": "2025-03-17",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "claude-3-7-sonnet-20250219_64K",
+        "score": 0.5778,
+        "stderr": 0.0745,
+        "release_date": "2025-02-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-3-7-sonnet-20250219_32K",
+        "score": 0.5333,
+        "stderr": 0.0752,
+        "release_date": "2025-02-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "Llama-3.1-Tulu-3-70B-DPO",
+        "score": 0.0444,
+        "stderr": 0.0183,
+        "release_date": "2024-11-21",
+        "organization": "Allen Institute for AI,University of Washington"
+      },
+      {
+        "model_version": "gemma-2-27b-it",
+        "score": 0.0139,
+        "stderr": 0.0091,
+        "release_date": "2024-06-24",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gemma-2-9b-it",
+        "score": 0.0056,
+        "stderr": 0.0039,
+        "release_date": "2024-06-24",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "DeepSeek-R1-Distill-Llama-70B",
+        "score": 0.5139,
+        "stderr": 0.0605,
+        "release_date": "2025-01-20",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "claude-2.1",
+        "score": 0.0194,
+        "stderr": 0.0105,
+        "release_date": "2023-11-21",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-2.0",
+        "score": 0.025,
+        "stderr": 0.0152,
+        "release_date": "2023-07-11",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-2.0-flash-thinking-exp-01-21",
+        "score": 0.5778,
+        "stderr": 0.0745,
+        "release_date": "2025-01-21",
+        "organization": "Google DeepMind,Google"
+      },
+      {
+        "model_version": "o1-preview-2024-09-12",
+        "score": 0.3111,
+        "stderr": 0.0698,
+        "release_date": "2024-09-12",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "o1-mini-2024-09-12_high",
+        "score": 0.4694,
+        "stderr": 0.0646,
+        "release_date": "2024-09-12",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "o1-mini-2024-09-12_medium",
+        "score": 0.4472,
+        "stderr": 0.0631,
+        "release_date": "2024-09-12",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-4.5-preview-2025-02-27",
+        "score": 0.3778,
+        "stderr": 0.0731,
+        "release_date": "2025-02-27",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "o3-mini-2025-01-31_high",
+        "score": 0.7694,
+        "stderr": 0.0524,
+        "release_date": "2025-01-31",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gpt-4-turbo-2024-04-09",
+        "score": 0.0667,
+        "stderr": 0.024,
+        "release_date": "2024-04-09",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "o1-2024-12-17_medium",
+        "score": 0.7333,
+        "stderr": 0.0667,
+        "release_date": "2024-12-17",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "claude-3-7-sonnet-20250219_16K",
+        "score": 0.4667,
+        "stderr": 0.0752,
+        "release_date": "2025-02-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "DeepSeek-R1",
+        "score": 0.5333,
+        "stderr": 0.0752,
+        "release_date": "2025-01-20",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "Meta-Llama-3-70B-Instruct",
+        "score": 0.0431,
+        "stderr": 0.0219,
+        "release_date": "2024-04-18",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "gemini-1.5-pro-001",
+        "score": 0.0681,
+        "stderr": 0.0189,
+        "release_date": "2024-05-14",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "grok-2-1212",
+        "score": 0.1153,
+        "stderr": 0.0338,
+        "release_date": "2024-12-12",
+        "organization": "xAI"
+      },
+      {
+        "model_version": "Llama-3.3-70B-Instruct",
+        "score": 0.0514,
+        "stderr": 0.0236,
+        "release_date": "2024-12-06",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "Llama-3.2-90B-Vision-Instruct",
+        "score": 0.0264,
+        "stderr": 0.0094,
+        "release_date": "2024-09-24",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "Llama-2-70b-chat-hf",
+        "score": 0,
+        "stderr": 0,
+        "release_date": "2023-07-18",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "claude-3-5-sonnet-20240620",
+        "score": 0.0653,
+        "stderr": 0.0223,
+        "release_date": "2024-06-20",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-1.5-pro-002",
+        "score": 0.2306,
+        "stderr": 0.0519,
+        "release_date": "2024-09-24",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "gpt-4o-2024-08-06",
+        "score": 0.0639,
+        "stderr": 0.0256,
+        "release_date": "2024-08-06",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gemini-1.5-flash-002",
+        "score": 0.1625,
+        "stderr": 0.0411,
+        "release_date": "2024-09-24",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "qwen2.5-32b-instruct",
+        "score": 0.0736,
+        "stderr": 0.0214,
+        "release_date": "2024-09-17",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "mistral-large-2402",
+        "score": 0.0194,
+        "stderr": 0.0095,
+        "release_date": "2024-02-26",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "gemini-1.5-flash-8b-001",
+        "score": 0.0458,
+        "stderr": 0.0201,
+        "release_date": "2024-10-03",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "mistral-large-2411",
+        "score": 0.0778,
+        "stderr": 0.0247,
+        "release_date": "2024-11-18",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "claude-3-sonnet-20240229",
+        "score": 0.025,
+        "stderr": 0.0195,
+        "release_date": "2024-02-29",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "DeepSeek-V3",
+        "score": 0.1583,
+        "stderr": 0.0434,
+        "release_date": "2024-12-26",
+        "organization": "DeepSeek"
+      },
+      {
+        "model_version": "gemini-1.0-pro-001",
+        "score": 0.0111,
+        "stderr": 0.0061,
+        "release_date": "2023-12-13",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "Llama-3.1-405B-Instruct",
+        "score": 0.0972,
+        "stderr": 0.0322,
+        "release_date": "2024-07-23",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "claude-3-7-sonnet-20250219",
+        "score": 0.2194,
+        "stderr": 0.0482,
+        "release_date": "2025-02-24",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-3-5-sonnet-20241022",
+        "score": 0.0847,
+        "stderr": 0.0264,
+        "release_date": "2024-10-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "qwen2.5-72b-instruct",
+        "score": 0.0806,
+        "stderr": 0.0261,
+        "release_date": "2024-09-19",
+        "organization": "Alibaba"
+      },
+      {
+        "model_version": "gpt-4o-2024-05-13",
+        "score": 0.0625,
+        "stderr": 0.0232,
+        "release_date": "2024-05-13",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "Llama-3.1-70B-Instruct",
+        "score": 0.0361,
+        "stderr": 0.0169,
+        "release_date": "2024-07-23",
+        "organization": "Meta AI"
+      },
+      {
+        "model_version": "claude-3-5-haiku-20241022",
+        "score": 0.0431,
+        "stderr": 0.0162,
+        "release_date": "2024-10-22",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "gemini-1.5-flash-001",
+        "score": 0.0389,
+        "stderr": 0.0144,
+        "release_date": "2024-05-23",
+        "organization": "Google DeepMind"
+      },
+      {
+        "model_version": "claude-3-haiku-20240307",
+        "score": 0.0181,
+        "stderr": 0.0081,
+        "release_date": "2024-03-07",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "claude-3-opus-20240229",
+        "score": 0.0472,
+        "stderr": 0.0196,
+        "release_date": "2024-02-29",
+        "organization": "Anthropic"
+      },
+      {
+        "model_version": "o3-mini-2025-01-31_medium",
+        "score": 0.6389,
+        "stderr": 0.0604,
+        "release_date": "2025-01-31",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "phi-4",
+        "score": 0.1375,
+        "stderr": 0.037,
+        "release_date": "2024-12-12",
+        "organization": "Microsoft Research"
+      },
+      {
+        "model_version": "gpt-4o-2024-11-20",
+        "score": 0.0625,
+        "stderr": 0.0242,
+        "release_date": "2024-11-20",
+        "organization": "OpenAI"
+      },
+      {
+        "model_version": "gemini-2.0-flash-001",
+        "score": 0.3111,
+        "stderr": 0.0631,
+        "release_date": "2025-02-05",
+        "organization": "Google DeepMind,Google"
+      },
+      {
+        "model_version": "mistral-large-2407",
+        "score": 0.0847,
+        "stderr": 0.0247,
+        "release_date": "2024-07-24",
+        "organization": "Mistral AI"
+      },
+      {
+        "model_version": "grok-4-0709",
+        "score": 0.84,
+        "stderr": 0.05,
+        "release_date": "2025-07-09",
+        "organization": "xAI"
+      }
+    ]
+  }
+}
