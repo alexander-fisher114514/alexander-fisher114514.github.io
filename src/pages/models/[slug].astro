@@ -315,7 +315,9 @@ const CHANNEL_TYPE_LABELS = {
         </div>
         <div class="md-stat-item">
           <small>能力梯队</small>
-          <strong>{model.ranking?.capability_tier ?? '暂定榜'}</strong>
+          <strong>
+            {model.ranking?.capability_tier ? `第 ${model.ranking.capability_tier} 梯队` : '暂定榜'}
+          </strong>
           <span>同一梯队表示现有数据分不出胜负</span>
         </div>
         <div class="md-stat-item">
