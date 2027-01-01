@@ -99,10 +99,14 @@ sources:
       dataset: "lmarena-ai/leaderboard-dataset"
       web: "https://arena.ai/leaderboard"
       parquet: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet"
+      parquet_style_control_chinese: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text_style_control/latest-00000-of-00001.parquet"
+    category_filter: "chinese"
     license: "CC-BY-4.0"
     commercial_ok: true
     attribution_required: true
     compare_constraint: "same_publish_date_only"
+    web_scraping: "forbidden"
+    notes: "中文偏好榜只取 HF 数据集的 text_style_control/latest 且 category=chinese；不抓 arena.ai 网页（其 Terms of Use 禁抓取、禁商业利用）。数据可商用，须署名并标明改动。"
 
   - id: livebench
     tier: P1

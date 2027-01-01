@@ -5,12 +5,15 @@
 ## 分工
 
 - 查找 agents：查公开成绩，不评价，不推算。
-- DS 通过 opencode 写代码。
-- 验收由 OpenHands 负责；OpenHands 自己编写的批次，须在干净检出上独立复算并出具验收记录。
-- 合并由用户决定。
+- **OpenHands：定规则 + 写代码 + 验收**（兼写兼验，一个角色走完）。自己写的批次，须在干净检出上独立复算并留验收记录。
+- DS 通过 opencode 写代码（按需分工，不是必经环节）。
+- 合并由 OpenHands 执行，用户保留否决权。
 - 用户：在各方之间转达，做最终决定。
 
-分工变更记录：2027-01-01，验收不再限定“没有参与编写的 agent”，改由 OpenHands 验收，编写者须在干净检出上独立复算并留验收记录。理由：用户决定由 OpenHands 兼写兼验，少转一手。标尺、权重、门槛未变。
+分工变更记录：
+
+- 2027-01-01：验收不再限定「没有参与编写的 agent」，改由 OpenHands 验收，编写者须在干净检出上独立复算并留验收记录。理由：用户决定由 OpenHands 兼写兼验，少转一手。
+- 2027-01-02：OpenHands 的角色由「只定规则和验收」改为「定规则 + 写代码 + 验收」，不再等 DS 转手。理由：用户明确要求，且转手会丢掉上下文。标尺、权重、门槛未变。
 
 ## 冻结规则 v1.1
 
@@ -141,15 +144,16 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 测试：删掉旧榜断言（含上下文 log10 与在线率），新增“旧榜必须消失”“卡片带能力分”断言；雷达测试改 7 轴。
 - [x] 验证：`npm run test` 69 passed / 0 failed；`npm run build` A5 PASS（cards=29 measurements=414 nulls=152 leaderboards=177），57 页；`npm run check` 0 errors / 0 warnings / 17 hints。
 
-### 第三批：外部参考（2027-01-02 验收后开工）
+### 第三批：外部参考（2027-01-02 已完成，OpenHands 兼写兼验）
 
 查找结果已验收，判定见「数据来源判定」表。本批**不新增计分维度**，冻结规则 v1.2 的标尺、权重、门槛全部不动。
 
-- [ ] Arena 中文偏好榜单独成榜：新页面 `/rankings/arena-chinese/`，数据取 HF `lmarena-ai/leaderboard-dataset` 的 `text_style_control` / `latest` / `category=chinese`，快照文件须记 revision SHA 与 `leaderboard_publish_date`。显示 rating、95% CI、票数、榜内名次、模型许可、数据集许可与署名。主榜命中 18 款，缺 5 款（DeepSeek V4.1 Flash 1214、Qwen4 Max、GLM-5.4、Kimi K3.2 Flash、Muse Ember 1.1）写「未上榜」，不估算、不用近名版本顶替。页面注明「偏好投票，不是客观准确率」且不计入能力分。
-- [ ] 只抓 HF 数据集，不抓 arena.ai 网页。
-- [ ] 仅展示区（不计分、不进雷达）：ReLE 高考客观子榜（标「许可未找到，仅引用公开数值并署名链接」「无样本数与误差」）、Roboflow Vision Evals（标「仅视觉 OCR/检测，非通用多模态」「单次运行无误差」「须署名 + 读取日期」）。
-- [ ] 数学：页面写明「暂无同时满足客观判分、覆盖 ≥70%、许可注明的公开数学基准，故不计入」；不得用 OTIS / FrontierMath / MathArena 代替。
-- [ ] 测试覆盖：缺测写未上榜、仅展示来源不影响能力分与梯队、署名与许可字段存在、旧版/Preview 不顶替正式型号。
+- [x] Arena 中文偏好榜单独成榜：新页面 `/rankings/arena-chinese/`，数据取 HF `lmarena-ai/leaderboard-dataset` 的 `text_style_control` / `latest` / `category=chinese`，快照文件须记 revision SHA 与 `leaderboard_publish_date`。显示 rating、95% CI、票数、榜内名次、模型许可、数据集许可与署名。主榜命中 18 款，缺 5 款（DeepSeek V4.1 Flash 1214、Qwen4 Max、GLM-5.4、Kimi K3.2 Flash、Muse Ember 1.1）写「未上榜」，不估算、不用近名版本顶替。页面注明「偏好投票，不是客观准确率」且不计入能力分。
+- [x] 只抓 HF 数据集，不抓 arena.ai 网页（`scripts/fetch-arena-chinese.mjs`，`npm run data:arena`）。
+- [x] 仅展示区（不计分、不进雷达，`/rankings/reference/`）：ReLE 高考客观子榜（标「许可未找到，仅引用公开数值并署名链接」「无样本数与误差」）、Roboflow Vision Evals（标「仅视觉 OCR/检测，非通用多模态」「单次运行无误差」「须署名 + 读取日期」）。
+- [x] 数学：页面写明「暂无同时满足客观判分、覆盖 ≥70%、许可注明的公开数学基准，故不计入」；不得用 OTIS / FrontierMath / MathArena 代替。
+- [x] 测试覆盖：缺测写未上榜、仅展示来源不影响能力分与梯队、署名与许可字段存在、旧版/Preview 不顶替正式型号（`scripts/arena-chinese.test.mjs`，13 条）。
+- [x] 验收（2027-01-02，干净检出）：`npm run test` 82 passed / 0 failed；`npm run build` A5 PASS，59 页；`npm run check` 0 errors / 0 warnings。Arena 快照 408 行、revision `8226a72a`、发布日 2026-12-28；主榜对齐 18/23，缺 5 款写「未上榜」。
 
 ### 第四批：暂不开工
 

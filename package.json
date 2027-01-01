@@ -13,18 +13,20 @@
     "data:fetch": "node ./scripts/fetch-public-sources.mjs",
     "data:normalize": "node ./scripts/normalize-models.mjs",
     "data:cards": "node ./scripts/build-model-cards.mjs",
-    "data:refresh": "npm run data:fetch && npm run data:normalize && npm run data:cards && npm run data:rankings",
+    "data:refresh": "npm run data:fetch && npm run data:normalize && npm run data:cards && npm run data:rankings && npm run data:arena",
     "data:validate": "node ./scripts/qa-a5.mjs",
     "data:validate:dist": "node ./scripts/qa-a5.mjs --check-dist",
     "test:data": "node --test ./scripts/data-foundation.test.mjs",
     "test:radar": "node --test ./scripts/radar.test.mjs",
-    "test": "npm run test:data && npm run test:radar && npm run test:ranking && npm run test:benchmark-pairs && npm run test:capability",
+    "test": "npm run test:data && npm run test:radar && npm run test:ranking && npm run test:benchmark-pairs && npm run test:capability && npm run test:arena",
     "data:rankings": "node ./scripts/build-rankings.mjs",
     "data:capability": "node ./scripts/capability-board.mjs",
     "test:ranking": "node --test ./scripts/ranking.test.mjs",
     "test:deepseek": "node --test ./scripts/pipeline/deepseek-assist.test.mjs",
     "test:benchmark-pairs": "node --test ./scripts/benchmark-pairs.test.mjs",
-    "test:capability": "node --test ./scripts/capability-board.test.mjs"
+    "test:capability": "node --test ./scripts/capability-board.test.mjs",
+    "data:arena": "node ./scripts/fetch-arena-chinese.mjs",
+    "test:arena": "node --test ./scripts/arena-chinese.test.mjs"
   },
   "dependencies": {
     "astro": "^5.7.10"

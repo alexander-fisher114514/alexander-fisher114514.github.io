@@ -17,6 +17,8 @@ export const GET: APIRoute = ({ site }) => {
     `- [首页](${base}/): 今日模型速览、七维能力雷达预览、近 10 天要闻与场景省钱起步套装`,
     `- [模型库对比总台](${base}/models/): ${models.length} 款模型七维能力雷达工作台、场景权重切换与月成本测算`,
     `- [模型榜单](${base}/rankings/): 能力主榜（LiveBench 推理 50% / 代码 25% / Agent 长任务 25%，固定标尺含误差与梯队）与六个单维分项同源榜；旧综合榜与纯 LLM 榜已于 v1.2 下线`,
+    `- [Arena 中文偏好榜](${base}/rankings/arena-chinese/): 中文人类偏好投票（风格控制），单独展示，不计入能力分`,
+    `- [外部参考](${base}/rankings/reference/): 只展示不计分的来源（ReLE 高考客观子榜、Roboflow 视觉 OCR）与数学基准不上榜的理由`,
     `- [AI 动态雷达](${base}/news/): 近 10 天高信号动态与实操迁移建议`,
     `- [模型异动日志](${base}/news/changes/): 降价、新权重释出与旧接口退场时间轴`,
     `- [GitHub 开源工具库](${base}/tools/): ${tools.length} 个精选开源项目及部署算力配套`,

@@ -112,8 +112,15 @@ function logoFor(provider: string | null): string {
   />
 
   <p class="rk-capability-link" data-reveal>
-    按冻结规则 v1.1 单独计算的能力主榜已上线：只用 LiveBench 推理、代码、Agent 长任务三项，附误差、梯队与名次区间，
+    按冻结规则 v1.2 单独计算的能力主榜：只用 LiveBench 推理、代码、Agent 长任务三项，附误差、梯队与名次区间，
     <a href="/rankings/capability/">查看能力主榜 →</a>
+  </p>
+
+  <p class="rk-capability-link" data-reveal>
+    Arena 中文偏好榜已单独成榜（人类偏好投票，不计入能力分）：
+    <a href="/rankings/arena-chinese/">查看 Arena 中文偏好榜 →</a>
+    ｜只展示不计分的外部来源与数学基准说明：
+    <a href="/rankings/reference/">查看外部参考 →</a>
   </p>
 
   <section class="rk-top-grid" aria-label="榜单速览">
@@ -121,11 +128,12 @@ function logoFor(provider: string | null): string {
       <span class="rk-kicker">[01] 能力主榜</span>
       <h2>LiveBench 推理 50% · 代码 25% · Agent 长任务 25%</h2>
       <p style="margin-top:2px">
-        冻结规则 v1.1 的绝对标尺（70–100 / 30–100 / 10–100），附单维标准误、梯队与名次区间；三项缺一即进暂定榜，不给总分与名次。
+        冻结规则 v1.2 的绝对标尺（70–100 / 30–100 / 10–100），附单维标准误、梯队与名次区间；三项缺一即进暂定榜，不给总分与名次。
       </p>
       <div class="rk-formula-line">
         <a class="rk-chip rk-chip--accent" href="/rankings/capability/">查看能力主榜 →</a>
         <span class="rk-chip">固定标尺</span>
+        <a class="rk-chip" href="/rankings/arena-chinese/">Arena 中文偏好榜 →</a>
         <span class="rk-chip">含误差</span>
       </div>
     </article>
