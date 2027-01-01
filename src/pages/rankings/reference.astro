@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import '../../styles/models.css';
+import '../../styles/rankings.css';
+import { SITE_NAME, getAllModels, getReferenceBoards, getSnapshotDate } from '../../lib/hub-data';
+
+const doc = getReferenceBoards();
+const snapshotDate = getSnapshotDate();
+const models = getAllModels();
+const slugByKey = new Map(models.map((m) => [m.canonical_model_id, m.slug]));
+const slugFor = (name: string, cid?: string | null) => {
+  if (cid && slugByKey.has(cid)) return slugByKey.get(cid);
+  const hit = models.find((m) => m.display_name === name);
+  return hit?.slug;
+};
+const [rele, roboflow] = doc.boards;
+const math = doc.math_status;
+---
+
+<BaseLayout
+  title={`外部参考（仅展示，不计分） | ${SITE_NAME}`}
+  description="只展示、不计分的外部基准：ReLE 高考客观子榜、Roboflow 视觉 OCR，以及数学基准为何不上榜的说明。"
+  canonicalPath="/rankings/reference/"
+  lastVerifiedAt={snapshotDate}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '榜单', href: '/rankings/' },
+    { label: '外部参考', href: '/rankings/reference/' },
+  ]}
+>
+  <PageHeader
+    kicker="REFERENCE / DISPLAY ONLY"
+    title="外部参考"
+    description="这些来源只展示原始数值，不计入能力分、不进雷达、不参与梯队与名次区间。每一条都标了它为什么不能计分。"
+    snapshotDate={snapshotDate}
+    extraMeta={[`${doc.boards.length} 个来源`, '全部不计分']}
+  />
+
+  <section class="rf-note" data-reveal>
+    <p>{doc.note_zh}</p>
+  </section>
+
+  <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">{rele.label_zh}</h2>
+    <p class="rf-meta">
+      {rele.source_name} · {rele.release} · 实测日 {rele.measured_at} · 判分：{rele.scoring}
+    </p>
+    <p class="rf-meta">{rele.coverage_note}</p>
+    <table class="rf-table">
+      <thead>
+        <tr>
+          <th scope="col">模型</th>
+          <th scope="col">高考总（准确率）</th>
+          <th scope="col">榜内名次</th>
+          <th scope="col">语文</th>
+          <th scope="col">数学</th>
+          <th scope="col">物理</th>
+          <th scope="col">历史</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rele.rows.map((row) => {
+          const slug = slugFor(row.display_name);
+          return (
+            <tr>
+              <td>{slug ? <a href={`/models/${slug}/`}>{row.display_name}</a> : row.display_name}</td>
+              <td class="rf-score">{row.total_score?.toFixed(1)}%</td>
+              <td class="rf-num">#{row.total_rank}</td>
+              {['2025高考语文', '2025高考数学', '2025高考物理', '2025高考历史'].map((subject) => {
+                const value = row.subjects?.[subject];
+                return (
+                  <td class="rf-sub">
+                    {value ? `${value[0].toFixed(1)}%` : '未找到'}
+                    {value ? <span class="rf-rank">#{value[1]}</span> : null}
+                  </td>
+                );
+              })}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    <ul class="rf-caveats">
+      {rele.caveats.map((item) => <li>{item}</li>)}
+      <li>
+        <strong>许可：{rele.license}</strong>。{rele.license_note}
+      </li>
+    </ul>
+    <p class="rf-link">
+      <a href={rele.source_url} rel="nofollow noopener" target="_blank">原始榜单 →</a>
+    </p>
+  </section>
+
+  <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">{roboflow.label_zh}</h2>
+    <p class="rf-meta">
+      {roboflow.source_name} · {roboflow.release} · 实测日 {roboflow.measured_at} · 判分：{roboflow.scoring}
+    </p>
+    <p class="rf-meta">{roboflow.coverage_note}</p>
+    <table class="rf-table">
+      <thead>
+        <tr>
+          <th scope="col">模型</th>
+          <th scope="col">OCR overall</th>
+          <th scope="col">榜内名次</th>
+          <th scope="col">档位</th>
+          <th scope="col">样本</th>
+        </tr>
+      </thead>
+      <tbody>
+        {roboflow.rows
+          .slice()
+          .sort((a, b) => (b.raw_score ?? 0) - (a.raw_score ?? 0))
+          .map((row) => {
+            const slug = slugFor(row.display_name, row.canonical_model_id);
+            return (
+              <tr>
+                <td>{slug ? <a href={`/models/${slug}/`}>{row.display_name}</a> : row.display_name}</td>
+                <td class="rf-score">{row.raw_score?.toFixed(2)}%</td>
+                <td class="rf-num">#{row.board_rank}<span class="rf-rank">/{row.board_total}</span></td>
+                <td class="rf-tier">{row.tier}</td>
+                <td class="rf-sample">{row.sample}</td>
+              </tr>
+            );
+          })}
+      </tbody>
+    </table>
+    <p class="rf-meta">未覆盖（{roboflow.missing.length} 款）：{roboflow.missing.join('、')}</p>
+    <ul class="rf-caveats">
+      {roboflow.caveats.map((item) => <li>{item}</li>)}
+      <li>
+        <strong>许可：{roboflow.license}</strong>。{roboflow.license_note}
+      </li>
+    </ul>
+    <p class="rf-link">
+      <a href={roboflow.source_url} rel="nofollow noopener" target="_blank">原始榜单 →</a>
+      {' · '}
+      <a href={roboflow.repo_url} rel="nofollow noopener" target="_blank">原始数据仓库 →</a>
+    </p>
+  </section>
+
+  <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">数学：{math.verdict}</h2>
+    <p class="rf-meta">{math.reason}</p>
+    <table class="rf-table">
+      <thead>
+        <tr>
+          <th scope="col">被评估的来源</th>
+          <th scope="col">覆盖能力主榜</th>
+          <th scope="col">不采用的原因</th>
+        </tr>
+      </thead>
+      <tbody>
+        {math.considered.map((item) => (
+          <tr>
+            <td>{item.source}</td>
+            <td class="rf-num">{item.coverage}</td>
+            <td class="rf-reason">{item.rejected_because}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="rf-meta">
+      因此能力主榜的推理维度只含 LiveBench 通用推理，不含独立数学成绩；等有来源同时满足四项门槛后再单列。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .rf-note {
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line, #23262b);
+    border-radius: 14px;
+    background: var(--panel, #101215);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .rf-note p {
+    margin: 0;
+    color: var(--muted, #9aa3ad);
+  }
+  .rf-board {
+    margin-bottom: 2.2rem;
+  }
+  .rf-h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+  .rf-meta {
+    margin: 0 0 0.7rem;
+    font-size: 0.82rem;
+    color: var(--muted, #9aa3ad);
+    line-height: 1.65;
+  }
+  .rf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .rf-table th,
+  .rf-table td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--line, #23262b);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .rf-table th {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted, #9aa3ad);
+    font-weight: 500;
+  }
+  .rf-score {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .rf-num,
+  .rf-sub {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .rf-rank {
+    margin-left: 0.3rem;
+    font-size: 0.75em;
+    color: var(--muted, #9aa3ad);
+  }
+  .rf-tier,
+  .rf-sample,
+  .rf-reason {
+    color: var(--muted, #9aa3ad);
+    font-size: 0.95em;
+  }
+  .rf-caveats {
+    margin: 0.7rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--muted, #9aa3ad);
+  }
+  .rf-link {
+    margin: 0.6rem 0 0;
+    font-size: 0.82rem;
+  }
+</style>

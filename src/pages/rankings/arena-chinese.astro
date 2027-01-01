@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import '../../styles/models.css';
+import '../../styles/rankings.css';
+import {
+  SITE_NAME,
+  getAllModels,
+  getArenaChinese,
+  getCapabilityBoard,
+  getSnapshotDate,
+  matchArenaChineseRows,
+} from '../../lib/hub-data';
+
+const board = getArenaChinese();
+const capability = getCapabilityBoard();
+const snapshotDate = getSnapshotDate();
+const models = getAllModels();
+const slugByKey = new Map(models.map((m) => [m.canonical_model_id, m.slug]));
+
+const mainBoardNames = capability.rows.map((row) => row.display_name);
+const { matched, missing } = matchArenaChineseRows(board, mainBoardNames);
+const capabilityRank = new Map(capability.rows.map((row) => [row.display_name, row]));
+
+const fmt = (value: number) => value.toFixed(2);
+const ci = (row: { rating_lower: number; rating_upper: number }) =>
+  `${row.rating_lower.toFixed(1)}–${row.rating_upper.toFixed(1)}`;
+const votes = (value: number | null) => (value === null ? '未注明' : value.toLocaleString('en-US'));
+const coveragePct = Math.round((matched.length / mainBoardNames.length) * 100);
+---
+
+<BaseLayout
+  title={`Arena 中文偏好榜（${board.config} / ${board.category}） | ${SITE_NAME}`}
+  description={`Arena 中文偏好榜：人类偏好投票的 Bradley–Terry 评分，风格控制校正，${board.row_count} 款，发布日 ${board.publish_date}。单独展示，不计入能力分。`}
+  canonicalPath="/rankings/arena-chinese/"
+  lastVerifiedAt={snapshotDate}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '榜单', href: '/rankings/' },
+    { label: 'Arena 中文偏好榜', href: '/rankings/arena-chinese/' },
+  ]}
+>
+  <PageHeader
+    kicker="ARENA / CHINESE · STYLE CONTROL"
+    title="Arena 中文偏好榜"
+    description={`${board.row_count} 款模型的中文人类偏好评分，风格控制校正。这是偏好投票，不是客观答对率；单独成榜，不计入能力分、不进雷达。`}
+    snapshotDate={snapshotDate}
+    extraMeta={[
+      `发布日 ${board.publish_date}`,
+      `主榜命中 ${matched.length}/${mainBoardNames.length}（${coveragePct}%）`,
+      `许可 ${board.license}`,
+    ]}
+  />
+
+  <section class="acz-notes" data-reveal>
+    <p>{board.note_zh}</p>
+    <p>
+      数据源：<a href={board.dataset_url} rel="nofollow noopener" target="_blank">{board.dataset}</a>
+      的 <code>{board.config}</code> / <code>{board.split}</code> / <code>category={board.category}</code>，
+      发布日 {board.publish_date}，数据集 revision <code>{board.revision?.slice(0, 12)}</code>。
+      只读 HF 数据集，不抓 arena.ai 网页（其服务条款禁止抓取与商业利用）。
+    </p>
+    <p>
+      许可 <a href={board.license_url} rel="nofollow noopener" target="_blank">{board.license}</a>：
+      须署名并标明改动。{board.attribution}
+    </p>
+    <p>
+      「档位」取模型名括号内标注（Max / xHigh / High / Medium …）；未标注写「未标注」。
+      同一模型的不同档位是不同配置，不合并。
+    </p>
+  </section>
+
+  <section class="acz-section" data-reveal>
+    <h2 class="acz-h2">与能力主榜对齐（{matched.length} 款）</h2>
+    <p class="acz-note">
+      按模型全名严格匹配，不合并近名版本。两榜口径不同：左边是 LiveBench 客观分，右边是人类偏好分，不可互相换算。
+    </p>
+    <table class="acz-table">
+      <thead>
+        <tr>
+          <th scope="col">能力主榜名次</th>
+          <th scope="col">模型</th>
+          <th scope="col">Arena 名次</th>
+          <th scope="col">Arena 分</th>
+          <th scope="col">95% CI</th>
+          <th scope="col">票数</th>
+          <th scope="col">档位</th>
+        </tr>
+      </thead>
+      <tbody>
+        {matched
+          .slice()
+          .sort((a, b) => a.row.rank - b.row.rank)
+          .map(({ name, row }) => {
+            const cap = capabilityRank.get(name);
+            const slug = cap ? slugByKey.get(cap.model_key) : undefined;
+            return (
+              <tr>
+                <td class="acz-num">{cap ? `#${cap.rank}` : '暂定榜'}</td>
+                <td>{slug ? <a href={`/models/${slug}/`}>{name}</a> : name}</td>
+                <td class="acz-num">#{row.rank}</td>
+                <td class="acz-score">
+                  <strong>{fmt(row.rating)}</strong>
+                  <span class="acz-sub">±{((row.rating_upper - row.rating_lower) / 2).toFixed(1)}</span>
+                </td>
+                <td class="acz-ci">{ci(row)}</td>
+                <td class="acz-num">{votes(row.vote_count)}</td>
+                <td class="acz-tier">{row.tier ?? '未标注'}</td>
+              </tr>
+            );
+          })}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="acz-section" data-reveal>
+    <h2 class="acz-h2">未上榜（{missing.length} 款）</h2>
+    <p class="acz-note">
+      这些模型在 {board.category} 分类下没有同名行。按规则不估算、不用近名版本顶替，因此本榜没有它们的分数。
+    </p>
+    <ul class="acz-missing">
+      {missing.map((name) => <li>{name} <span class="acz-sub">未找到</span></li>)}
+    </ul>
+  </section>
+
+  <section class="acz-section" data-reveal>
+    <h2 class="acz-h2">全量（{board.row_count} 款）</h2>
+    <details class="acz-details">
+      <summary>展开全部 {board.row_count} 行</summary>
+      <table class="acz-table acz-table-full">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">模型</th>
+            <th scope="col">机构</th>
+            <th scope="col">Arena 分</th>
+            <th scope="col">95% CI</th>
+            <th scope="col">票数</th>
+            <th scope="col">档位</th>
+            <th scope="col">模型许可</th>
+          </tr>
+        </thead>
+        <tbody>
+          {board.rows.map((row) => (
+            <tr>
+              <td class="acz-num">{row.rank}</td>
+              <td>{row.model_name}</td>
+              <td class="acz-org">{row.organization ?? '未注明'}</td>
+              <td class="acz-score">{fmt(row.rating)}</td>
+              <td class="acz-ci">{ci(row)}</td>
+              <td class="acz-num">{votes(row.vote_count)}</td>
+              <td class="acz-tier">{row.tier ?? '未标注'}</td>
+              <td class="acz-org">{row.model_license ?? '未注明'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="acz-meta" data-reveal>
+    <h2 class="acz-h2">口径</h2>
+    <ul class="acz-list">
+      <li>分数是人类偏好投票拟合的 Bradley–Terry / Elo 式评分，经风格控制校正；不是单选题答对率。</li>
+      <li>95% CI 取数据集 <code>rating_lower</code> / <code>rating_upper</code>；票数是该模型在本分类的总对战数。</li>
+      <li>本榜不计入能力分、不进雷达、不参与梯队与名次区间；能力排名只看 <a href="/rankings/capability/">能力主榜</a>。</li>
+      <li>数学基准暂无符合条件的公开来源，因此不计入任何榜单；详见 <a href="/rankings/capability/">能力主榜</a> 的口径说明。</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .acz-notes {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line, #23262b);
+    border-radius: 14px;
+    background: var(--panel, #101215);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .acz-notes p {
+    margin: 0;
+    color: var(--muted, #9aa3ad);
+  }
+  .acz-notes code {
+    font-size: 0.8em;
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .acz-section {
+    margin-bottom: 2rem;
+  }
+  .acz-h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.6rem;
+  }
+  .acz-note {
+    margin: 0 0 0.8rem;
+    font-size: 0.82rem;
+    color: var(--muted, #9aa3ad);
+    line-height: 1.65;
+  }
+  .acz-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .acz-table th,
+  .acz-table td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--line, #23262b);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .acz-table th {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted, #9aa3ad);
+    font-weight: 500;
+  }
+  .acz-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .acz-score strong {
+    font-variant-numeric: tabular-nums;
+  }
+  .acz-sub {
+    margin-left: 0.3rem;
+    font-size: 0.75em;
+    color: var(--muted, #9aa3ad);
+  }
+  .acz-ci {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted, #9aa3ad);
+    white-space: nowrap;
+  }
+  .acz-tier,
+  .acz-org {
+    color: var(--muted, #9aa3ad);
+  }
+  .acz-missing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.84rem;
+  }
+  .acz-details summary {
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: var(--accent, #7cc4ff);
+    margin-bottom: 0.6rem;
+  }
+  .acz-table-full {
+    font-size: 0.78rem;
+  }
+  .acz-meta {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line, #23262b);
+    border-radius: 14px;
+    background: var(--panel, #101215);
+  }
+  .acz-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: var(--muted, #9aa3ad);
+  }
+</style>

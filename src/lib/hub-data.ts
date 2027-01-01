@@ -538,6 +538,101 @@ export function getCapabilityBoard(): CapabilityBoardDoc {
   return readJsonSync<CapabilityBoardDoc>('data/models/capability.json');
 }
 
+export interface ArenaChineseRow {
+  model_name: string;
+  base_name: string;
+  tier: string | null;
+  organization: string | null;
+  model_license: string | null;
+  rank: number;
+  rating: number;
+  rating_lower: number;
+  rating_upper: number;
+  variance: number;
+  vote_count: number | null;
+}
+
+export interface ArenaChineseDoc {
+  schema_version: number;
+  board_id: string;
+  label_zh: string;
+  counted_in_capability: boolean;
+  category: string;
+  config: string;
+  split: string;
+  dataset: string;
+  dataset_url: string;
+  parquet_url: string;
+  parquet_sha256: string;
+  parquet_bytes: number;
+  revision: string | null;
+  dataset_last_modified: string | null;
+  publish_date: string;
+  license: string;
+  license_url: string;
+  attribution: string;
+  note_zh: string;
+  row_count: number;
+  rows: ArenaChineseRow[];
+}
+
+export function getArenaChinese(): ArenaChineseDoc {
+  return readJsonSync<ArenaChineseDoc>('data/models/arena-chinese.json');
+}
+
+export interface ReferenceBoardRow {
+  display_name: string;
+  canonical_model_id?: string | null;
+  raw_name?: string;
+  metric?: string;
+  raw_score?: number | null;
+  total_score?: number | null;
+  total_rank?: number | null;
+  board_rank?: number | null;
+  board_total?: number | null;
+  tier?: string;
+  sample?: string;
+  measured_at?: string;
+  source_url?: string;
+  subjects?: Record<string, [number, number]>;
+}
+
+export interface ReferenceBoard {
+  board_id: string;
+  label_zh: string;
+  counted_in_capability: boolean;
+  source_name: string;
+  source_url: string;
+  repo_url?: string;
+  release: string;
+  measured_at: string;
+  license: string;
+  license_note: string;
+  scoring: string;
+  coverage_note: string;
+  caveats: string[];
+  rows: ReferenceBoardRow[];
+  missing: string[];
+}
+
+export interface ReferenceBoardsDoc {
+  schema_version: number;
+  note_zh: string;
+  boards: ReferenceBoard[];
+  math_status: {
+    dimension: string;
+    verdict: string;
+    reason: string;
+    considered: { source: string; coverage: string; rejected_because: string }[];
+  };
+}
+
+export function getReferenceBoards(): ReferenceBoardsDoc {
+  return readJsonSync<ReferenceBoardsDoc>('data/models/reference-boards.json');
+}
+
+export { matchArenaChineseRows, normalizeBoardName } from './board-match.js';
+
 export function getSubscriptions(): SubscriptionsDoc {
   return readJsonSync<SubscriptionsDoc>('data/models/subscriptions.json');
 }
