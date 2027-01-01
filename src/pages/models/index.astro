@@ -72,8 +72,8 @@ const defaultCompare = [
 ---
 
 <BaseLayout
-  title={`模型库与八维对比工作台 (${models.length} 款实测归一化) | ${SITE_NAME}`}
-  description="在同一快照日期下对比 29 款主流 AI 大模型的八维归一化能力、首字延迟、吞吐速率与单任务真实成本，支持 URL 状态分享与高清对比卡片导出。"
+  title={`模型库与七维对比工作台 (${models.length} 款实测归一化) | ${SITE_NAME}`}
+  description="在同一快照日期下对比 29 款主流 AI 大模型的七维能力归一化、首字延迟、吞吐速率与单任务真实成本，支持 URL 状态分享与高清对比卡片导出。"
   canonicalPath="/models/"
   activeNav="models"
   wide={true}
@@ -85,7 +85,7 @@ const defaultCompare = [
 >
   <PageHeader
     kicker="MODEL INDEX / 01"
-    title="模型库与八维对比总台"
+    title="模型库与七维对比总台"
     description="所有分值由公开商用基准与官方渠道单价按 P5–P95 分位数动态驱动；缺失公开测量的维度诚实保留「暂无公开实测」，绝不补零。"
     snapshotDate={snapshotDate}
     extraMeta={[
@@ -124,7 +124,7 @@ const defaultCompare = [
   <div class="mc-mobile-capsules" id="mc-mobile-capsules" aria-label="已选对比模型"></div>
 
   <!-- 桌面三栏对比工作台 (260px | 1fr | 320px) -->
-  <section class="mc-workbench" id="mc-workbench" aria-label="多模型八维雷达对比工作台">
+  <section class="mc-workbench" id="mc-workbench" aria-label="多模型七维能力雷达对比工作台">
     <!-- 左栏 260px: 模型检索与勾选 -->
     <aside class="panel mc-picker">
       <div class="mc-panel-head">
@@ -152,7 +152,7 @@ const defaultCompare = [
       <div class="mc-pick-scroll" id="mc-pick-list"></div>
     </aside>
 
-    <!-- 中栏 1fr: 八维能力雷达主区 -->
+    <!-- 中栏 1fr: 七维能力雷达主区 -->
     <div class="panel mc-stage" id="mc-radar-stage">
       <div>
         <div class="mc-panel-head">
@@ -187,7 +187,7 @@ const defaultCompare = [
           class="mc-radar-svg"
           viewBox="-35 0 490 340"
           role="img"
-          aria-label="多模型八维能力对比雷达图"
+          aria-label="多模型七维能力对比雷达图"
         ></svg>
       </div>
 
