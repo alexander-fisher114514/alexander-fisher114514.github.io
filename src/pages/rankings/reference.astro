@@ -3,9 +3,31 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import '../../styles/models.css';
 import '../../styles/rankings.css';
-import { SITE_NAME, getAllModels, getReferenceBoards, getSnapshotDate } from '../../lib/hub-data';
+import {
+  SITE_NAME,
+  getAllModels,
+  getCapabilityBoard,
+  getEpochDisplay,
+  getReferenceBoards,
+  getSnapshotDate,
+  matchEpochRows,
+} from '../../lib/hub-data';
 
 const doc = getReferenceBoards();
+const epoch = getEpochDisplay();
+const capability = getCapabilityBoard();
+const boardNames = capability.rows.map((row) => row.display_name);
+const factuality = matchEpochRows(epoch.factuality.rows, boardNames);
+const mathEpoch = matchEpochRows(epoch.math.rows, boardNames);
+const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
+const factualitySpread = factuality.matched.length
+  ? [
+      Math.min(...factuality.matched.map((item) => item.row.score)),
+      Math.max(...factuality.matched.map((item) => item.row.score)),
+    ]
+  : [0, 0];
+const mathSaturated = mathEpoch.matched.filter((item) => item.row.score >= 0.999).length;
+const mathAllAtCeiling = epoch.math.rows.filter((row) => row.score >= 0.999).length;
 const snapshotDate = getSnapshotDate();
 const models = getAllModels();
 const slugByKey = new Map(models.map((m) => [m.canonical_model_id, m.slug]));
@@ -141,8 +163,71 @@ const math = doc.math_status;
   </section>
 
   <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">{epoch.factuality.label_zh}（{factuality.matched.length}/{boardNames.length}）</h2>
+    <p class="rf-meta">
+      {epoch.source.name} · {epoch.factuality.dataset_rows} 个模型版本 · 指标 {epoch.factuality.metric} · 抓取日 {epoch.source.retrieved_at}
+    </p>
+    <p class="rf-meta">{epoch.factuality.coverage_note}</p>
+    <table class="rf-table">
+      <thead>
+        <tr>
+          <th scope="col">模型</th>
+          <th scope="col">事实可靠性</th>
+          <th scope="col">标准误</th>
+          <th scope="col">档位</th>
+          <th scope="col">发布日期</th>
+          <th scope="col">原始记录</th>
+        </tr>
+      </thead>
+      <tbody>
+        {factuality.matched
+          .slice()
+          .sort((a, b) => b.row.score - a.row.score)
+          .map(({ name, row, effort }) => {
+            const slug = slugFor(name);
+            return (
+              <tr>
+                <td>{slug ? <a href={`/models/${slug}/`}>{name}</a> : name}</td>
+                <td class="rf-score">{pct(row.score)}</td>
+                <td class="rf-num">±{(row.stderr * 100).toFixed(1)}</td>
+                <td class="rf-tier">{effort ?? '未标注'}</td>
+                <td class="rf-num">{row.release_date}</td>
+                <td class="rf-tier">
+                  {row.log_url ? <a href={row.log_url} rel="nofollow noopener" target="_blank">日志</a> : '未注明'}
+                </td>
+              </tr>
+            );
+          })}
+      </tbody>
+    </table>
+    <p class="rf-meta">
+      命中区间 {pct(factualitySpread[0])}–{pct(factualitySpread[1])}，跨度 {(factualitySpread[1] * 100 - factualitySpread[0] * 100).toFixed(1)} 个百分点。
+      未覆盖（{factuality.missing.length} 款）：{factuality.missing.join('、')}。
+    </p>
+    <ul class="rf-caveats">
+      {epoch.factuality.caveats.map((item) => <li>{item}</li>)}
+      <li>{epoch.factuality.grader_note}</li>
+      <li><strong>许可：{epoch.source.license}</strong>。{epoch.source.license_quote} 引用：{epoch.source.citation}</li>
+    </ul>
+    <p class="rf-link">
+      <a href={epoch.source.download_url} rel="nofollow noopener" target="_blank">原始数据包（zip） →</a>
+      {' · '}
+      <a href={epoch.source.page_url} rel="nofollow noopener" target="_blank">Epoch 基准页 →</a>
+    </p>
+  </section>
+
+  <section class="rf-board" data-reveal>
     <h2 class="rf-h2">数学：{math.verdict}</h2>
     <p class="rf-meta">{math.reason}</p>
+    <p class="rf-meta">
+      2027-01-02 实测复核：Epoch 数据包里的 {epoch.math.label_zh} 覆盖能力主榜 {mathEpoch.matched.length}/{boardNames.length}
+      （{Math.round((mathEpoch.matched.length / boardNames.length) * 100)}%），但命中的 {mathEpoch.matched.length} 款里有
+      {mathSaturated} 款已经是满分、标准误 0；整份数据 {epoch.math.dataset_rows} 行里有 {mathAllAtCeiling} 行满分。
+      分数打满、误差为 0，说明这套题已经分不出高下，不满足「能拉开差距」。
+    </p>
+    <p class="rf-meta">
+      MathArena 复核：final-answer 总榜最新为 GPT-5.5 一代，能力主榜 23 款命中 0 款；不得用旧一代成绩顶替。
+    </p>
     <table class="rf-table">
       <thead>
         <tr>

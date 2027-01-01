@@ -81,10 +81,10 @@ v1 → v1.1（2027-01-01），标尺和权重未变：
 | LMArena `text_style_control` · `chinese`（HF `lmarena-ai/leaderboard-dataset`，rev `8226a72a`，2026-12-28） | **采用·单独成榜（不计分）** | 408 行全量；主榜命中 18/23；数据集 CC BY 4.0 可商用（须署名 + 标明改动）；抽查 4 行数值与报告逐位一致 |
 | arena.ai 网页抓取 | 禁止 | Terms of Use 禁抓取、禁商业利用；只用 HF 数据集管道 |
 | Epoch：FrontierMath T1–3 / T4 | 仅展示 | 20/29，头部饱和（95.09% / 100%） |
-| Epoch：SimpleQA Verified | 仅展示，候选计分 | 23/29，区分度好 |
-| Epoch：OTIS Mock AIME | 弃用 | 判分含 LLM 抽取；19 款中 13 款 100% 饱和；缺 DeepSeek V4.1 Flash 1214；Fable 5.2 / Haiku 5.5 档位不对应 |
+| Epoch：SimpleQA Verified（`benchmark_data.zip` → `simpleqa_verified.csv`，CC BY 4.0） | **采用·仅展示（转正候选）** | 2027-01-02 实测：128 行模型版本，主榜命中 **18/23（78%）**，分数 23.8%–94.0%、跨度 70.2 点，标准误 0.0075–0.0157；含头部（Fable 5.2 94.0%、Opus 5.6 89.1%）。判分是官方 GPT-4.1 autorater，且 Epoch 加了「不要弃答」指令，数值与 Kaggle 官方榜不可互换 |
+| Epoch：OTIS Mock AIME（`otis_mock_aime_2024_2025.csv`，CC BY 4.0） | 不上榜 | 2027-01-02 实测：主榜命中 17/23（74%），但命中里 **12 款已满分、标准误 0**，全表 343 行有 28 行满分；分数打满即分不出高下，不满足「能拉开差距」 |
 | MathArena ArXivMath 2026-11 | 弃用 | LLM judge 判等价；7/23 |
-| MathArena AIME/HMMT/SmallMath | 弃用 | CC BY-NC-SA，且 0/23 |
+| MathArena AIME/HMMT/SmallMath（final-answer 总榜，2027-01-02 复核） | 不上榜 | 站点转非商用后「CC BY-NC-SA」不再是拦截理由，但覆盖仍 **0/23**：总榜最新只到 GPT-5.5 / Claude-Opus-4.8 一代，AIME 2026 与 HMMT Feb 2026 单榜同样无本榜型号 |
 | LiveBench v1 数学子项 | 弃用 | 旧版 v1，4/23；LiveBench 2.0 无数学子项 |
 | **数学维度** | **不上榜** | 无单一来源同时满足 规则客观判分 + 覆盖 ≥70% 含头部 + 许可注明 + 型号档位严格对应 |
 | ReLE 高考客观子榜（87 款，含三款目标 3/3） | **仅展示（不计分）** | 纯规则客观准确率；但仓库 `license: null`（许可未找到）、无样本数与误差；只用高考客观子表，整榜综合分含主观维不用 |
@@ -93,7 +93,7 @@ v1 → v1.1（2027-01-01），标尺和权重未变：
 | Roboflow Vision Evals（RF-OCRv2 + RF-ODv2，2026-12-23） | **仅展示（实验性专项，不计分）** | 17/23，确定性规则判分无 LLM judge；可引用（须署名 + 读取日期），仓库 Apache-2.0。但任务是 OCR/检测，不是通用多模态；单次运行无误差 |
 | Epoch Furniture Assembly | 弃用 | LLM grader；IKEA 题面权利链未清 |
 | Surge GDP.pdf、Vals SWE-bench MM、OnDeck Vision Index | 弃用 | LLM judge / 禁再分发 / 混合判分无许可 |
-| AA MMMU-Pro | 弃用 | 9/23；仅非商用 |
+| AA MMMU-Pro | 弃用 | 覆盖 9/23（39%）远低于 70%；「仅非商用」在站点转非商用后已不再是拦截理由，唯一障碍是覆盖 |
 | Arena `text_factuality` | 弃用 | 偏好 + 原子事实复合分，不是答对率 |
 | LiveBench Spatial 子项 | 弃用 | 最低 88 分、多款 100，饱和；且与官方页面核验冲突 |
 | CritPt v2、AA-Omniscience | 仅外链 | 原始来源条款限非商业使用；取得书面许可后再议 |
@@ -101,6 +101,8 @@ v1 → v1.1（2027-01-01），标尺和权重未变：
 
 - 多模态维度仍不计分：Roboflow 只是视觉 OCR/检测专项，雷达保持 7 轴，多模态留 null。
 - 客观中文测试仍无「可计分」来源；ReLE 只展示，转正须先有明确许可。
+- 事实可靠性已满足转正前三项（名副其实、覆盖 18/23 = 78%、跨度 70 点）与许可（CC BY 4.0），缺的是权重决定，见第四批提案。
+- 2027-01-02 复核更正：旧记录写 MathArena 7/23、OTIS AIME 19/23，实测分别为 0/23 与 17/23；旧记录的分母口径不清，此后一律以「能力主榜 23 款」为分母。
 - 「仅展示」的来源一律不进能力分、不进雷达、不参与梯队与名次区间。
 
 Epoch 数据包中文件名带 `_external` 的是外部转录数据，许可随原始来源，不得按 CC BY 直接使用。
@@ -155,9 +157,32 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 测试覆盖：缺测写未上榜、仅展示来源不影响能力分与梯队、署名与许可字段存在、旧版/Preview 不顶替正式型号（`scripts/arena-chinese.test.mjs`，13 条）。
 - [x] 验收（2027-01-02，干净检出）：`npm run test` 82 passed / 0 failed；`npm run build` A5 PASS，59 页；`npm run check` 0 errors / 0 warnings。Arena 快照 408 行、revision `8226a72a`、发布日 2026-12-28；主榜对齐 18/23，缺 5 款写「未上榜」。
 
-### 第四批：暂不开工
+### 第四批：事实可靠性（2027-01-02 已开工，展示部分完成）
 
-事实可靠性（SimpleQA Verified 计分）、多模态计分、新雷达图，等下一轮查找结果。
+查找由 OpenHands 自己做（用户授权「你自己找来源」）。本批先落展示与判定，**计分待权重决定后另开 PR**。
+
+- [x] 新脚本 `scripts/fetch-epoch-display.mjs`（`npm run data:epoch`）：下载 Epoch `benchmark_data.zip`（CC BY 4.0），用内置 zip 读取器取出 `simpleqa_verified.csv` 与 `otis_mock_aime_2024_2025.csv`，落盘 `data/models/epoch-display.json`，记 zip sha256、字节数、抓取日、许可原文与引用格式。
+- [x] `/rankings/reference/` 增事实可靠性表：18/23 款，显示分数、标准误、档位后缀、发布日期、Epoch 日志链接、命中区间与未覆盖型号；写明「autorater 判分」「每款只跑一次」「与 Kaggle 官方榜不可比」。
+- [x] 数学页补实测证据：OTIS Mock AIME 17/23 但 12 款满分、标准误 0，全表 343 行 28 行满分；MathArena final-answer 总榜 0/23。结论仍是「不上榜」，理由由「缺来源」改为「来源饱和 / 覆盖不到本代」。
+- [x] 测试 `scripts/epoch-display.test.mjs`（8 条）：许可与指纹、18/23 覆盖与缺测清单、分数与标准误范围、跨度 ≥50 点、近名不顶替（GPT-6.2 ≠ GPT-6.3、1214 ≠ 1017）、每款只取最高档、数学饱和证据、两者都不进能力分、增删展示行不改能力分。
+- [x] 验收：`npm run test` 90 passed / 0 failed；`npm run build` A5 PASS，59 页；`npm run check` 0 errors / 0 warnings。
+
+#### v1.3 提案（未生效，待用户点头）
+
+事实可靠性已满足转正四项：名副其实、覆盖 78%、跨度 70.2 点、许可 CC BY 4.0 已注明。若转正，权重改为：
+
+| 维度 | 现行 v1.2 | 提案 v1.3 |
+|---|---|---|
+| 推理（LiveBench） | 50% | 40% |
+| 代码（LiveBench） | 25% | 20% |
+| Agent 长任务（LiveBench） | 25% | 20% |
+| 事实可靠性（SimpleQA Verified，Epoch） | — | 20% |
+
+理由：事实可靠性是唯一同时满足四项条件的新维度，且与推理相关性低（同模型跨度 70 点）。标尺与误差算法不变，仅加一维并重分权重，属冻结规则改动，须升版；按规则新旧榜并行一期。风险：autorater 判分、每款只跑一次、Epoch 加了「不要弃答」指令，须在页面显著标注。
+
+### 第五批：暂不开工
+
+多模态计分（唯一候选 MMMU-Pro 覆盖 9/23）、新雷达图（满五维后才启用）。
 
 ## 查找任务单
 
