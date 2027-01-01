@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import '../styles/models.css';
 import '../styles/content-hubs.css';
-import { SITE_NAME, WECHAT_OA_NAME, getAllModels, getSourcesRegistry } from '../lib/hub-data';
+import { getAllModels, getSnapshotDate, getSourcesRegistry, SITE_NAME, WECHAT_OA_NAME } from '../lib/hub-data';
 
 const { commercialMode, allowed, blocked } = getSourcesRegistry();
 const models = getAllModels();
-const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+const snapshotDate = getSnapshotDate();
 
 const SOURCE_LINKS: Record<string, string> = {
   models_dev: 'https://models.dev/',

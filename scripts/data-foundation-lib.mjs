@@ -62,6 +62,14 @@ export const NORMALIZATION_DIMENSIONS = [
 ];
 export const PRESET_IDS = ['balanced', 'coding', 'writing', 'long_context'];
 
+/** Dimensions tracked in the data but never drawn as radar axes (服务在线率 = spec/cost). */
+export const RADAR_EXCLUDED_DIMENSIONS = ['reliability'];
+
+/** Radar axes: every normalization dimension except the excluded spec/cost ones. */
+export const RADAR_AXIS_DIMENSIONS = NORMALIZATION_DIMENSIONS.filter(
+  (key) => !RADAR_EXCLUDED_DIMENSIONS.includes(key)
+);
+
 export const SCHEMA_FILES = {
   model_card: 'model-card.schema.json',
   radar_metrics: 'radar-metrics.schema.json',

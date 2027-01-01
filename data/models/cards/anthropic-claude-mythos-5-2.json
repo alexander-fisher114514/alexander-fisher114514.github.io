@@ -115,7 +115,7 @@
       "pitfalls": [
         "当前快照周期内暂无符合商用许可的公开实测数据，保持 null（不补 0）。"
       ],
-      "best_for": "事实一致性、低幻觉输出与在线服务可用性",
+      "best_for": "服务在线率（OpenRouter 近 1 天 uptime），归入「规格与成本」，不计入能力分",
       "source_refs": []
     },
     "speed": {

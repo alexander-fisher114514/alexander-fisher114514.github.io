@@ -64,20 +64,30 @@ const subPaidPlans = sub?.paid_plans ?? [];
 const subCheapest = subPaidPlans[0] ?? null;
 
 // Build server-rendered SVG geometry for Slot [04] (Model vs Peer Average Baseline)
-const axes8 = axisIndexes(true);
-const modelGeom = radarShape(modelDims, axes8);
-const peerGeom = radarShape(peerAvgDims, axes8);
-// Pending (null) dimensions are plotted at the geometric center (radius 0) and
-// flagged so the labels, tooltips and legend say 「待测」 rather than a 0 score.
+const radarAxes = axisIndexes(true);
+const modelGeom = radarShape(modelDims, radarAxes);
+const peerGeom = radarShape(peerAvgDims, radarAxes);
+// Pending (null) dimensions get no vertex at all: the outline breaks there and
+// the labels/tooltips/legend say 「待测」 instead of plotting a 0 at the center.
 const modelPendingVertices = modelGeom.vertices.filter((v) => v.pending);
 const modelPendingLabels = modelPendingVertices.map((v) => radarWeights.axes[v.axis].label_zh);
-const hasModelShape = modelGeom.vertices.filter((v) => !v.pending).length >= 2;
-const hasPeerShape = peerGeom.vertices.filter((v) => !v.pending).length >= 2;
-const labelMeta = axes8.map((_, pos) => {
-  const angle = (pos * 2 * Math.PI) / axes8.length;
+const hasModelShape = modelGeom.vertices.some((v) => !v.pending);
+const hasPeerShape = peerGeom.vertices.some((v) => !v.pending);
+// 服务在线率 is tracked as a spec/cost metric: it gets a row in the analysis list
+// but is never drawn as a radar axis.
+const analysisAxes = [
+  ...radarWeights.axes,
+  ...(radarWeights.excluded_axes ?? []).map((ax) => ({
+    key: ax.key,
+    label_zh: ax.label_zh,
+    description: ax.reason,
+  })),
+];
+const labelMeta = radarAxes.map((_, pos) => {
+  const angle = (pos * 2 * Math.PI) / radarAxes.length;
   const sx = Math.sin(angle);
   const r = Math.abs(sx) > 0.22 ? 146 : 151;
-  const [x, y] = radarPoint(pos, axes8.length, r);
+  const [x, y] = radarPoint(pos, radarAxes.length, r);
   const anchor = sx > 0.22 ? 'start' : sx < -0.22 ? 'end' : 'middle';
   return { x, y, anchor };
 });
@@ -428,12 +438,12 @@ const CHANNEL_TYPE_LABELS = {
           class="mc-radar-svg"
           viewBox="-35 0 490 340"
           role="img"
-          aria-label={`${model.display_name} 与同档位模型均线八维对比雷达图`}
+          aria-label={`${model.display_name} 与同档位模型均线七维对比雷达图`}
         >
           <g stroke="#8292a2" fill="none" stroke-width="0.8">
             {[1, 2, 3, 4, 5].map((step) => {
               const r = Number((step * 26.6).toFixed(1));
-              const pts = axes8.map((_, pos) => radarPoint(pos, 8, r).join(',')).join(' ');
+              const pts = radarAxes.map((_, pos) => radarPoint(pos, radarAxes.length, r).join(',')).join(' ');
               return (
                 <polygon
                   points={pts}
@@ -442,8 +452,8 @@ const CHANNEL_TYPE_LABELS = {
                 />
               );
             })}
-            {axes8.map((_, pos) => {
-              const end = radarPoint(pos, 8, 133);
+            {radarAxes.map((_, pos) => {
+              const end = radarPoint(pos, radarAxes.length, 133);
               return <line x1="210" y1="170" x2={end[0]} y2={end[1]} stroke-opacity="0.35" />;
             })}
           </g>
@@ -455,76 +465,73 @@ const CHANNEL_TYPE_LABELS = {
                 y={labelMeta[pos].y + 4}
                 text-anchor={labelMeta[pos].anchor}
                 data-axis={ax.key}
-                data-pending={modelDims[pos] === null ? 'true' : undefined}
+                data-pending={modelGeom.vertices[pos]?.pending ? 'true' : undefined}
               >
                 {ax.label_zh}
-                {modelDims[pos] === null && (
+                {modelGeom.vertices[pos]?.pending && (
                   <tspan dx="3" fill="#8e99a8" font-size="9.5" font-weight="600">待测</tspan>
                 )}
               </text>
             ))}
           </g>
 
-          <!-- 同档位均线参考轮廓 -->
+          <!-- 同档位均线参考轮廓（缺测处断开，不画到圆心） -->
           {hasPeerShape && (
             <g opacity="0.72">
-              <polygon
-                points={peerGeom.vertices.map((v) => v.point.join(',')).join(' ')}
-                fill="#8e99a8"
-                fill-opacity="0.06"
-              />
-              {peerGeom.edges.map((e) => (
-                <line
-                  x1={e.from[0]}
-                  y1={e.from[1]}
-                  x2={e.to[0]}
-                  y2={e.to[1]}
-                  stroke="#8e99a8"
-                  stroke-width="1.5"
-                  stroke-dasharray="4 3"
-                />
-              ))}
+              {peerGeom.runs.map((run) =>
+                run.length > 1 ? (
+                  <polyline
+                    points={run.map((p) => p.join(',')).join(' ')}
+                    fill="none"
+                    stroke="#8e99a8"
+                    stroke-width="1.5"
+                    stroke-dasharray="4 3"
+                  />
+                ) : (
+                  <circle cx={run[0][0]} cy={run[0][1]} r="2" fill="#8e99a8" />
+                )
+              )}
             </g>
           )}
 
-          <!-- 当前模型轮廓（待测轴落圆心 0，标签/悬浮仍标「待测」） -->
+          <!-- 当前模型轮廓（缺测处断开，不画到圆心；标签/悬浮标「待测」） -->
           {hasModelShape && (
-            <g data-radar-model="{model.slug}" data-pending-count={modelPendingVertices.length}>
-              <polygon
-                points={modelGeom.vertices.map((v) => v.point.join(',')).join(' ')}
-                fill="#8bb9ff"
-                fill-opacity="0.2"
-              />
-              {modelGeom.edges.map((e) => (
-                <line
-                  x1={e.from[0]}
-                  y1={e.from[1]}
-                  x2={e.to[0]}
-                  y2={e.to[1]}
-                  stroke="#8bb9ff"
-                  stroke-width="2.5"
+            <g data-radar-model={model.slug} data-pending-count={modelPendingVertices.length}>
+              {modelGeom.closed && (
+                <polygon
+                  points={modelGeom.runs[0].map((p) => p.join(',')).join(' ')}
+                  fill="#8bb9ff"
+                  fill-opacity="0.2"
                 />
-              ))}
-              {modelGeom.vertices.map((v) =>
-                v.pending ? (
-                  <circle
-                    cx={v.point[0]}
-                    cy={v.point[1]}
-                    r="3.4"
-                    fill="#0b0b0b"
+              )}
+              {modelGeom.runs.map((run) =>
+                run.length > 1 ? (
+                  <polyline
+                    points={run.map((p) => p.join(',')).join(' ')}
+                    fill="none"
                     stroke="#8bb9ff"
-                    stroke-width="1.4"
-                    data-axis={radarWeights.axes[v.axis].key}
-                    data-pending="true"
-                  >
-                    <title>{`${radarWeights.axes[v.axis].label_zh}: 待测（暂无公开实测，落圆心 0 绘制）`}</title>
-                  </circle>
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
                 ) : (
-                  <circle cx={v.point[0]} cy={v.point[1]} r="3.4" fill="#8bb9ff" stroke="#0b0b0b" stroke-width="1">
-                    <title>{`${radarWeights.axes[v.axis].label_zh}: ${v.value}`}</title>
-                  </circle>
+                  <circle cx={run[0][0]} cy={run[0][1]} r="3.4" fill="#8bb9ff" stroke="#0b0b0b" stroke-width="1" />
                 )
               )}
+              {modelGeom.vertices
+                .filter((v) => !v.pending)
+                .map((v) => (
+                  <circle
+                    cx={v.point![0]}
+                    cy={v.point![1]}
+                    r="3.4"
+                    fill="#8bb9ff"
+                    stroke="#0b0b0b"
+                    stroke-width="1"
+                    data-axis={radarWeights.axes[v.axis].key}
+                  >
+                    <title>{`${radarWeights.axes[v.axis].label_zh}: ${v.value}`}</title>
+                  </circle>
+                ))}
             </g>
           )}
         </svg>
@@ -534,9 +541,9 @@ const CHANNEL_TYPE_LABELS = {
         <span><i style="width:10px;height:10px;background:#8bb9ff;display:inline-block"></i>{model.display_name}</span>
         <span><i style="width:12px;height:2px;background:#8e99a8;display:inline-block"></i>同档位模型均线</span>
         {modelPendingVertices.length > 0 && (
-          <span class="md-radar-legend-pending" data-pending-count={modelPendingVertices.length} title={`待测维度：${modelPendingLabels.join('、')}（暂无公开实测，落圆心 0 绘制，不写成实测 0 分）`}>
+          <span class="md-radar-legend-pending" data-pending-count={modelPendingVertices.length} title={`待测维度：${modelPendingLabels.join('、')}（暂无公开实测，轮廓在该轴断开，不画到圆心，也不写成实测 0 分）`}>
             <i style="width:9px;height:9px;border:1.4px solid #8bb9ff;border-radius:50%;display:inline-block"></i>
-            待测 {modelPendingVertices.length} 维（落圆心 0，不补 0 分）
+            待测 {modelPendingVertices.length} 维（该轴断开，不补 0 分）
           </span>
         )}
       </div>
@@ -568,12 +575,12 @@ const CHANNEL_TYPE_LABELS = {
     <!-- [05] 八维深度解析 -->
     <section class="panel md-analysis-panel" data-slot="05" data-reveal>
       <div class="mc-panel-head">
-        <h2><span class="mc-idx">[05]</span>八维能力逐项解析</h2>
+        <h2><span class="mc-idx">[05]</span>七维能力 + 服务在线率逐项解析</h2>
         <small style="font:11.5px var(--mono);color:var(--muted)">P5–P95 归一化满分 100 · 缺测固定显示暂无公开实测</small>
       </div>
 
       <div class="md-dim-list">
-        {radarWeights.axes.map((ax) => {
+        {analysisAxes.map((ax) => {
           const dim = model.dimensions[ax.key];
           const hasScore = typeof dim?.score === 'number';
           return (

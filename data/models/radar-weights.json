@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "normalization_method": "winsorized_p5_p95_to_10_99_log_for_cost_and_speed",
   "axes": [
     {
@@ -7,56 +7,56 @@
       "label_zh": "逻辑推理",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "数学、多步规划与复杂分析能力"
+      "description": "数学、多步规划与复杂分析能力",
+      "dim_index": 0
     },
     {
       "key": "coding_tools",
       "label_zh": "代码与工具",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "编码准确率、修 Bug 与 Agent 调工具稳定性"
+      "description": "编码准确率、修 Bug 与 Agent 调工具稳定性",
+      "dim_index": 1
     },
     {
       "key": "language_instruction",
       "label_zh": "语言与指令",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "中文质感、写作自然度以及格式/字数约束听话度"
+      "description": "中文质感、写作自然度以及格式/字数约束听话度",
+      "dim_index": 2
     },
     {
       "key": "multimodal",
       "label_zh": "多模态理解",
       "direction": "higher_is_better",
       "omit_for_text_only": true,
-      "description": "看图、识表、音视频处理能力（纯文本模型剔除）"
+      "description": "看图、识表、音视频处理能力（纯文本模型剔除）",
+      "dim_index": 3
     },
     {
       "key": "effective_context",
       "label_zh": "有效上下文",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "长文档或多轮对话下的实际检索与不遗忘表现"
-    },
-    {
-      "key": "reliability",
-      "label_zh": "可靠性",
-      "direction": "higher_is_better",
-      "omit_for_text_only": false,
-      "description": "事实准确性与少瞎编、不过度拒答的平衡"
+      "description": "长文档或多轮对话下的实际检索与不遗忘表现",
+      "dim_index": 4
     },
     {
       "key": "speed",
       "label_zh": "速度体验",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "首字延迟与吞吐速度（越快分越高）"
+      "description": "首字延迟与吞吐速度（越快分越高）",
+      "dim_index": 6
     },
     {
       "key": "value",
       "label_zh": "性价比",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "完成单次有效任务的真实成本（越省钱分越高）"
+      "description": "完成单次有效任务的真实成本（越省钱分越高）",
+      "dim_index": 7
     }
   ],
   "presets": [
@@ -64,57 +64,60 @@
       "id": "balanced",
       "label_zh": "均衡综合",
       "weights": {
-        "reasoning": 0.16,
-        "coding_tools": 0.16,
-        "language_instruction": 0.14,
-        "multimodal": 0.1,
-        "effective_context": 0.12,
-        "reliability": 0.12,
-        "speed": 0.08,
-        "value": 0.12
+        "reasoning": 0.18181818,
+        "coding_tools": 0.18181818,
+        "language_instruction": 0.15909091,
+        "multimodal": 0.11363636,
+        "effective_context": 0.13636364,
+        "speed": 0.09090909,
+        "value": 0.13636364
       }
     },
     {
       "id": "coding",
       "label_zh": "编程与 Agent",
       "weights": {
-        "reasoning": 0.22,
-        "coding_tools": 0.3,
-        "language_instruction": 0.06,
+        "reasoning": 0.25581395,
+        "coding_tools": 0.34883721,
+        "language_instruction": 0.06976744,
         "multimodal": 0.0,
-        "effective_context": 0.12,
-        "reliability": 0.14,
-        "speed": 0.06,
-        "value": 0.1
+        "effective_context": 0.13953488,
+        "speed": 0.06976744,
+        "value": 0.11627908
       }
     },
     {
       "id": "writing",
       "label_zh": "写作与办公",
       "weights": {
-        "reasoning": 0.1,
+        "reasoning": 0.12195122,
         "coding_tools": 0.0,
-        "language_instruction": 0.32,
+        "language_instruction": 0.3902439,
         "multimodal": 0.0,
-        "effective_context": 0.1,
-        "reliability": 0.18,
-        "speed": 0.14,
-        "value": 0.16
+        "effective_context": 0.12195122,
+        "speed": 0.17073171,
+        "value": 0.19512195
       }
     },
     {
       "id": "long_context",
       "label_zh": "长文档分析",
       "weights": {
-        "reasoning": 0.12,
+        "reasoning": 0.15,
         "coding_tools": 0.0,
-        "language_instruction": 0.1,
+        "language_instruction": 0.125,
         "multimodal": 0.0,
-        "effective_context": 0.3,
-        "reliability": 0.2,
-        "speed": 0.1,
-        "value": 0.18
+        "effective_context": 0.375,
+        "speed": 0.125,
+        "value": 0.225
       }
+    }
+  ],
+  "excluded_axes": [
+    {
+      "key": "reliability",
+      "label_zh": "服务在线率",
+      "reason": "服务在线率归入「规格与成本」，不计入能力分、不画进雷达图；来源 OpenRouter 近 1 天 uptime。"
     }
   ]
 }

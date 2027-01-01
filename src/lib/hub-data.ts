@@ -5,7 +5,19 @@ import { parse as parseYaml } from 'yaml';
 export const SITE_NAME = '小特效率库';
 export const SITE_SUBTITLE = 'AI 全量数据库';
 export const WECHAT_OA_NAME = '小特效率库';
-export const REFERENCE_TODAY = '2026-12-30';
+/**
+ * Snapshot date is read from the committed data snapshot. It is never a hardcoded
+ * literal and never the build clock, so builds stay reproducible and the page
+ * cannot show a stale date that no data backs.
+ */
+export function getSnapshotDate(): string {
+  const doc = readJsonSync<{ snapshot_date?: string }>('data/models/rankings.json');
+  const date = doc.snapshot_date;
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error('data/models/rankings.json 缺少合法 snapshot_date；禁止用写死日期兜底');
+  }
+  return date;
+}
 
 export type DimensionKey =
   | 'reasoning'
@@ -132,6 +144,14 @@ export interface RadarAxisSpec {
   direction: 'higher_is_better';
   omit_for_text_only: boolean;
   description: string;
+  /** Index into DIMENSION_KEYS this radar axis reads from. */
+  dim_index: number;
+}
+
+export interface RadarExcludedAxis {
+  key: DimensionKey;
+  label_zh: string;
+  reason: string;
 }
 
 export interface RadarPresetSpec {
@@ -145,6 +165,8 @@ export interface RadarWeightsDoc {
   normalization_method: string;
   axes: RadarAxisSpec[];
   presets: RadarPresetSpec[];
+  /** Dimensions that are tracked but never drawn as radar axes (e.g. 服务在线率). */
+  excluded_axes?: RadarExcludedAxis[];
 }
 
 export interface NewsItem {
@@ -579,7 +601,7 @@ export function getAllNews(): NewsItem[] {
   return list.sort((a, b) => b.publish_date.localeCompare(a.publish_date));
 }
 
-export function daysBetween(fromIsoDate: string, toIsoDate: string = REFERENCE_TODAY): number {
+export function daysBetween(fromIsoDate: string, toIsoDate: string = getSnapshotDate()): number {
   const a = new Date(`${fromIsoDate}T00:00:00Z`).getTime();
   const b = new Date(`${toIsoDate}T00:00:00Z`).getTime();
   return Math.round((b - a) / (24 * 3600 * 1000));
@@ -644,7 +666,7 @@ export const CREDIT_CARD_LABELS: Record<PerkItem['requirements']['credit_card'],
   foreign_card_required: '需外币卡',
 };
 
-export function getClassifiedPerks(today: string = REFERENCE_TODAY) {
+export function getClassifiedPerks(today: string = getSnapshotDate()) {
   const raw = readJsonSync<PerkItem[]>('data/perks/perks.json').filter((p) => !p.is_fixture_example);
   // Strict rule: filter out draft_unverified / unverified stock; never render them on frontend
   const verified = raw.filter((p) => p.status !== 'draft_unverified' && p.stock_verified === true);
@@ -782,7 +804,7 @@ export function getSourcesRegistry(): { commercialMode: boolean; allowed: Source
 
 export function getTickerSummary() {
   const models = getAllModels();
-  const snapshotDate = models[0]?.last_verified_at || '2026-12-29';
+  const snapshotDate = getSnapshotDate();
   const changes = getChangelogNews().filter((n) => daysBetween(n.publish_date) <= 10);
   const { evergreen, limited } = getClassifiedPerks();
   return {
@@ -845,7 +867,7 @@ export function getGlobalSearchIndex(): SearchEntry[] {
     },
     {
       title: '三套模型榜单：纯 LLM 能力榜 · 综合榜 · 分项同源榜',
-      subtitle: '纯 LLM 35/35/30、综合榜去可靠性死维后重归一权重与 API + 官方订阅双轨性价比',
+      subtitle: '纯 LLM 35/35/30、实验性综合榜（服务在线率移出计分）与 API + 官方订阅双轨性价比',
       category: '栏目',
       href: '/rankings/',
       keywords: '榜单 排名 纯LLM 综合榜 分项 性价比 订阅 双轨',

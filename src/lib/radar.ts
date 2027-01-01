@@ -1,6 +1,23 @@
 /** Radar geometry, ported from mcRadar() in the 黑白远峰 prototype's models.js. */
-export const RADAR_AXES = ['逻辑推理', '代码工具', '语言指令', '多模态', '有效上下文', '可靠性', '响应速度', '性价比'] as const;
-export const MULTIMODAL_AXIS = 3;
+export const RADAR_AXES = [
+  '逻辑推理',
+  '代码工具',
+  '语言指令',
+  '多模态',
+  '有效上下文',
+  '响应速度',
+  '性价比',
+] as const;
+
+/** Radar axis position -> index into DIMENSION_KEYS (data/models dimension order). */
+export const RADAR_AXIS_DIM_INDEX = [0, 1, 2, 3, 4, 6, 7];
+
+/** DIMENSION_KEYS index of the multimodal dimension. */
+export const MULTIMODAL_DIM_INDEX = 3;
+
+/** Position of the multimodal axis inside RADAR_AXES. */
+export const MULTIMODAL_AXIS = RADAR_AXIS_DIM_INDEX.indexOf(MULTIMODAL_DIM_INDEX);
+
 export const MAX_RADAR_MODELS = 4;
 
 export interface RadarModel {
@@ -36,20 +53,21 @@ export interface RadarVertex {
   position: number;
   /** Measured 0-100 value, or null when this axis is still pending (未测). */
   value: number | null;
-  /** True for a pending axis: drawn at the geometric center (radius 0) only. */
+  /** True for a pending axis: no vertex is drawn at all, the outline breaks here. */
   pending: boolean;
-  point: Point;
+  point: Point | null;
 }
 
 /**
- * Outline of one model over the given axes. Every axis keeps a vertex so the
- * polygon connects cleanly: a null (待测) dimension is plotted at the geometric
- * center (radius 0) and flagged `pending`, so labels and tooltips can say
- * 「待测」 instead of implying a measured 0. The data layer keeps null.
+ * Outline of one model over the given axes. A null (待测) dimension gets no
+ * vertex, so the outline is drawn as one or more open polylines that break at
+ * every missing axis — a missing score is never plotted at the center, and the
+ * data layer keeps null. `closed` is true only when every axis is measured, in
+ * which case the single run may be filled as a polygon.
  */
 export function radarShape(dims: (number | null)[], axes: number[]) {
   const vertices: RadarVertex[] = axes.map((axis, position) => {
-    const raw = dims[axis];
+    const raw = dims[RADAR_AXIS_DIM_INDEX[axis]];
     const pending = !(typeof raw === 'number' && Number.isFinite(raw));
     const value = pending ? null : (raw as number);
     return {
@@ -57,21 +75,37 @@ export function radarShape(dims: (number | null)[], axes: number[]) {
       position,
       value,
       pending,
-      point: valuePoint(position, axes.length, value ?? 0),
+      point: value === null ? null : valuePoint(position, axes.length, value),
     };
   });
-  const edges = vertices.map((from, i) => {
-    const to = vertices[(i + 1) % vertices.length];
-    return { from: from.point, to: to.point };
-  });
+
+  const measured = vertices.filter((v) => !v.pending);
   const missing = vertices.filter((v) => v.pending).map(({ axis, position }) => ({ axis, position }));
-  return { vertices, edges, missing };
+  const closed = measured.length === vertices.length && vertices.length > 0;
+
+  // Start right after a missing axis so runs never wrap across the gap.
+  const startOffset = missing.length ? vertices.findIndex((v) => v.pending) + 1 : 0;
+  const ordered = [...vertices.slice(startOffset), ...vertices.slice(0, startOffset)];
+
+  const runs: Point[][] = [];
+  let current: Point[] = [];
+  for (const vertex of ordered) {
+    if (vertex.point) {
+      current.push(vertex.point);
+    } else if (current.length) {
+      runs.push(current);
+      current = [];
+    }
+  }
+  if (current.length) runs.push(current);
+
+  return { vertices, runs, closed, missing };
 }
 
 /** True when a text-only model is compared with a multimodal one. */
 export function mixesModalities(models: RadarModel[]): boolean {
   return (
-    models.some((m) => m.dims[MULTIMODAL_AXIS] === null) &&
-    models.some((m) => m.dims[MULTIMODAL_AXIS] !== null)
+    models.some((m) => m.dims[MULTIMODAL_DIM_INDEX] === null) &&
+    models.some((m) => m.dims[MULTIMODAL_DIM_INDEX] !== null)
   );
 }

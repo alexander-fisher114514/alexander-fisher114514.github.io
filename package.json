@@ -18,10 +18,11 @@
     "data:validate:dist": "node ./scripts/qa-a5.mjs --check-dist",
     "test:data": "node --test ./scripts/data-foundation.test.mjs",
     "test:radar": "node --test ./scripts/radar.test.mjs",
-    "test": "npm run test:data && npm run test:radar && npm run test:ranking",
+    "test": "npm run test:data && npm run test:radar && npm run test:ranking && npm run test:benchmark-pairs",
     "data:rankings": "node ./scripts/build-rankings.mjs",
     "test:ranking": "node --test ./scripts/ranking.test.mjs",
-    "test:deepseek": "node --test ./scripts/pipeline/deepseek-assist.test.mjs"
+    "test:deepseek": "node --test ./scripts/pipeline/deepseek-assist.test.mjs",
+    "test:benchmark-pairs": "node --test ./scripts/benchmark-pairs.test.mjs"
   },
   "dependencies": {
     "astro": "^5.7.10"

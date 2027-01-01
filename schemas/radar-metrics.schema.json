@@ -17,8 +17,8 @@
     },
     "axes": {
       "type": "array",
-      "minItems": 8,
-      "maxItems": 8,
+      "minItems": 7,
+      "maxItems": 7,
       "items": {
         "type": "object",
         "required": [
@@ -26,7 +26,8 @@
           "label_zh",
           "direction",
           "omit_for_text_only",
-          "description"
+          "description",
+          "dim_index"
         ],
         "properties": {
           "key": {
@@ -46,6 +47,10 @@
           },
           "description": {
             "type": "string"
+          },
+          "dim_index": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       }
@@ -73,6 +78,28 @@
               "minimum": 0,
               "maximum": 1
             }
+          }
+        }
+      }
+    },
+    "excluded_axes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label_zh",
+          "reason"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label_zh": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
           }
         }
       }

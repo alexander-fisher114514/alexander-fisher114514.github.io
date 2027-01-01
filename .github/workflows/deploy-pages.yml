@@ -44,6 +44,8 @@ jobs:
             printf '%s' "$PARTNER_LINKS" > "$RUNNER_TEMP/partners.json"
             echo "AFFILIATE_CONFIG_PATH=$RUNNER_TEMP/partners.json" >> "$GITHUB_ENV"
           fi
+      - name: Run test suite
+        run: pnpm run test
       - name: Build site with the Pages origin as SITE_URL
         run: pnpm run build
         env:

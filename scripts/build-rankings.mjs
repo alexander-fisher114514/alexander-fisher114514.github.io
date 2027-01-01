@@ -35,7 +35,13 @@ export async function buildRankingsDoc(generatedAt = new Date().toISOString()) {
     subscriptionsDoc,
     config,
     generatedAt,
-    snapshotDate: catalogDoc.checked_at || '2026-12-29',
+    snapshotDate: (() => {
+      const date = catalogDoc.checked_at;
+      if (!date || !/^\d{4}-\d{2}-\d{2}/.test(date)) {
+        throw new Error('data/models/catalog.json 缺少 checked_at；禁止用写死日期兜底');
+      }
+      return date.slice(0, 10);
+    })(),
   });
 }
 

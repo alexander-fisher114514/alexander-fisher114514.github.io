@@ -105,7 +105,7 @@ test('eligibility gates: sparse models are pending, never ranked', () => {
   assert.equal(overallRanked.size + overallPending.size, rankings.rows.length);
   for (const id of llmRanked) assert.equal(llmPending.has(id), false);
   for (const id of overallRanked) assert.equal(overallPending.has(id), false);
-  // Gemini 4 Argon (3/8 dims, 1/3 hard dims) must never take top ranks again
+  // A sparse model (below the gate) must be pending on both boards
   const argon = rankings.rows.find((row) => row.slug === 'google-gemini-4-argon');
   assert.equal(argon.llm.eligible, false);
   assert.equal(argon.llm.rank, null);
@@ -121,16 +121,9 @@ test('eligibility gates: sparse models are pending, never ranked', () => {
   }
 });
 
-test('top ranks tell the right story: GPT-6.3 Astra leads 纯 LLM 能力榜; DeepSeek no longer beats it overall', () => {
-  assert.equal(rankings.rankings.llm[0].canonical_model_id, 'openai/gpt-6.3-astra');
-  const llmAstra = rankings.rankings.llm.findIndex((row) => row.slug === 'openai-gpt-6-3-astra');
-  const llmDeepSeek = rankings.rankings.llm.findIndex((row) => row.slug === 'deepseek-deepseek-v4-1-flash-1214');
-  assert.ok(llmAstra < llmDeepSeek);
-  const overallAstra = rankings.rankings.overall.findIndex((row) => row.slug === 'openai-gpt-6-3-astra');
-  const overallDeepSeek = rankings.rankings.overall.findIndex((row) => row.slug === 'deepseek-deepseek-v4-1-flash-1214');
-  assert.ok(overallAstra >= 0 && overallDeepSeek >= 0);
-  assert.ok(overallAstra < overallDeepSeek, 'GPT-6.3 Astra should rank above DeepSeek V4.1 Flash in 综合榜');
-  // Scores are strictly non-increasing and ranks are 1..N
+test('rank order is self-consistent: ranks are 1..N and scores never increase down the board', () => {
+  // No test may assert which model wins or that model A beats model B — the
+  // frozen rules forbid baking model names/ranks into code or tests.
   rankings.rankings.llm.forEach((row, idx) => {
     assert.equal(row.rank, idx + 1);
     if (idx > 0) assert.ok(row.score <= rankings.rankings.llm[idx - 1].score);
