@@ -49,3 +49,42 @@ export const LIVE2D_MODEL_BY_SLUG: Record<string, string> = {
 export function getLive2dModel(slug: string): string | null {
   return LIVE2D_MODEL_BY_SLUG[slug] ?? null;
 }
+
+/** Texture content versions (sha256[:8]) matching `?v=` in each model3.json Textures[0]. */
+export const LIVE2D_TEXTURE_VERSION: Record<string, string> = {
+  'astra': 'f163047c',
+  'claude-fable-5-2': 'b010942c',
+  'claude-haiku-5-5': 'b9157a8a',
+  'claude-mythos-5-2': '2c20c4b3',
+  'claude-opus-5-5': '14cfa33a',
+  'claude-sonnet-5-5': '7894e2a5',
+  'claude-sonnet-5-6': 'ba5fde54',
+  'ember': '807837e7',
+  'ernie-5-5-flash': '3b870f39',
+  'gemini': '97e7acd5',
+  'gemini-4-argon': '075555a2',
+  'gemini-4-carbon': '263bd065',
+  'gemini-4-hydrogen': '24889141',
+  'gemini-4-neon': 'f8328b53',
+  'glm-5-4': '4a180d7a',
+  'gpt-6-1-terra': '24aa258e',
+  'gpt-6-2-astra': '8035fd21',
+  'gpt-6-2-sol': 'faf21207',
+  'grok-4-7': 'd5eeece6',
+  'kimi-k3-1-pro': '896468a3',
+  'kimi-k3-2-flash': 'ae2a7e6d',
+  'mimo-v2-6-pro': '11d1974e',
+  'minimax-m4': '6802772a',
+  'mistral-large-4': '5164c807',
+  'opus': 'ca9a3da5',
+  'qwen': 'df291b48',
+  'step-5': '7e3b0374',
+  'tencent-hy4': '1365dcc0',
+  'whale': '3bd7f2b7',
+};
+
+/** Public URL of the texture with its content-version query (matches model3.json + <link rel=preload>). */
+export function getLive2dTextureHref(modelId: string): string {
+  const v = LIVE2D_TEXTURE_VERSION[modelId];
+  return v ? `/live2d/models/${modelId}/texture_00.webp?v=${v}` : `/live2d/models/${modelId}/texture_00.webp`;
+}

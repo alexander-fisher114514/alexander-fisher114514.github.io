@@ -24,6 +24,11 @@ interface Props {
   lastVerifiedAt?: string;
   breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown>[];
+  /** Optional head hints for pages that load a heavy interactive asset (e.g. Live2D textures). */
+  preloadImages?: string[];
+  preloadScripts?: string[];
+  preloadFetches?: string[];
+  preconnectOrigins?: string[];
 }
 
 const {
@@ -36,6 +41,10 @@ const {
   lastVerifiedAt,
   breadcrumbs = [],
   jsonLd = [],
+  preloadImages = [],
+  preloadScripts = [],
+  preloadFetches = [],
+  preconnectOrigins = [],
 } = Astro.props;
 
 // ============================================================================
@@ -89,6 +98,21 @@ const allSchemas = breadcrumbJsonLd ? [breadcrumbJsonLd, ...jsonLd] : jsonLd;
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS 订阅`} href="/rss.xml" />
+    {preconnectOrigins.map((origin) => (
+      <>
+        <link rel="preconnect" href={origin} />
+        <link rel="dns-prefetch" href={origin} />
+      </>
+    ))}
+    {preloadScripts.map((href) => (
+      <link rel="preload" as="script" href={href} />
+    ))}
+    {preloadFetches.map((href) => (
+      <link rel="preload" as="fetch" href={href} crossorigin="anonymous" />
+    ))}
+    {preloadImages.map((href) => (
+      <link rel="preload" as="image" type="image/webp" href={href} fetchpriority="high" />
+    ))}
     {(noindex || SITE_NOINDEX) && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
