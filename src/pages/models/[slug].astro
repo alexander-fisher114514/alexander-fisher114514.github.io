@@ -197,8 +197,8 @@ const CHANNEL_TYPE_LABELS = {
 ---
 
 <BaseLayout
-  title={`${model.display_name} 八维能力详评与多渠道 API 比价 | ${SITE_NAME}`}
-  description={`${model.provider} ${model.display_name}：${model.positioning.summary_one_liner} 查看八维分位得分、同档位均线对比、避雷边界与多渠道调用成本。`}
+  title={`${model.display_name} 七维能力详评与多渠道 API 比价 | ${SITE_NAME}`}
+  description={`${model.provider} ${model.display_name}：${model.positioning.summary_one_liner} 查看七维能力分位得分与服务在线率、同档位均线对比、避雷边界与多渠道调用成本。`}
   canonicalPath={`/models/${model.slug}/`}
   activeNav="models"
   lastVerifiedAt={model.last_verified_at}
@@ -412,7 +412,7 @@ const CHANNEL_TYPE_LABELS = {
           </a>
         )}
         <a class="btn" href={`/models/?tab=radar&compare=${compareTargetSlugs}`}>
-          <span>加入八维雷达横比</span>
+          <span>加入七维雷达横比</span>
           <Fragment set:html={svgIcon('arrow', 15)} />
         </a>
         <a class="md-anchor-all" href="#channels-section">
@@ -424,7 +424,7 @@ const CHANNEL_TYPE_LABELS = {
 
   {live2dModel && <script is:inline defer src="/live2d/llm-live2d.js"></script>}
 
-  <!-- 中段 38% / 62% 双栏：插槽 [04] 独立雷达与三结论 + 插槽 [05] 八维深度解析 -->
+  <!-- 中段 38% / 62% 双栏：插槽 [04] 独立雷达与三结论 + 插槽 [05] 七维能力 + 服务在线率深度解析 -->
   <div class="md-mid-grid">
     <!-- [04] 独立雷达（叠加同档位均线）与三结论 -->
     <section class="panel md-radar-panel" data-slot="04" data-reveal>
@@ -572,7 +572,7 @@ const CHANNEL_TYPE_LABELS = {
       </div>
     </section>
 
-    <!-- [05] 八维深度解析 -->
+    <!-- [05] 七维能力 + 服务在线率深度解析 -->
     <section class="panel md-analysis-panel" data-slot="05" data-reveal>
       <div class="mc-panel-head">
         <h2><span class="mc-idx">[05]</span>七维能力 + 服务在线率逐项解析</h2>

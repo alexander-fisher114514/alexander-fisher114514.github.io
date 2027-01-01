@@ -859,7 +859,7 @@ export function getTickerSummary() {
     snapshotDate,
     changeCount: changes.length,
     verifiedPerkCount: evergreen.length + limited.length,
-    latestHeadline: changes[0]?.title || '主流模型多渠道定价与八维基线已同步',
+    latestHeadline: changes[0]?.title || '主流模型多渠道定价与七维能力基线已同步',
   };
 }
 
@@ -907,7 +907,7 @@ export function getGlobalSearchIndex(): SearchEntry[] {
       keywords: `${n.title} ${n.summary}`,
     })),
     {
-      title: '模型库与八维对比工作台',
+      title: '模型库与七维对比工作台',
       subtitle: '多模型雷达叠加、场景权重切换与月成本测算',
       category: '栏目',
       href: '/models/',
@@ -936,7 +936,7 @@ export function getGlobalSearchIndex(): SearchEntry[] {
     },
     {
       title: '评测口径与归一化公式',
-      subtitle: '八维能力指标来源与 P5–P95 分位计算方法',
+      subtitle: '七维能力指标（另含服务在线率）来源与 P5–P95 分位计算方法',
       category: '栏目',
       href: '/about/',
       keywords: '关于 口径 公式 方法论',
