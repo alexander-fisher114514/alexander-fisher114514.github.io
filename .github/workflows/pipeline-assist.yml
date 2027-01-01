@@ -1,0 +1,167 @@
+name: pipeline-assist
+
+# Standalone, manually triggered DeepSeek pipeline helper.
+# Completely decoupled from the `deploy-github-pages` build/deploy workflow:
+# nothing here runs on push, and the site build never imports this script.
+#
+# - Draft output only: never part of the site front end, never auto-merged.
+# - API key lives only in the repository secret DEEPSEEK_API_KEY, configured by
+#   the repository owner under Settings -> Secrets and variables -> Actions.
+# - Default mode is `open-pr`: results land on a new branch and an independent
+#   pull request is opened (never pushed to main, never merged here).
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_file:
+        description: 'JSON 任务清单路径（数组：[{ "id": "...", "prompt": "...", "system": "..." }]）'
+        required: true
+        type: string
+      model:
+        description: 'DeepSeek 模型（默认 deepseek-flash，可填 deepseek-chat / deepseek-reasoner 等）'
+        required: false
+        default: 'deepseek-flash'
+        type: string
+      mode:
+        description: '产物去向：open-pr（新分支 + 独立 PR）或 artifact-only（仅 Actions Artifact）'
+        required: true
+        default: 'open-pr'
+        type: choice
+        options:
+          - open-pr
+          - artifact-only
+      branch_name:
+        description: 'open-pr 模式的独立分支名（留空则自动生成 pipeline/deepseek-assist-<run_id>）'
+        required: false
+        default: ''
+        type: string
+      pr_title:
+        description: 'open-pr 模式的 PR 标题'
+        required: false
+        default: 'chore(pipeline): DeepSeek API 辅助产物（仅供人工核验）'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pipeline-assist
+  cancel-in-progress: false
+
+jobs:
+  assist:
+    name: DeepSeek pipeline assist
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      INPUT_FILE: ${{ inputs.input_file }}
+      OUTPUT_PATH: pipeline-out/deepseek-assist-result.json
+      DEEPSEEK_MODEL: ${{ inputs.model }}
+      ASSIST_MODE: ${{ inputs.mode }}
+      BRANCH_INPUT: ${{ inputs.branch_name }}
+      PR_TITLE_INPUT: ${{ inputs.pr_title }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check DEEPSEEK_API_KEY secret
+        id: keycheck
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ -z "${DEEPSEEK_API_KEY}" ]; then
+            echo "::notice title=DEEPSEEK_API_KEY 未配置::请老板在仓库 Settings → Secrets and variables → Actions 配置 DEEPSEEK_API_KEY；本次已优雅跳过（exit 0，不发起请求、不开 PR）。"
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run DeepSeek assist (graceful skip when key is missing)
+        id: assist
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_TIMEOUT_MS: '60000'
+        run: |
+          set -euo pipefail
+          node scripts/pipeline/deepseek-assist.mjs --input "$INPUT_FILE" --output "$OUTPUT_PATH"
+
+      - name: Read result summary
+        id: summary
+        if: always()
+        run: |
+          node --input-type=module >> "$GITHUB_OUTPUT" <<'EOF'
+          import fs from 'node:fs';
+          const out = { valid: 'false', status: 'missing', run_id: '', tasks_ok: '0', tasks_total: '0' };
+          try {
+            const r = JSON.parse(fs.readFileSync(process.env.OUTPUT_PATH, 'utf8'));
+            out.status = String(r.status || 'unknown');
+            out.run_id = String(r.run_id || '');
+            out.tasks_ok = String(r.tasks_ok ?? 0);
+            out.tasks_total = String(r.tasks_total ?? 0);
+            out.valid = r.status === 'ok' || r.status === 'partial' ? 'true' : 'false';
+          } catch {
+            // no result file (e.g. invalid input): keep valid=false
+          }
+          for (const [k, v] of Object.entries(out)) console.log(`${k}=${v}`);
+          EOF
+
+      - name: Upload result artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepseek-assist-result
+          path: pipeline-out/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Open independent pull request (never merged here)
+        if: ${{ inputs.mode == 'open-pr' && steps.summary.outputs.valid == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.summary.outputs.run_id }}
+          RESULT_STATUS: ${{ steps.summary.outputs.status }}
+          TASKS_OK: ${{ steps.summary.outputs.tasks_ok }}
+          TASKS_TOTAL: ${{ steps.summary.outputs.tasks_total }}
+        run: |
+          set -euo pipefail
+          BRANCH="${BRANCH_INPUT:-pipeline/deepseek-assist-${RUN_ID}}"
+          if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "master" ] || [ "$BRANCH" = "refs/heads/main" ]; then
+            echo "::error::拒绝写入 main；请提供独立分支名。"
+            exit 1
+          fi
+          if ! printf '%s' "$BRANCH" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]*$' || printf '%s' "$BRANCH" | grep -q '\.\.'; then
+            echo "::error::branch_name 含有非法字符。"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add "$OUTPUT_PATH"
+          if git diff --cached --quiet; then
+            echo "::notice::产物相对 main 无变化，未创建提交。"
+            exit 0
+          fi
+          git commit -m "chore(pipeline): DeepSeek assist result (${RUN_ID})"
+          git push origin "HEAD:refs/heads/${BRANCH}"
+          TITLE="${PR_TITLE_INPUT:-chore(pipeline): DeepSeek API 辅助产物（${RUN_ID}）}"
+          BODY_FILE="$RUNNER_TEMP/pipeline-assist-pr-body.md"
+          {
+            echo "## DeepSeek pipeline assist 产物（仅草稿，待人工核验）"
+            echo ""
+            echo "- run_id: \`${RUN_ID}\`"
+            echo "- status: \`${RESULT_STATUS}\`"
+            echo "- tasks: ${TASKS_OK}/${TASKS_TOTAL} ok"
+            echo "- 产物文件: \`${OUTPUT_PATH}\`"
+            echo "- 触发运行: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo ""
+            echo "> 本 PR 由 \`pipeline-assist\` 手动触发创建，**不会自动合并**；产物仅供人工核验后再决定是否入库，未进入站点前端。API 密钥只在 Actions Secret \`DEEPSEEK_API_KEY\` 中，未写入本 PR。"
+          } > "$BODY_FILE"
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$BODY_FILE"
