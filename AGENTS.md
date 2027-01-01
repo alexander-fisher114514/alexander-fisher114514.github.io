@@ -182,9 +182,24 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 
 风险即否决理由：autorater 判分、每款只跑一次、Epoch 改了提示词。标尺、权重、门槛维持 v1.2 不动。
 
-### 第五批：暂不开工
+### 第五批：来源判定全表（2027-01-02 已完成）
 
-多模态计分（唯一候选 MMMU-Pro 覆盖 9/23）、新雷达图（满五维后才启用）。
+把 Epoch 数据包里的基准全过一遍，逐个算覆盖、跨度、饱和，再按转正四条给结论。50 次迭代逐条记在 `docs/iterations/2027-01-02-model-data-50.md`。
+
+- [x] 分析器 `scripts/analyze-epoch-benchmarks.mjs`（`npm run data:coverage`）：91 个 CSV 全扫，严格同名对齐主榜 23 款，百分制自动归一，单位不可比留空打标。
+- [x] 人工否决表写进脚本：判分方式与权利链脚本算不出，承接判定表既有结论（Furniture Assembly、GDP.pdf、GDPval、LMCA、WebDev Arena、CritPt、AA-Omniscience、LiveBench 转录）。
+- [x] 维度映射：只有落到计划维度的基准才可能候选，棋题/游戏/具身推理标 `no_dimension`。
+- [x] 新页 `/rankings/sources/`：92 个基准的判定全表，原生 22 个直列，外部 70 个折叠，含门槛、许可、引用、数据包指纹。
+- [x] 测试 `scripts/epoch-coverage.test.mjs`（10 条）：外部转录不进候选、人工否决优先、候选四条门槛、无维度不候选、饱和与满分占比一致、跨度不可比打标、覆盖自洽、不进能力分、排序稳定。
+- [x] 验收：`npm run test` 100 passed / 0 failed；`npm run build` A5 PASS、60 页；`npm run check` 0 errors / 0 warnings。
+
+结论：**92 个基准，0 个够格计分。** 候选 0、否决计分 1（SimpleQA）、饱和 1（OTIS AIME）、仅展示 11、不进榜 8、冲突 1（LiveBench 转录）、弃用 5、仅外链 65。外部转录 70 个一律只外链，许可随原始来源。
+
+体检发现（均已记录，未擅自改数据）：主榜 3 个指标 29/29 全空（`ttft_ms`、`aa_intelligence_index`、`aa_coding_index`）；`reasoning_tier` 空 321/414 属设计使然，实测档位只认 `capability.source_tier`；MiniMax M4 在 Epoch 元数据里查不到，日期不得补写。
+
+### 第六批：暂不开工
+
+多模态计分（唯一候选 MMMU-Pro 覆盖 9/23）、新雷达图（满五维后才启用）、三个全空指标的补数。
 
 ## 查找任务单
 

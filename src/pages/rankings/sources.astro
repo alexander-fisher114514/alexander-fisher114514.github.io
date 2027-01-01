@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import '../../styles/models.css';
+import '../../styles/rankings.css';
+import { SITE_NAME, getEpochCoverage, getSnapshotDate } from '../../lib/hub-data';
+import { VERDICT_ORDER, verdictInfo, verdictLabel } from '../../lib/verdicts.js';
+
+const doc = getEpochCoverage();
+const snapshotDate = getSnapshotDate();
+const native = doc.benchmarks.filter((item) => !item.external);
+const external = doc.benchmarks.filter((item) => item.external);
+const byVerdict = (verdict: string) => doc.benchmarks.filter((item) => item.verdict === verdict);
+const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
+const spreadText = (item: { spread: number | null; spread_doubtful: boolean }) =>
+  item.spread === null ? (item.spread_doubtful ? '单位不可比' : '—') : `${(item.spread * 100).toFixed(1)}`;
+const coverageText = (item: { matched: number }) => `${item.matched}/${doc.board_models}`;
+---
+
+<BaseLayout
+  title={`来源判定全表（${doc.benchmarks.length} 个基准） | ${SITE_NAME}`}
+  description={`Epoch AI 数据包 ${doc.benchmarks.length} 个基准逐个复核：覆盖、跨度、饱和与许可，结论是 ${byVerdict('candidate').length} 个可候选计分。`}
+  canonicalPath="/rankings/sources/"
+  lastVerifiedAt={snapshotDate}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '榜单', href: '/rankings/' },
+    { label: '来源判定全表', href: '/rankings/sources/' },
+  ]}
+>
+  <PageHeader
+    kicker="SOURCES / VERDICTS"
+    title="来源判定全表"
+    description={`Epoch AI 数据包里的 ${doc.benchmarks.length} 个基准逐个算覆盖、跨度和饱和，再按冻结规则 v1.2 的转正条件给结论。算得出覆盖，算不出判分方式和权利链，那部分用人工否决表补。`}
+    snapshotDate={snapshotDate}
+    extraMeta={[
+      `数据包 ${doc.source.zip_sha256.slice(0, 12)}`,
+      `许可 ${doc.source.license}`,
+      `候选计分 ${byVerdict('candidate').length} 个`,
+    ]}
+  />
+
+  <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">结论分布</h2>
+    <ul class="rf-caveats">
+      {VERDICT_ORDER.map((verdict) => {
+        const count = doc.tally[verdict] ?? 0;
+        if (count === 0) return null;
+        return (
+          <li>
+            <strong>{verdictInfo(verdict).short}</strong>（{verdictInfo(verdict).long}）：{count} 个
+          </li>
+        );
+      })}
+    </ul>
+    <p class="rf-meta">
+      门槛：覆盖 ≥{doc.thresholds.coverage_min * 100}%、跨度 ≥{doc.thresholds.spread_min * 100} 点、
+      满分占比 ≤{doc.thresholds.saturation_max * 100}%。满分按 ≥{doc.thresholds.ceiling} 计。
+      文件名带 <code>_external</code> 的是 Epoch 转录的外部数据，许可随原始来源，一律不进候选。
+    </p>
+    <p class="rf-meta">{doc.source.note_zh}</p>
+  </section>
+
+  <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">Epoch 自跑基准（{native.length} 个）</h2>
+    <table class="rf-table">
+      <thead>
+        <tr>
+          <th scope="col">基准</th>
+          <th scope="col">行数</th>
+          <th scope="col">覆盖</th>
+          <th scope="col">跨度</th>
+          <th scope="col">满分占比</th>
+          <th scope="col">判定</th>
+          <th scope="col">理由</th>
+        </tr>
+      </thead>
+      <tbody>
+        {native.map((item) => (
+          <tr>
+            <td>{item.benchmark}</td>
+            <td class="rf-num">{item.rows}</td>
+            <td class="rf-num">{coverageText(item)}</td>
+            <td class="rf-num">{spreadText(item)}</td>
+            <td class="rf-num">{pct(item.ceiling_share)}</td>
+            <td class="rf-tier">{verdictLabel(item.verdict)}</td>
+            <td class="rf-meta">{item.reason}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">外部转录（{external.length} 个，仅外链）</h2>
+    <p class="rf-meta">
+      Epoch 只是转录别家的成绩，许可与判分方式随原始来源，不能按 CC BY 4.0 复用。下面折叠展示，方便核对判定，不做引用。
+    </p>
+    <details>
+      <summary>展开 {external.length} 个外部转录基准</summary>
+      <table class="rf-table">
+        <thead>
+          <tr>
+            <th scope="col">基准</th>
+            <th scope="col">文件</th>
+            <th scope="col">行数</th>
+            <th scope="col">覆盖</th>
+            <th scope="col">判定</th>
+          </tr>
+        </thead>
+        <tbody>
+          {external.map((item) => (
+            <tr>
+              <td>{item.benchmark}</td>
+              <td class="rf-tier"><code>{item.file}</code></td>
+              <td class="rf-num">{item.rows}</td>
+              <td class="rf-num">{coverageText(item)}</td>
+              <td class="rf-tier">{verdictLabel(item.verdict)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="rf-board" data-reveal>
+    <h2 class="rf-h2">这份表怎么用</h2>
+    <ul class="rf-caveats">
+      <li>判定为「候选计分」只表示四项条件齐，不等于已经计分；进能力分要另立任务单并升版。</li>
+      <li>覆盖按能力主榜 {doc.board_models} 款算，严格同名，近名版本不顶替。</li>
+      <li>跨度与满分占比只说明这套题能不能分出高下，不说明判分硬不硬。</li>
+      <li>许可：{doc.source.license}（<a href={doc.source.license_url} rel="nofollow noopener" target="_blank">许可原文</a>）。引用：{doc.source.citation}</li>
+      <li>原始数据包：<a href={doc.source.zip_url} rel="nofollow noopener" target="_blank">{doc.source.zip_url}</a>，抓取日 {doc.source.retrieved_at}。</li>
+    </ul>
+  </section>
+</BaseLayout>

@@ -680,6 +680,47 @@ export interface EpochDisplayDoc {
   };
 }
 
+export interface EpochCoverageBenchmark {
+  file: string;
+  benchmark: string;
+  rows: number;
+  score_column: string;
+  score_scale: number;
+  external: boolean;
+  dimension: string | null;
+  coverage: number;
+  matched: number;
+  spread: number | null;
+  spread_doubtful: boolean;
+  ceiling_share: number;
+  verdict: string;
+  reason: string;
+  missing: string[];
+}
+
+export interface EpochCoverageDoc {
+  schema_version: number;
+  source: {
+    id: string;
+    zip_url: string;
+    zip_sha256: string;
+    license: string;
+    license_url: string;
+    citation: string;
+    retrieved_at: string;
+    counted_in_capability: boolean;
+    note_zh: string;
+  };
+  thresholds: { coverage_min: number; spread_min: number; saturation_max: number; ceiling: number };
+  board_models: number;
+  tally: Record<string, number>;
+  benchmarks: EpochCoverageBenchmark[];
+}
+
+export function getEpochCoverage(): EpochCoverageDoc {
+  return readJsonSync<EpochCoverageDoc>('data/models/epoch-coverage.json');
+}
+
 export function getEpochDisplay(): EpochDisplayDoc {
   return readJsonSync<EpochDisplayDoc>('data/models/epoch-display.json');
 }
