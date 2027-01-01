@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import '../../styles/models.css';
+import '../../styles/rankings.css';
+import { SITE_NAME, getAllModels, getCapabilityBoard, getSnapshotDate } from '../../lib/hub-data';
+
+const board = getCapabilityBoard();
+const snapshotDate = getSnapshotDate();
+const models = getAllModels();
+const slugByKey = new Map(models.map((m) => [m.canonical_model_id, m.slug]));
+const displayName = (key: string) =>
+  board.rows.find((r) => r.model_key === key)?.display_name ??
+  board.pending.find((r) => r.model_key === key)?.display_name ??
+  key;
+
+const pct = (value: number) => `${(value * 100).toFixed(0)}%`;
+const simPercent = `${(board.simulation.low_quantile * 100).toFixed(0)}%–${(board.simulation.high_quantile * 100).toFixed(0)}%`;
+---
+
+<BaseLayout
+  title={`能力主榜（LiveBench，冻结规则 ${board.rule_version}） | ${SITE_NAME}`}
+  description="按冻结规则 v1.1 计算的能力主榜：LiveBench 推理、代码、Agent 长任务三项加权，附误差、梯队、名次区间与来源实测档位。"
+  canonicalPath="/rankings/capability/"
+  lastVerifiedAt={snapshotDate}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '榜单', href: '/rankings/' },
+    { label: '能力主榜', href: '/rankings/capability/' },
+  ]}
+>
+  <PageHeader
+    kicker="CAPABILITY BOARD / V1.1"
+    title="能力主榜"
+    description={`冻结规则 ${board.rule_version}：推理 ${pct(board.dimensions[0].weight)}、代码 ${pct(board.dimensions[1].weight)}、Agent 长任务 ${pct(board.dimensions[2].weight)}。缺任一项进暂定榜，不给总分和名次。`}
+    snapshotDate={snapshotDate}
+    extraMeta={[
+      `配置版本 ${board.version}`,
+      `${board.source.name} ${board.source.release}`,
+      `上榜 ${board.summary.ranked} 款 · 暂定 ${board.summary.pending} 款`,
+    ]}
+  />
+
+  <section class="cap-notes" data-reveal>
+    {board.notes.map((note) => <p>{note}</p>)}
+    <p>
+      单维标准误 = 100 × √(max(0.02, p(1−p)) / n)，p 为原始分/100，n 取推理
+      {board.dimensions[0].n}、代码 {board.dimensions[1].n}、Agent {board.dimensions[2].n} 题。
+      这是按题量的保守估算，不是来源公布的误差。
+    </p>
+    <p>
+      名次区间用固定随机种子（{board.simulation.seed}）模拟 {board.simulation.iterations} 次，取
+      {simPercent} 分位，只用于区间，不用于分队。梯队用公式计算：当前梯队首位胜过某模型的概率 ≥
+      {pct(board.tier_threshold)} 时，从该模型起另开一队。
+    </p>
+  </section>
+
+  <section class="cap-tiers" data-reveal>
+    {board.tiers.map((tier) => (
+      <article class="cap-tier">
+        <h2>{tier.label_zh}</h2>
+        <p class="cap-tier-count">{tier.members.length} 款</p>
+        <ul>
+          {tier.members.map((key) => (
+            <li>
+              {slugByKey.has(key) ? <a href={`/models/${slugByKey.get(key)}/`}>{displayName(key)}</a> : displayName(key)}
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="cap-table-wrap" data-reveal>
+    <h2 class="cap-h2">完整名次</h2>
+    <table class="cap-table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">模型</th>
+          <th scope="col">能力分</th>
+          <th scope="col">名次区间</th>
+          <th scope="col">梯队</th>
+          <th scope="col">档位</th>
+          <th scope="col">测试日期</th>
+          <th scope="col">三项（原始分 → 单维分）</th>
+        </tr>
+      </thead>
+      <tbody>
+        {board.rows.map((row) => (
+          <tr>
+            <td class="cap-rank">{row.rank}</td>
+            <td>
+              {slugByKey.has(row.model_key) ? (
+                <a href={`/models/${slugByKey.get(row.model_key)}/`}>{row.display_name}</a>
+              ) : (
+                row.display_name
+              )}
+            </td>
+            <td class="cap-score">
+              <strong>{row.score.toFixed(1)}</strong>
+              <span class="cap-se">± {row.standard_error.toFixed(1)}</span>
+            </td>
+            <td class="cap-range">{row.rank_low}–{row.rank_high}</td>
+            <td class="cap-tier-cell">{row.tier}</td>
+            <td class="cap-source-tier">{row.source_tier}</td>
+            <td class="cap-date">{row.measured_at ?? '未注明'}</td>
+            <td class="cap-dims">
+              {row.dimensions.map((dim) => (
+                <div class="cap-bar">
+                  <span class="cap-bar-label">{dim.label_zh}</span>
+                  <span class="cap-bar-track">
+                    <span class="cap-bar-fill" style={`width:${Math.max(0, Math.min(100, dim.score))}%`} />
+                  </span>
+                  <span class="cap-bar-value">
+                    {dim.raw} → {dim.score.toFixed(1)}（±{dim.standard_error.toFixed(1)}）
+                  </span>
+                </div>
+              ))}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cap-table-wrap" data-reveal>
+    <h2 class="cap-h2">暂定榜（{board.summary.pending} 款）</h2>
+    <p class="cap-note">缺任一项不给总分、不给名次，不补分，不重分权重。</p>
+    <table class="cap-table">
+      <thead>
+        <tr>
+          <th scope="col">模型</th>
+          <th scope="col">缺什么</th>
+        </tr>
+      </thead>
+      <tbody>
+        {board.pending.map((row) => (
+          <tr>
+            <td>
+              {slugByKey.has(row.model_key) ? (
+                <a href={`/models/${slugByKey.get(row.model_key)}/`}>{row.display_name}</a>
+              ) : (
+                row.display_name
+              )}
+            </td>
+            <td class="cap-pending-reason">{row.reasons.join('；')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cap-meta" data-reveal>
+    <h2 class="cap-h2">口径与配置</h2>
+    <table class="cap-table cap-table-compact">
+      <thead>
+        <tr>
+          <th scope="col">维度</th>
+          <th scope="col">来源指标</th>
+          <th scope="col">标尺</th>
+          <th scope="col">权重</th>
+          <th scope="col">题量 n</th>
+        </tr>
+      </thead>
+      <tbody>
+        {board.dimensions.map((dim) => (
+          <tr>
+            <td>{dim.label_zh}</td>
+            <td><code>{dim.metric}</code></td>
+            <td>{dim.lower}–{dim.upper}</td>
+            <td>{pct(dim.weight)}</td>
+            <td>{dim.n}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="cap-note">
+      来源：<a href={board.source.table_url} rel="nofollow noopener" target="_blank">{board.source.name} {board.source.release}</a>，
+      许可 {board.source.license}，可商用。档位为来源实测档位（{board.tiers_config.release} 版），
+      主榜注明“各模型最高可用档”；同一模型三项须来自同一档位，否则按缺测处理。{board.tiers_config.note}
+    </p>
+    <p class="cap-note">
+      本榜与旧综合榜并行保留：旧榜为实验性口径，含速度、上下文、性价比与服务在线率，两者不可直接比较。
+      Arena 中文偏好榜待来源数据到位后单独成榜，目前不展示。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .cap-notes {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line, #23262b);
+    border-radius: 14px;
+    background: var(--panel, #101215);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--muted, #9aa3ad);
+  }
+  .cap-tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+  .cap-tier {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line, #23262b);
+    border-radius: 12px;
+    background: var(--panel, #101215);
+  }
+  .cap-tier h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+  .cap-tier-count {
+    margin: 0.15rem 0 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted, #9aa3ad);
+  }
+  .cap-tier ul {
+    margin: 0;
+    padding-left: 1.05rem;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  .cap-table-wrap {
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+  .cap-h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.75rem;
+  }
+  .cap-note {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--muted, #9aa3ad);
+  }
+  .cap-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .cap-table th,
+  .cap-table td {
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--line, #23262b);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cap-table th {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted, #9aa3ad);
+    white-space: nowrap;
+  }
+  .cap-rank {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted, #9aa3ad);
+  }
+  .cap-score strong {
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-se,
+  .cap-range,
+  .cap-source-tier,
+  .cap-tier-cell {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted, #9aa3ad);
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-date {
+    font-size: 0.72rem;
+    color: var(--muted, #9aa3ad);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-dims {
+    min-width: 260px;
+  }
+  .cap-bar {
+    display: grid;
+    grid-template-columns: 5.6rem 1fr auto;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    color: var(--muted, #9aa3ad);
+  }
+  .cap-bar + .cap-bar {
+    margin-top: 0.28rem;
+  }
+  .cap-bar-track {
+    position: relative;
+    height: 6px;
+    border-radius: 999px;
+    background: #1b1f24;
+    overflow: hidden;
+  }
+  .cap-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4d7cff, #7fe0c0);
+  }
+  .cap-bar-value {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cap-pending-reason {
+    color: var(--muted, #9aa3ad);
+  }
+  .cap-table-compact {
+    max-width: 720px;
+  }
+</style>
