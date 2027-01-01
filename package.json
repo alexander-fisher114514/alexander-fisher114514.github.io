@@ -20,7 +20,8 @@
     "test:radar": "node --test ./scripts/radar.test.mjs",
     "test": "npm run test:data && npm run test:radar && npm run test:ranking",
     "data:rankings": "node ./scripts/build-rankings.mjs",
-    "test:ranking": "node --test ./scripts/ranking.test.mjs"
+    "test:ranking": "node --test ./scripts/ranking.test.mjs",
+    "test:deepseek": "node --test ./scripts/pipeline/deepseek-assist.test.mjs"
   },
   "dependencies": {
     "astro": "^5.7.10"
