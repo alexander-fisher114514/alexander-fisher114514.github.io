@@ -36,10 +36,10 @@ const latestReleaseModel =
 
 const spotlightCards = [
   {
-    role: '01 / 实验性综合榜',
-    badge: '实验性口径 · 仅参考',
+    role: '01 / 能力主榜',
+    badge: '冻结规则 v1.1 · 含误差',
     model: topCompositeModel,
-    primaryLabel: '综合分',
+    primaryLabel: '能力分',
     primaryScore: topCompositeModel.variants[0]?.composite_score,
   },
   {
@@ -53,7 +53,7 @@ const spotlightCards = [
     role: '03 / 最新入库焦点',
     badge: latestReleaseModel.release_date ? `${latestReleaseModel.release_date} 发布` : '近期热议',
     model: latestReleaseModel,
-    primaryLabel: '综合分',
+    primaryLabel: '能力分',
     primaryScore: latestReleaseModel.variants[0]?.composite_score,
   },
 ];

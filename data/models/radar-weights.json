@@ -1,123 +1,118 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "change_note": "v1.1.0 → v1.2.0：服务在线率与有效上下文维度下线，新增 Agent 长任务轴；预设由 4 套改 3 套（long_context 随上下文轴一并删除），权重按 7 轴重新给出，合计均为 1。能力主榜标尺、权重、门槛未动。",
   "normalization_method": "winsorized_p5_p95_to_10_99_log_for_cost_and_speed",
   "axes": [
     {
       "key": "reasoning",
       "label_zh": "逻辑推理",
+      "group": "ability",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "数学、多步规划与复杂分析能力",
+      "description": "LiveBench 推理得分，经同侪 P5–P95 分位归一（能力轴）",
       "dim_index": 0
     },
     {
       "key": "coding_tools",
-      "label_zh": "代码与工具",
+      "label_zh": "代码",
+      "group": "ability",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "编码准确率、修 Bug 与 Agent 调工具稳定性",
+      "description": "LiveBench 代码得分，经同侪 P5–P95 分位归一（能力轴）",
       "dim_index": 1
     },
     {
       "key": "language_instruction",
-      "label_zh": "语言与指令",
+      "label_zh": "Arena 偏好（不计入能力）",
+      "group": "preference",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "中文质感、写作自然度以及格式/字数约束听话度",
+      "description": "Arena 总榜 Elo 偏好投票，属用户偏好而非客观能力，不进能力主榜",
       "dim_index": 2
     },
     {
       "key": "multimodal",
-      "label_zh": "多模态理解",
+      "label_zh": "多模态理解（暂无数据）",
+      "group": "no_data",
       "direction": "higher_is_better",
-      "omit_for_text_only": true,
-      "description": "看图、识表、音视频处理能力（纯文本模型剔除）",
+      "omit_for_text_only": false,
+      "description": "尚无可用商用多模态基准，全站保持缺测并断开",
       "dim_index": 3
     },
     {
-      "key": "effective_context",
-      "label_zh": "有效上下文",
+      "key": "agentic",
+      "label_zh": "Agent 长任务",
+      "group": "ability",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "长文档或多轮对话下的实际检索与不遗忘表现",
+      "description": "LiveBench 长周期 Agent 任务得分，经同侪 P5–P95 分位归一（能力轴）",
       "dim_index": 4
     },
     {
       "key": "speed",
-      "label_zh": "速度体验",
+      "label_zh": "速度体验（规格）",
+      "group": "spec",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "首字延迟与吞吐速度（越快分越高）",
-      "dim_index": 6
+      "description": "0.4×首字延迟分 + 0.6×吞吐分，属规格与成本，不计入能力",
+      "dim_index": 5
     },
     {
       "key": "value",
-      "label_zh": "性价比",
+      "label_zh": "性价比（规格）",
+      "group": "spec",
       "direction": "higher_is_better",
       "omit_for_text_only": false,
-      "description": "完成单次有效任务的真实成本（越省钱分越高）",
-      "dim_index": 7
+      "description": "单任务成本取对数，属规格与成本，不计入能力",
+      "dim_index": 6
     }
   ],
   "presets": [
     {
       "id": "balanced",
-      "label_zh": "均衡综合",
+      "label_zh": "均衡偏好",
       "weights": {
-        "reasoning": 0.18181818,
-        "coding_tools": 0.18181818,
-        "language_instruction": 0.15909091,
-        "multimodal": 0.11363636,
-        "effective_context": 0.13636364,
-        "speed": 0.09090909,
-        "value": 0.13636364
+        "reasoning": 0.2,
+        "coding_tools": 0.18,
+        "agentic": 0.15,
+        "language_instruction": 0.12,
+        "multimodal": 0.1,
+        "speed": 0.12,
+        "value": 0.13
       }
     },
     {
       "id": "coding",
       "label_zh": "编程与 Agent",
       "weights": {
-        "reasoning": 0.25581395,
-        "coding_tools": 0.34883721,
-        "language_instruction": 0.06976744,
+        "reasoning": 0.25,
+        "coding_tools": 0.28,
+        "agentic": 0.22,
+        "language_instruction": 0.05,
         "multimodal": 0.0,
-        "effective_context": 0.13953488,
-        "speed": 0.06976744,
-        "value": 0.11627908
+        "speed": 0.08,
+        "value": 0.12
       }
     },
     {
       "id": "writing",
       "label_zh": "写作与办公",
       "weights": {
-        "reasoning": 0.12195122,
-        "coding_tools": 0.0,
-        "language_instruction": 0.3902439,
-        "multimodal": 0.0,
-        "effective_context": 0.12195122,
-        "speed": 0.17073171,
-        "value": 0.19512195
-      }
-    },
-    {
-      "id": "long_context",
-      "label_zh": "长文档分析",
-      "weights": {
         "reasoning": 0.15,
         "coding_tools": 0.0,
-        "language_instruction": 0.125,
-        "multimodal": 0.0,
-        "effective_context": 0.375,
-        "speed": 0.125,
-        "value": 0.225
+        "agentic": 0.05,
+        "language_instruction": 0.4,
+        "multimodal": 0.1,
+        "speed": 0.15,
+        "value": 0.15
       }
     }
   ],
-  "excluded_axes": [
-    {
-      "key": "reliability",
-      "label_zh": "服务在线率",
-      "reason": "服务在线率归入「规格与成本」，不计入能力分、不画进雷达图；来源 OpenRouter 近 1 天 uptime。"
-    }
-  ]
+  "excluded_axes": [],
+  "axis_groups": {
+    "ability": "计入能力画像",
+    "preference": "偏好分，不计入能力",
+    "spec": "规格与成本，不计入能力",
+    "no_data": "暂无数据，图上断开"
+  }
 }

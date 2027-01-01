@@ -1,17 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T19:17:00.357Z",
+  "generated_at": "2027-01-01T19:22:43.236Z",
   "snapshot_date": "2026-12-29",
-  "config_version": "1.1.0",
+  "config_version": "1.2.0",
   "formulas": {
-    "context_scale": {
-      "method": "log10_absolute",
-      "min_tokens": 32000,
-      "max_tokens": 2000000,
-      "score_min": 10,
-      "score_max": 99,
-      "description": "上下文按 log10 绝对标度计分：32K = 10 分、2M = 99 分（200K ≈ 49 分，1M ≈ 84 分），不再按样本分位数把 1,000,000 与 1,048,576 拉开成 10 分与 96.52 分。"
-    },
     "dual_value": {
       "api_weight": 0.6,
       "subscription_weight": 0.4,
@@ -21,36 +13,6 @@
       "sub_score_max": 99,
       "fx_cny_per_usd": 7.2,
       "description": "双轨性价比 = 0.6 × API 单任务性价比分 + 0.4 × 官方订阅分（仅一条轨可得时按可得轨归一化）；官方订阅分按覆盖该模型的最低月付官方订阅价（CNY ÷ 7.2 折 USD）做 log10 标度：$5 → 99 分，$200 → 10 分。"
-    },
-    "llm": {
-      "id": "llm",
-      "label_zh": "纯 LLM 能力榜",
-      "weights": {
-        "reasoning": 0.35,
-        "coding_tools": 0.35,
-        "language_instruction": 0.3
-      },
-      "eligibility": {
-        "min_present_of_3": 2
-      },
-      "description": "只看硬能力三维：推理 35% + 代码与工具 35% + 语言与指令 30%；三维中至少 2 维有公开实测才参评，其余进「待补数据 / 暂不参评」。"
-    },
-    "overall": {
-      "id": "overall",
-      "label_zh": "综合榜",
-      "weights": {
-        "reasoning": 0.25789474,
-        "coding_tools": 0.25789474,
-        "language_instruction": 0.22105263,
-        "effective_context": 0.10526316,
-        "speed": 0.05263158,
-        "value_dual": 0.10526315,
-        "reliability": 0
-      },
-      "eligibility": {
-        "min_present_of_8": 5
-      },
-      "description": "硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；服务在线率权重 0（归入「规格与成本」，仅展示不计分）。以上为去掉服务在线率后按原比例（24.5 / 24.5 / 21 / 10 / 5 / 10）重归一的有效权重，六维合计 100%；八维中至少 5 维有公开实测才参评（覆盖门槛仍按八维计数，含服务在线率实测）。"
     }
   },
   "rows": [
@@ -66,8 +28,7 @@
         "coding_tools": 99,
         "language_instruction": 99,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": 83.54,
         "speed": 10,
         "value": 23.9,
         "value_dual": 40.56
@@ -76,8 +37,8 @@
         "reasoning": 90.1,
         "coding_tools": 88.6,
         "language_instruction": 1546.8237007064977,
-        "effective_context": 1050000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 74.4,
         "speed": 3.240245850604393,
         "value": -2.83140176295714,
         "cost_per_task_usd": 16.969231,
@@ -88,8 +49,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -100,24 +61,6 @@
         "dual_score": 40.56,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 92.33,
-        "rank": 1
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 81.79,
-        "rank": 3
       },
       "subscription": {
         "status": "paid",
@@ -298,8 +241,7 @@
         "coding_tools": null,
         "language_instruction": 11.35,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": null,
         "speed": 10,
         "value": 33.22,
         "value_dual": 46.15
@@ -308,8 +250,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": 1402.8182189001373,
-        "effective_context": 1050000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": null,
         "speed": 2.734367509419583,
         "value": -2.501435951739211,
         "cost_per_task_usd": 12.2,
@@ -320,8 +262,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": null,
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -332,29 +274,6 @@
         "dual_score": 46.15,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": false,
-        "gate": 2,
-        "present": 1,
-        "missing": [
-          "reasoning",
-          "coding_tools"
-        ],
-        "score": null,
-        "rank": null
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 5,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "multimodal"
-        ],
-        "score": 34.81,
-        "rank": 22
       },
       "subscription": {
         "status": "paid",
@@ -471,8 +390,7 @@
         "coding_tools": 75.88,
         "language_instruction": 17.7,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": 62.51,
         "speed": 13.05,
         "value": 46.35,
         "value_dual": 54.03
@@ -481,8 +399,8 @@
         "reasoning": 90.6,
         "coding_tools": 77.8,
         "language_instruction": 1412.8889193347,
-        "effective_context": 1050000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 63.6,
         "speed": 3.299533727885655,
         "value": -2.03621274688805,
         "cost_per_task_usd": 7.661538,
@@ -493,8 +411,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -505,24 +423,6 @@
         "dual_score": 54.03,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 61.44,
-        "rank": 13
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 60.61,
-        "rank": 14
       },
       "subscription": {
         "status": "paid",
@@ -681,8 +581,7 @@
         "coding_tools": 75.67,
         "language_instruction": 24.9,
         "multimodal": null,
-        "effective_context": 85.13,
-        "reliability": 50,
+        "agentic": 46.35,
         "speed": 22.79,
         "value": 61.08,
         "value_dual": 71.71
@@ -691,8 +590,8 @@
         "reasoning": 88.7,
         "coding_tools": 77.7,
         "language_instruction": 1424.2956065900541,
-        "effective_context": 1050000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 55.3,
         "speed": 3.479392229247212,
         "value": -1.5142816007914626,
         "cost_per_task_usd": 4.546154,
@@ -703,8 +602,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -715,24 +614,6 @@
         "dual_score": 71.71,
         "min_monthly_usd": 8,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 57.47,
-        "rank": 14
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 60.05,
-        "rank": 15
       },
       "subscription": {
         "status": "paid",
@@ -934,8 +815,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": null,
+        "agentic": null,
         "speed": 62.08,
         "value": 10,
         "value_dual": 10
@@ -944,8 +824,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": 1000000,
-        "reliability": null,
+        "multimodal": null,
+        "agentic": null,
         "speed": 4.204692619390966,
         "value": -3.4824228357691385,
         "cost_per_task_usd": 32.538462,
@@ -956,8 +836,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": null,
+        "multimodal": null,
+        "agentic": null,
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -968,32 +848,6 @@
         "dual_score": 10,
         "min_monthly_usd": null,
         "subscription_status": "not_mapped"
-      },
-      "llm": {
-        "eligible": false,
-        "gate": 2,
-        "present": 0,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ],
-        "score": null,
-        "rank": null
-      },
-      "overall": {
-        "eligible": false,
-        "gate": 5,
-        "present": 3,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal",
-          "reliability"
-        ],
-        "score": null,
-        "rank": null
       },
       "subscription": {
         "status": "not_mapped",
@@ -1025,8 +879,7 @@
         "coding_tools": 99,
         "language_instruction": 52.54,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 94.44,
         "speed": null,
         "value": null,
         "value_dual": 65.55
@@ -1035,8 +888,8 @@
         "reasoning": 92.1,
         "coding_tools": 88.5,
         "language_instruction": 1468.1163012850882,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 80,
         "speed": null,
         "value": null,
         "cost_per_task_usd": null,
@@ -1047,8 +900,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": null,
         "value": null
       },
@@ -1059,25 +912,6 @@
         "dual_score": 65.55,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 84.78,
-        "rank": 4
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "multimodal",
-          "speed"
-        ],
-        "score": 82.56,
-        "rank": 2
       },
       "subscription": {
         "status": "paid",
@@ -1237,8 +1071,7 @@
         "coding_tools": 79.14,
         "language_instruction": 79.03,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 80.43,
         "speed": 60.6,
         "value": 17.86,
         "value_dual": 36.94
@@ -1247,8 +1080,8 @@
         "reasoning": 92.2,
         "coding_tools": 79.3,
         "language_instruction": 1510.1069900033967,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 72.8,
         "speed": 4.177459468932607,
         "value": -3.0456207391314685,
         "cost_per_task_usd": 21.023077,
@@ -1259,8 +1092,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -1271,24 +1104,6 @@
         "dual_score": 36.94,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 86.06,
-        "rank": 3
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 79.34,
-        "rank": 4
       },
       "subscription": {
         "status": "paid",
@@ -1384,8 +1199,7 @@
         "coding_tools": 98.22,
         "language_instruction": 46.84,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 85.68,
         "speed": null,
         "value": null,
         "value_dual": 65.55
@@ -1394,8 +1208,8 @@
         "reasoning": 89.2,
         "coding_tools": 88.1,
         "language_instruction": 1459.0737331428086,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 75.5,
         "speed": null,
         "value": null,
         "cost_per_task_usd": null,
@@ -1406,8 +1220,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": null,
         "value": null
       },
@@ -1418,25 +1232,6 @@
         "dual_score": 65.55,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 73.53,
-        "rank": 7
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "multimodal",
-          "speed"
-        ],
-        "score": 73.82,
-        "rank": 8
       },
       "subscription": {
         "status": "paid",
@@ -1596,8 +1391,7 @@
         "coding_tools": 56.15,
         "language_instruction": 53.25,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 60.37,
         "speed": 73.65,
         "value": 32.31,
         "value_dual": 45.61
@@ -1606,8 +1400,8 @@
         "reasoning": 91.6,
         "coding_tools": 68.7,
         "language_instruction": 1469.2313249801753,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 62.5,
         "speed": 4.418358563921272,
         "value": -2.533696813957432,
         "cost_per_task_usd": 12.6,
@@ -1618,8 +1412,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -1630,24 +1424,6 @@
         "dual_score": 45.61,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 68.39,
-        "rank": 10
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 67.92,
-        "rank": 10
       },
       "subscription": {
         "status": "paid",
@@ -1765,8 +1541,7 @@
         "coding_tools": 56.37,
         "language_instruction": 10,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 31.94,
         "speed": 96.3,
         "value": 35.86,
         "value_dual": 47.74
@@ -1775,8 +1550,8 @@
         "reasoning": 82.4,
         "coding_tools": 68.8,
         "language_instruction": 1399.8490368784376,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 47.9,
         "speed": 4.836599316889074,
         "value": -2.4076378412963577,
         "cost_per_task_usd": 11.107692,
@@ -1787,8 +1562,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -1799,24 +1574,6 @@
         "dual_score": 47.74,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 26.23,
-        "rank": 22
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 38.27,
-        "rank": 21
       },
       "subscription": {
         "status": "paid",
@@ -1998,8 +1755,7 @@
         "coding_tools": 78.92,
         "language_instruction": 58.99,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 99,
         "speed": 59.03,
         "value": 10,
         "value_dual": 32.22
@@ -2008,8 +1764,8 @@
         "reasoning": 88.8,
         "coding_tools": 79.2,
         "language_instruction": 1478.3273187869715,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 82.9,
         "speed": 4.148517041110494,
         "value": -3.351252721318405,
         "cost_per_task_usd": 28.538462,
@@ -2020,8 +1776,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -2032,24 +1788,6 @@
         "dual_score": 32.22,
         "min_monthly_usd": 20,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 69.15,
-        "rank": 9
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 66.3,
-        "rank": 12
       },
       "subscription": {
         "status": "paid",
@@ -2209,8 +1947,7 @@
         "coding_tools": 78.48,
         "language_instruction": 90.62,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 99,
         "speed": 68.95,
         "value": 29.13,
         "value_dual": 43.71
@@ -2219,8 +1956,8 @@
         "reasoning": 89.6,
         "coding_tools": 79,
         "language_instruction": 1528.4726309336163,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 82.6,
         "speed": 4.331522502500113,
         "value": -2.6461747973841225,
         "cost_per_task_usd": 14.1,
@@ -2231,8 +1968,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -2243,24 +1980,6 @@
         "dual_score": 43.71,
         "min_monthly_usd": 19.99,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 81.04,
-        "rank": 5
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 76.9,
-        "rank": 6
       },
       "subscription": {
         "status": "paid",
@@ -2356,8 +2075,7 @@
         "coding_tools": 87.81,
         "language_instruction": 98.83,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 78.48,
         "speed": 50.55,
         "value": 54.66,
         "value_dual": 59.02
@@ -2366,8 +2084,8 @@
         "reasoning": 90.6,
         "coding_tools": 83.3,
         "language_instruction": 1541.4908405481317,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 71.8,
         "speed": 3.9919426286040194,
         "value": -1.7418147388034408,
         "cost_per_task_usd": 5.707692,
@@ -2378,8 +2096,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -2390,24 +2108,6 @@
         "dual_score": 59.02,
         "min_monthly_usd": 19.99,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 89.96,
-        "rank": 2
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 84.12,
-        "rank": 1
       },
       "subscription": {
         "status": "paid",
@@ -2503,8 +2203,7 @@
         "coding_tools": 55.93,
         "language_instruction": 78.54,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 59.01,
         "speed": 88.05,
         "value": 42.89,
         "value_dual": 42.89
@@ -2513,8 +2212,8 @@
         "reasoning": 88.6,
         "coding_tools": 68.6,
         "language_instruction": 1509.326681496613,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 61.8,
         "speed": 4.684166192214589,
         "value": -2.158892304958084,
         "cost_per_task_usd": 8.661538,
@@ -2525,8 +2224,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -2537,24 +2236,6 @@
         "dual_score": 42.89,
         "min_monthly_usd": null,
         "subscription_status": "not_mapped"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 66.33,
-        "rank": 11
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 66.98,
-        "rank": 11
       },
       "subscription": {
         "status": "not_mapped",
@@ -2586,8 +2267,7 @@
         "coding_tools": null,
         "language_instruction": 92.58,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": null,
         "speed": null,
         "value": null,
         "value_dual": 65.57
@@ -2596,8 +2276,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": 1531.5830145271095,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": null,
         "speed": null,
         "value": null,
         "cost_per_task_usd": null,
@@ -2608,8 +2288,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": null,
         "speed": null,
         "value": null
       },
@@ -2620,30 +2300,6 @@
         "dual_score": 65.57,
         "min_monthly_usd": 19.99,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": false,
-        "gate": 2,
-        "present": 1,
-        "missing": [
-          "reasoning",
-          "coding_tools"
-        ],
-        "score": null,
-        "rank": null
-      },
-      "overall": {
-        "eligible": false,
-        "gate": 5,
-        "present": 4,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "multimodal",
-          "speed"
-        ],
-        "score": null,
-        "rank": null
       },
       "subscription": {
         "status": "paid",
@@ -2739,8 +2395,7 @@
         "coding_tools": 53.11,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 27.85,
         "speed": 99,
         "value": 99,
         "value_dual": 99
@@ -2749,8 +2404,8 @@
         "reasoning": 91.1,
         "coding_tools": 67.3,
         "language_instruction": null,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 45.8,
         "speed": 4.888994828112567,
         "value": -0.15634626775909546,
         "cost_per_task_usd": 1.169231,
@@ -2761,8 +2416,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -2773,27 +2428,6 @@
         "dual_score": 99,
         "min_monthly_usd": null,
         "subscription_status": "no_consumer_subscription"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 2,
-        "missing": [
-          "language_instruction"
-        ],
-        "score": 71.09,
-        "rank": 8
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "language_instruction",
-          "multimodal"
-        ],
-        "score": 78.64,
-        "rank": 5
       },
       "subscription": {
         "status": "no_consumer_subscription",
@@ -2847,8 +2481,7 @@
         "coding_tools": 62.87,
         "language_instruction": 46.45,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 14.03,
         "speed": null,
         "value": null,
         "value_dual": 91.55
@@ -2857,8 +2490,8 @@
         "reasoning": 90.1,
         "coding_tools": 71.8,
         "language_instruction": 1458.4611379746143,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 38.7,
         "speed": null,
         "value": null,
         "cost_per_task_usd": null,
@@ -2869,8 +2502,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": null,
         "value": null
       },
@@ -2881,25 +2514,6 @@
         "dual_score": 91.55,
         "min_monthly_usd": 6.81,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 63.92,
-        "rank": 12
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "multimodal",
-          "speed"
-        ],
-        "score": 69.34,
-        "rank": 9
       },
       "subscription": {
         "status": "paid",
@@ -3143,8 +2757,7 @@
         "coding_tools": 17.76,
         "language_instruction": 45.6,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 14.03,
         "speed": 15.17,
         "value": 39.98,
         "value_dual": 60.61
@@ -3153,8 +2766,8 @@
         "reasoning": 91.1,
         "coding_tools": 51,
         "language_instruction": 1457.1103467762152,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 38.7,
         "speed": 3.338612506470534,
         "value": -2.2617630984737906,
         "cost_per_task_usd": 9.6,
@@ -3165,8 +2778,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -3177,24 +2790,6 @@
         "dual_score": 60.61,
         "min_monthly_usd": 6.81,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 51.07,
-        "rank": 17
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 53.76,
-        "rank": 16
       },
       "subscription": {
         "status": "paid",
@@ -3438,8 +3033,7 @@
         "coding_tools": 10,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": 29.41,
         "speed": 28.67,
         "value": 74.61,
         "value_dual": 84.37
@@ -3448,8 +3042,8 @@
         "reasoning": 92.2,
         "coding_tools": 47.1,
         "language_instruction": null,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 46.6,
         "speed": 3.5879535355239756,
         "value": -1.0350990195577965,
         "cost_per_task_usd": 2.815385,
@@ -3460,8 +3054,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -3472,27 +3066,6 @@
         "dual_score": 84.37,
         "min_monthly_usd": 2.64,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 2,
-        "missing": [
-          "language_instruction"
-        ],
-        "score": 54.5,
-        "rank": 16
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "language_instruction",
-          "multimodal"
-        ],
-        "score": 60.79,
-        "rank": 13
       },
       "subscription": {
         "status": "paid",
@@ -3715,8 +3288,7 @@
         "coding_tools": 38.15,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 19.09,
         "speed": 36.13,
         "value": null,
         "value_dual": 68.1
@@ -3725,8 +3297,8 @@
         "reasoning": 85.2,
         "coding_tools": 60.4,
         "language_instruction": null,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 41.3,
         "speed": 3.725693427236653,
         "value": null,
         "cost_per_task_usd": null,
@@ -3737,8 +3309,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": null
       },
@@ -3749,27 +3321,6 @@
         "dual_score": 68.1,
         "min_monthly_usd": 18,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 2,
-        "missing": [
-          "language_instruction"
-        ],
-        "score": 36.71,
-        "rank": 19
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "language_instruction",
-          "multimodal"
-        ],
-        "score": 47.45,
-        "rank": 18
       },
       "subscription": {
         "status": "paid",
@@ -3908,8 +3459,7 @@
         "coding_tools": 37.71,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 37.78,
         "speed": 60.4,
         "value": 73.92,
         "value_dual": 80.97
@@ -3918,8 +3468,8 @@
         "reasoning": 85.8,
         "coding_tools": 60.2,
         "language_instruction": null,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 50.9,
         "speed": 4.173771695853422,
         "value": -1.0593914421814863,
         "cost_per_task_usd": 2.884615,
@@ -3930,8 +3480,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -3942,27 +3492,6 @@
         "dual_score": 80.97,
         "min_monthly_usd": 6.81,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 2,
-        "missing": [
-          "language_instruction"
-        ],
-        "score": 39.22,
-        "rank": 18
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "language_instruction",
-          "multimodal"
-        ],
-        "score": 52.49,
-        "rank": 17
       },
       "subscription": {
         "status": "paid",
@@ -4185,8 +3714,7 @@
         "coding_tools": 28.61,
         "language_instruction": 19.48,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 10,
         "speed": null,
         "value": 80.03,
         "value_dual": 80.03
@@ -4195,8 +3723,8 @@
         "reasoning": 85.2,
         "coding_tools": 56,
         "language_instruction": 1415.7113677450252,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 24.7,
         "speed": null,
         "value": -0.8428926000318695,
         "cost_per_task_usd": 2.323077,
@@ -4207,8 +3735,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": null,
         "value": "ai_decathlon"
       },
@@ -4219,25 +3747,6 @@
         "dual_score": 80.03,
         "min_monthly_usd": null,
         "subscription_status": "not_mapped"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 28.2,
-        "rank": 20
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "multimodal",
-          "speed"
-        ],
-        "score": 40.28,
-        "rank": 20
       },
       "subscription": {
         "status": "not_mapped",
@@ -4269,8 +3778,7 @@
         "coding_tools": 30.34,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 16.76,
         "speed": null,
         "value": null,
         "value_dual": null
@@ -4279,8 +3787,8 @@
         "reasoning": 90.6,
         "coding_tools": 56.8,
         "language_instruction": null,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 40.1,
         "speed": null,
         "value": null,
         "cost_per_task_usd": null,
@@ -4291,8 +3799,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": null,
         "value": null
       },
@@ -4303,29 +3811,6 @@
         "dual_score": null,
         "min_monthly_usd": null,
         "subscription_status": "not_mapped"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 2,
-        "missing": [
-          "language_instruction"
-        ],
-        "score": 57.42,
-        "rank": 15
-      },
-      "overall": {
-        "eligible": false,
-        "gate": 5,
-        "present": 4,
-        "missing": [
-          "language_instruction",
-          "multimodal",
-          "speed",
-          "value"
-        ],
-        "score": null,
-        "rank": null
       },
       "subscription": {
         "status": "not_mapped",
@@ -4357,8 +3842,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": null,
         "speed": 38.81,
         "value": 80.51,
         "value_dual": 80.51
@@ -4367,8 +3851,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": null,
         "speed": 3.775057150354989,
         "value": -0.8261975199969347,
         "cost_per_task_usd": 2.284615,
@@ -4379,8 +3863,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": null,
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -4391,31 +3875,6 @@
         "dual_score": 80.51,
         "min_monthly_usd": null,
         "subscription_status": "not_mapped"
-      },
-      "llm": {
-        "eligible": false,
-        "gate": 2,
-        "present": 0,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ],
-        "score": null,
-        "rank": null
-      },
-      "overall": {
-        "eligible": false,
-        "gate": 5,
-        "present": 4,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal"
-        ],
-        "score": null,
-        "rank": null
       },
       "subscription": {
         "status": "not_mapped",
@@ -4447,8 +3906,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 84.08,
-        "reliability": 50,
+        "agentic": null,
         "speed": 42.13,
         "value": 50.86,
         "value_dual": 50.86
@@ -4457,8 +3915,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": 1000000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": null,
         "speed": 3.8364370184715506,
         "value": -1.8765247005200751,
         "cost_per_task_usd": 6.530769,
@@ -4469,8 +3927,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": null,
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -4481,31 +3939,6 @@
         "dual_score": 50.86,
         "min_monthly_usd": null,
         "subscription_status": "not_mapped"
-      },
-      "llm": {
-        "eligible": false,
-        "gate": 2,
-        "present": 0,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ],
-        "score": null,
-        "rank": null
-      },
-      "overall": {
-        "eligible": false,
-        "gate": 5,
-        "present": 4,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal"
-        ],
-        "score": null,
-        "rank": null
       },
       "subscription": {
         "status": "not_mapped",
@@ -4537,8 +3970,7 @@
         "coding_tools": 10,
         "language_instruction": 67.85,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 10,
         "speed": 32.32,
         "value": 99,
         "value_dual": 99
@@ -4547,8 +3979,8 @@
         "reasoning": 79.6,
         "coding_tools": 42,
         "language_instruction": 1492.3721142218033,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 36.4,
         "speed": 3.6553226705850936,
         "value": 0.3677243356809716,
         "cost_per_task_usd": 0.692308,
@@ -4559,8 +3991,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -4571,24 +4003,6 @@
         "dual_score": 99,
         "min_monthly_usd": null,
         "subscription_status": "not_mapped"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 27.35,
-        "rank": 21
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 41.24,
-        "rank": 19
       },
       "subscription": {
         "status": "not_mapped",
@@ -4620,8 +4034,7 @@
         "coding_tools": 16.25,
         "language_instruction": 10.03,
         "multimodal": null,
-        "effective_context": 69.16,
-        "reliability": 50,
+        "agentic": 26.88,
         "speed": null,
         "value": 16.94,
         "value_dual": 45.23
@@ -4630,8 +4043,8 @@
         "reasoning": 82.7,
         "coding_tools": 50.3,
         "language_instruction": 1400.7210496554621,
-        "effective_context": 500000,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 45.3,
         "speed": null,
         "value": -3.078020995509561,
         "cost_per_task_usd": 21.715385,
@@ -4642,8 +4055,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": null,
         "value": "ai_decathlon"
       },
@@ -4654,25 +4067,6 @@
         "dual_score": 45.23,
         "min_monthly_usd": 8,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 13.06,
-        "rank": 23
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 6,
-        "missing": [
-          "multimodal",
-          "speed"
-        ],
-        "score": 22.87,
-        "rank": 23
       },
       "subscription": {
         "status": "paid",
@@ -4810,8 +4204,7 @@
         "coding_tools": null,
         "language_instruction": null,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": null,
         "speed": 71.66,
         "value": 95.28,
         "value_dual": 95.28
@@ -4820,8 +4213,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": null,
         "speed": 4.3815265096322,
         "value": -0.30294943094619936,
         "cost_per_task_usd": 1.353846,
@@ -4832,8 +4225,8 @@
         "reasoning": null,
         "coding_tools": null,
         "language_instruction": null,
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": null,
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -4844,31 +4237,6 @@
         "dual_score": 95.28,
         "min_monthly_usd": null,
         "subscription_status": "no_consumer_subscription"
-      },
-      "llm": {
-        "eligible": false,
-        "gate": 2,
-        "present": 0,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ],
-        "score": null,
-        "rank": null
-      },
-      "overall": {
-        "eligible": false,
-        "gate": 5,
-        "present": 4,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal"
-        ],
-        "score": null,
-        "rank": null
       },
       "subscription": {
         "status": "no_consumer_subscription",
@@ -4922,8 +4290,7 @@
         "coding_tools": 67.21,
         "language_instruction": 74.83,
         "multimodal": null,
-        "effective_context": 85.1,
-        "reliability": 50,
+        "agentic": 78.87,
         "speed": 99,
         "value": 29.58,
         "value_dual": 57.35
@@ -4932,8 +4299,8 @@
         "reasoning": 90.2,
         "coding_tools": 73.8,
         "language_instruction": 1503.4425261566125,
-        "effective_context": 1048576,
-        "reliability": 100,
+        "multimodal": null,
+        "agentic": 72,
         "speed": 5.404207741805469,
         "value": -2.6302272446237493,
         "cost_per_task_usd": 13.876923,
@@ -4944,8 +4311,8 @@
         "reasoning": "livebench",
         "coding_tools": "livebench",
         "language_instruction": "arena_ai",
-        "effective_context": "models_dev",
-        "reliability": "openrouter",
+        "multimodal": null,
+        "agentic": "livebench",
         "speed": "ai_decathlon",
         "value": "ai_decathlon"
       },
@@ -4956,24 +4323,6 @@
         "dual_score": 57.35,
         "min_monthly_usd": 4.99,
         "subscription_status": "paid"
-      },
-      "llm": {
-        "eligible": true,
-        "gate": 2,
-        "present": 3,
-        "missing": [],
-        "score": 74.27,
-        "rank": 6
-      },
-      "overall": {
-        "eligible": true,
-        "gate": 5,
-        "present": 7,
-        "missing": [
-          "multimodal"
-        ],
-        "score": 74.93,
-        "rank": 7
       },
       "subscription": {
         "status": "paid",
@@ -5016,1472 +4365,13 @@
       }
     }
   ],
-  "rankings": {
-    "llm": [
-      {
-        "rank": 1,
-        "slug": "openai-gpt-6-3-astra",
-        "canonical_model_id": "openai/gpt-6.3-astra",
-        "display_name": "GPT-6.3 Astra",
-        "provider": "OpenAI",
-        "score": 92.33,
-        "present": 3,
-        "dims": {
-          "reasoning": 79.94,
-          "coding_tools": 99,
-          "language_instruction": 99,
-          "multimodal": null,
-          "effective_context": 85.13,
-          "reliability": 50,
-          "speed": 10,
-          "value": 23.9,
-          "value_dual": 40.56
-        },
-        "value": {
-          "api_score": 23.9,
-          "api_cost_per_task_usd": 16.969231,
-          "subscription_score": 65.55,
-          "dual_score": 40.56,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 2,
-        "slug": "google-gemini-4-carbon",
-        "canonical_model_id": "google/gemini-4-carbon",
-        "display_name": "Gemini 4 Carbon",
-        "provider": "Google",
-        "score": 89.96,
-        "present": 3,
-        "dims": {
-          "reasoning": 84.5,
-          "coding_tools": 87.81,
-          "language_instruction": 98.83,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 50.55,
-          "value": 54.66,
-          "value_dual": 59.02
-        },
-        "value": {
-          "api_score": 54.66,
-          "api_cost_per_task_usd": 5.707692,
-          "subscription_score": 65.57,
-          "dual_score": 59.02,
-          "min_monthly_usd": 19.99,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 3,
-        "slug": "anthropic-claude-opus-5-5",
-        "canonical_model_id": "anthropic/claude-opus-5.5",
-        "display_name": "Claude Opus 5.5",
-        "provider": "Anthropic",
-        "score": 86.06,
-        "present": 3,
-        "dims": {
-          "reasoning": 99,
-          "coding_tools": 79.14,
-          "language_instruction": 79.03,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 60.6,
-          "value": 17.86,
-          "value_dual": 36.94
-        },
-        "value": {
-          "api_score": 17.86,
-          "api_cost_per_task_usd": 21.023077,
-          "subscription_score": 65.55,
-          "dual_score": 36.94,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 4,
-        "slug": "anthropic-claude-opus-5-6",
-        "canonical_model_id": "anthropic/claude-opus-5.6",
-        "display_name": "Claude Opus 5.6",
-        "provider": "Anthropic",
-        "score": 84.78,
-        "present": 3,
-        "dims": {
-          "reasoning": 98.18,
-          "coding_tools": 99,
-          "language_instruction": 52.54,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": null,
-          "value": null,
-          "value_dual": 65.55
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 65.55,
-          "dual_score": 65.55,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 5,
-        "slug": "google-gemini-4-neon",
-        "canonical_model_id": "google/gemini-4-neon",
-        "display_name": "Gemini 4 Neon",
-        "provider": "Google",
-        "score": 81.04,
-        "present": 3,
-        "dims": {
-          "reasoning": 75.38,
-          "coding_tools": 78.48,
-          "language_instruction": 90.62,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 68.95,
-          "value": 29.13,
-          "value_dual": 43.71
-        },
-        "value": {
-          "api_score": 29.13,
-          "api_cost_per_task_usd": 14.1,
-          "subscription_score": 65.57,
-          "dual_score": 43.71,
-          "min_monthly_usd": 19.99,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 6,
-        "slug": "google-gemini-helium",
-        "canonical_model_id": "google/gemini-helium",
-        "display_name": "Gemini Helium",
-        "provider": "Google",
-        "score": 74.27,
-        "present": 3,
-        "dims": {
-          "reasoning": 80.85,
-          "coding_tools": 67.21,
-          "language_instruction": 74.83,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 99,
-          "value": 29.58,
-          "value_dual": 57.35
-        },
-        "value": {
-          "api_score": 29.58,
-          "api_cost_per_task_usd": 13.876923,
-          "subscription_score": 99,
-          "dual_score": 57.35,
-          "min_monthly_usd": 4.99,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 7,
-        "slug": "anthropic-claude-sonnet-5-6",
-        "canonical_model_id": "anthropic/claude-sonnet-5.6",
-        "display_name": "Claude Sonnet 5.6",
-        "provider": "Anthropic",
-        "score": 73.53,
-        "present": 3,
-        "dims": {
-          "reasoning": 71.73,
-          "coding_tools": 98.22,
-          "language_instruction": 46.84,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": null,
-          "value": null,
-          "value_dual": 65.55
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 65.55,
-          "dual_score": 65.55,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 8,
-        "slug": "deepseek-deepseek-v4-1-flash-1214",
-        "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "display_name": "DeepSeek V4.1 Flash 1214",
-        "provider": "DeepSeek",
-        "score": 71.09,
-        "present": 2,
-        "dims": {
-          "reasoning": 89.06,
-          "coding_tools": 53.11,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 99,
-          "value": 99,
-          "value_dual": 99
-        },
-        "value": {
-          "api_score": 99,
-          "api_cost_per_task_usd": 1.169231,
-          "subscription_score": null,
-          "dual_score": 99,
-          "min_monthly_usd": null,
-          "subscription_status": "no_consumer_subscription"
-        }
-      },
-      {
-        "rank": 9,
-        "slug": "anthropic-claude-fable-5-2",
-        "canonical_model_id": "anthropic/claude-fable-5.2",
-        "display_name": "Claude Fable 5.2",
-        "provider": "Anthropic",
-        "score": 69.15,
-        "present": 3,
-        "dims": {
-          "reasoning": 68.09,
-          "coding_tools": 78.92,
-          "language_instruction": 58.99,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 59.03,
-          "value": 10,
-          "value_dual": 32.22
-        },
-        "value": {
-          "api_score": 10,
-          "api_cost_per_task_usd": 28.538462,
-          "subscription_score": 65.55,
-          "dual_score": 32.22,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 10,
-        "slug": "anthropic-claude-sonnet-5-5",
-        "canonical_model_id": "anthropic/claude-sonnet-5.5",
-        "display_name": "Claude Sonnet 5.5",
-        "provider": "Anthropic",
-        "score": 68.39,
-        "present": 3,
-        "dims": {
-          "reasoning": 93.62,
-          "coding_tools": 56.15,
-          "language_instruction": 53.25,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 73.65,
-          "value": 32.31,
-          "value_dual": 45.61
-        },
-        "value": {
-          "api_score": 32.31,
-          "api_cost_per_task_usd": 12.6,
-          "subscription_score": 65.55,
-          "dual_score": 45.61,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 11,
-        "slug": "google-gemini-4-hydrogen",
-        "canonical_model_id": "google/gemini-4-hydrogen",
-        "display_name": "Gemini 4 Hydrogen",
-        "provider": "Google",
-        "score": 66.33,
-        "present": 3,
-        "dims": {
-          "reasoning": 66.26,
-          "coding_tools": 55.93,
-          "language_instruction": 78.54,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 88.05,
-          "value": 42.89,
-          "value_dual": 42.89
-        },
-        "value": {
-          "api_score": 42.89,
-          "api_cost_per_task_usd": 8.661538,
-          "subscription_score": null,
-          "dual_score": 42.89,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 12,
-        "slug": "moonshotai-kimi-k3-2-flash",
-        "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-        "display_name": "Kimi K3.2 Flash",
-        "provider": "Moonshot AI",
-        "score": 63.92,
-        "present": 3,
-        "dims": {
-          "reasoning": 79.94,
-          "coding_tools": 62.87,
-          "language_instruction": 46.45,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": null,
-          "value": null,
-          "value_dual": 91.55
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 91.55,
-          "dual_score": 91.55,
-          "min_monthly_usd": 6.81,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 13,
-        "slug": "openai-gpt-6-2-sol",
-        "canonical_model_id": "openai/gpt-6.2-sol",
-        "display_name": "GPT-6.2 Sol",
-        "provider": "OpenAI",
-        "score": 61.44,
-        "present": 3,
-        "dims": {
-          "reasoning": 84.5,
-          "coding_tools": 75.88,
-          "language_instruction": 17.7,
-          "multimodal": null,
-          "effective_context": 85.13,
-          "reliability": 50,
-          "speed": 13.05,
-          "value": 46.35,
-          "value_dual": 54.03
-        },
-        "value": {
-          "api_score": 46.35,
-          "api_cost_per_task_usd": 7.661538,
-          "subscription_score": 65.55,
-          "dual_score": 54.03,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 14,
-        "slug": "openai-gpt-6-1-terra",
-        "canonical_model_id": "openai/gpt-6.1-terra",
-        "display_name": "GPT-6.1 Terra",
-        "provider": "OpenAI",
-        "score": 57.47,
-        "present": 3,
-        "dims": {
-          "reasoning": 67.18,
-          "coding_tools": 75.67,
-          "language_instruction": 24.9,
-          "multimodal": null,
-          "effective_context": 85.13,
-          "reliability": 50,
-          "speed": 22.79,
-          "value": 61.08,
-          "value_dual": 71.71
-        },
-        "value": {
-          "api_score": 61.08,
-          "api_cost_per_task_usd": 4.546154,
-          "subscription_score": 87.66,
-          "dual_score": 71.71,
-          "min_monthly_usd": 8,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 15,
-        "slug": "meta-muse-ember-1-1",
-        "canonical_model_id": "meta/muse-ember-1.1",
-        "display_name": "Muse Ember 1.1",
-        "provider": "Meta",
-        "score": 57.42,
-        "present": 2,
-        "dims": {
-          "reasoning": 84.5,
-          "coding_tools": 30.34,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": null,
-          "value": null,
-          "value_dual": null
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": null,
-          "dual_score": null,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 16,
-        "slug": "qwen-qwen4-max",
-        "canonical_model_id": "qwen/qwen4-max",
-        "display_name": "Qwen4 Max",
-        "provider": "Alibaba",
-        "score": 54.5,
-        "present": 2,
-        "dims": {
-          "reasoning": 99,
-          "coding_tools": 10,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 28.67,
-          "value": 74.61,
-          "value_dual": 84.37
-        },
-        "value": {
-          "api_score": 74.61,
-          "api_cost_per_task_usd": 2.815385,
-          "subscription_score": 99,
-          "dual_score": 84.37,
-          "min_monthly_usd": 2.64,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 17,
-        "slug": "moonshotai-kimi-k3-1-pro",
-        "canonical_model_id": "moonshotai/kimi-k3.1-pro",
-        "display_name": "Kimi K3.1 Pro",
-        "provider": "Moonshot AI",
-        "score": 51.07,
-        "present": 3,
-        "dims": {
-          "reasoning": 89.06,
-          "coding_tools": 17.76,
-          "language_instruction": 45.6,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 15.17,
-          "value": 39.98,
-          "value_dual": 60.61
-        },
-        "value": {
-          "api_score": 39.98,
-          "api_cost_per_task_usd": 9.6,
-          "subscription_score": 91.55,
-          "dual_score": 60.61,
-          "min_monthly_usd": 6.81,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 18,
-        "slug": "minimax-minimax-m4",
-        "canonical_model_id": "minimax/minimax-m4",
-        "display_name": "MiniMax M4",
-        "provider": "MiniMax",
-        "score": 39.22,
-        "present": 2,
-        "dims": {
-          "reasoning": 40.73,
-          "coding_tools": 37.71,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 60.4,
-          "value": 73.92,
-          "value_dual": 80.97
-        },
-        "value": {
-          "api_score": 73.92,
-          "api_cost_per_task_usd": 2.884615,
-          "subscription_score": 91.55,
-          "dual_score": 80.97,
-          "min_monthly_usd": 6.81,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 19,
-        "slug": "z-ai-glm-5-4",
-        "canonical_model_id": "z-ai/glm-5.4",
-        "display_name": "GLM-5.4",
-        "provider": "Z.ai",
-        "score": 36.71,
-        "present": 2,
-        "dims": {
-          "reasoning": 35.26,
-          "coding_tools": 38.15,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 36.13,
-          "value": null,
-          "value_dual": 68.1
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 68.1,
-          "dual_score": 68.1,
-          "min_monthly_usd": 18,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 20,
-        "slug": "mistralai-mistral-large-4-0",
-        "canonical_model_id": "mistralai/mistral-large-4-0",
-        "display_name": "Mistral Large 4",
-        "provider": "Mistral AI",
-        "score": 28.2,
-        "present": 3,
-        "dims": {
-          "reasoning": 35.26,
-          "coding_tools": 28.61,
-          "language_instruction": 19.48,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": null,
-          "value": 80.03,
-          "value_dual": 80.03
-        },
-        "value": {
-          "api_score": 80.03,
-          "api_cost_per_task_usd": 2.323077,
-          "subscription_score": null,
-          "dual_score": 80.03,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 21,
-        "slug": "xiaomi-mimo-v2-6-pro",
-        "canonical_model_id": "xiaomi/mimo-v2.6-pro",
-        "display_name": "MiMo-V2.6-Pro",
-        "provider": "Xiaomi",
-        "score": 27.35,
-        "present": 3,
-        "dims": {
-          "reasoning": 10,
-          "coding_tools": 10,
-          "language_instruction": 67.85,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 32.32,
-          "value": 99,
-          "value_dual": 99
-        },
-        "value": {
-          "api_score": 99,
-          "api_cost_per_task_usd": 0.692308,
-          "subscription_score": null,
-          "dual_score": 99,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 22,
-        "slug": "anthropic-claude-haiku-5-5",
-        "canonical_model_id": "anthropic/claude-haiku-5.5",
-        "display_name": "Claude Haiku 5.5",
-        "provider": "Anthropic",
-        "score": 26.23,
-        "present": 3,
-        "dims": {
-          "reasoning": 10,
-          "coding_tools": 56.37,
-          "language_instruction": 10,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 96.3,
-          "value": 35.86,
-          "value_dual": 47.74
-        },
-        "value": {
-          "api_score": 35.86,
-          "api_cost_per_task_usd": 11.107692,
-          "subscription_score": 65.55,
-          "dual_score": 47.74,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 23,
-        "slug": "x-ai-grok-4-7",
-        "canonical_model_id": "x-ai/grok-4.7",
-        "display_name": "Grok 4.7",
-        "provider": "xAI",
-        "score": 13.06,
-        "present": 3,
-        "dims": {
-          "reasoning": 12.46,
-          "coding_tools": 16.25,
-          "language_instruction": 10.03,
-          "multimodal": null,
-          "effective_context": 69.16,
-          "reliability": 50,
-          "speed": null,
-          "value": 16.94,
-          "value_dual": 45.23
-        },
-        "value": {
-          "api_score": 16.94,
-          "api_cost_per_task_usd": 21.715385,
-          "subscription_score": 87.66,
-          "dual_score": 45.23,
-          "min_monthly_usd": 8,
-          "subscription_status": "paid"
-        }
-      }
-    ],
-    "llm_pending": [
-      {
-        "slug": "google-gemini-4-argon",
-        "canonical_model_id": "google/gemini-4-argon",
-        "display_name": "Gemini 4 Argon",
-        "provider": "Google",
-        "present": 1,
-        "gate": 2,
-        "missing": [
-          "reasoning",
-          "coding_tools"
-        ]
-      },
-      {
-        "slug": "openai-gpt-6-2-astra",
-        "canonical_model_id": "openai/gpt-6.2-astra",
-        "display_name": "GPT-6.2 Astra",
-        "provider": "OpenAI",
-        "present": 1,
-        "gate": 2,
-        "missing": [
-          "reasoning",
-          "coding_tools"
-        ]
-      },
-      {
-        "slug": "anthropic-claude-mythos-5-2",
-        "canonical_model_id": "anthropic/claude-mythos-5.2",
-        "display_name": "Claude Mythos 5.2",
-        "provider": "Anthropic",
-        "present": 0,
-        "gate": 2,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ]
-      },
-      {
-        "slug": "baidu-ernie-5-5-flash-preview",
-        "canonical_model_id": "baidu/ernie-5.5-flash-preview",
-        "display_name": "ERNIE-5.5-Flash-Preview",
-        "provider": "Baidu",
-        "present": 0,
-        "gate": 2,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ]
-      },
-      {
-        "slug": "stepfun-step-5",
-        "canonical_model_id": "stepfun/step-5",
-        "display_name": "Step 5",
-        "provider": "StepFun",
-        "present": 0,
-        "gate": 2,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ]
-      },
-      {
-        "slug": "tencent-hy4",
-        "canonical_model_id": "tencent/hy4",
-        "display_name": "Tencent Hy4",
-        "provider": "Tencent",
-        "present": 0,
-        "gate": 2,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction"
-        ]
-      }
-    ],
-    "overall": [
-      {
-        "rank": 1,
-        "slug": "google-gemini-4-carbon",
-        "canonical_model_id": "google/gemini-4-carbon",
-        "display_name": "Gemini 4 Carbon",
-        "provider": "Google",
-        "score": 84.12,
-        "present": 7,
-        "dims": {
-          "reasoning": 84.5,
-          "coding_tools": 87.81,
-          "language_instruction": 98.83,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 50.55,
-          "value": 54.66,
-          "value_dual": 59.02
-        },
-        "value": {
-          "api_score": 54.66,
-          "api_cost_per_task_usd": 5.707692,
-          "subscription_score": 65.57,
-          "dual_score": 59.02,
-          "min_monthly_usd": 19.99,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 2,
-        "slug": "anthropic-claude-opus-5-6",
-        "canonical_model_id": "anthropic/claude-opus-5.6",
-        "display_name": "Claude Opus 5.6",
-        "provider": "Anthropic",
-        "score": 82.56,
-        "present": 6,
-        "dims": {
-          "reasoning": 98.18,
-          "coding_tools": 99,
-          "language_instruction": 52.54,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": null,
-          "value": null,
-          "value_dual": 65.55
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 65.55,
-          "dual_score": 65.55,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 3,
-        "slug": "openai-gpt-6-3-astra",
-        "canonical_model_id": "openai/gpt-6.3-astra",
-        "display_name": "GPT-6.3 Astra",
-        "provider": "OpenAI",
-        "score": 81.79,
-        "present": 7,
-        "dims": {
-          "reasoning": 79.94,
-          "coding_tools": 99,
-          "language_instruction": 99,
-          "multimodal": null,
-          "effective_context": 85.13,
-          "reliability": 50,
-          "speed": 10,
-          "value": 23.9,
-          "value_dual": 40.56
-        },
-        "value": {
-          "api_score": 23.9,
-          "api_cost_per_task_usd": 16.969231,
-          "subscription_score": 65.55,
-          "dual_score": 40.56,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 4,
-        "slug": "anthropic-claude-opus-5-5",
-        "canonical_model_id": "anthropic/claude-opus-5.5",
-        "display_name": "Claude Opus 5.5",
-        "provider": "Anthropic",
-        "score": 79.34,
-        "present": 7,
-        "dims": {
-          "reasoning": 99,
-          "coding_tools": 79.14,
-          "language_instruction": 79.03,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 60.6,
-          "value": 17.86,
-          "value_dual": 36.94
-        },
-        "value": {
-          "api_score": 17.86,
-          "api_cost_per_task_usd": 21.023077,
-          "subscription_score": 65.55,
-          "dual_score": 36.94,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 5,
-        "slug": "deepseek-deepseek-v4-1-flash-1214",
-        "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "display_name": "DeepSeek V4.1 Flash 1214",
-        "provider": "DeepSeek",
-        "score": 78.64,
-        "present": 6,
-        "dims": {
-          "reasoning": 89.06,
-          "coding_tools": 53.11,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 99,
-          "value": 99,
-          "value_dual": 99
-        },
-        "value": {
-          "api_score": 99,
-          "api_cost_per_task_usd": 1.169231,
-          "subscription_score": null,
-          "dual_score": 99,
-          "min_monthly_usd": null,
-          "subscription_status": "no_consumer_subscription"
-        }
-      },
-      {
-        "rank": 6,
-        "slug": "google-gemini-4-neon",
-        "canonical_model_id": "google/gemini-4-neon",
-        "display_name": "Gemini 4 Neon",
-        "provider": "Google",
-        "score": 76.9,
-        "present": 7,
-        "dims": {
-          "reasoning": 75.38,
-          "coding_tools": 78.48,
-          "language_instruction": 90.62,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 68.95,
-          "value": 29.13,
-          "value_dual": 43.71
-        },
-        "value": {
-          "api_score": 29.13,
-          "api_cost_per_task_usd": 14.1,
-          "subscription_score": 65.57,
-          "dual_score": 43.71,
-          "min_monthly_usd": 19.99,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 7,
-        "slug": "google-gemini-helium",
-        "canonical_model_id": "google/gemini-helium",
-        "display_name": "Gemini Helium",
-        "provider": "Google",
-        "score": 74.93,
-        "present": 7,
-        "dims": {
-          "reasoning": 80.85,
-          "coding_tools": 67.21,
-          "language_instruction": 74.83,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 99,
-          "value": 29.58,
-          "value_dual": 57.35
-        },
-        "value": {
-          "api_score": 29.58,
-          "api_cost_per_task_usd": 13.876923,
-          "subscription_score": 99,
-          "dual_score": 57.35,
-          "min_monthly_usd": 4.99,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 8,
-        "slug": "anthropic-claude-sonnet-5-6",
-        "canonical_model_id": "anthropic/claude-sonnet-5.6",
-        "display_name": "Claude Sonnet 5.6",
-        "provider": "Anthropic",
-        "score": 73.82,
-        "present": 6,
-        "dims": {
-          "reasoning": 71.73,
-          "coding_tools": 98.22,
-          "language_instruction": 46.84,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": null,
-          "value": null,
-          "value_dual": 65.55
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 65.55,
-          "dual_score": 65.55,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 9,
-        "slug": "moonshotai-kimi-k3-2-flash",
-        "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-        "display_name": "Kimi K3.2 Flash",
-        "provider": "Moonshot AI",
-        "score": 69.34,
-        "present": 6,
-        "dims": {
-          "reasoning": 79.94,
-          "coding_tools": 62.87,
-          "language_instruction": 46.45,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": null,
-          "value": null,
-          "value_dual": 91.55
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 91.55,
-          "dual_score": 91.55,
-          "min_monthly_usd": 6.81,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 10,
-        "slug": "anthropic-claude-sonnet-5-5",
-        "canonical_model_id": "anthropic/claude-sonnet-5.5",
-        "display_name": "Claude Sonnet 5.5",
-        "provider": "Anthropic",
-        "score": 67.92,
-        "present": 7,
-        "dims": {
-          "reasoning": 93.62,
-          "coding_tools": 56.15,
-          "language_instruction": 53.25,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 73.65,
-          "value": 32.31,
-          "value_dual": 45.61
-        },
-        "value": {
-          "api_score": 32.31,
-          "api_cost_per_task_usd": 12.6,
-          "subscription_score": 65.55,
-          "dual_score": 45.61,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 11,
-        "slug": "google-gemini-4-hydrogen",
-        "canonical_model_id": "google/gemini-4-hydrogen",
-        "display_name": "Gemini 4 Hydrogen",
-        "provider": "Google",
-        "score": 66.98,
-        "present": 7,
-        "dims": {
-          "reasoning": 66.26,
-          "coding_tools": 55.93,
-          "language_instruction": 78.54,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 88.05,
-          "value": 42.89,
-          "value_dual": 42.89
-        },
-        "value": {
-          "api_score": 42.89,
-          "api_cost_per_task_usd": 8.661538,
-          "subscription_score": null,
-          "dual_score": 42.89,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 12,
-        "slug": "anthropic-claude-fable-5-2",
-        "canonical_model_id": "anthropic/claude-fable-5.2",
-        "display_name": "Claude Fable 5.2",
-        "provider": "Anthropic",
-        "score": 66.3,
-        "present": 7,
-        "dims": {
-          "reasoning": 68.09,
-          "coding_tools": 78.92,
-          "language_instruction": 58.99,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 59.03,
-          "value": 10,
-          "value_dual": 32.22
-        },
-        "value": {
-          "api_score": 10,
-          "api_cost_per_task_usd": 28.538462,
-          "subscription_score": 65.55,
-          "dual_score": 32.22,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 13,
-        "slug": "qwen-qwen4-max",
-        "canonical_model_id": "qwen/qwen4-max",
-        "display_name": "Qwen4 Max",
-        "provider": "Alibaba",
-        "score": 60.79,
-        "present": 6,
-        "dims": {
-          "reasoning": 99,
-          "coding_tools": 10,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 28.67,
-          "value": 74.61,
-          "value_dual": 84.37
-        },
-        "value": {
-          "api_score": 74.61,
-          "api_cost_per_task_usd": 2.815385,
-          "subscription_score": 99,
-          "dual_score": 84.37,
-          "min_monthly_usd": 2.64,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 14,
-        "slug": "openai-gpt-6-2-sol",
-        "canonical_model_id": "openai/gpt-6.2-sol",
-        "display_name": "GPT-6.2 Sol",
-        "provider": "OpenAI",
-        "score": 60.61,
-        "present": 7,
-        "dims": {
-          "reasoning": 84.5,
-          "coding_tools": 75.88,
-          "language_instruction": 17.7,
-          "multimodal": null,
-          "effective_context": 85.13,
-          "reliability": 50,
-          "speed": 13.05,
-          "value": 46.35,
-          "value_dual": 54.03
-        },
-        "value": {
-          "api_score": 46.35,
-          "api_cost_per_task_usd": 7.661538,
-          "subscription_score": 65.55,
-          "dual_score": 54.03,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 15,
-        "slug": "openai-gpt-6-1-terra",
-        "canonical_model_id": "openai/gpt-6.1-terra",
-        "display_name": "GPT-6.1 Terra",
-        "provider": "OpenAI",
-        "score": 60.05,
-        "present": 7,
-        "dims": {
-          "reasoning": 67.18,
-          "coding_tools": 75.67,
-          "language_instruction": 24.9,
-          "multimodal": null,
-          "effective_context": 85.13,
-          "reliability": 50,
-          "speed": 22.79,
-          "value": 61.08,
-          "value_dual": 71.71
-        },
-        "value": {
-          "api_score": 61.08,
-          "api_cost_per_task_usd": 4.546154,
-          "subscription_score": 87.66,
-          "dual_score": 71.71,
-          "min_monthly_usd": 8,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 16,
-        "slug": "moonshotai-kimi-k3-1-pro",
-        "canonical_model_id": "moonshotai/kimi-k3.1-pro",
-        "display_name": "Kimi K3.1 Pro",
-        "provider": "Moonshot AI",
-        "score": 53.76,
-        "present": 7,
-        "dims": {
-          "reasoning": 89.06,
-          "coding_tools": 17.76,
-          "language_instruction": 45.6,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 15.17,
-          "value": 39.98,
-          "value_dual": 60.61
-        },
-        "value": {
-          "api_score": 39.98,
-          "api_cost_per_task_usd": 9.6,
-          "subscription_score": 91.55,
-          "dual_score": 60.61,
-          "min_monthly_usd": 6.81,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 17,
-        "slug": "minimax-minimax-m4",
-        "canonical_model_id": "minimax/minimax-m4",
-        "display_name": "MiniMax M4",
-        "provider": "MiniMax",
-        "score": 52.49,
-        "present": 6,
-        "dims": {
-          "reasoning": 40.73,
-          "coding_tools": 37.71,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 60.4,
-          "value": 73.92,
-          "value_dual": 80.97
-        },
-        "value": {
-          "api_score": 73.92,
-          "api_cost_per_task_usd": 2.884615,
-          "subscription_score": 91.55,
-          "dual_score": 80.97,
-          "min_monthly_usd": 6.81,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 18,
-        "slug": "z-ai-glm-5-4",
-        "canonical_model_id": "z-ai/glm-5.4",
-        "display_name": "GLM-5.4",
-        "provider": "Z.ai",
-        "score": 47.45,
-        "present": 6,
-        "dims": {
-          "reasoning": 35.26,
-          "coding_tools": 38.15,
-          "language_instruction": null,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 36.13,
-          "value": null,
-          "value_dual": 68.1
-        },
-        "value": {
-          "api_score": null,
-          "api_cost_per_task_usd": null,
-          "subscription_score": 68.1,
-          "dual_score": 68.1,
-          "min_monthly_usd": 18,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 19,
-        "slug": "xiaomi-mimo-v2-6-pro",
-        "canonical_model_id": "xiaomi/mimo-v2.6-pro",
-        "display_name": "MiMo-V2.6-Pro",
-        "provider": "Xiaomi",
-        "score": 41.24,
-        "present": 7,
-        "dims": {
-          "reasoning": 10,
-          "coding_tools": 10,
-          "language_instruction": 67.85,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": 32.32,
-          "value": 99,
-          "value_dual": 99
-        },
-        "value": {
-          "api_score": 99,
-          "api_cost_per_task_usd": 0.692308,
-          "subscription_score": null,
-          "dual_score": 99,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 20,
-        "slug": "mistralai-mistral-large-4-0",
-        "canonical_model_id": "mistralai/mistral-large-4-0",
-        "display_name": "Mistral Large 4",
-        "provider": "Mistral AI",
-        "score": 40.28,
-        "present": 6,
-        "dims": {
-          "reasoning": 35.26,
-          "coding_tools": 28.61,
-          "language_instruction": 19.48,
-          "multimodal": null,
-          "effective_context": 85.1,
-          "reliability": 50,
-          "speed": null,
-          "value": 80.03,
-          "value_dual": 80.03
-        },
-        "value": {
-          "api_score": 80.03,
-          "api_cost_per_task_usd": 2.323077,
-          "subscription_score": null,
-          "dual_score": 80.03,
-          "min_monthly_usd": null,
-          "subscription_status": "not_mapped"
-        }
-      },
-      {
-        "rank": 21,
-        "slug": "anthropic-claude-haiku-5-5",
-        "canonical_model_id": "anthropic/claude-haiku-5.5",
-        "display_name": "Claude Haiku 5.5",
-        "provider": "Anthropic",
-        "score": 38.27,
-        "present": 7,
-        "dims": {
-          "reasoning": 10,
-          "coding_tools": 56.37,
-          "language_instruction": 10,
-          "multimodal": null,
-          "effective_context": 84.08,
-          "reliability": 50,
-          "speed": 96.3,
-          "value": 35.86,
-          "value_dual": 47.74
-        },
-        "value": {
-          "api_score": 35.86,
-          "api_cost_per_task_usd": 11.107692,
-          "subscription_score": 65.55,
-          "dual_score": 47.74,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 22,
-        "slug": "openai-gpt-6-2-astra",
-        "canonical_model_id": "openai/gpt-6.2-astra",
-        "display_name": "GPT-6.2 Astra",
-        "provider": "OpenAI",
-        "score": 34.81,
-        "present": 5,
-        "dims": {
-          "reasoning": null,
-          "coding_tools": null,
-          "language_instruction": 11.35,
-          "multimodal": null,
-          "effective_context": 85.13,
-          "reliability": 50,
-          "speed": 10,
-          "value": 33.22,
-          "value_dual": 46.15
-        },
-        "value": {
-          "api_score": 33.22,
-          "api_cost_per_task_usd": 12.2,
-          "subscription_score": 65.55,
-          "dual_score": 46.15,
-          "min_monthly_usd": 20,
-          "subscription_status": "paid"
-        }
-      },
-      {
-        "rank": 23,
-        "slug": "x-ai-grok-4-7",
-        "canonical_model_id": "x-ai/grok-4.7",
-        "display_name": "Grok 4.7",
-        "provider": "xAI",
-        "score": 22.87,
-        "present": 6,
-        "dims": {
-          "reasoning": 12.46,
-          "coding_tools": 16.25,
-          "language_instruction": 10.03,
-          "multimodal": null,
-          "effective_context": 69.16,
-          "reliability": 50,
-          "speed": null,
-          "value": 16.94,
-          "value_dual": 45.23
-        },
-        "value": {
-          "api_score": 16.94,
-          "api_cost_per_task_usd": 21.715385,
-          "subscription_score": 87.66,
-          "dual_score": 45.23,
-          "min_monthly_usd": 8,
-          "subscription_status": "paid"
-        }
-      }
-    ],
-    "overall_pending": [
-      {
-        "slug": "baidu-ernie-5-5-flash-preview",
-        "canonical_model_id": "baidu/ernie-5.5-flash-preview",
-        "display_name": "ERNIE-5.5-Flash-Preview",
-        "provider": "Baidu",
-        "present": 4,
-        "gate": 5,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal"
-        ]
-      },
-      {
-        "slug": "google-gemini-4-argon",
-        "canonical_model_id": "google/gemini-4-argon",
-        "display_name": "Gemini 4 Argon",
-        "provider": "Google",
-        "present": 4,
-        "gate": 5,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "multimodal",
-          "speed"
-        ]
-      },
-      {
-        "slug": "meta-muse-ember-1-1",
-        "canonical_model_id": "meta/muse-ember-1.1",
-        "display_name": "Muse Ember 1.1",
-        "provider": "Meta",
-        "present": 4,
-        "gate": 5,
-        "missing": [
-          "language_instruction",
-          "multimodal",
-          "speed",
-          "value"
-        ]
-      },
-      {
-        "slug": "stepfun-step-5",
-        "canonical_model_id": "stepfun/step-5",
-        "display_name": "Step 5",
-        "provider": "StepFun",
-        "present": 4,
-        "gate": 5,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal"
-        ]
-      },
-      {
-        "slug": "tencent-hy4",
-        "canonical_model_id": "tencent/hy4",
-        "display_name": "Tencent Hy4",
-        "provider": "Tencent",
-        "present": 4,
-        "gate": 5,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal"
-        ]
-      },
-      {
-        "slug": "anthropic-claude-mythos-5-2",
-        "canonical_model_id": "anthropic/claude-mythos-5.2",
-        "display_name": "Claude Mythos 5.2",
-        "provider": "Anthropic",
-        "present": 3,
-        "gate": 5,
-        "missing": [
-          "reasoning",
-          "coding_tools",
-          "language_instruction",
-          "multimodal",
-          "reliability"
-        ]
-      }
-    ]
-  },
   "by_dimension": {
     "reasoning": {
       "key": "reasoning",
       "label_zh": "逻辑推理",
       "source_name": "LiveBench",
-      "source_note": "单源锁定 LiveBench Reasoning，不由其它榜单补位（缺测保持待测；2026-12-31 方案 A 已移除 OpenRouter 快照兜底）",
-      "raw_label": "LiveBench 推理分",
+      "source_note": "LiveBench reasoning，同侪 P5–P95 分位归一",
+      "raw_label": "原始分",
       "raw_unit": "分",
       "ranked": [
         {
@@ -6779,10 +4669,10 @@
     },
     "coding_tools": {
       "key": "coding_tools",
-      "label_zh": "代码与工具",
+      "label_zh": "代码",
       "source_name": "LiveBench",
-      "source_note": "单源锁定 LiveBench Coding，不由其它榜单补位",
-      "raw_label": "LiveBench 代码分",
+      "source_note": "LiveBench coding，同侪 P5–P95 分位归一",
+      "raw_label": "原始分",
       "raw_unit": "分",
       "ranked": [
         {
@@ -7080,11 +4970,11 @@
     },
     "language_instruction": {
       "key": "language_instruction",
-      "label_zh": "语言与指令",
+      "label_zh": "Arena 偏好（不计入能力）",
       "source_name": "Arena.ai",
-      "source_note": "Arena.ai 同日榜单 Elo",
-      "raw_label": "Arena Elo",
-      "raw_unit": "Elo",
+      "source_note": "Arena 总榜 Elo，偏好投票，仅展示",
+      "raw_label": "Elo",
+      "raw_unit": "分",
       "ranked": [
         {
           "rank": 1,
@@ -7364,89 +5254,89 @@
         }
       ]
     },
-    "effective_context": {
-      "key": "effective_context",
-      "label_zh": "有效上下文",
-      "source_name": "models.dev",
-      "source_note": "models.dev 上下文窗口，按 log10 绝对标度计分（32K→10，2M→99）",
-      "raw_label": "上下文窗口",
-      "raw_unit": "tokens",
+    "agentic": {
+      "key": "agentic",
+      "label_zh": "Agent 长任务",
+      "source_name": "LiveBench",
+      "source_note": "LiveBench long_agentic，同侪 P5–P95 分位归一",
+      "raw_label": "原始分",
+      "raw_unit": "分",
       "ranked": [
         {
           "rank": 1,
-          "slug": "openai-gpt-6-1-terra",
-          "canonical_model_id": "openai/gpt-6.1-terra",
-          "display_name": "GPT-6.1 Terra",
-          "provider": "OpenAI",
-          "score": 85.13,
-          "raw": 1050000,
-          "source": "models_dev",
+          "slug": "anthropic-claude-fable-5-2",
+          "canonical_model_id": "anthropic/claude-fable-5.2",
+          "display_name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "score": 99,
+          "raw": 82.9,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 2,
-          "slug": "openai-gpt-6-2-astra",
-          "canonical_model_id": "openai/gpt-6.2-astra",
-          "display_name": "GPT-6.2 Astra",
-          "provider": "OpenAI",
-          "score": 85.13,
-          "raw": 1050000,
-          "source": "models_dev",
+          "slug": "google-gemini-4-neon",
+          "canonical_model_id": "google/gemini-4-neon",
+          "display_name": "Gemini 4 Neon",
+          "provider": "Google",
+          "score": 99,
+          "raw": 82.6,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 3,
-          "slug": "openai-gpt-6-2-sol",
-          "canonical_model_id": "openai/gpt-6.2-sol",
-          "display_name": "GPT-6.2 Sol",
-          "provider": "OpenAI",
-          "score": 85.13,
-          "raw": 1050000,
-          "source": "models_dev",
+          "slug": "anthropic-claude-opus-5-6",
+          "canonical_model_id": "anthropic/claude-opus-5.6",
+          "display_name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "score": 94.44,
+          "raw": 80,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 4,
-          "slug": "openai-gpt-6-3-astra",
-          "canonical_model_id": "openai/gpt-6.3-astra",
-          "display_name": "GPT-6.3 Astra",
-          "provider": "OpenAI",
-          "score": 85.13,
-          "raw": 1050000,
-          "source": "models_dev",
+          "slug": "anthropic-claude-sonnet-5-6",
+          "canonical_model_id": "anthropic/claude-sonnet-5.6",
+          "display_name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "score": 85.68,
+          "raw": 75.5,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 5,
-          "slug": "deepseek-deepseek-v4-1-flash-1214",
-          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
-          "display_name": "DeepSeek V4.1 Flash 1214",
-          "provider": "DeepSeek",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
+          "slug": "openai-gpt-6-3-astra",
+          "canonical_model_id": "openai/gpt-6.3-astra",
+          "display_name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "score": 83.54,
+          "raw": 74.4,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 6,
-          "slug": "baidu-ernie-5-5-flash-preview",
-          "canonical_model_id": "baidu/ernie-5.5-flash-preview",
-          "display_name": "ERNIE-5.5-Flash-Preview",
-          "provider": "Baidu",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
+          "slug": "anthropic-claude-opus-5-5",
+          "canonical_model_id": "anthropic/claude-opus-5.5",
+          "display_name": "Claude Opus 5.5",
+          "provider": "Anthropic",
+          "score": 80.43,
+          "raw": 72.8,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 7,
-          "slug": "google-gemini-4-argon",
-          "canonical_model_id": "google/gemini-4-argon",
-          "display_name": "Gemini 4 Argon",
+          "slug": "google-gemini-helium",
+          "canonical_model_id": "google/gemini-helium",
+          "display_name": "Gemini Helium",
           "provider": "Google",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
+          "score": 78.87,
+          "raw": 72,
+          "source": "livebench",
           "value": null
         },
         {
@@ -7455,252 +5345,223 @@
           "canonical_model_id": "google/gemini-4-carbon",
           "display_name": "Gemini 4 Carbon",
           "provider": "Google",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
+          "score": 78.48,
+          "raw": 71.8,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 9,
-          "slug": "google-gemini-4-hydrogen",
-          "canonical_model_id": "google/gemini-4-hydrogen",
-          "display_name": "Gemini 4 Hydrogen",
-          "provider": "Google",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
+          "slug": "openai-gpt-6-2-sol",
+          "canonical_model_id": "openai/gpt-6.2-sol",
+          "display_name": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "score": 62.51,
+          "raw": 63.6,
+          "source": "livebench",
           "value": null
         },
         {
           "rank": 10,
-          "slug": "google-gemini-4-neon",
-          "canonical_model_id": "google/gemini-4-neon",
-          "display_name": "Gemini 4 Neon",
-          "provider": "Google",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 11,
-          "slug": "google-gemini-helium",
-          "canonical_model_id": "google/gemini-helium",
-          "display_name": "Gemini Helium",
-          "provider": "Google",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 12,
-          "slug": "z-ai-glm-5-4",
-          "canonical_model_id": "z-ai/glm-5.4",
-          "display_name": "GLM-5.4",
-          "provider": "Z.ai",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 13,
-          "slug": "moonshotai-kimi-k3-1-pro",
-          "canonical_model_id": "moonshotai/kimi-k3.1-pro",
-          "display_name": "Kimi K3.1 Pro",
-          "provider": "Moonshot AI",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 14,
-          "slug": "moonshotai-kimi-k3-2-flash",
-          "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-          "display_name": "Kimi K3.2 Flash",
-          "provider": "Moonshot AI",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 15,
-          "slug": "xiaomi-mimo-v2-6-pro",
-          "canonical_model_id": "xiaomi/mimo-v2.6-pro",
-          "display_name": "MiMo-V2.6-Pro",
-          "provider": "Xiaomi",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 16,
-          "slug": "minimax-minimax-m4",
-          "canonical_model_id": "minimax/minimax-m4",
-          "display_name": "MiniMax M4",
-          "provider": "MiniMax",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 17,
-          "slug": "mistralai-mistral-large-4-0",
-          "canonical_model_id": "mistralai/mistral-large-4-0",
-          "display_name": "Mistral Large 4",
-          "provider": "Mistral AI",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 18,
-          "slug": "meta-muse-ember-1-1",
-          "canonical_model_id": "meta/muse-ember-1.1",
-          "display_name": "Muse Ember 1.1",
-          "provider": "Meta",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 19,
-          "slug": "tencent-hy4",
-          "canonical_model_id": "tencent/hy4",
-          "display_name": "Tencent Hy4",
-          "provider": "Tencent",
-          "score": 85.1,
-          "raw": 1048576,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 20,
-          "slug": "anthropic-claude-fable-5-2",
-          "canonical_model_id": "anthropic/claude-fable-5.2",
-          "display_name": "Claude Fable 5.2",
-          "provider": "Anthropic",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 21,
-          "slug": "anthropic-claude-haiku-5-5",
-          "canonical_model_id": "anthropic/claude-haiku-5.5",
-          "display_name": "Claude Haiku 5.5",
-          "provider": "Anthropic",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 22,
-          "slug": "anthropic-claude-mythos-5-2",
-          "canonical_model_id": "anthropic/claude-mythos-5.2",
-          "display_name": "Claude Mythos 5.2",
-          "provider": "Anthropic",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 23,
-          "slug": "anthropic-claude-opus-5-5",
-          "canonical_model_id": "anthropic/claude-opus-5.5",
-          "display_name": "Claude Opus 5.5",
-          "provider": "Anthropic",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 24,
-          "slug": "anthropic-claude-opus-5-6",
-          "canonical_model_id": "anthropic/claude-opus-5.6",
-          "display_name": "Claude Opus 5.6",
-          "provider": "Anthropic",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
-          "value": null
-        },
-        {
-          "rank": 25,
           "slug": "anthropic-claude-sonnet-5-5",
           "canonical_model_id": "anthropic/claude-sonnet-5.5",
           "display_name": "Claude Sonnet 5.5",
           "provider": "Anthropic",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
+          "score": 60.37,
+          "raw": 62.5,
+          "source": "livebench",
           "value": null
         },
         {
-          "rank": 26,
-          "slug": "anthropic-claude-sonnet-5-6",
-          "canonical_model_id": "anthropic/claude-sonnet-5.6",
-          "display_name": "Claude Sonnet 5.6",
+          "rank": 11,
+          "slug": "google-gemini-4-hydrogen",
+          "canonical_model_id": "google/gemini-4-hydrogen",
+          "display_name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "score": 59.01,
+          "raw": 61.8,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 12,
+          "slug": "openai-gpt-6-1-terra",
+          "canonical_model_id": "openai/gpt-6.1-terra",
+          "display_name": "GPT-6.1 Terra",
+          "provider": "OpenAI",
+          "score": 46.35,
+          "raw": 55.3,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 13,
+          "slug": "minimax-minimax-m4",
+          "canonical_model_id": "minimax/minimax-m4",
+          "display_name": "MiniMax M4",
+          "provider": "MiniMax",
+          "score": 37.78,
+          "raw": 50.9,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 14,
+          "slug": "anthropic-claude-haiku-5-5",
+          "canonical_model_id": "anthropic/claude-haiku-5.5",
+          "display_name": "Claude Haiku 5.5",
           "provider": "Anthropic",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
+          "score": 31.94,
+          "raw": 47.9,
+          "source": "livebench",
           "value": null
         },
         {
-          "rank": 27,
+          "rank": 15,
           "slug": "qwen-qwen4-max",
           "canonical_model_id": "qwen/qwen4-max",
           "display_name": "Qwen4 Max",
           "provider": "Alibaba",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
+          "score": 29.41,
+          "raw": 46.6,
+          "source": "livebench",
           "value": null
         },
         {
-          "rank": 28,
-          "slug": "stepfun-step-5",
-          "canonical_model_id": "stepfun/step-5",
-          "display_name": "Step 5",
-          "provider": "StepFun",
-          "score": 84.08,
-          "raw": 1000000,
-          "source": "models_dev",
+          "rank": 16,
+          "slug": "deepseek-deepseek-v4-1-flash-1214",
+          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
+          "display_name": "DeepSeek V4.1 Flash 1214",
+          "provider": "DeepSeek",
+          "score": 27.85,
+          "raw": 45.8,
+          "source": "livebench",
           "value": null
         },
         {
-          "rank": 29,
+          "rank": 17,
           "slug": "x-ai-grok-4-7",
           "canonical_model_id": "x-ai/grok-4.7",
           "display_name": "Grok 4.7",
           "provider": "xAI",
-          "score": 69.16,
-          "raw": 500000,
-          "source": "models_dev",
+          "score": 26.88,
+          "raw": 45.3,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 18,
+          "slug": "z-ai-glm-5-4",
+          "canonical_model_id": "z-ai/glm-5.4",
+          "display_name": "GLM-5.4",
+          "provider": "Z.ai",
+          "score": 19.09,
+          "raw": 41.3,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 19,
+          "slug": "meta-muse-ember-1-1",
+          "canonical_model_id": "meta/muse-ember-1.1",
+          "display_name": "Muse Ember 1.1",
+          "provider": "Meta",
+          "score": 16.76,
+          "raw": 40.1,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 20,
+          "slug": "moonshotai-kimi-k3-1-pro",
+          "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+          "display_name": "Kimi K3.1 Pro",
+          "provider": "Moonshot AI",
+          "score": 14.03,
+          "raw": 38.7,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 21,
+          "slug": "moonshotai-kimi-k3-2-flash",
+          "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+          "display_name": "Kimi K3.2 Flash",
+          "provider": "Moonshot AI",
+          "score": 14.03,
+          "raw": 38.7,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 22,
+          "slug": "xiaomi-mimo-v2-6-pro",
+          "canonical_model_id": "xiaomi/mimo-v2.6-pro",
+          "display_name": "MiMo-V2.6-Pro",
+          "provider": "Xiaomi",
+          "score": 10,
+          "raw": 36.4,
+          "source": "livebench",
+          "value": null
+        },
+        {
+          "rank": 23,
+          "slug": "mistralai-mistral-large-4-0",
+          "canonical_model_id": "mistralai/mistral-large-4-0",
+          "display_name": "Mistral Large 4",
+          "provider": "Mistral AI",
+          "score": 10,
+          "raw": 24.7,
+          "source": "livebench",
           "value": null
         }
       ],
-      "pending": []
+      "pending": [
+        {
+          "slug": "anthropic-claude-mythos-5-2",
+          "canonical_model_id": "anthropic/claude-mythos-5.2",
+          "display_name": "Claude Mythos 5.2",
+          "provider": "Anthropic"
+        },
+        {
+          "slug": "baidu-ernie-5-5-flash-preview",
+          "canonical_model_id": "baidu/ernie-5.5-flash-preview",
+          "display_name": "ERNIE-5.5-Flash-Preview",
+          "provider": "Baidu"
+        },
+        {
+          "slug": "google-gemini-4-argon",
+          "canonical_model_id": "google/gemini-4-argon",
+          "display_name": "Gemini 4 Argon",
+          "provider": "Google"
+        },
+        {
+          "slug": "openai-gpt-6-2-astra",
+          "canonical_model_id": "openai/gpt-6.2-astra",
+          "display_name": "GPT-6.2 Astra",
+          "provider": "OpenAI"
+        },
+        {
+          "slug": "stepfun-step-5",
+          "canonical_model_id": "stepfun/step-5",
+          "display_name": "Step 5",
+          "provider": "StepFun"
+        },
+        {
+          "slug": "tencent-hy4",
+          "canonical_model_id": "tencent/hy4",
+          "display_name": "Tencent Hy4",
+          "provider": "Tencent"
+        }
+      ]
     },
     "speed": {
       "key": "speed",
-      "label_zh": "速度体验",
-      "source_name": "AI 十项全能",
-      "source_note": "AI 十项全能 TTFT / TPS 实测（0.4×ttft_score + 0.6×tps_score，log1p 压缩）",
-      "raw_label": "吞吐 TPS（实测）",
-      "raw_unit": "TPS",
+      "label_zh": "速度（规格）",
+      "source_name": "models.dev",
+      "source_note": "0.4×首字延迟分 + 0.6×吞吐分，属规格与成本",
+      "raw_label": "吞吐",
+      "raw_unit": "tokens/s",
       "ranked": [
         {
           "rank": 1,
@@ -7992,11 +5853,11 @@
     },
     "value": {
       "key": "value",
-      "label_zh": "性价比",
-      "source_name": "AI 十项全能 + 官方订阅价",
-      "source_note": "API 轨：AI 十项全能单任务等效成本；订阅轨：各厂商官网 2026-12-31 核验订阅价",
-      "raw_label": "API 单任务估价",
-      "raw_unit": "USD/任务",
+      "label_zh": "性价比（规格）",
+      "source_name": "LiteLLM 定价库",
+      "source_note": "单任务成本取对数，属规格与成本",
+      "raw_label": "单任务成本",
+      "raw_unit": "USD",
       "ranked": [
         {
           "rank": 1,
@@ -8481,332 +6342,6 @@
           "canonical_model_id": "meta/muse-ember-1.1",
           "display_name": "Muse Ember 1.1",
           "provider": "Meta"
-        }
-      ]
-    },
-    "reliability": {
-      "key": "reliability",
-      "label_zh": "服务在线率",
-      "source_name": "OpenRouter",
-      "source_note": "OpenRouter 近 1 天 uptime（%），归入「规格与成本」，权重 0 仅展示",
-      "raw_label": "uptime（近 1 天）",
-      "raw_unit": "%",
-      "ranked": [
-        {
-          "rank": 1,
-          "slug": "anthropic-claude-fable-5-2",
-          "canonical_model_id": "anthropic/claude-fable-5.2",
-          "display_name": "Claude Fable 5.2",
-          "provider": "Anthropic",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 2,
-          "slug": "anthropic-claude-haiku-5-5",
-          "canonical_model_id": "anthropic/claude-haiku-5.5",
-          "display_name": "Claude Haiku 5.5",
-          "provider": "Anthropic",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 3,
-          "slug": "anthropic-claude-opus-5-5",
-          "canonical_model_id": "anthropic/claude-opus-5.5",
-          "display_name": "Claude Opus 5.5",
-          "provider": "Anthropic",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 4,
-          "slug": "anthropic-claude-opus-5-6",
-          "canonical_model_id": "anthropic/claude-opus-5.6",
-          "display_name": "Claude Opus 5.6",
-          "provider": "Anthropic",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 5,
-          "slug": "anthropic-claude-sonnet-5-5",
-          "canonical_model_id": "anthropic/claude-sonnet-5.5",
-          "display_name": "Claude Sonnet 5.5",
-          "provider": "Anthropic",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 6,
-          "slug": "anthropic-claude-sonnet-5-6",
-          "canonical_model_id": "anthropic/claude-sonnet-5.6",
-          "display_name": "Claude Sonnet 5.6",
-          "provider": "Anthropic",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 7,
-          "slug": "deepseek-deepseek-v4-1-flash-1214",
-          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
-          "display_name": "DeepSeek V4.1 Flash 1214",
-          "provider": "DeepSeek",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 8,
-          "slug": "baidu-ernie-5-5-flash-preview",
-          "canonical_model_id": "baidu/ernie-5.5-flash-preview",
-          "display_name": "ERNIE-5.5-Flash-Preview",
-          "provider": "Baidu",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 9,
-          "slug": "google-gemini-4-argon",
-          "canonical_model_id": "google/gemini-4-argon",
-          "display_name": "Gemini 4 Argon",
-          "provider": "Google",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 10,
-          "slug": "google-gemini-4-carbon",
-          "canonical_model_id": "google/gemini-4-carbon",
-          "display_name": "Gemini 4 Carbon",
-          "provider": "Google",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 11,
-          "slug": "google-gemini-4-hydrogen",
-          "canonical_model_id": "google/gemini-4-hydrogen",
-          "display_name": "Gemini 4 Hydrogen",
-          "provider": "Google",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 12,
-          "slug": "google-gemini-4-neon",
-          "canonical_model_id": "google/gemini-4-neon",
-          "display_name": "Gemini 4 Neon",
-          "provider": "Google",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 13,
-          "slug": "google-gemini-helium",
-          "canonical_model_id": "google/gemini-helium",
-          "display_name": "Gemini Helium",
-          "provider": "Google",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 14,
-          "slug": "z-ai-glm-5-4",
-          "canonical_model_id": "z-ai/glm-5.4",
-          "display_name": "GLM-5.4",
-          "provider": "Z.ai",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 15,
-          "slug": "openai-gpt-6-1-terra",
-          "canonical_model_id": "openai/gpt-6.1-terra",
-          "display_name": "GPT-6.1 Terra",
-          "provider": "OpenAI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 16,
-          "slug": "openai-gpt-6-2-astra",
-          "canonical_model_id": "openai/gpt-6.2-astra",
-          "display_name": "GPT-6.2 Astra",
-          "provider": "OpenAI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 17,
-          "slug": "openai-gpt-6-2-sol",
-          "canonical_model_id": "openai/gpt-6.2-sol",
-          "display_name": "GPT-6.2 Sol",
-          "provider": "OpenAI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 18,
-          "slug": "openai-gpt-6-3-astra",
-          "canonical_model_id": "openai/gpt-6.3-astra",
-          "display_name": "GPT-6.3 Astra",
-          "provider": "OpenAI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 19,
-          "slug": "x-ai-grok-4-7",
-          "canonical_model_id": "x-ai/grok-4.7",
-          "display_name": "Grok 4.7",
-          "provider": "xAI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 20,
-          "slug": "moonshotai-kimi-k3-1-pro",
-          "canonical_model_id": "moonshotai/kimi-k3.1-pro",
-          "display_name": "Kimi K3.1 Pro",
-          "provider": "Moonshot AI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 21,
-          "slug": "moonshotai-kimi-k3-2-flash",
-          "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-          "display_name": "Kimi K3.2 Flash",
-          "provider": "Moonshot AI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 22,
-          "slug": "xiaomi-mimo-v2-6-pro",
-          "canonical_model_id": "xiaomi/mimo-v2.6-pro",
-          "display_name": "MiMo-V2.6-Pro",
-          "provider": "Xiaomi",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 23,
-          "slug": "minimax-minimax-m4",
-          "canonical_model_id": "minimax/minimax-m4",
-          "display_name": "MiniMax M4",
-          "provider": "MiniMax",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 24,
-          "slug": "mistralai-mistral-large-4-0",
-          "canonical_model_id": "mistralai/mistral-large-4-0",
-          "display_name": "Mistral Large 4",
-          "provider": "Mistral AI",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 25,
-          "slug": "meta-muse-ember-1-1",
-          "canonical_model_id": "meta/muse-ember-1.1",
-          "display_name": "Muse Ember 1.1",
-          "provider": "Meta",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 26,
-          "slug": "qwen-qwen4-max",
-          "canonical_model_id": "qwen/qwen4-max",
-          "display_name": "Qwen4 Max",
-          "provider": "Alibaba",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 27,
-          "slug": "stepfun-step-5",
-          "canonical_model_id": "stepfun/step-5",
-          "display_name": "Step 5",
-          "provider": "StepFun",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        },
-        {
-          "rank": 28,
-          "slug": "tencent-hy4",
-          "canonical_model_id": "tencent/hy4",
-          "display_name": "Tencent Hy4",
-          "provider": "Tencent",
-          "score": 50,
-          "raw": 100,
-          "source": "openrouter",
-          "value": null
-        }
-      ],
-      "pending": [
-        {
-          "slug": "anthropic-claude-mythos-5-2",
-          "canonical_model_id": "anthropic/claude-mythos-5.2",
-          "display_name": "Claude Mythos 5.2",
-          "provider": "Anthropic"
         }
       ]
     }

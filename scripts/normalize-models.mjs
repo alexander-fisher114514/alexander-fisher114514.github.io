@@ -40,8 +40,7 @@ export const DIMENSION_METRICS = {
   coding_tools: 'livebench_coding',
   language_instruction: 'arena_elo',
   multimodal: 'multimodal_benchmark',
-  effective_context: 'log1p(context_window)',
-  reliability: 'uptime_pct',
+  agentic: 'livebench_long_agentic',
   speed: '0.4*ttft_score+0.6*tps_score',
   value: 'cost_per_task_usd',
 };
@@ -156,8 +155,7 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
     const reasoning = pickMetric(metrics, 'livebench_reasoning');
     const coding = pickMetric(metrics, 'livebench_coding');
     const language = pickMetric(metrics, 'arena_elo');
-    const reliability = pickMetric(metrics, 'uptime_pct');
-    const contextWindow = isPositiveNumber(model.context_window) ? model.context_window : null;
+    const agentic = pickMetric(metrics, 'livebench_long_agentic');
     const speed = speedRaw({ ttft_ms: ttft?.value ?? null, tps: tps?.value ?? null });
     const components = speedComponentScores({ ttft_ms: ttft?.value ?? null, tps: tps?.value ?? null });
 
@@ -166,8 +164,7 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
       coding_tools: coding?.value ?? null,
       language_instruction: language?.value ?? null,
       multimodal: null,
-      effective_context: contextWindow === null ? null : Math.log1p(contextWindow),
-      reliability: reliability?.value ?? null,
+      agentic: agentic?.value ?? null,
       speed,
       value: valueRaw(costValue),
     };
@@ -197,16 +194,11 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
         source: null,
         note: 'No commercial multimodal benchmark is included in PR-1.',
       },
-      effective_context: {
-        metric: 'log10_absolute_context_window',
-        context_window: contextWindow,
-        score_method: 'log10_absolute_32k_to_2m_to_10_99',
-        source: 'models_dev',
-      },
-      reliability: {
-        metric: 'uptime_pct',
-        value: reliability?.value ?? null,
-        source: reliability?.source_id ?? null,
+      agentic: {
+        metric: 'livebench_long_agentic',
+        value: agentic?.value ?? null,
+        source: agentic?.source_id ?? null,
+        reasoning_tier: agentic?.reasoning_tier ?? null,
       },
       speed: {
         metric: '0.4*ttft_score+0.6*tps_score',
@@ -253,10 +245,6 @@ export function buildNormalized({ catalogDoc, measurementDoc, pricingDoc }) {
 
   for (const row of rows) {
     for (const dimension of NORMALIZATION_DIMENSIONS) {
-      if (dimension === 'effective_context') {
-        row.dimensions[dimension] = contextScore(row.source_metrics.effective_context.context_window, NORMALIZATION_PARAMS);
-        continue;
-      }
       row.dimensions[dimension] = winsorScore(row.raw[dimension], distributions[dimension]);
     }
     applyAlternates(row, measurementIndex.get(row.model_key));

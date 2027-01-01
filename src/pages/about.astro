@@ -12,7 +12,7 @@ const snapshotDate = getSnapshotDate();
 
 <BaseLayout
   title={`关于与七维能力评测口径 | ${SITE_NAME}`}
-  description="小特效率库站点定位、七维能力分位归一化公式、服务在线率单列展示口径、四套场景权重预设及缺测数据诚实标注原则。"
+  description="小特效率库站点定位、七维能力分位归一化公式、能力主榜固定标尺、三套场景权重预设及缺测数据诚实标注原则。"
   canonicalPath="/about/"
   lastVerifiedAt={snapshotDate}
   breadcrumbs={[
@@ -55,16 +55,16 @@ const snapshotDate = getSnapshotDate();
         正向分值维度：score = clamp((x - P5) / (P95 - P5) * 80 + 10, 5, 99)<br />
         速度体验 speed：0.4 × Norm(-ln(TTFT_ms)) + 0.6 × Norm(ln(TPS))<br />
         API 性价比 value：Norm(-ln(cost_per_task_usd))<br />
-        有效上下文 context：log10 绝对标度 score = 10 + 89 × clamp((log10(tokens) − log10(32K)) / (log10(2M) − log10(32K)), 0, 1)（32K=10 分，200K≈49 分，1M≈84 分，2M=99 分）<br />
+        Agent 长任务 agentic：LiveBench long_agentic 原始分按同批 P5–P95 分位映射<br />
         双轨性价比 value_dual：0.6 × API 价值分 + 0.4 × 官方订阅分（订阅分按覆盖该模型的最低官方月付价做 log10 标度：$5→99，$200→10）
       </div>
 
-      <h3 style="margin-top:22px;font-size:15px">三套榜单权重与参评门槛</h3>
+      <h3 style="margin-top:22px;font-size:15px">能力主榜与分项榜口径（v1.2）</h3>
       <ul>
-        <li><strong>纯 LLM 能力榜</strong>：推理 35% + 代码与工具 35% + 语言与指令 30%；三维中 ≥2 维有公开实测才参评。</li>
-        <li><strong>综合榜</strong>：硬能力 73.7%（推理 25.79% + 代码 25.79% + 语言 22.11%）+ 对数上下文 10.53% + 速度 5.26% + 双轨性价比 10.53%；服务在线率权重 0（归入「规格与成本」，仅展示不计分），其余六维按原比例重归一。八维中 ≥5 维有公开实测才参评（门槛按八维计数，含服务在线率实测）。</li>
-        <li><strong>分项同源榜</strong>：七个单维视图各按单一信源排序（推理 / 代码 LiveBench、语言 Arena.ai、上下文 models.dev、速度与 API 性价比 AI 十项全能、服务在线率 OpenRouter 近 1 天 uptime），缺测模型沉底标「待测」，每维标出已测覆盖数。</li>
-        <li>通过门槛的模型只对实际可得维度权重重归一化求和，并标注覆盖数（如 6/8 维实测）；未过门槛的进「待补数据 / 暂不参评」，不给名次也不给分数。</li>
+        <li><strong>能力主榜</strong>：LiveBench 推理 50%（标尺 70–100）+ 代码 25%（30–100）+ Agent 长任务 25%（10–100），单维分 = 100 ×（原始分 − 下限）/（上限 − 下限）截断到 0–100；三项缺一进暂定榜，不给总分与名次。附单维标准误、梯队与名次区间。</li>
+        <li><strong>分项同源榜</strong>：六个单维视图各按单一信源排序（推理 / 代码 / Agent LiveBench、Arena 偏好 Arena.ai、速度 models.dev、性价比 LiteLLM 定价库），缺测模型沉底标「待测」，每维标出已测覆盖数。</li>
+        <li><strong>Arena 偏好</strong>属偏好投票，单独成榜不计分；<strong>速度 / 性价比 / 上下文窗口</strong>归入规格与成本，只并列展示，不合成分数。</li>
+        <li>旧综合榜与纯 LLM 榜已于 v1.2 下线；单维缺测即断开，不补 0、不按剩余维度重归一化去凑总分。</li>
       </ul>
       <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">权重与标度全部在仓库 <code>data/models/ranking-weights.json</code>，改完重跑 <code>pnpm data:rankings</code> 即重算；榜单页见 <a href="/rankings/" style="text-decoration:underline">/rankings/</a>。</p>
 
@@ -93,7 +93,7 @@ const snapshotDate = getSnapshotDate();
     </section>
 
     <section class="panel prose-panel" data-reveal>
-      <h2>三、四套场景权重预设矩阵</h2>
+      <h2>三、{radarWeights.presets.length} 套场景权重预设矩阵</h2>
       <div class="mc-table-scroll">
         <table class="mc-table">
           <thead>
@@ -116,6 +116,9 @@ const snapshotDate = getSnapshotDate();
           </tbody>
         </table>
       </div>
+      <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">
+        预设只影响雷达图的相对形状，不影响能力主榜：能力主榜用固定标尺，Arena 偏好、速度、性价比、多模态等轴不计入能力分。
+      </p>
     </section>
 
     <section class="panel prose-panel" data-reveal>

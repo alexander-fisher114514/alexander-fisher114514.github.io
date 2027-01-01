@@ -21,7 +21,9 @@ v1.1 → v1.2（2027-01-01），标尺、权重、门槛均未变，只改机制
 - 站点转非商用：不接返佣、不挂广告、不做推广跳转，`/go` 中转与返佣配置整体删除。理由：用户明确不做盈利项目。
 - 删除「新旧榜并行一期」：改版直接切换、旧榜下线。理由：用户认为并行机制不好。
 - 数据源许可由「拦截」改为「只记录」：非商用许可的来源允许采集与展示，页面须标注许可。理由：站点非商用后不再需要商用授权过滤。
-- 维度取舍（详见第二批 PR）：雷达保留并新增 Agent 长任务轴；多模态保留但暂无数据；有效上下文撤轴；服务在线率删除。
+- 维度取舍：雷达 7 轴 = 逻辑推理 / 代码 / Arena 偏好 / 多模态 / Agent 长任务 / 速度 / 性价比；有效上下文撤轴（规格表里显示原始 tokens），服务在线率整项删除。分项同源榜由 7 个视图减为 6 个。
+- 旧综合榜与纯 LLM 榜下线，不再并行保留。`/rankings/capability/` 是唯一排名口径，`/rankings/` 只留分项榜、口径与公式、官方订阅档位。
+- 旧综合榜的“8 维门槛”随榜一起作废，不再有任何“缺维重归一化凑总分”的口径。
 
 v1 → v1.1（2027-01-01），标尺和权重未变：
 
@@ -117,6 +119,15 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 页面显示梯队、名次区间、能力分、三项条形图、来源、日期、档位状态。
 - [ ] Arena 中文偏好单独成榜（`text_style_control`）。—— 阻塞：`measurements.json` 里没有 `text_style_control` 的中文分类数据，按「禁止编造数据」停下等查找 agent 交回。
 - [x] 测试覆盖：缺测、截断、权重合计、标准误公式、分队不受随机种子影响、同种子名次区间一致、增删模型不影响其他模型的能力分。
+
+### 第二批补充：v1.2 机制清理（2027-01-01）
+
+- [x] 维度集合改 7 维（删 `effective_context`、`reliability`，加 `agentic`），`ranking-weights.json` 升 1.2.0，`radar-weights.json` 与卡片 schema 同步。
+- [x] `ranking-lib.mjs` 只算 `by_dimension`（6 个视图），`build-rankings.mjs` / `build-model-cards.mjs` / `qa-a5.mjs` 同步；`rankings.json` 不再有 `rankings.llm` / `rankings.overall`。
+- [x] 卡片 `composite_score` 改取 `capability.json` 的能力分，`ranking` 块换成 `capability_score / capability_se / capability_tier / capability_rank_interval`。
+- [x] `/rankings/` 删掉两个旧榜面板与标签页，只剩分项同源榜 + 口径与公式 + 官方订阅档位；关于页、首页、模型页、`llms.txt`、`hub-data` 文案同步。
+- [x] 测试：删掉旧榜断言（含上下文 log10 与在线率），新增“旧榜必须消失”“卡片带能力分”断言；雷达测试改 7 轴。
+- [x] 验证：`npm run test` 69 passed / 0 failed；`npm run build` A5 PASS（cards=29 measurements=414 nulls=152 leaderboards=177），57 页；`npm run check` 0 errors / 0 warnings / 17 hints。
 
 ### 第三批：暂不开工
 

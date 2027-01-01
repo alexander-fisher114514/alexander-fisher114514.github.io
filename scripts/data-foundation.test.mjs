@@ -8,7 +8,6 @@ import {
   NORMALIZATION_DIMENSIONS,
   PRESET_IDS,
   RADAR_AXIS_DIMENSIONS,
-  RADAR_EXCLUDED_DIMENSIONS,
   SCHEMA_FILES,
   THINKING_TIERS,
   alternateRowsToCarry,
@@ -68,15 +67,11 @@ test('all six reference schemas compile with their exact filenames', () => {
   ]);
 });
 
-test('radar draws the seven capability axes and keeps 服务在线率 out of the radar', () => {
+test('radar draws all seven dimensions as axes', () => {
   validateWithSchema('radar_metrics', radarWeights);
   assert.deepEqual(radarWeights.axes.map((axis) => axis.key), RADAR_AXIS_DIMENSIONS);
-  assert.deepEqual((radarWeights.excluded_axes ?? []).map((axis) => axis.key), RADAR_EXCLUDED_DIMENSIONS);
-  // the excluded dimension is still tracked in the data, it just has no radar axis
-  for (const key of RADAR_EXCLUDED_DIMENSIONS) {
-    assert.ok(NORMALIZATION_DIMENSIONS.includes(key));
-    assert.equal(radarWeights.axes.some((axis) => axis.key === key), false);
-  }
+  assert.deepEqual(radarWeights.axes.map((axis) => axis.key), NORMALIZATION_DIMENSIONS);
+  assert.deepEqual(radarWeights.excluded_axes ?? [], []);
   for (const axis of radarWeights.axes) {
     assert.equal(axis.dim_index, NORMALIZATION_DIMENSIONS.indexOf(axis.key), `${axis.key} dim_index`);
   }
@@ -191,9 +186,9 @@ test('value is -ln(cost_per_task_usd)', () => {
   assert.equal(valueRaw(null), null);
 });
 
-test('normalization exposes exactly the eight reference dimensions', () => {
+test('normalization exposes exactly the seven reference dimensions', () => {
   assert.deepEqual(normalizedDoc.dimensions, NORMALIZATION_DIMENSIONS);
-  assert.equal(normalizedDoc.dimensions.length, 8);
+  assert.equal(normalizedDoc.dimensions.length, 7);
   assert.deepEqual(normalizedDoc.params, NORMALIZATION_PARAMS);
 });
 
