@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import CapabilityCostScatter from '../../components/CapabilityCostScatter.astro';
+import ModelCompareWorkbench from '../../components/ModelCompareWorkbench.astro';
 import '../../styles/models.css';
 import { formatContextWindow, getAllModels, getCapabilityVisuals, getSnapshotDate, SITE_NAME } from '../../lib/hub-data';
 
@@ -13,7 +14,6 @@ const providerByModelKey = Object.fromEntries(models.map((m) => [m.canonical_mod
 
 const ranked = [...visuals.rows].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
 const countedDims = visuals.subitems.filter((item) => item.counted);
-const countedHeader = countedDims.map((item) => item.label_zh).join(' / ');
 
 const scatterPoints = ranked.map((row) => ({
   display_name: row.display_name,
@@ -23,7 +23,6 @@ const scatterPoints = ranked.map((row) => ({
   rank: row.rank,
 }));
 
-const fmt = (value: number | null, digits = 1) => (value === null ? '—' : value.toFixed(digits));
 const fmtCell = (value: number | null, unit = '') => (value === null ? '未实测' : `${value.toFixed(1)}${unit}`);
 ---
 
@@ -55,55 +54,22 @@ const fmtCell = (value: number | null, unit = '') => (value === null ? '未实�
     </span>
   </a>
 
-  <section class="panel" id="capability-table-section" data-reveal>
-    <div class="mc-panel-head">
-      <h2><span class="mc-idx">[01]</span>能力分排行</h2>
-      <small style="font:12px var(--mono);color:var(--muted)">
-        来源 {visuals.source.name} {visuals.source.release} · 规则 {visuals.rule_version}
-      </small>
-    </div>
+  <a class="mc-rankings-link" href="/rankings/experimental/" id="mc-experimental-link">
+    <span class="mc-rankings-link-k">实验性</span>
+    <strong>空间推理与多模态 · 仅展示 →</strong>
+    <span class="mc-rankings-link-d">覆盖 19/23，单次实操、无误差；多模态至今没有合格来源，逐源说明为什么不计分</span>
+  </a>
 
-    <div class="mc-table-scroll">
-      <table class="mc-table">
-        <thead>
-          <tr>
-            <th style="width:48px">#</th>
-            <th>模型</th>
-            <th class="mc-col-desktop">厂商</th>
-            <th class="mc-col-desktop">档位</th>
-            <th>能力分</th>
-            <th class="mc-col-desktop">名次区间</th>
-            <th class="mc-col-desktop">误差</th>
-            <th class="mc-col-desktop">{countedHeader}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {ranked.map((row) => (
-            <tr>
-              <td class="mono">{row.rank}</td>
-              <td><a href={`/models/${slugByModelKey[row.model_key] ?? ''}/`}>{row.display_name}</a></td>
-              <td class="mc-col-desktop">{providerByModelKey[row.model_key] ?? '—'}</td>
-              <td class="mc-col-desktop mono">{row.tier ?? '未注明'}</td>
-              <td class="mono">{fmt(row.capability_score)}</td>
-              <td class="mc-col-desktop mono">{row.rank_low}–{row.rank_high}</td>
-              <td class="mc-col-desktop mono">±{fmt(row.standard_error, 2)}</td>
-              <td class="mc-col-desktop mono">
-                {countedDims.map((item) => fmt(row.subitems[item.key]?.raw)).join(' / ')}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-
-    <p class="cb-note">
-      能力分 = Σ 权重 × 100×(原始分−下限)/(上限−下限)；误差按单维标准误合成，梯队按「首位胜过某模型概率 ≥90%」划分。名次区间为固定种子模拟 5000 次的 5%–95% 分位。
-    </p>
-  </section>
+  <ModelCompareWorkbench
+    rows={ranked}
+    subitems={visuals.subitems}
+    slugs={slugByModelKey}
+    providers={providerByModelKey}
+  />
 
   <section class="panel" id="capability-cost-section" data-reveal>
     <div class="mc-panel-head">
-      <h2><span class="mc-idx">[02]</span>能力分 × 单任务成本</h2>
+      <h2><span class="mc-idx">[03]</span>能力分 × 单任务成本</h2>
       <small style="font:12px var(--mono);color:var(--muted)">两个量并列，不合成分数</small>
     </div>
     <CapabilityCostScatter points={scatterPoints} />
@@ -111,7 +77,7 @@ const fmtCell = (value: number | null, unit = '') => (value === null ? '未实�
 
   <section class="panel" id="specs-section" data-reveal>
     <div class="mc-panel-head">
-      <h2><span class="mc-idx">[03]</span>规格与成本</h2>
+      <h2><span class="mc-idx">[04]</span>规格与成本</h2>
       <small style="font:12px var(--mono);color:var(--muted)">原值展示，不参与能力分</small>
     </div>
     <div class="mc-table-scroll">

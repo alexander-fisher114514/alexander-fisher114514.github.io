@@ -829,3 +829,149 @@ dialog.bottom-sheet {
   font: 12px var(--mono);
   text-align: right;
 }
+
+/* --- 交互式对比台（/models/） --- */
+.mcw-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+  margin: 4px 0 14px;
+}
+.mcw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 10.5px/1 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.mcw-field input,
+.mcw-field select {
+  font: 13px var(--sans);
+  color: inherit;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid var(--line, rgb(255 255 255 / 14%));
+  border-radius: 6px;
+  padding: 6px 9px;
+  min-width: 150px;
+}
+.mcw-field input:focus-visible,
+.mcw-field select:focus-visible {
+  outline: 2px solid #8bb9ff;
+  outline-offset: 1px;
+}
+.mcw-clear {
+  font: 12px var(--sans);
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line, rgb(255 255 255 / 14%));
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.mcw-clear:hover {
+  color: inherit;
+  border-color: rgb(255 255 255 / 40%);
+}
+.mcw-count {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin-left: auto;
+}
+.mcw-table tr[hidden] {
+  display: none;
+}
+.mcw-pick {
+  width: 15px;
+  height: 15px;
+  accent-color: #8bb9ff;
+  cursor: pointer;
+}
+.mcw-compare {
+  border: 1px solid var(--line, rgb(255 255 255 / 14%));
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+  background: rgb(255 255 255 / 2%);
+}
+.mcw-compare-hint {
+  margin: 0 0 10px;
+  font: 12px var(--sans);
+  color: var(--muted);
+}
+.mcw-compare-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.mcw-card {
+  border: 1px solid var(--line, rgb(255 255 255 / 12%));
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mcw-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.mcw-card-head a {
+  font: 600 13.5px var(--sans);
+  color: inherit;
+}
+.mcw-card-score {
+  font: 600 18px var(--mono);
+}
+.mcw-card-meta {
+  flex-basis: 100%;
+  font: 10.5px var(--mono);
+  color: var(--muted);
+}
+.mcw-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mcw-bar {
+  display: grid;
+  grid-template-columns: 68px 1fr 42px;
+  align-items: center;
+  gap: 8px;
+  font: 10.5px var(--mono);
+  color: var(--muted);
+}
+.mcw-bar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mcw-bar-track {
+  position: relative;
+  height: 7px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 7%);
+  overflow: hidden;
+}
+.mcw-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgb(255 255 255 / 22%);
+  border-radius: 3px;
+}
+.mcw-bar.is-counted .mcw-bar-fill {
+  background: #8bb9ff;
+}
+.mcw-bar.is-counted {
+  color: inherit;
+}
+.mcw-bar-value {
+  text-align: right;
+}
+.mcw-card-foot {
+  font: 10.5px var(--mono);
+  color: var(--muted);
+}

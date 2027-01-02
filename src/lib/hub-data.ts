@@ -746,6 +746,57 @@ export function getCapabilityVisuals(): CapabilityVisualsDoc {
   return readJsonSync<CapabilityVisualsDoc>('data/models/capability-visuals.json');
 }
 
+export interface ExperimentalBoardRow {
+  model_key: string;
+  display_name: string;
+  capability_score: number;
+  value: number;
+  rank: number;
+}
+
+export interface ExperimentalBoard {
+  board_id: string;
+  label_zh: string;
+  counted_in_capability: boolean;
+  source_id: string;
+  source_name: string;
+  source_url: string;
+  leaderboard_url: string;
+  release: string | null;
+  license: string;
+  category: string;
+  tasks: string[];
+  grading_zh: string;
+  caveats: string[];
+  coverage: { covered: number; total: number };
+  coverage_pct: number;
+  span: number | null;
+  median: number | null;
+  missing: string[];
+  rows: ExperimentalBoardRow[];
+}
+
+export interface ExperimentalBoardsDoc {
+  schema_version: number;
+  rule_version: string;
+  note_zh: string;
+  board_size: number;
+  multimodal_counted: boolean;
+  multimodal_status_zh: string;
+  candidates: {
+    source: string;
+    coverage_zh: string;
+    grading_zh: string;
+    verdict: string;
+    reason_zh: string;
+  }[];
+  boards: ExperimentalBoard[];
+}
+
+export function getExperimentalBoards(): ExperimentalBoardsDoc {
+  return readJsonSync<ExperimentalBoardsDoc>('data/models/experimental-boards.json');
+}
+
 export function getEpochCoverage(): EpochCoverageDoc {
   return readJsonSync<EpochCoverageDoc>('data/models/epoch-coverage.json');
 }

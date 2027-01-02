@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T05:33:48.096Z",
+  "generated_at": "2027-01-02T07:53:07.611Z",
   "rule_version": "v1.1",
   "source": {
     "id": "livebench",
@@ -148,7 +148,7 @@
     "research": 86.8,
     "design": 79.7
   },
-  "excluded_text": "多模态：未覆盖 23/23（暂无合格商用来源，不画轴、不给分）",
+  "excluded_text": "多模态：0/23 款有合格实测（MMMU-Pro 9/23、Roboflow 视觉 17/23 但仅 OCR 专项、AI 十项全能 19/23 但单次实操无误差），不计分、不画轴；逐源说明见 /rankings/experimental/",
   "multimodal_covered": 0,
   "rows": [
     {
@@ -1200,7 +1200,7 @@
       "variance": 41.358622210325095,
       "standard_error": 6.43,
       "rank": 18,
-      "rank_low": 12.950000000000017,
+      "rank_low": 12,
       "rank_high": 21,
       "provisional_reasons": [],
       "subitems": {

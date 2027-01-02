@@ -180,7 +180,7 @@ async function main() {
     },
     subitems,
     median,
-    excluded_text: `多模态：未覆盖 ${capability.rows.length}/${capability.rows.length}（暂无合格商用来源，不画轴、不给分）`,
+    excluded_text: `多模态：0/${capability.rows.length} 款有合格实测（MMMU-Pro 9/23、Roboflow 视觉 17/23 但仅 OCR 专项、AI 十项全能 19/23 但单次实操无误差），不计分、不画轴；逐源说明见 /rankings/experimental/`,
     multimodal_covered: multimodalCovered,
     rows,
     pending: pendingRows,
