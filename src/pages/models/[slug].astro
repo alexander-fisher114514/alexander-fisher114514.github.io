@@ -2,7 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import '../../styles/models.css';
+import '../../styles/model-detail.css';
 import { formatContextWindow, getModelBySlug, getModelFacts, getSnapshotDate, SITE_NAME } from '../../lib/hub-data';
+import { getLive2dModel, getLive2dTextureHref } from '../../lib/live2d';
+import { vendorLogoHtml } from '../../lib/icons';
 
 export function getStaticPaths() {
   return getModelFacts().rows.map((row) => ({ params: { slug: row.slug }, props: { modelKey: row.model_key } }));
@@ -20,6 +23,14 @@ const measuredFields = facts.fields.filter((field) => model.values[field.key] !=
 const missingFields = facts.fields.filter((field) => model.values[field.key] === null);
 const fmt = (value: number | null, digits = 1) => (value === null ? '未实测' : value.toFixed(digits));
 const tierText = model.tier ? `${model.tier.label}（LiveBench ${model.tier.release} 实测）` : '未注明';
+const live2dModel = getLive2dModel(model.slug);
+const live2dTextureHref = live2dModel ? getLive2dTextureHref(live2dModel) : null;
+const crestCode = model.display_name
+  .split(/[\s.]+/)
+  .map((word) => word.replace(/[^A-Za-z0-9]/g, '')[0] ?? '')
+  .join('')
+  .slice(0, 4)
+  .toUpperCase();
 ---
 
 <BaseLayout
@@ -29,6 +40,10 @@ const tierText = model.tier ? `${model.tier.label}（LiveBench ${model.tier.rele
   activeNav="models"
   wide={true}
   lastVerifiedAt={snapshotDate}
+  preloadImages={live2dTextureHref ? [live2dTextureHref] : []}
+  preloadScripts={live2dModel ? ['/live2d/llm-live2d.js', 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js'] : []}
+  preloadFetches={live2dModel ? [`/live2d/models/${live2dModel}/${live2dModel}.model3.json`] : []}
+  preconnectOrigins={live2dModel ? ['https://cubism.live2d.com'] : []}
   breadcrumbs={[
     { label: '首页', href: '/' },
     { label: '模型库', href: '/models/' },
@@ -45,6 +60,42 @@ const tierText = model.tier ? `${model.tier.label}（LiveBench ${model.tier.rele
       `上下文 ${model.specs.context_window === null ? '未注明' : formatContextWindow(model.specs.context_window)}`,
     ]}
   />
+
+  <section class="panel md-figure-panel" data-reveal data-slot="00">
+    <div class="md-avatar-wrap">
+      {live2dModel ? (
+        <div class="md-avatar-slot md-avatar-slot--live2d" data-live2d-model={live2dModel}>
+          <llm-live2d model={live2dModel}></llm-live2d>
+        </div>
+      ) : (
+        <div class="md-avatar-slot">
+          <div class="md-avatar-crest" aria-label={`${model.display_name} 几何标识 ${crestCode}`}>
+            <span class="md-crest-corners"></span>
+            <Fragment set:html={vendorLogoHtml(model.provider, 34)} />
+            <span class="md-crest-code">{crestCode}</span>
+            <span class="md-crest-sub">1:1 CREST · {model.provider}</span>
+          </div>
+        </div>
+      )}
+      <div class="md-avatar-credit">
+        {live2dModel ? `Live2D 角色 · ${live2dModel} · 视线跟随 / 点击互动` : `形象槽位 ID：${crestCode}`}
+      </div>
+    </div>
+    <div class="md-figure-note">
+      <h2><span class="mc-idx">[00]</span>角色形象</h2>
+      {live2dModel ? (
+        <p>
+          角色来自 <code>l2d_work@c5609eb</code> 的 <code>llm-live2d</code> 形象包（CC BY 4.0），
+          与本站数据无关，仅作页面标识。形象不参与任何分数、排序或结论。
+        </p>
+      ) : (
+        <p>该型号尚未接入 Live2D 形象，此处显示 1:1 几何徽记。形象不参与任何分数、排序或结论。</p>
+      )}
+      <p class="md-figure-meta">
+        主键 <code>{model.model_key}</code> · 供应商 {model.provider} · 本页所有数值均为上游原值。
+      </p>
+    </div>
+  </section>
 
   <section class="panel" data-reveal>
     <div class="mc-panel-head">
@@ -140,4 +191,5 @@ const tierText = model.tier ? `${model.tier.label}（LiveBench ${model.tier.rele
   <p class="cb-note">
     <a href="/models/">← 回到模型库</a> · <a href={`/models/?compare=${model.model_key}`}>加入对比</a>
   </p>
+  {live2dModel && <script is:inline defer src="/live2d/llm-live2d.js"></script>}
 </BaseLayout>

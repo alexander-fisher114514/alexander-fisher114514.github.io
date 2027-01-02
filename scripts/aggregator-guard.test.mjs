@@ -118,3 +118,37 @@ test('package.json 里不再有合成层的生成命令', async () => {
   assert.ok(scripts['data:facts'], '需要有 data:facts 生成事实层');
   assert.match(scripts.test, /test:facts/, 'pnpm run test 必须包含事实层测试');
 });
+
+// 形象槽是页面标识，不是数据；改版重写模板时最容易被顺手删掉，这里钉住。
+test('模型档案页保留首屏形象槽', async () => {
+  const source = await fs.readFile(path.join(ROOT, 'src/pages/models/[slug].astro'), 'utf8');
+  for (const marker of ['<llm-live2d', 'md-avatar-slot', 'md-avatar-crest', 'getLive2dModel', '/live2d/llm-live2d.js']) {
+    assert.ok(source.includes(marker), `档案页缺少形象槽标记 ${marker}`);
+  }
+  assert.match(source, /形象不参与任何分数/, '页面须写明形象不参与分数');
+  assert.ok(
+    source.includes("import '../../styles/model-detail.css'"),
+    '档案页须引入形象槽样式 model-detail.css',
+  );
+});
+
+test('29 款模型都有 Live2D 形象且资源在位', async () => {
+  const { LIVE2D_MODEL_BY_SLUG } = await import('../src/lib/live2d.ts');
+  const facts = JSON.parse(await fs.readFile(path.join(ROOT, 'data/models/model-facts.json'), 'utf8'));
+  const missing = [];
+  for (const row of facts.rows) {
+    const modelId = LIVE2D_MODEL_BY_SLUG[row.slug];
+    if (!modelId) {
+      missing.push(`${row.slug}:无映射`);
+      continue;
+    }
+    await fs.access(path.join(ROOT, 'public/live2d/models', modelId, `${modelId}.model3.json`)).catch(() => {
+      missing.push(`${row.slug}:${modelId} 缺 model3.json`);
+    });
+  }
+  assert.deepEqual(missing, [], `形象缺失：${missing.join(', ')}`);
+  assert.ok(
+    Object.keys(LIVE2D_MODEL_BY_SLUG).length === facts.rows.length,
+    '映射表与事实层型号数不一致，须同步维护',
+  );
+});
