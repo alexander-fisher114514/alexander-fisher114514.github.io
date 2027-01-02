@@ -150,22 +150,32 @@ test('每个字段的说明写清来源口径，本站折算必须明说', () =>
   }
 });
 
-test('同一上游记录的日期必须一致，不拿抓取日冒充测试日', () => {
+test('有值就有测试日，同一条上游记录的日期必须一致', () => {
+  const sourceOf = new Map(factsDoc.fields.map((field) => [field.key, field.source_id]));
   const rows = factsDoc.rows;
-  const meta = new Map();
+  const dates = new Map();
+
   for (const row of rows) {
-    for (const [key, value] of Object.entries(row.meta ?? {})) meta.set(`${row.model_key}|${key}`, value);
+    for (const [key, value] of Object.entries(row.values)) {
+      if (value === null) {
+        assert.equal(row.measured_at[key], null, `${row.model_key}.${key}: 缺测却带日期`);
+        continue;
+      }
+      assert.ok(row.measured_at[key], `${row.model_key}.${key}: 有值却没有测试日`);
+      const sourceId = sourceOf.get(key);
+      const bucket = dates.get(`${row.model_key}|${sourceId}`) ?? new Map();
+      bucket.set(key, row.measured_at[key]);
+      dates.set(`${row.model_key}|${sourceId}`, bucket);
+    }
   }
-  for (const row of rows) {
-    const tps = row.meta?.tps;
-    const total = row.meta?.aiarb_total;
-    if (!tps || !total) continue;
-    if (tps.source_url !== total.source_url) continue;
-    assert.equal(
-      tps.measured_at,
-      total.measured_at,
-      `${row.model_key}: 吞吐与总分同出 AI 十项全能一条记录，日期必须相同`,
-    );
+
+  // LiveBench 七个字段同出 2026-12-16 版表：日期必须等于该版本发布日，且彼此相同。
+  const release = `${tiersDoc.release.slice(0, 4)}-${tiersDoc.release.slice(4, 6)}-${tiersDoc.release.slice(6, 8)}`;
+  for (const [key, bucket] of dates) {
+    if (!key.endsWith('|livebench')) continue;
+    const unique = new Set(bucket.values());
+    assert.equal(unique.size, 1, `${key}: 同一版 LiveBench 派生的字段日期不一致：${[...unique].join(' / ')}`);
+    assert.equal([...unique][0], release, `${key}: LiveBench 派生字段日期应为 ${release}`);
   }
 });
 

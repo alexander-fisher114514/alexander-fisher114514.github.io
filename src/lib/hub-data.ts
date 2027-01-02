@@ -358,12 +358,35 @@ export interface ReferenceBoardsDoc {
     dimension: string;
     verdict: string;
     reason: string;
-    considered: { source: string; coverage: string; rejected_because: string }[];
+    considered: {
+      source: string;
+      benchmark_files?: string[];
+      coverage_static?: string;
+      reject_reason_zh: string;
+    }[];
+    note_zh?: string;
   };
 }
 
 export function getReferenceBoards(): ReferenceBoardsDoc {
   return readJsonSync<ReferenceBoardsDoc>('data/models/reference-boards.json');
+}
+
+export interface EpochDisplayBoardRow {
+  model_key: string;
+  display_name: string;
+  model_version: string;
+  group: string;
+  effort: string | null;
+  tested_at: string | null;
+  score: number;
+  mean_score: number;
+  stderr: number;
+  release_date: string;
+  organization: string;
+  log_url?: string;
+  started_at?: string;
+  match_note: string;
 }
 
 export interface EpochDisplayRow {
@@ -403,6 +426,7 @@ export interface EpochDisplayDoc {
     grader_note: string;
     coverage_note: string;
     caveats: string[];
+    board_rows: EpochDisplayBoardRow[];
     rows: EpochDisplayRow[];
   };
   math: {
@@ -411,6 +435,7 @@ export interface EpochDisplayDoc {
     dataset_sha256: string;
     dataset_rows: number;
     metric: string;
+    board_rows: EpochDisplayBoardRow[];
     rows: EpochDisplayRow[];
   };
 }
@@ -430,7 +455,18 @@ export interface EpochCoverageBenchmark {
   ceiling_share: number;
   verdict: string;
   reason: string;
+  matched_rows: {
+    name: string;
+    model_key: string;
+    score: number;
+    model_version: string;
+    group: string;
+    effort: string | null;
+    tested_at: string | null;
+    match_note: string;
+  }[];
   missing: string[];
+  missing_detail: { name: string; model_key: string; reason: string }[];
 }
 
 export interface EpochCoverageDoc {

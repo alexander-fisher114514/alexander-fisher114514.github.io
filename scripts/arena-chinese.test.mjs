@@ -142,7 +142,7 @@ test('数学：不上榜，且给出被否来源与理由', () => {
   assert.equal(reference.math_status.verdict, '不上榜');
   assert.ok(reference.math_status.considered.length >= 3);
   for (const item of reference.math_status.considered) {
-    assert.ok(item.rejected_because.length > 10, `${item.source} 缺不采用理由`);
+    assert.ok(item.reject_reason_zh.length > 10, `${item.source} 缺不采用理由`);
   }
   const fieldKeys = facts.fields.map((field) => field.key);
   assert.ok(!fieldKeys.some((key) => /math/i.test(key)), '数学不得成为模型字段');

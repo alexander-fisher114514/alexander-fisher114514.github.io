@@ -336,24 +336,30 @@
     "considered": [
       {
         "source": "Epoch AI · OTIS Mock AIME 2024–2025",
-        "coverage": "17/23",
-        "rejected_because": "判分含 LLM 抽取；命中 17 款中 12 款满分（70.6% 饱和），分不出高下；缺 DeepSeek V4.1 Flash 1214、Kimi K3.2 Flash、Kimi K3.1 Pro、MiniMax M4"
+        "benchmark_files": [
+          "otis_mock_aime_2024_2025.csv"
+        ],
+        "reject_reason_zh": "判分含 LLM 抽取，不是纯规则判分"
       },
       {
         "source": "Epoch AI · FrontierMath T1–3 / Tier 4 v2",
-        "coverage": "15/23",
-        "rejected_because": "覆盖 15/23 = 65.2%，低于 70%；缺 Claude Opus 5.6 与 Sonnet 5.6 两个头部"
+        "benchmark_files": [
+          "frontiermath_tiers_1_3_v2.csv",
+          "frontiermath_tier_4_v2.csv"
+        ],
+        "reject_reason_zh": "缺 Claude Opus 5.6 与 Sonnet 5.6 两个头部"
       },
       {
         "source": "MathArena · ArXivMath 2026-11",
-        "coverage": "7/23",
-        "rejected_because": "Gemini 判等价（LLM judge）；覆盖不足；3 款档位不对应"
+        "coverage_static": "7/23",
+        "reject_reason_zh": "Gemini 判等价（LLM judge）；覆盖不足；3 款档位不对应"
       },
       {
         "source": "LiveBench v1 数学子项",
-        "coverage": "4/23",
-        "rejected_because": "旧版 v1；LiveBench 2.0 无数学子项"
+        "coverage_static": "4/23",
+        "reject_reason_zh": "旧版 v1；LiveBench 2.0 无数学子项"
       }
-    ]
+    ],
+    "note_zh": "表内覆盖率、饱和率与缺测名单由 epoch-coverage.json 现算，不手写。"
   }
 }

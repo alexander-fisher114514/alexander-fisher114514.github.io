@@ -54,13 +54,6 @@ async function main() {
     const bucket = valueByModel.get(key) ?? {};
     bucket[row.metric] = row.value;
     valueByModel.set(key, bucket);
-    if (row.metric === RECORD_HOST_METRIC && row.source_record) {
-      for (const [metricKey, recordField] of Object.entries(RECORD_FIELDS)) {
-        const raw = row.source_record[recordField];
-        const value = raw === undefined || raw === '' ? null : Number(raw);
-        if (Number.isFinite(value)) bucket[metricKey] = value;
-      }
-    }
     if (!metaByModel.has(key)) metaByModel.set(key, {});
     const meta = metaByModel.get(key);
     meta[row.metric] = {
@@ -68,6 +61,19 @@ async function main() {
       source_url: row.source_url ?? null,
       source_record: row.source_record ?? null,
     };
+    if (row.metric === RECORD_HOST_METRIC && row.source_record) {
+      for (const [metricKey, recordField] of Object.entries(RECORD_FIELDS)) {
+        const raw = row.source_record[recordField];
+        const value = raw === undefined || raw === '' ? null : Number(raw);
+        if (Number.isFinite(value)) bucket[metricKey] = value;
+        // 同一行 CSV 派生的字段，日期与来源必须跟着宿主行走，不能留空。
+        meta[metricKey] = {
+          measured_at: row.measured_at ?? null,
+          source_url: row.source_url ?? null,
+          source_record: row.source_record ?? null,
+        };
+      }
+    }
   }
 
   // 页面 URL 由主键派生，保持与旧卡片文件名一致（openai/gpt-6.3-astra → openai-gpt-6-3-astra）。

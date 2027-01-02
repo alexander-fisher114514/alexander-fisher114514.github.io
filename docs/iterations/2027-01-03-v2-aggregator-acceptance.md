@@ -98,3 +98,43 @@ cd /tmp/verify-v2
 - `npm run check`：0 error；`npm run build`：61 页；`npm run data:validate:dist`：A5 PASS。
 - 重抓上游后全站数值变动仅两处：GLM-5.4 吞吐 67.5 → 67.7、Mistral Large 4 在线率 100 → 99.93；
   23 款名单与全部档位未变（xhigh 6 / high 3 / max 14）。
+
+## 七、第二轮退回修正（2027-01-03，规则升 v2.2）
+
+第二次退回仍限数字口径。验收员用 `model_metadata.csv` 的 `model_group` 复算，指出 OTIS 至少 18/23，漏的是 Mistral Large 4。站内三处（页面、`reference-boards.json`、`epoch-coverage.json`）自洽，所以旧守卫测试通过——问题在匹配器，不在数字本身。
+
+### 根因
+
+匹配器拿站内显示名（`Mistral Large 4`）去撞上游 slug，而上游正式型号的 slug 是 `mistral-large-4-0-oss_high`，撞不上；`baseName()` 又只剥一个后缀，`-oss` 留在中间。同族还有 `Mistral Large 4 Preview`（2026-10-06）一组，靠名字更分不清。
+
+### 改法
+
+新增 `scripts/epoch-match.mjs`，判定脚本（`analyze-epoch-benchmarks.mjs`）与展示脚本（`fetch-epoch-display.mjs`）共用同一套对齐：
+
+- 用 `model_metadata.csv` 建 `model_group` 索引，站内 `aliases.epoch` 优先、显示名兜底。
+- 同一分组内挑行：档位一致 → 无后缀 → 同组其它档位（记 `effort_fallback` 并标注）；托管商变体（`Kimi K3.1 Pro (Together, max)`）不顶替；`Preview` 组不跨组。
+- 命中行落 `model_key` / `group` / `effort` / `tested_at` / `match_note`；缺测落 `missing_detail`，原因分 `no_group` / `no_row` / `provider_only`。
+
+### 数字变化
+
+| 项 | 修前 | 修后 |
+|---|---|---|
+| OTIS 覆盖 | 17/23（74%） | **18/23（78.3%）** |
+| OTIS 饱和 | 12/17（70.6%） | **12/18（66.7%）** |
+| OTIS 缺测名单 | 页面只列 4 款 | **5 款列全** |
+| SimpleQA 覆盖 | 18/23（78%） | **19/23（82.6%）** |
+| GPQA 覆盖 | 16/23（69.6%，理由「低于 70%」） | **17/23（73.9%）**，判定改 `no_spread`（跨度 7.1 点），理由改写 |
+| FrontierMath 覆盖 | 15/23（手写） | **15/23（65.2%，两文件并集现算）** |
+
+### 其余
+
+- 46 格日期：LiveBench `browser` / `data_analysis` 从宿主行继承 2026-12-16。旧守卫读 `row.meta`（不存在）所以空跑，改为「有值必须有测试日」+ 按来源分组全量比对。
+- 数字不再手写：`src/lib/math-status.js` 现算数学不上榜表，测试禁止数据文件里再出现 `coverage` / `rejected_because`。
+- 精度：Arena 中文覆盖、Epoch 判定理由的饱和占比统一 `toFixed(1)`。
+- 上游重发：新指纹 `79f18f14…` / 2,554,738 B，8 个文件字节不同（含 `model_metadata.csv` 与 7 个 `_external`），原生基准数值与判定 0 处变化；按 v2.2 第 7 条只记 `zip_republish_log`。
+- 价格：models.dev 现价与 12-29 快照不同，按快照展示并标核对日，下次 `data:fetch` 一并更新。
+
+### 本轮自查
+
+- `npm run test`：**86 用例全过**（21 / 21 / 13 / 8 / 15 / 8）。新增：分组匹配（Preview 与托管商变体不顶替）、缺测名单与明细等长、数据文件禁止手写覆盖率、FrontierMath 并集、饱和率 1 位小数。
+- `npm run check` 0 error；`npm run build` 61 页；`npm run data:validate:dist` A5 PASS（414 行 / 152 空 / 0 undefined / 0 NaN）。
