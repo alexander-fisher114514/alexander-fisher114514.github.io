@@ -344,6 +344,8 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 价格未追平：models.dev 现价已与 12-29 快照不同，按快照展示、页面标核对日，下次 `data:fetch` 一并更新，不单独记变动日志。
 - [x] 自测：`npm test` **86 用例全过**（21/21/13/8/15/8）；`npm run build` 61 页；`npm run data:validate:dist` A5 PASS（sources=16 models=29 measurements=414 nulls=152）。
 - [x] CI 补 PR 触发：`deploy-pages` 工作流加 `pull_request`，构建任务在 PR 上跑 `pnpm run test` + `build` + `qa-a5 --check-dist`，部署任务用 `if: github.event_name != 'pull_request'` 跳过。之前只有 push 到 main 才跑，等于合并前无人把关。PR #36 实测 Build and verify 通过 22s、Deploy skipped。
+- [x] 档案页形象槽恢复（2027-01-03）：v2.0 重写 `src/pages/models/[slug].astro` 时把首屏形象槽整列删掉（Live2D 角色、1:1 徽记 fallback、credit 行）。形象是装饰不是分数，规则没有要求删，属改版越界。已按 `[00] 角色形象` 加回，页面写明「形象不参与任何分数、排序或结论」；`scripts/aggregator-guard.test.mjs` 加两条守卫（档案页必须含形象槽标记；29 款必须有 Live2D 映射且 model3.json 在位），PR #37 已合入 main。
+- [ ] 待办：站内 CJK 子集字体只含 668 个汉字，缺「角、形、象、游、随、击、搬、缺、跟」等常用字，缺字处依赖系统字体回退。需单独重建字体子集，把站内实际用到的汉字全量收进去。
 
 ### 第六批：暂不开工
 
