@@ -17,13 +17,16 @@ const decathlon = new Map(
     .map((row) => [row.canonical_model_id, row.source_record]),
 );
 
+const displayName = (modelKey) =>
+  capability.rows.find((row) => row.model_key === modelKey)?.display_name ?? modelKey;
+
 const recompute = (category) => {
   const rows = [];
   for (const [modelKey, score] of boardScore) {
     const value = decathlon.get(modelKey)?.categories?.[category];
-    if (typeof value === 'number') rows.push({ model_key: modelKey, value, score });
+    if (typeof value === 'number') rows.push({ model_key: modelKey, value, score, name: displayName(modelKey) });
   }
-  return rows.sort((a, b) => b.value - a.value);
+  return rows.sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
 };
 
 test('experimental boards never enter the capability score', () => {
@@ -43,7 +46,10 @@ test('board rows match an independent recompute from measurements', () => {
     board.rows.forEach((row, index) => {
       assert.equal(row.model_key, expected[index].model_key, `${board.board_id} 第 ${index + 1} 行`);
       assert.equal(row.value, expected[index].value);
-      assert.equal(row.rank, index + 1);
+      // 同分同名次：并列用同一名次，名次只随分数变化
+      const firstOfValue = expected.findIndex((entry) => entry.value === expected[index].value);
+      assert.equal(row.rank, firstOfValue + 1, `${row.model_key} 并列名次`);
+      assert.equal(row.tied, index > 0 && expected[index - 1].value === expected[index].value);
     });
   }
 });

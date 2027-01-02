@@ -48,10 +48,18 @@ async function main() {
     });
 
   const buildBoard = ({ id, label_zh, category, tasks, grading_zh, caveatNotes }) => {
-    const rows = collect(category)
+    // 同分必须同名次：单次实操没有误差，不能靠名字先后把并列拆开。
+    const sorted = collect(category)
       .filter((row) => row.value !== null)
-      .sort((a, b) => b.value - a.value)
-      .map((row, index) => ({ ...row, rank: index + 1 }));
+      .sort((a, b) => b.value - a.value || a.display_name.localeCompare(b.display_name));
+    let lastValue = null;
+    let lastRank = 0;
+    const rows = sorted.map((row, index) => {
+      const rank = row.value === lastValue ? lastRank : index + 1;
+      lastValue = row.value;
+      lastRank = rank;
+      return { ...row, rank, tied: index > 0 && row.value === sorted[index - 1].value };
+    });
     const missing = collect(category)
       .filter((row) => row.value === null)
       .map((row) => row.display_name);

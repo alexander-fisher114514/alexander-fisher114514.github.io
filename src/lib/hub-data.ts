@@ -752,6 +752,7 @@ export interface ExperimentalBoardRow {
   capability_score: number;
   value: number;
   rank: number;
+  tied: boolean;
 }
 
 export interface ExperimentalBoard {

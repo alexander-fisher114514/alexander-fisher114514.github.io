@@ -70,7 +70,7 @@ const fmt = (value: number | null) => (value === null ? '未实测' : value.toFi
             const delta = row.value - row.capability_score;
             return (
               <tr>
-                <td class="rf-num">#{row.rank}</td>
+                <td class="rf-num">{row.tied ? `#${row.rank}=` : `#${row.rank}`}</td>
                 <td>{slug ? <a href={`/models/${slug}/`}>{row.display_name}</a> : row.display_name}</td>
                 <td class="rf-score">{fmt(row.value)}</td>
                 <td class="rf-sub">{fmt(row.capability_score)}</td>
@@ -84,7 +84,8 @@ const fmt = (value: number | null) => (value === null ? '未实测' : value.toFi
         </tbody>
       </table>
       <p class="rf-meta">
-        未实测 {board.missing.length} 款：{board.missing.join('、')}。缺测不补分，也不参与本榜名次。
+        未实测 {board.missing.length} 款：{board.missing.join('、')}。缺测不补分，也不参与本榜名次。「#11=」表示同分并列：
+        单次实操没有误差，同分就是分不出来，不按名字先后拆开。
       </p>
       <ul class="rf-caveats">
         {board.caveats.map((item) => <li>{item}</li>)}
