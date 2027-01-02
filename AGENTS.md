@@ -262,6 +262,21 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 
 结论一句话：多模态不是「数据难以量化」的玄学问题，是现有来源在覆盖、判分、误差三件事上各缺一角；等哪天有一个来源同时补齐，再按转正条件重新评估。
 
+### 第九批：v2.0 落地——合成层下线、事实层上线（2027-01-03，OpenHands 兼写兼验）
+
+规则版本：**v2.0**（定位改为下游聚合）。本批不改任何阈值，只把规则落到代码。
+
+- [x] 新增事实层 `data/models/model-facts.json`（`npm run data:facts` → `scripts/build-model-facts.mjs`）：逐模型列出上游原值 + 每个字段的来源、版本、抓取日期、缺测原因；文件内不含任何本站计算的分数、名次、误差、加权合计。
+- [x] 新增 `data/models/livebench-tiers.json`：来源实测档位（source_id / release / table_url / license / verified_at / by_model），替代旧 `capability-board.json` 的档位来源。
+- [x] `/models/`、`/models/[slug]/`、对比台改为上游原值并排：LiveBench 七子项、Arena Elo、AI 十项全能、规格与成本；无综合分、无排名、无雷达。
+- [x] `/rankings/` 改为来源索引（`src/pages/rankings/sources.astro`）：每个来源一行，列版本、覆盖、许可、站内入口；`/rankings/capability/` 改为下线说明页（`noindex`），解释下线了什么、为什么下线。
+- [x] 中文偏好榜、实验性专项榜、外链清单去掉一切「能力分 / 名次区间 / 梯队」列与文案，改为档位、任务数、许可。
+- [x] 下线自研合成层：删除 `capability-board.mjs`、`build-capability-visuals.mjs`、`build-rankings.mjs`、`ranking-lib.mjs`、`normalize-models.mjs`、`build-model-cards.mjs`、`CapabilityBars.astro`、`CapabilityCostScatter.astro`，以及 `capability.json`、`capability-board.json`、`capability-visuals.json`、`normalized.json`、`rankings.json`、`ranking-weights.json`、`data/models/cards/`、`model-card.schema.json` 与对应测试。
+- [x] `qa-a5` 重写为「搬运是否诚实」校验：来源策略、缺测不得补零、事实层可由 `measurements.json` 独立重算逐值一致、覆盖数自洽、数据层不得出现 `capability_score` / `standard_error` / `value_score` 等键、dist 不得渲染旧口径文案。
+- [x] 新增守卫测试 `scripts/aggregator-guard.test.mjs`：合成层文件不得回归、页面不得出现肯定式旧口径文案、数据层不得出现合成分字段、`package.json` 不得残留 `data:capability` 之类命令。
+- [x] `npm run test` 纳入事实层与守卫测试；`npm run build` 先跑 `qa-a5` 再 `astro build`；`data:refresh` 改为 `fetch → facts → arena → epoch → coverage → experimental`。
+- [x] 快照日期改读 `data/models/measurements.json` 的 `checked_at`，不再依赖已删除的 `rankings.json`，仍禁止写死日期。
+
 ### 第六批：暂不开工
 
 多模态计分（四个候选均不合格，理由见第八批）、雷达图重新启用（须先凑齐五根合格轴）、三个全空指标的补数。

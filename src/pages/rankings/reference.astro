@@ -6,7 +6,6 @@ import '../../styles/rankings.css';
 import {
   SITE_NAME,
   getAllModels,
-  getCapabilityBoard,
   getEpochDisplay,
   getReferenceBoards,
   getSnapshotDate,
@@ -15,8 +14,10 @@ import {
 
 const doc = getReferenceBoards();
 const epoch = getEpochDisplay();
-const capability = getCapabilityBoard();
-const boardNames = capability.rows.map((row) => row.display_name);
+const models = getAllModels();
+const boardNames = models
+  .filter((m) => m.values.livebench_reasoning !== null)
+  .map((m) => m.display_name);
 const factuality = matchEpochRows(epoch.factuality.rows, boardNames);
 const mathEpoch = matchEpochRows(epoch.math.rows, boardNames);
 const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
@@ -29,8 +30,7 @@ const factualitySpread = factuality.matched.length
 const mathSaturated = mathEpoch.matched.filter((item) => item.row.score >= 0.999).length;
 const mathAllAtCeiling = epoch.math.rows.filter((row) => row.score >= 0.999).length;
 const snapshotDate = getSnapshotDate();
-const models = getAllModels();
-const slugByKey = new Map(models.map((m) => [m.canonical_model_id, m.slug]));
+const slugByKey = new Map(models.map((m) => [m.model_key, m.slug]));
 const slugFor = (name: string, cid?: string | null) => {
   if (cid && slugByKey.has(cid)) return slugByKey.get(cid);
   const hit = models.find((m) => m.display_name === name);
@@ -54,7 +54,7 @@ const math = doc.math_status;
   <PageHeader
     kicker="REFERENCE / DISPLAY ONLY"
     title="外部参考"
-    description="这些来源只展示原始数值，不计入能力分、不参与梯队与名次区间。每一条都标了它为什么不能计分。"
+    description="这些来源只展示原始数值，不参与任何计分或合并排序。每一条都标了它为什么不能计分。"
     snapshotDate={snapshotDate}
     extraMeta={[`${doc.boards.length} 个来源`, '全部不计分']}
   />
@@ -220,13 +220,13 @@ const math = doc.math_status;
     <h2 class="rf-h2">数学：{math.verdict}</h2>
     <p class="rf-meta">{math.reason}</p>
     <p class="rf-meta">
-      2027-01-02 实测复核：Epoch 数据包里的 {epoch.math.label_zh} 覆盖能力主榜 {mathEpoch.matched.length}/{boardNames.length}
+      2027-01-02 实测复核：Epoch 数据包里的 {epoch.math.label_zh} 覆盖模型库 {mathEpoch.matched.length}/{boardNames.length}
       （{Math.round((mathEpoch.matched.length / boardNames.length) * 100)}%），但命中的 {mathEpoch.matched.length} 款里有
       {mathSaturated} 款已经是满分、标准误 0；整份数据 {epoch.math.dataset_rows} 行里有 {mathAllAtCeiling} 行满分。
       分数打满、误差为 0，说明这套题已经分不出高下，不满足「能拉开差距」。
     </p>
     <p class="rf-meta">
-      MathArena 复核：final-answer 总榜最新为 GPT-5.5 一代，能力主榜 23 款命中 0 款；不得用旧一代成绩顶替。
+      MathArena 复核：final-answer 总榜最新为 GPT-5.5 一代，模型库 23 款命中 0 款；不得用旧一代成绩顶替。
     </p>
     <table class="rf-table">
       <thead>

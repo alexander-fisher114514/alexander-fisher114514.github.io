@@ -133,8 +133,10 @@ function scoreColumn(rows) {
 }
 
 async function main() {
-  const board = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'capability.json'), 'utf8'));
-  const boardNames = board.rows.map((row) => row.display_name);
+  const facts = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'model-facts.json'), 'utf8'));
+  const boardNames = facts.rows
+    .filter((row) => row.values.livebench_reasoning !== null)
+    .map((row) => row.display_name);
 
   let zipBuf;
   try {

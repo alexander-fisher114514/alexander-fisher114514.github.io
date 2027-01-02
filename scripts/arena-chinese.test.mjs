@@ -9,9 +9,11 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 const arena = readJson('data/models/arena-chinese.json');
-const capability = readJson('data/models/capability.json');
+const facts = readJson('data/models/model-facts.json');
 const reference = readJson('data/models/reference-boards.json');
-const mainBoardNames = capability.rows.map((row) => row.display_name);
+const mainBoardNames = facts.rows
+  .filter((row) => row.values.livebench_reasoning !== null)
+  .map((row) => row.display_name);
 
 test('Arena 中文快照：408 行、名次连续、无重复模型', () => {
   assert.equal(arena.row_count, 408);
@@ -45,12 +47,12 @@ test('Arena 中文快照：许可与署名齐全', () => {
   assert.equal(arena.parquet_sha256.length, 64);
 });
 
-test('Arena 中文榜不计入能力分', () => {
+test('Arena 中文榜单独成榜，不进入任何字段的来源', () => {
   assert.equal(arena.counted_in_capability, false);
-  const dimKeys = capability.dimensions.map((dim) => dim.key);
-  assert.ok(!dimKeys.some((key) => /arena|chinese|preference/i.test(key)), `能力分维度混入偏好榜：${dimKeys.join(',')}`);
-  for (const dim of capability.dimensions) {
-    assert.ok(!/arena/i.test(dim.metric), `能力分指标引用了 Arena：${dim.metric}`);
+  const arenaFields = facts.fields.filter((field) => field.source_id === 'arena_ai');
+  assert.ok(arenaFields.length > 0, 'Arena 应作为独立来源出现');
+  for (const field of arenaFields) {
+    assert.ok(!/chinese|preference/i.test(field.key), `Arena 偏好分不得混入其他字段：${field.key}`);
   }
 });
 
@@ -142,21 +144,19 @@ test('数学：不上榜，且给出被否来源与理由', () => {
   for (const item of reference.math_status.considered) {
     assert.ok(item.rejected_because.length > 10, `${item.source} 缺不采用理由`);
   }
-  const dimKeys = capability.dimensions.map((dim) => dim.key);
-  assert.ok(!dimKeys.includes('math'), '数学维度不得混入能力分');
+  const fieldKeys = facts.fields.map((field) => field.key);
+  assert.ok(!fieldKeys.some((key) => /math/i.test(key)), '数学不得成为模型字段');
 });
 
-test('增删 Arena 行不影响能力分与梯队', () => {
-  const before = JSON.stringify({
-    dims: capability.dimensions,
-    rows: capability.rows.map((row) => [row.model_key, row.score, row.tier, row.rank_low, row.rank_high]),
-  });
+test('增删 Arena 行不影响模型字段', () => {
+  const snapshot = () =>
+    JSON.stringify({
+      fields: facts.fields.map((field) => [field.key, field.source_id]),
+      rows: facts.rows.map((row) => [row.model_key, row.values.livebench_reasoning]),
+    });
+  const before = snapshot();
   const mutated = structuredClone(arena);
   mutated.rows = mutated.rows.slice(0, 10);
   matchArenaChineseRows(mutated, mainBoardNames);
-  const after = JSON.stringify({
-    dims: capability.dimensions,
-    rows: capability.rows.map((row) => [row.model_key, row.score, row.tier, row.rank_low, row.rank_high]),
-  });
-  assert.equal(before, after);
+  assert.equal(before, snapshot());
 });

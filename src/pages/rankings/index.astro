@@ -1,408 +1,163 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import '../../styles/models.css';
-import '../../styles/rankings.css';
-import { SITE_NAME, getRankings, getSubscriptions } from '../../lib/hub-data';
-import { vendorLogoHtml } from '../../lib/icons';
+import { getAllModels, getModelFacts, getSnapshotDate, SITE_NAME } from '../../lib/hub-data';
 
-const rankings = getRankings();
-const subsDoc = getSubscriptions();
-const snapshotDate = rankings.snapshot_date;
-const cf = rankings.formulas;
-const DIM_LABELS: Record<string, string> = {
-  reasoning: '逻辑推理',
-  coding_tools: '代码',
-  language_instruction: 'Arena 偏好',
-  multimodal: '多模态理解',
-  agentic: 'Agent 长任务',
-  speed: '速度',
-  value: 'API 性价比',
-  value_dual: '双轨性价比',
+const facts = getModelFacts();
+const snapshotDate = getSnapshotDate();
+const models = getAllModels();
+const livebench = facts.sources.find((source) => source.id === 'livebench');
+
+// 每来源一行：覆盖款数、最近抓取日期、许可、站内入口。覆盖数按实测字段统计，不做合计。
+const coverageOf = (sourceId: string) => {
+  const fields = facts.fields.filter((field) => field.source_id === sourceId);
+  const keys = fields.map((field) => field.key);
+  return models.filter((row) => keys.some((key) => row.values[key] !== null)).length;
 };
 
-const SOURCE_LABEL: Record<string, string> = {
-  livebench: 'LiveBench',
-  arena_ai: 'Arena.ai',
-  models_dev: 'models.dev',
-  openrouter: 'OpenRouter',
-  ai_decathlon: 'AI 十项全能',
-  litellm_prices: 'LiteLLM 定价库',
-  epoch_ai: 'Epoch AI',
-};
-
-const dimViews = Object.values(rankings.by_dimension);
-const providerNotes = Object.entries(subsDoc.provider_status_notes).filter(([key]) => !key.includes('('));
-
-function fmtScore(value: number | null | undefined): string {
-  return value === null || value === undefined ? '—' : value.toFixed(1);
-}
-
-function pctWeight(weight: number): string {
-  return (weight * 100).toFixed(1).replace(/\.0$/, '');
-}
-
-function fmtRaw(key: string, raw: number | null): string {
-  if (raw === null || raw === undefined) return '待测';
-  if (key === 'value') return `$${raw.toFixed(2)}`;
-  if (key === 'speed') return `${raw.toFixed(1)} TPS`;
-  return raw.toFixed(1);
-}
-
-function shortPrice(currency: string | null, price: number | null): string {
-  if (price === null) return '价格未公开';
-  return currency === 'CNY' ? `¥${price}/月` : `$${price}/月`;
-}
-
-function shortPlanName(name: string | null): string {
-  if (!name) return '官方订阅';
-  const cleaned = name.replace(/（国内版）/g, ' 国内').replace(/（办公助理专业会员）/g, '');
-  return cleaned.length > 20 ? `${cleaned.slice(0, 19)}…` : cleaned;
-}
-
-function subBadgeClass(status: string): string {
-  if (status === 'paid') return 'rk-sub-badge rk-sub-badge--paid';
-  if (status === 'no_consumer_subscription') return 'rk-sub-badge rk-sub-badge--none';
-  return 'rk-sub-badge rk-sub-badge--unmapped';
-}
-
-function fullSubText(row: (typeof rankings.rows)[number]): string {
-  const sub = row.subscription;
-  if (sub.status === 'paid' && sub.min_plan_name) {
-    const native =
-      sub.min_plan_currency === 'CNY' ? `¥${sub.min_plan_price_native}/月 ≈ $${sub.min_monthly_usd}/月` : `$${sub.min_plan_price_native}/月`;
-    return `${sub.min_plan_provider} ${sub.min_plan_name} · ${native}`;
-  }
-  return sub.note || sub.status_label;
-}
-
-function subBadgeText(row: (typeof rankings.rows)[number]): string {
-  const sub = row.subscription;
-  if (sub.status === 'paid' && sub.min_plan_name) {
-    return `${shortPlanName(sub.min_plan_name)} · ${shortPrice(sub.min_plan_currency, sub.min_plan_price_native)}`;
-  }
-  if (sub.status === 'no_consumer_subscription') return '无 C 端订阅 · 仅 API';
-  return '暂无已核实订阅档';
-}
-
-function logoFor(provider: string | null): string {
-  return vendorLogoHtml(provider || 'AI', 22);
-}
+const boards = [
+  {
+    id: 'livebench',
+    name: 'LiveBench',
+    release: livebench?.release ?? '未注明',
+    url: livebench?.url ?? '',
+    license: livebench?.license ?? '未注明',
+    coverage: coverageOf('livebench'),
+    kind: '客观判分',
+    pages: [
+      { label: '模型库原始值', href: '/models/' },
+    ],
+    note: '推理 / 代码 / Agent 长任务 / 浏览器 / 数据分析 / 研究写作 / 设计交付七个子项，均为上游原始分。',
+  },
+  {
+    id: 'arena_ai',
+    name: 'Arena（LMArena）',
+    release: '最新版',
+    url: 'https://arena.ai/',
+    license: '仅引用榜单数值',
+    coverage: coverageOf('arena_ai'),
+    kind: '人类偏好投票',
+    pages: [
+      { label: '中文偏好榜', href: '/rankings/arena-chinese/' },
+      { label: '模型库原始值', href: '/models/' },
+    ],
+    note: '偏好投票分带票数与区间，与客观判分不同口径，单独成榜。',
+  },
+  {
+    id: 'ai_decathlon',
+    name: 'AI 十项全能',
+    release: '2026-11 快照',
+    url: 'https://octathlon.wendystars.com/',
+    license: '见来源页面',
+    coverage: coverageOf('ai_decathlon'),
+    kind: '实操任务（单次运行）',
+    pages: [
+      { label: '空间推理专项榜', href: '/rankings/experimental/' },
+      { label: '模型库原始值', href: '/models/' },
+    ],
+    note: '13 个实操任务单次运行，判分混合，没有误差估计，只展示原始值。',
+  },
+  {
+    id: 'openrouter',
+    name: 'OpenRouter',
+    release: '实时',
+    url: 'https://openrouter.ai/api/v1/models',
+    license: '公开 API',
+    coverage: coverageOf('openrouter'),
+    kind: '运行规格',
+    pages: [{ label: '规格与成本', href: '/models/' }],
+    note: '服务在线率取近 1 天（uptime_last_1d）；首字延迟当前全站缺实测。',
+  },
+  {
+    id: 'external',
+    name: '外部榜单（仅外链）',
+    release: '不固定',
+    url: '/rankings/reference/',
+    license: '各来源自定，仅链接',
+    coverage: 0,
+    kind: '外链',
+    pages: [{ label: '外链清单', href: '/rankings/reference/' }],
+    note: '许可不明或条款限非商业使用的来源，只给链接，不搬运数值。',
+  },
+];
 ---
 
 <BaseLayout
-  title={`模型榜单：分项同源榜与能力主榜 (${rankings.rows.length} 款) | ${SITE_NAME}`}
-  description="六个分项同源原始榜（每维单一主源 + 已测覆盖数），配合按冻结规则单独计算的能力主榜；性价比按 API + 官方订阅双轨计分，缺测一律待测不补 0。"
+  title={`来源总览 · 每个数字都有出处 | ${SITE_NAME}`}
+  description="本站是上游测评站的下游聚合：只搬运原始数值并做可读性加工，不合成综合分、不跨来源归一化、不排名次。"
   canonicalPath="/rankings/"
   activeNav="models"
   wide={true}
   lastVerifiedAt={snapshotDate}
   breadcrumbs={[
     { label: '首页', href: '/' },
-    { label: '模型库对比总台', href: '/models/' },
-    { label: '模型榜单', href: '/rankings/' },
+    { label: '来源总览', href: '/rankings/' },
   ]}
 >
   <PageHeader
-    kicker="RANKINGS / 03"
-    title="模型榜单"
-    description="单维分项同源原始榜 + 单独计算的能力主榜。缺失维度诚实留在「待测」，绝不补 0、绝不拿稀疏维度凑总分。"
+    kicker="SOURCES / 00"
+    title="来源总览"
+    description="每个来源单独一栏、单独成榜。本站不做跨来源归一化，也不合成第二套分；同一模型的多个来源只并列展示。"
     snapshotDate={snapshotDate}
-    extraMeta={[`官方订阅价核验 ${subsDoc.verified_at}`, '非商用项目 · 无广告无返佣']}
+    extraMeta={[`${boards.length} 个来源分组`, '非商用 · 逐条标注许可']}
   />
 
-  <p class="rk-capability-link" data-reveal>
-    按冻结规则 v1.2 单独计算的能力主榜：只用 LiveBench 推理、代码、Agent 长任务三项，附误差、梯队与名次区间，
-    <a href="/rankings/capability/">查看能力主榜 →</a>
-  </p>
-
-  <p class="rk-capability-link" data-reveal>
-    Arena 中文偏好榜已单独成榜（人类偏好投票，不计入能力分）：
-    <a href="/rankings/arena-chinese/">查看 Arena 中文偏好榜 →</a>
-    ｜只展示不计分的外部来源与数学基准说明：
-    <a href="/rankings/reference/">查看外部参考 →</a>
-    <a href="/rankings/experimental/">查看空间推理与多模态（实验性）→</a>
-    ｜92 个基准逐个复核的判定过程：
-    <a href="/rankings/sources/">查看来源判定全表 →</a>
-  </p>
-
-  <section class="rk-top-grid" aria-label="榜单速览">
-    <article class="panel rk-top-card">
-      <span class="rk-kicker">[01] 能力主榜</span>
-      <h2>LiveBench 推理 50% · 代码 25% · Agent 长任务 25%</h2>
-      <p style="margin-top:2px">
-        冻结规则 v1.2 的绝对标尺（70–100 / 30–100 / 10–100），附单维标准误、梯队与名次区间；三项缺一即进暂定榜，不给总分与名次。
-      </p>
-      <div class="rk-formula-line">
-        <a class="rk-chip rk-chip--accent" href="/rankings/capability/">查看能力主榜 →</a>
-        <span class="rk-chip">固定标尺</span>
-        <a class="rk-chip" href="/rankings/arena-chinese/">Arena 中文偏好榜 →</a>
-        <a class="rk-chip" href="/rankings/experimental/">空间推理与多模态（实验性）→</a>
-        <span class="rk-chip">含误差</span>
-      </div>
-    </article>
-    <article class="panel rk-top-card">
-      <span class="rk-kicker">[02] 分项同源原始榜</span>
-      <h2>{dimViews.length} 个单维视图</h2>
-      <p style="margin-top:2px">
-        推理 / 代码 / Agent = LiveBench · Arena 偏好 = Arena.ai · 速度 = models.dev · 性价比 = LiteLLM 定价库；每个维度只按它的单一主源排序并标出已测覆盖数，缺测模型统一沉底标「待测」。
-      </p>
-      <div class="rk-formula-line">
-        <span class="rk-chip rk-chip--accent">单维单源</span>
-        <span class="rk-chip">null 沉底待测</span>
-        <span class="rk-chip">不补 0</span>
-      </div>
-    </article>
-    <article class="panel rk-top-card">
-      <span class="rk-kicker">[03] 规格与成本</span>
-      <h2>速度 · 单价 · 上下文窗口</h2>
-      <p style="margin-top:2px">
-        速度与性价比归入规格与成本，只并列展示能力分与单任务成本，不合成分数；上下文窗口在规格表里显示原始数字，不再做归一化轴。
-      </p>
-      <div class="rk-formula-line">
-        <span class="rk-chip">不计入能力</span>
-        <a class="rk-chip rk-chip--accent" href="#subscriptions">官方订阅档位 →</a>
-      </div>
-    </article>
-  </section>
-
-  <section class="panel rk-panel" id="rk-panel-dim">
-    <div class="rk-panel-head">
-      <div>
-        <h2><span class="mc-idx">[01]</span>分项同源榜</h2>
-        <p>每个维度只按它的单一信源排序：同一维度下所有模型用同一把尺子，缺测的模型统一沉底标「待测」，不参与名次。</p>
-      </div>
-      <small class="rk-tabs-meta">{dimViews.length} 个单维视图</small>
+  <section class="panel" data-reveal>
+    <div class="mc-panel-head">
+      <h2><span class="mc-idx">[01]</span>来源清单</h2>
+      <small style="font:12px var(--mono);color:var(--muted)">覆盖数按实测字段统计</small>
     </div>
-
-    <div class="pill-bar rk-dim-pills" id="rk-dim-pills" role="tablist" aria-label="分项维度切换">
-      {dimViews.map((view, idx) => (
-        <button type="button" role="tab" data-rk-dim={view.key} class={idx === 0 ? 'active' : ''} aria-selected={idx === 0 ? 'true' : 'false'}>
-          {view.label_zh}
-        </button>
-      ))}
-    </div>
-
-    {dimViews.map((view, idx) => (
-      <div class="rk-dim-view" data-rk-dim-view={view.key} hidden={idx !== 0}>
-        <div class="rk-dim-head">
-          <h3>{view.label_zh}</h3>
-          <span class="rk-chip rk-chip--accent">单一信源：{view.source_name}</span>
-          <span class="rk-chip">已测 {view.ranked.length}/{rankings.rows.length} 款 · 待测 {view.pending.length} 款</span>
-          <small>{view.source_note}</small>
-        </div>
-
-        <div class="rk-table-scroll">
-          <table class="rk-table">
-            <thead>
-              <tr>
-                <th style="width:52px">#</th>
-                <th>模型</th>
-                <th class="rk-num">归一化分 <small>0–100</small></th>
-                <th class="rk-num">{view.raw_label}</th>
-                {view.key === 'value' && <th class="rk-num">API 分</th>}
-                {view.key === 'value' && <th class="rk-num">官方订阅分</th>}
-                {view.key === 'value' && <th>最低官方订阅</th>}
-                <th>信源</th>
-              </tr>
-            </thead>
-            <tbody>
-              {view.ranked.map((item) => (
-                <tr>
-                  <td><span class:list={['rk-rank', item.rank <= 3 && 'rk-rank--top3']}>{item.rank}</span></td>
-                  <td>
-                    <div class="rk-model-cell">
-                      <Fragment set:html={logoFor(item.provider)} />
-                      <div>
-                        <a href={`/models/${item.slug}/`}><strong>{item.display_name}</strong></a>
-                        <small>{item.provider}</small>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="rk-num">
-                    <span class="rk-barcell">
-                      <span class="rk-score-strong">{fmtScore(item.score)}</span>
-                      <span class="rk-mini-bar"><i style={`--w:${item.score}%;--c:#8bb9ff`}></i></span>
-                    </span>
-                  </td>
-                  <td class="rk-num">{fmtRaw(view.key, item.raw)}</td>
-                  {view.key === 'value' && <td class="rk-num">{fmtScore(item.value?.api_score ?? null)}</td>}
-                  {view.key === 'value' && <td class="rk-num">{fmtScore(item.value?.subscription_score ?? null)}</td>}
-                  {view.key === 'value' && (
-                    <td>
-                      {item.value?.subscription_status === 'paid' && item.value?.min_monthly_usd !== null ? (
-                        <span class="rk-sub-badge rk-sub-badge--paid">≥ ${item.value?.min_monthly_usd}/月</span>
-                      ) : (
-                        <span class="rk-sub-badge rk-sub-badge--none">
-                          {item.value?.subscription_status === 'no_consumer_subscription' ? '无 C 端订阅' : '暂无订阅档'}
-                        </span>
-                      )}
-                    </td>
-                  )}
-                  <td>
-                    <span class="rk-chip">
-                      {view.key === 'value' ? 'AI 十项全能 + 官方订阅价' : SOURCE_LABEL[item.source || ''] || view.source_name}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {view.pending.length > 0 && (
-          <div class="rk-pending">
-            <h3>待测 <small>该维度暂无公开实测，沉底不参与排名</small></h3>
-            <div class="rk-pending-list">
-              {view.pending.map((item) => (
-                <span class="rk-pending-item">
-                  <a href={`/models/${item.slug}/`}>{item.display_name}</a>
-                  <small>待测</small>
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    ))}
-  </section>
-
-  <!-- ============ 口径与公式 ============ -->
-  <section class="panel rk-panel" id="formula">
-    <div class="rk-panel-head">
-      <div>
-        <h2><span class="mc-idx">[02]</span>口径与公式（全透明）</h2>
-        <p>权重与标度全部放在仓库 <code>data/models/ranking-weights.json</code>；改完数字重跑 <code>pnpm data:rankings</code> 即可重算，不需要改代码。</p>
-      </div>
-    </div>
-
-    <div class="rk-formula-grid">
-      <div class="rk-formula-card">
-        <h3>① 分项同源榜的单维归一化（P5–P95 → 10–99）</h3>
-        <p>推理 / 代码 / Agent 长任务（LiveBench 三项）· Arena 偏好（Arena.ai Elo）· 多模态（暂无数据）· 速度（0.4×首字延迟分 + 0.6×吞吐分）· 性价比（单任务成本取对数）：同批模型按 P5–P95 分位映射到 10–99，缺失保持 <code>null</code>，绝不补 0。</p>
-        <p>这是<b>同侪相对</b>尺子，只用于分项同源榜的单维排序；能力主榜用的是另一套<b>绝对</b>固定标尺，两者不要混读，页面上任何「能力分」都不取这里的值。</p>
-      </div>
-      <div class="rk-formula-card">
-        <h3>② API + 官方订阅双轨性价比</h3>
-        <p><code>双轨性价比 = {cf.dual_value.api_weight} × API 性价比分 + {cf.dual_value.subscription_weight} × 官方订阅分</code>（只有一条轨时按可得轨归一化，两条都没有则保持 <code>null</code>）。</p>
-        <p>官方订阅分取覆盖该模型的最低月付官方订阅价（人民币按 1 USD = {cf.dual_value.fx_cny_per_usd} CNY 折算，只作横向比较假设）：<code>$5 → 99</code>，<code>$20 ≈ 65.6</code>，<code>$200 → 10</code>（log10 标度）。</p>
-        <p>性价比属规格与成本，不计入能力分，只与能力分并列展示。</p>
-      </div>
-      <div class="rk-formula-card">
-        <h3>③ 榜单口径（v1.2）</h3>
-        <ul>
-          <li><strong>能力主榜</strong>：LiveBench 推理 50% + 代码 25% + Agent 长任务 25%，绝对标尺 70–100 / 30–100 / 10–100，附单维标准误、梯队与名次区间。<a href="/rankings/capability/">单独一页 →</a></li>
-          <li><strong>分项同源榜</strong>：{dimViews.length} 个单维视图各按单一信源排序，null 沉底标「待测」，不参与名次。</li>
-          <li><strong>Arena 偏好</strong>属偏好投票，单独成榜、不计入能力；<strong>速度 / 性价比 / 上下文窗口</strong>属规格与成本，只展示。</li>
-          <li>旧综合榜与纯 LLM 榜已于 v1.2 下线，不再并行保留。</li>
-        </ul>
-      </div>
-      <div class="rk-formula-card">
-        <h3>④ 缺测与误差</h3>
-        <p>任一维度缺测即在图表上断开，不画到圆心、不给分数、不按剩余维度重归一化去凑总分。单维变动超过 10 分须人工复核。</p>
-        <p>主榜目前只有 LiveBench 一个来源；推理不含独立数学成绩（数学等第二来源验收后再并入）。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 官方订阅价速览 ============ -->
-  <section class="panel rk-panel" id="subscriptions">
-    <div class="rk-panel-head">
-      <div>
-        <h2><span class="mc-idx">[03]</span>官方订阅档位速览（{subsDoc.verified_at} 核验）</h2>
-        <p>{subsDoc.currency_basis} {subsDoc.policy}</p>
-      </div>
-      <small class="rk-tabs-meta">{subsDoc.plans.length} 条官方一方方案</small>
-    </div>
-
-    <div class="rk-table-scroll">
-      <table class="rk-table rk-subs-table">
+    <div class="mc-table-scroll">
+      <table class="mc-table">
         <thead>
           <tr>
-            <th style="width:190px">厂商</th>
-            <th>官方订阅档位与价格（月付标价）</th>
+            <th>来源</th>
+            <th class="mc-col-desktop">类型</th>
+            <th class="mc-col-desktop">版本</th>
+            <th>覆盖</th>
+            <th class="mc-col-desktop">许可</th>
+            <th class="mc-col-desktop">站内入口</th>
           </tr>
         </thead>
         <tbody>
-          {providerNotes.map(([provider, note]) => (
+          {boards.map((board) => (
             <tr>
-              <td>{provider}</td>
-              <td>{note}</td>
+              <td>
+                <a href={board.url} rel="nofollow noopener" target="_blank">{board.name}</a>
+              </td>
+              <td class="mc-col-desktop">{board.kind}</td>
+              <td class="mc-col-desktop mono">{board.release}</td>
+              <td class="mono">{board.coverage === 0 ? '仅外链' : `${board.coverage}/${models.length}`}</td>
+              <td class="mc-col-desktop">{board.license}</td>
+              <td class="mc-col-desktop">
+                {board.pages.map((page, idx) => (
+                  <>{idx > 0 ? ' · ' : ''}<a href={page.href}>{page.label}</a></>
+                ))}
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="rk-note">
-      数据来自各厂商官方公开定价页 / 官方帮助中心（{subsDoc.verified_at} 核验，机器可读文件 <code>data/models/subscriptions.json</code>）。未公开的额度保持 null 或相对倍数；本次未核实到一方订阅的厂商：{subsDoc.uncovered_providers.join('、')}。
-    </p>
   </section>
 
-  <script is:inline>
-    (function () {
-      const tabs = Array.from(document.querySelectorAll('[data-rk-tab]'));
-      const panels = {
-        llm: document.getElementById('rk-panel-llm'),
-        overall: document.getElementById('rk-panel-overall'),
-        dim: document.getElementById('rk-panel-dim'),
-      };
-      const dimPills = Array.from(document.querySelectorAll('[data-rk-dim]'));
-      const dimViews = Array.from(document.querySelectorAll('[data-rk-dim-view]'));
-      const state = { tab: 'llm', dim: dimPills[0] ? dimPills[0].getAttribute('data-rk-dim') : 'reasoning' };
-
-      function syncUrl() {
-        const u = new URL(location.href);
-        u.searchParams.set('tab', state.tab);
-        if (state.tab === 'dim') u.searchParams.set('dim', state.dim);
-        else u.searchParams.delete('dim');
-        history.replaceState(null, '', u.pathname + u.search + u.hash);
-      }
-
-      function render() {
-        tabs.forEach((btn) => {
-          const on = btn.getAttribute('data-rk-tab') === state.tab;
-          btn.classList.toggle('active', on);
-          btn.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        Object.entries(panels).forEach(([key, panel]) => {
-          if (panel) panel.hidden = key !== state.tab;
-        });
-        dimPills.forEach((btn) => {
-          const on = btn.getAttribute('data-rk-dim') === state.dim;
-          btn.classList.toggle('active', on);
-          btn.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        dimViews.forEach((view) => {
-          view.hidden = view.getAttribute('data-rk-dim-view') !== state.dim;
-        });
-      }
-
-      function restore() {
-        const params = new URLSearchParams(location.search);
-        const tab = params.get('tab');
-        if (tab && panels[tab]) state.tab = tab;
-        const dim = params.get('dim');
-        if (dim && dimViews.some((v) => v.getAttribute('data-rk-dim-view') === dim)) state.dim = dim;
-        render();
-      }
-
-      tabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.tab = btn.getAttribute('data-rk-tab') || 'llm';
-          render();
-          syncUrl();
-        });
-      });
-
-      dimPills.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.dim = btn.getAttribute('data-rk-dim') || 'reasoning';
-          render();
-          syncUrl();
-        });
-      });
-
-      restore();
-    })();
-  </script>
+  <section class="panel" data-reveal>
+    <div class="mc-panel-head">
+      <h2><span class="mc-idx">[02]</span>各来源说明</h2>
+      <small style="font:12px var(--mono);color:var(--muted)">口径不同，不可相加</small>
+    </div>
+    <ul style="line-height:1.9">
+      {boards.map((board) => (
+        <li>
+          <strong>{board.name}</strong>：{board.note}
+        </li>
+      ))}
+    </ul>
+    <p class="cb-note">
+      为什么没有综合分：各来源的题目数量、判分方式、档位都不同，把它们的分数换算到同一把尺子上再相加，得到的是本站自己编的分，不是任何来源的结论。所以本站只搬运原值；需要横比时，请在同来源内横比，并注意档位与版本。
+    </p>
+    <p class="cb-note">
+      已下线的自研合成层（能力分、单维标准误、梯队、名次区间、标尺与权重配置）保留说明见<a href="/rankings/capability/">旧版说明</a>。
+    </p>
+  </section>
 </BaseLayout>

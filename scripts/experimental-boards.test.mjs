@@ -7,36 +7,40 @@ const root = process.cwd();
 const read = (name) => JSON.parse(fs.readFileSync(path.join(root, 'data/models', name), 'utf8'));
 
 const doc = read('experimental-boards.json');
-const capability = read('capability.json');
+const facts = read('model-facts.json');
 const measurements = read('measurements.json');
 
-const boardScore = new Map(capability.rows.map((row) => [row.model_key, row.score]));
+const boardKeys = facts.rows
+  .filter((row) => row.values.livebench_reasoning !== null)
+  .map((row) => row.model_key);
 const decathlon = new Map(
   measurements.rows
     .filter((row) => row.metric === 'aiarb_total' && row.source_record)
     .map((row) => [row.canonical_model_id, row.source_record]),
 );
 
-const displayName = (modelKey) =>
-  capability.rows.find((row) => row.model_key === modelKey)?.display_name ?? modelKey;
+const displayName = (modelKey) => facts.rows.find((row) => row.model_key === modelKey)?.display_name ?? modelKey;
 
 const recompute = (category) => {
   const rows = [];
-  for (const [modelKey, score] of boardScore) {
+  for (const modelKey of boardKeys) {
     const value = decathlon.get(modelKey)?.categories?.[category];
-    if (typeof value === 'number') rows.push({ model_key: modelKey, value, score, name: displayName(modelKey) });
+    if (typeof value === 'number') rows.push({ model_key: modelKey, value, name: displayName(modelKey) });
   }
   return rows.sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
 };
 
-test('experimental boards never enter the capability score', () => {
+test('experimental boards stay display-only and carry no composite', () => {
   assert.equal(doc.multimodal_counted, false);
   for (const board of doc.boards) {
-    assert.equal(board.counted_in_capability, false, board.board_id);
+    assert.equal(board.counted, false, board.board_id);
     assert.ok(board.caveats.length >= 3, `${board.board_id} 需要写明为什么不计分`);
+    for (const row of board.rows) {
+      assert.ok(!('capability_score' in row), `${board.board_id} 行里不得带综合分`);
+    }
   }
-  const dimensionKeys = capability.dimensions.map((dim) => dim.key);
-  assert.deepEqual(dimensionKeys, ['reasoning', 'coding', 'agentic']);
+  const fieldKeys = facts.fields.map((field) => field.key);
+  assert.ok(!fieldKeys.some((key) => /spatial|visual/i.test(key)), '实验性专项不得成为模型字段');
 });
 
 test('board rows match an independent recompute from measurements', () => {
@@ -58,8 +62,8 @@ test('coverage, span and median are derived, not hand written', () => {
   for (const board of doc.boards) {
     const values = board.rows.map((row) => row.value);
     assert.equal(board.coverage.covered, values.length);
-    assert.equal(board.coverage.total, capability.rows.length);
-    assert.equal(board.coverage_pct, Math.round((values.length / capability.rows.length) * 1000) / 10);
+    assert.equal(board.coverage.total, boardKeys.length);
+    assert.equal(board.coverage_pct, Math.round((values.length / boardKeys.length) * 1000) / 10);
     assert.equal(board.span, Math.round((Math.max(...values) - Math.min(...values)) * 10) / 10);
     const sorted = [...values].sort((a, b) => a - b);
     const mid = Math.floor(sorted.length / 2);
@@ -71,19 +75,19 @@ test('coverage, span and median are derived, not hand written', () => {
 test('missing models are named and absent from the ranking', () => {
   for (const board of doc.boards) {
     const ranked = new Set(board.rows.map((row) => row.model_key));
-    assert.equal(board.missing.length + ranked.size, capability.rows.length);
+    assert.equal(board.missing.length + ranked.size, boardKeys.length);
     for (const name of board.missing) {
-      const hit = capability.rows.find((row) => row.display_name === name);
-      assert.ok(hit, `${name} 应在能力主榜里`);
+      const hit = facts.rows.find((row) => row.display_name === name);
+      assert.ok(hit, `${name} 应在模型库里`);
       assert.ok(!ranked.has(hit.model_key), `${name} 已缺测，不应有名次`);
     }
   }
 });
 
-test('capability score shown beside each row is the board score, not a new one', () => {
+test('rows carry only upstream value and board-local rank', () => {
   for (const board of doc.boards) {
     for (const row of board.rows) {
-      assert.equal(row.capability_score, boardScore.get(row.model_key));
+      assert.deepEqual(Object.keys(row).sort(), ['display_name', 'model_key', 'rank', 'tied', 'value']);
     }
   }
 });

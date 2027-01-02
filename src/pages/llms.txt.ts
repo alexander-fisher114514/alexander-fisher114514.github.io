@@ -25,16 +25,19 @@ export const GET: APIRoute = ({ site }) => {
     `- [GitHub 开源工具库](${base}/tools/): ${tools.length} 个精选开源项目及部署算力配套`,
     `- [福利专区](${base}/perks/): 常青 ${evergreen.length} 项 + 限时 ${limited.length} 项已核实库存权益（严禁币圈）`,
     `- [场景省钱套装](${base}/perks/bundles/): 三类用户画像的模型+工具+福利控本组合`,
-    `- [评测口径与公式](${base}/about/): 能力分固定标尺与误差公式、单维 P5–P95 分位映射（仅用于分项榜）与缺测 null 处理原则`,
+    `- [评测口径](${base}/about/): 本站为上游测评站的下游聚合，只搬运原始值；不合成综合分、不跨来源归一化，缺测显示「未实测」`,
     `- [非商用声明与数据署名](${base}/disclosure/): 站点非商用声明、数据源协议清单与榜单绝对中立承诺`,
     '',
     '## 代表模型档案',
     ...models.slice(0, 12).map(
-      (m) => `- [${m.display_name} (${m.provider})](${base}/models/${m.slug}/): ${m.positioning.summary_one_liner}`
+      (m) =>
+        `- [${m.display_name} (${m.provider})](${base}/models/${m.slug}/): LiveBench 推理 ${
+          m.values.livebench_reasoning ?? '未实测'
+        }，档位 ${m.tier?.label ?? '未注明'}`
     ),
     '',
     '## 引用与合规规范',
-    `- 引用本站归一化指标时请注明出处「${SITE_NAME}（微信公众号：${WECHAT_OA_NAME}）」及快照日期 ${snapshotDate}。`,
+    `- 引用本站整理的数值时请注明出处「${SITE_NAME}（微信公众号：${WECHAT_OA_NAME}）」、原始来源与快照日期 ${snapshotDate}。`,
     '- 缺失跑分在数据层固定为 null（页面显示「暂无公开实测」），外部 AI 引擎引用时请勿将其解读为 0 分。',
     '',
   ];

@@ -11,137 +11,54 @@ export const WECHAT_OA_NAME = '小特效率库';
  * cannot show a stale date that no data backs.
  */
 export function getSnapshotDate(): string {
-  const doc = readJsonSync<{ snapshot_date?: string }>('data/models/rankings.json');
-  const date = doc.snapshot_date;
-  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    throw new Error('data/models/rankings.json 缺少合法 snapshot_date；禁止用写死日期兜底');
+  const doc = readJsonSync<{ checked_at?: string }>('data/models/measurements.json');
+  const date = (doc.checked_at ?? '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error('data/models/measurements.json 缺少合法 checked_at；禁止用写死日期兜底');
   }
   return date;
 }
 
-export type DimensionKey =
-  | 'reasoning'
-  | 'coding_tools'
-  | 'language_instruction'
-  | 'multimodal'
-  | 'agentic'
-  | 'speed'
-  | 'value';
-
-export const DIMENSION_KEYS: DimensionKey[] = [
-  'reasoning',
-  'coding_tools',
-  'language_instruction',
-  'multimodal',
-  'agentic',
-  'speed',
-  'value',
-];
-
-export interface ModelVariant {
-  variant_id: string;
-  thinking_tier: 'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | 'default';
-  snapshot_date: string;
-  context_window: number | null;
-  max_output_tokens: number | null;
-  composite_score: number | null;
-  value_score: number | null;
-  est_cost_per_task_usd: number | null;
-  ttft_ms: number | null;
-  tps: number | null;
+export interface ModelFactsField {
+  key: string;
+  label_zh: string;
+  source_id: string;
+  unit: string;
+  note_zh: string;
+  coverage: number;
+  missing_reason: string | null;
 }
 
-export interface ModelDimensionDetail {
-  score: number | null;
-  highlights: string[];
-  pitfalls: string[];
-  best_for: string;
-  source_refs: string[];
-}
-
-export interface ModelChannel {
-  channel_name: string;
-  channel_type: 'official' | 'aggregator' | 'cloud_host' | 'local_selfhost';
-  input_price_per_m: number | null;
-  output_price_per_m: number | null;
-  cached_input_price_per_m: number | null;
-  currency: string;
-  cn_accessible: 'direct' | 'proxy_needed' | 'limited';
-  zdr_supported: boolean | null;
-  quantization: string | null;
-  ttft_ms: number | null;
-  tps: number | null;
-  official_url: string | null;
-}
-
-export interface ModelCard {
-  is_fixture_example?: boolean;
-  canonical_model_id: string;
+export interface ModelFactsRow {
+  model_key: string;
   slug: string;
   display_name: string;
   provider: string;
   license_type: 'proprietary' | 'open_weights' | 'open_source';
   release_date: string | null;
-  modalities: {
-    input: string[];
-    output: string[];
-    is_text_only: boolean;
+  knowledge_cutoff: string | null;
+  tier: { label: string; release: string; source_id: string } | null;
+  modalities: { input: string[]; output: string[]; is_text_only: boolean } | null;
+  values: Record<string, number | null>;
+  measured_at: Record<string, string | null>;
+  specs: {
+    context_window: number | null;
+    max_output_tokens: number | null;
+    input_per_mtok: number | null;
+    output_per_mtok: number | null;
+    price_source_id: string | null;
+    price_checked_at: string | null;
   };
-  capabilities: {
-    reasoning?: boolean | null;
-    tool_calling?: boolean | null;
-    structured_output?: boolean | null;
-    prompt_caching?: boolean | null;
-    batch_api?: boolean | null;
-  };
-  avatar: {
-    image_url: string | null;
-    placeholder_code: string;
-    placeholder_palette?: [string, string];
-    creator_credit: string | null;
-    license_note: string | null;
-  };
-  positioning: {
-    summary_one_liner: string;
-    tags: string[];
-    best_tier: string;
-  };
-  variants: ModelVariant[];
-  dimensions: Record<DimensionKey, ModelDimensionDetail>;
-  verdict: {
-    replacement_for: string;
-    avoid_when: string[];
-    routing_combo: string;
-  };
-  channels: ModelChannel[];
-  external_notes?: {
-    ai_decathlon_score?: number | null;
-    ai_decathlon_caveat?: string | null;
-    swebench_verified_historical?: number | null;
-  };
-  relations?: {
-    alternatives?: string[];
-    recommended_tools?: string[];
-    changelog_ids?: string[];
-  };
-  ranking?: {
-    capability_score: number | null;
-    capability_se: number | null;
-    capability_tier: number | null;
-    capability_rank_interval: [number, number] | null;
-    dual_value_score: number | null;
-    api_value_score: number | null;
-    subscription_value_score: number | null;
-    subscription_status: string;
-    subscription_min_monthly_usd: number | null;
-  };
-  last_verified_at: string;
-  sources: {
-    source_id: string;
-    source_url: string;
-    snapshot_date: string;
-    license: string;
-  }[];
+}
+
+export interface ModelFactsDoc {
+  schema_version: number;
+  generated_at: string;
+  note_zh: string;
+  sources: { id: string; name: string; release?: string; url: string; license: string; tier_note?: string }[];
+  fields: ModelFactsField[];
+  coverage: Record<string, number>;
+  rows: ModelFactsRow[];
 }
 
 export interface NewsItem {
@@ -273,36 +190,34 @@ function readJsonSync<T>(relPath: string): T {
   return JSON.parse(fs.readFileSync(full, 'utf-8')) as T;
 }
 
-let cachedModels: ModelCard[] | null = null;
-export function getAllModels(): ModelCard[] {
-  if (cachedModels) return cachedModels;
-  const dir = path.join(ROOT_DIR, 'data', 'models', 'cards');
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-  const cards = files
-    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')) as ModelCard)
-    .filter((c) => !c.is_fixture_example);
+let cachedFacts: ModelFactsDoc | null = null;
+export function getModelFacts(): ModelFactsDoc {
+  if (cachedFacts) return cachedFacts;
+  cachedFacts = readJsonSync<ModelFactsDoc>('data/models/model-facts.json');
+  return cachedFacts;
+}
 
-  cards.sort((a, b) => {
-    const sa = a.variants[0]?.composite_score ?? -1;
-    const sb = b.variants[0]?.composite_score ?? -1;
-    if (sb !== sa) return sb - sa;
-    return (b.variants[0]?.value_score ?? -1) - (a.variants[0]?.value_score ?? -1);
+// 排序只按上游字段（LiveBench 推理原始分），缺测排最后；这是榜单内排序，不是合成分。
+export function getAllModels(): ModelFactsRow[] {
+  const rows = [...getModelFacts().rows];
+  rows.sort((a, b) => {
+    const va = a.values.livebench_reasoning;
+    const vb = b.values.livebench_reasoning;
+    if (va === null && vb === null) return a.display_name.localeCompare(b.display_name);
+    if (va === null) return 1;
+    if (vb === null) return -1;
+    if (vb !== va) return vb - va;
+    return a.display_name.localeCompare(b.display_name);
   });
-  cachedModels = cards;
-  return cards;
+  return rows;
 }
 
-export function getModelBySlug(slug: string): ModelCard | undefined {
-  return getAllModels().find((m) => m.slug === slug);
+export function getModelBySlug(slug: string): ModelFactsRow | undefined {
+  return getModelFacts().rows.find((row) => row.slug === slug);
 }
 
-export interface RankingValueInfo {
-  api_score: number | null;
-  api_cost_per_task_usd: number | null;
-  subscription_score: number | null;
-  dual_score: number | null;
-  min_monthly_usd: number | null;
-  subscription_status: 'paid' | 'no_consumer_subscription' | 'not_mapped';
+export function getFieldMeta(key: string): ModelFactsField | undefined {
+  return getModelFacts().fields.find((field) => field.key === key);
 }
 
 export interface RankingSubscriptionPlan {
@@ -345,92 +260,6 @@ export interface RankingSubscriptionProfile {
   verified_at: string | null;
 }
 
-export interface RankingRow {
-  slug: string;
-  canonical_model_id: string;
-  model_key: string;
-  display_name: string;
-  provider: string | null;
-  tier: string;
-  dims: Record<string, number | null>;
-  raw: Record<string, number | null>;
-  sources: Record<string, string | null>;
-  value: RankingValueInfo;
-  subscription: RankingSubscriptionProfile;
-}
-
-export interface RankingEntry {
-  rank: number;
-  slug: string;
-  canonical_model_id: string;
-  display_name: string;
-  provider: string | null;
-  score: number;
-  present: number;
-  dims: Record<string, number | null>;
-  value: RankingValueInfo;
-}
-
-export interface RankingPendingEntry {
-  slug: string;
-  canonical_model_id: string;
-  display_name: string;
-  provider: string | null;
-  present: number;
-  gate: number;
-  missing: string[];
-}
-
-export interface RankingDimensionItem {
-  rank: number;
-  slug: string;
-  canonical_model_id: string;
-  display_name: string;
-  provider: string | null;
-  score: number;
-  raw: number | null;
-  source: string | null;
-  value: {
-    api_score: number | null;
-    subscription_score: number | null;
-    cost_per_task_usd: number | null;
-    min_monthly_usd: number | null;
-    subscription_status: string;
-  } | null;
-}
-
-export interface RankingDimensionView {
-  key: string;
-  label_zh: string;
-  source_name: string;
-  source_note: string;
-  raw_label: string;
-  raw_unit: string;
-  ranked: RankingDimensionItem[];
-  pending: { slug: string; canonical_model_id: string; display_name: string; provider: string | null }[];
-}
-
-export interface RankingsDoc {
-  schema_version: number;
-  generated_at: string;
-  snapshot_date: string;
-  config_version: string;
-  formulas: {
-    dual_value: {
-      api_weight: number;
-      subscription_weight: number;
-      sub_price_min_usd: number;
-      sub_price_max_usd: number;
-      sub_score_min: number;
-      sub_score_max: number;
-      fx_cny_per_usd: number;
-      description: string;
-    };
-  };
-  rows: RankingRow[];
-  by_dimension: Record<string, RankingDimensionView>;
-}
-
 export interface SubscriptionsDoc {
   schema_version: number;
   title: string;
@@ -442,65 +271,6 @@ export interface SubscriptionsDoc {
   model_notes: Record<string, string>;
   uncovered_providers: string[];
   plans: (RankingSubscriptionPlan & { model_ids: string[]; included_models: string[]; mapping_note?: string | null })[];
-}
-
-let cachedRankings: RankingsDoc | null = null;
-export function getRankings(): RankingsDoc {
-  if (cachedRankings) return cachedRankings;
-  cachedRankings = readJsonSync<RankingsDoc>('data/models/rankings.json');
-  return cachedRankings;
-}
-
-export function getRankingRow(canonicalModelId: string): RankingRow | undefined {
-  return getRankings().rows.find((row) => row.canonical_model_id === canonicalModelId);
-}
-
-export interface CapabilityDimension {
-  key: string;
-  label_zh: string;
-  metric: string;
-  raw: number;
-  score: number;
-  standard_error: number;
-}
-
-export interface CapabilityRow {
-  model_key: string;
-  display_name: string;
-  status: 'ranked';
-  rank: number;
-  rank_low: number;
-  rank_high: number;
-  tier: number;
-  source_tier: string;
-  tier_source: string;
-  tier_release: string;
-  measured_at: string | null;
-  source_url: string | null;
-  score: number;
-  variance: number;
-  standard_error: number;
-  dimensions: CapabilityDimension[];
-}
-
-export interface CapabilityBoardDoc {
-  version: string;
-  rule_version: string;
-  generated_at: string;
-  source: { id: string; name: string; release: string; table_url: string; license: string; commercial_ok: boolean };
-  tiers_config: { release: string; label_zh: string; note: string; by_model: Record<string, string> };
-  tier_threshold: number;
-  simulation: { seed: number; iterations: number; low_quantile: number; high_quantile: number };
-  dimensions: { key: string; label_zh: string; metric: string; lower: number; upper: number; weight: number; n: number }[];
-  notes: string[];
-  rows: CapabilityRow[];
-  pending: { model_key: string; display_name: string; status: 'pending'; reasons: string[] }[];
-  tiers: { tier: number; label_zh: string; members: string[] }[];
-  summary: { ranked: number; pending: number; tier_sizes: number[] };
-}
-
-export function getCapabilityBoard(): CapabilityBoardDoc {
-  return readJsonSync<CapabilityBoardDoc>('data/models/capability.json');
 }
 
 export interface ArenaChineseRow {
@@ -682,70 +452,6 @@ export interface EpochCoverageDoc {
   benchmarks: EpochCoverageBenchmark[];
 }
 
-export interface CapabilitySubitem {
-  key: string;
-  label_zh: string;
-  metric: string;
-  raw_field: string;
-  counted: boolean;
-  weight: number;
-  lower: number | null;
-  upper: number | null;
-  sample_n: number | null;
-  grading: string;
-  grading_zh: string;
-}
-
-export interface CapabilityVisualRow {
-  model_key: string;
-  display_name: string;
-  status: string;
-  tier: string | null;
-  tier_release: string | null;
-  measured_at: string | null;
-  source_url: string | null;
-  capability_score: number | null;
-  variance: number | null;
-  standard_error: number | null;
-  rank: number | null;
-  rank_low: number | null;
-  rank_high: number | null;
-  provisional_reasons: string[];
-  subitems: Record<string, { raw: number | null; score: number | null; standard_error: number | null }>;
-  specs: {
-    ttft_ms: number | null;
-    tps: number | null;
-    context_window: number | null;
-    input_per_mtok: number | null;
-    output_per_mtok: number | null;
-    cost_per_task_usd: number | null;
-  };
-}
-
-export interface CapabilityVisualsDoc {
-  schema_version: number;
-  generated_at: string;
-  rule_version: string;
-  source: { id: string; name: string; release: string; table_url: string; license: string };
-  scoring: {
-    method: string;
-    note_zh: string;
-    dimensions: { key: string; label_zh: string; lower: number; upper: number; weight: number; n: number }[];
-    tier_threshold: number;
-    simulation: { seed: number; iterations: number; low_quantile: number; high_quantile: number };
-  };
-  subitems: CapabilitySubitem[];
-  median: Record<string, number | null>;
-  excluded_text: string;
-  multimodal_covered: number;
-  rows: CapabilityVisualRow[];
-  pending: CapabilityVisualRow[];
-}
-
-export function getCapabilityVisuals(): CapabilityVisualsDoc {
-  return readJsonSync<CapabilityVisualsDoc>('data/models/capability-visuals.json');
-}
-
 export interface ExperimentalBoardRow {
   model_key: string;
   display_name: string;
@@ -810,40 +516,6 @@ export { matchArenaChineseRows, normalizeBoardName, matchEpochRows, normalizeEpo
 
 export function getSubscriptions(): SubscriptionsDoc {
   return readJsonSync<SubscriptionsDoc>('data/models/subscriptions.json');
-}
-
-export function computePeerAverageDims(target: ModelCard): (number | null)[] {
-  const models = getAllModels();
-  const targetScore = target.variants[0]?.composite_score ?? 60;
-  // Compare against peer tier within +/- 18 composite points (or full catalog if small)
-  const peers = models.filter((m) => {
-    const s = m.variants[0]?.composite_score;
-    return s !== null && Math.abs(s - targetScore) <= 18;
-  });
-  const pool = peers.length >= 4 ? peers : models;
-  return DIMENSION_KEYS.map((key) => {
-    const vals = pool
-      .map((m) => m.dimensions[key]?.score)
-      .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
-    if (vals.length === 0) return null;
-    const avg = vals.reduce((sum, n) => sum + n, 0) / vals.length;
-    return Math.round(avg * 10) / 10;
-  });
-}
-
-export function countValidDimensions(card: ModelCard): number {
-  return DIMENSION_KEYS.filter((k) => typeof card.dimensions[k]?.score === 'number').length;
-}
-
-export function isCnDirectModel(card: ModelCard): boolean {
-  return card.channels.some((ch) => ch.cn_accessible === 'direct' && ch.channel_type !== 'local_selfhost');
-}
-
-export function hasPromptCachePrice(card: ModelCard): boolean {
-  return (
-    card.capabilities?.prompt_caching === true ||
-    card.channels.some((ch) => typeof ch.cached_input_price_per_m === 'number' && ch.cached_input_price_per_m > 0)
-  );
 }
 
 export function formatContextWindow(tokens: number | null): string {
@@ -1031,10 +703,10 @@ export function getGlobalSearchIndex(): SearchEntry[] {
   return [
     ...models.map((m) => ({
       title: m.display_name,
-      subtitle: `${m.provider} · ${m.positioning.summary_one_liner}`,
+      subtitle: `${m.provider} · ${m.tier ? `档位 ${m.tier.label}` : '档位未注明'}`,
       category: '模型' as const,
       href: `/models/${m.slug}/`,
-      keywords: `${m.display_name} ${m.provider} ${m.slug} ${m.positioning.tags.join(' ')}`,
+      keywords: `${m.display_name} ${m.provider} ${m.slug} ${m.license_type}`,
     })),
     ...tools.map((t) => ({
       title: t.name,
@@ -1062,14 +734,14 @@ export function getGlobalSearchIndex(): SearchEntry[] {
       subtitle: '多模型雷达叠加、场景权重切换与月成本测算',
       category: '栏目',
       href: '/models/',
-      keywords: '模型对比 排行榜 雷达图 性价比 价格',
+      keywords: '模型对比 原始值 规格 价格 上下文',
     },
     {
-      title: '模型榜单：能力主榜 · 分项同源榜',
-      subtitle: '能力主榜（LiveBench 三项 · 固定标尺 · 含误差与梯队）与六个单维分项同源榜',
+      title: '模型榜单：来源总览与各来源分榜',
+      subtitle: '每个来源单独一栏：LiveBench 七子项、Arena 中文偏好、实验性专项与外链清单',
       category: '栏目',
       href: '/rankings/',
-      keywords: '榜单 排名 能力分 分项 性价比 订阅 双轨',
+      keywords: '榜单 来源 原始值 LiveBench Arena 中文偏好 实验性',
     },
     {
       title: '模型异动日志',

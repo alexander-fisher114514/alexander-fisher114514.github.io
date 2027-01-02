@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "rule_version": "v1.1",
-  "note_zh": "实验性专项榜：来源覆盖或判分不满足计分门槛，只展示原始值。不进能力分、不参与梯队与名次区间、不画进任何能力图形。",
+  "rule_version": "v2.0",
+  "note_zh": "实验性专项榜：来源覆盖或判分不满足门槛，只展示原始值。本站不合成综合分，也不与其他来源合并排序。",
   "board_size": 23,
   "multimodal_counted": false,
   "multimodal_status_zh": "多模态暂不计分：现有来源要么覆盖不足（MMMU-Pro 9/23），要么只是 OCR/检测专项（Roboflow 17/23），要么是单次实操且判分混合（AI 十项全能 19/23）。没有任何来源同时满足名副其实、覆盖 ≥70%、判分可复现、能给出误差。",
@@ -53,7 +53,7 @@
     {
       "board_id": "spatial_reasoning",
       "label_zh": "空间推理（实验性）",
-      "counted_in_capability": false,
+      "counted": false,
       "source_id": "ai_decathlon",
       "source_name": "AI 十项全能（AI-All-Round-Bench）",
       "source_url": "https://github.com/Wendystar0628/AI-All-Round-Bench",
@@ -88,7 +88,6 @@
         {
           "model_key": "google/gemini-4-neon",
           "display_name": "Gemini 4 Neon",
-          "capability_score": 70.3,
           "value": 99.4,
           "rank": 1,
           "tied": false
@@ -96,7 +95,6 @@
         {
           "model_key": "google/gemini-helium",
           "display_name": "Gemini Helium",
-          "capability_score": 66.5,
           "value": 97.7,
           "rank": 2,
           "tied": false
@@ -104,7 +102,6 @@
         {
           "model_key": "openai/gpt-6.3-astra",
           "display_name": "GPT-6.3 Astra",
-          "capability_score": 72.3,
           "value": 97.4,
           "rank": 3,
           "tied": false
@@ -112,7 +109,6 @@
         {
           "model_key": "google/gemini-4-carbon",
           "display_name": "Gemini 4 Carbon",
-          "capability_score": 70.5,
           "value": 80.5,
           "rank": 4,
           "tied": false
@@ -120,7 +116,6 @@
         {
           "model_key": "openai/gpt-6.2-sol",
           "display_name": "GPT-6.2 Sol",
-          "capability_score": 66.3,
           "value": 77.9,
           "rank": 5,
           "tied": false
@@ -128,7 +123,6 @@
         {
           "model_key": "anthropic/claude-fable-5.2",
           "display_name": "Claude Fable 5.2",
-          "capability_score": 69.2,
           "value": 63.2,
           "rank": 6,
           "tied": false
@@ -136,7 +130,6 @@
         {
           "model_key": "google/gemini-4-hydrogen",
           "display_name": "Gemini 4 Hydrogen",
-          "capability_score": 59.2,
           "value": 58.3,
           "rank": 7,
           "tied": false
@@ -144,7 +137,6 @@
         {
           "model_key": "openai/gpt-6.1-terra",
           "display_name": "GPT-6.1 Terra",
-          "capability_score": 60.8,
           "value": 28.1,
           "rank": 8,
           "tied": false
@@ -152,7 +144,6 @@
         {
           "model_key": "anthropic/claude-opus-5.5",
           "display_name": "Claude Opus 5.5",
-          "capability_score": 72.1,
           "value": 28,
           "rank": 9,
           "tied": false
@@ -160,7 +151,6 @@
         {
           "model_key": "anthropic/claude-sonnet-5.5",
           "display_name": "Claude Sonnet 5.5",
-          "capability_score": 64.4,
           "value": 26.5,
           "rank": 10,
           "tied": false
@@ -168,7 +158,6 @@
         {
           "model_key": "x-ai/grok-4.7",
           "display_name": "Grok 4.7",
-          "capability_score": 38.2,
           "value": 18.6,
           "rank": 11,
           "tied": false
@@ -176,7 +165,6 @@
         {
           "model_key": "minimax/minimax-m4",
           "display_name": "MiniMax M4",
-          "capability_score": 48.5,
           "value": 18.6,
           "rank": 11,
           "tied": true
@@ -184,7 +172,6 @@
         {
           "model_key": "mistralai/mistral-large-4-0",
           "display_name": "Mistral Large 4",
-          "capability_score": 38.7,
           "value": 14.7,
           "rank": 13,
           "tied": false
@@ -192,7 +179,6 @@
         {
           "model_key": "qwen/qwen4-max",
           "display_name": "Qwen4 Max",
-          "capability_score": 53.3,
           "value": 10.4,
           "rank": 14,
           "tied": false
@@ -200,7 +186,6 @@
         {
           "model_key": "deepseek/deepseek-v4.1-flash-1214",
           "display_name": "DeepSeek V4.1 Flash 1214",
-          "capability_score": 58.4,
           "value": 8,
           "rank": 15,
           "tied": false
@@ -208,7 +193,6 @@
         {
           "model_key": "xiaomi/mimo-v2.6-pro",
           "display_name": "MiMo-V2.6-Pro",
-          "capability_score": 27.6,
           "value": 8,
           "rank": 15,
           "tied": true
@@ -216,7 +200,6 @@
         {
           "model_key": "moonshotai/kimi-k3.1-pro",
           "display_name": "Kimi K3.1 Pro",
-          "capability_score": 50.6,
           "value": 6.4,
           "rank": 17,
           "tied": false
@@ -224,7 +207,6 @@
         {
           "model_key": "anthropic/claude-haiku-5.5",
           "display_name": "Claude Haiku 5.5",
-          "capability_score": 45.1,
           "value": 0,
           "rank": 18,
           "tied": false
@@ -232,7 +214,6 @@
         {
           "model_key": "z-ai/glm-5.4",
           "display_name": "GLM-5.4",
-          "capability_score": 44.9,
           "value": 0,
           "rank": 18,
           "tied": true
@@ -242,7 +223,7 @@
     {
       "board_id": "visual_practice",
       "label_zh": "视觉实操（实验性）",
-      "counted_in_capability": false,
+      "counted": false,
       "source_id": "ai_decathlon",
       "source_name": "AI 十项全能（AI-All-Round-Bench）",
       "source_url": "https://github.com/Wendystar0628/AI-All-Round-Bench",
@@ -278,7 +259,6 @@
         {
           "model_key": "openai/gpt-6.3-astra",
           "display_name": "GPT-6.3 Astra",
-          "capability_score": 72.3,
           "value": 90.1,
           "rank": 1,
           "tied": false
@@ -286,7 +266,6 @@
         {
           "model_key": "anthropic/claude-fable-5.2",
           "display_name": "Claude Fable 5.2",
-          "capability_score": 69.2,
           "value": 87.5,
           "rank": 2,
           "tied": false
@@ -294,7 +273,6 @@
         {
           "model_key": "anthropic/claude-opus-5.5",
           "display_name": "Claude Opus 5.5",
-          "capability_score": 72.1,
           "value": 85.2,
           "rank": 3,
           "tied": false
@@ -302,7 +280,6 @@
         {
           "model_key": "openai/gpt-6.2-sol",
           "display_name": "GPT-6.2 Sol",
-          "capability_score": 66.3,
           "value": 83.2,
           "rank": 4,
           "tied": false
@@ -310,7 +287,6 @@
         {
           "model_key": "anthropic/claude-sonnet-5.5",
           "display_name": "Claude Sonnet 5.5",
-          "capability_score": 64.4,
           "value": 83.1,
           "rank": 5,
           "tied": false
@@ -318,7 +294,6 @@
         {
           "model_key": "google/gemini-4-neon",
           "display_name": "Gemini 4 Neon",
-          "capability_score": 70.3,
           "value": 79.8,
           "rank": 6,
           "tied": false
@@ -326,7 +301,6 @@
         {
           "model_key": "minimax/minimax-m4",
           "display_name": "MiniMax M4",
-          "capability_score": 48.5,
           "value": 78.6,
           "rank": 7,
           "tied": false
@@ -334,7 +308,6 @@
         {
           "model_key": "google/gemini-4-carbon",
           "display_name": "Gemini 4 Carbon",
-          "capability_score": 70.5,
           "value": 76.1,
           "rank": 8,
           "tied": false
@@ -342,7 +315,6 @@
         {
           "model_key": "google/gemini-4-hydrogen",
           "display_name": "Gemini 4 Hydrogen",
-          "capability_score": 59.2,
           "value": 75.5,
           "rank": 9,
           "tied": false
@@ -350,7 +322,6 @@
         {
           "model_key": "deepseek/deepseek-v4.1-flash-1214",
           "display_name": "DeepSeek V4.1 Flash 1214",
-          "capability_score": 58.4,
           "value": 75,
           "rank": 10,
           "tied": false
@@ -358,7 +329,6 @@
         {
           "model_key": "google/gemini-helium",
           "display_name": "Gemini Helium",
-          "capability_score": 66.5,
           "value": 74.4,
           "rank": 11,
           "tied": false
@@ -366,7 +336,6 @@
         {
           "model_key": "moonshotai/kimi-k3.1-pro",
           "display_name": "Kimi K3.1 Pro",
-          "capability_score": 50.6,
           "value": 71.4,
           "rank": 12,
           "tied": false
@@ -374,7 +343,6 @@
         {
           "model_key": "openai/gpt-6.1-terra",
           "display_name": "GPT-6.1 Terra",
-          "capability_score": 60.8,
           "value": 66,
           "rank": 13,
           "tied": false
@@ -382,7 +350,6 @@
         {
           "model_key": "qwen/qwen4-max",
           "display_name": "Qwen4 Max",
-          "capability_score": 53.3,
           "value": 63.8,
           "rank": 14,
           "tied": false
@@ -390,7 +357,6 @@
         {
           "model_key": "anthropic/claude-haiku-5.5",
           "display_name": "Claude Haiku 5.5",
-          "capability_score": 45.1,
           "value": 62,
           "rank": 15,
           "tied": false
@@ -398,7 +364,6 @@
         {
           "model_key": "x-ai/grok-4.7",
           "display_name": "Grok 4.7",
-          "capability_score": 38.2,
           "value": 57.7,
           "rank": 16,
           "tied": false
@@ -406,7 +371,6 @@
         {
           "model_key": "z-ai/glm-5.4",
           "display_name": "GLM-5.4",
-          "capability_score": 44.9,
           "value": 55.6,
           "rank": 17,
           "tied": false
@@ -414,7 +378,6 @@
         {
           "model_key": "xiaomi/mimo-v2.6-pro",
           "display_name": "MiMo-V2.6-Pro",
-          "capability_score": 27.6,
           "value": 53.5,
           "rank": 18,
           "tied": false
@@ -422,7 +385,6 @@
         {
           "model_key": "mistralai/mistral-large-4-0",
           "display_name": "Mistral Large 4",
-          "capability_score": 38.7,
           "value": 47,
           "rank": 19,
           "tied": false

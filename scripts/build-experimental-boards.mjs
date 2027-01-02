@@ -16,16 +16,17 @@ const median = (values) => {
 const round1 = (value) => Math.round(value * 10) / 10;
 
 async function main() {
-  const [capability, measurements] = await Promise.all([
-    readJson('capability.json'),
+  const [facts, measurements] = await Promise.all([
+    readJson('model-facts.json'),
     readJson('measurements.json'),
   ]);
 
-  const boardModels = capability.rows.map((row) => ({
-    model_key: row.model_key,
-    display_name: row.display_name,
-    capability_score: row.score,
-  }));
+  const boardModels = facts.rows
+    .filter((row) => row.values.livebench_reasoning !== null)
+    .map((row) => ({
+      model_key: row.model_key,
+      display_name: row.display_name,
+    }));
   const boardKeys = new Set(boardModels.map((row) => row.model_key));
 
   const decathlon = measurements.rows
@@ -42,7 +43,6 @@ async function main() {
       return {
         model_key: model.model_key,
         display_name: model.display_name,
-        capability_score: model.capability_score,
         value: typeof value === 'number' ? value : null,
       };
     });
@@ -68,7 +68,7 @@ async function main() {
     return {
       board_id: id,
       label_zh,
-      counted_in_capability: false,
+      counted: false,
       source_id: 'ai_decathlon',
       source_name: 'AI 十项全能（AI-All-Round-Bench）',
       source_url: 'https://github.com/Wendystar0628/AI-All-Round-Bench',
@@ -165,9 +165,9 @@ async function main() {
 
   await writeJson(path.join(DATA_DIR, 'experimental-boards.json'), {
     schema_version: 1,
-    rule_version: capability.rule_version,
+    rule_version: 'v2.0',
     note_zh:
-      '实验性专项榜：来源覆盖或判分不满足计分门槛，只展示原始值。不进能力分、不参与梯队与名次区间、不画进任何能力图形。',
+      '实验性专项榜：来源覆盖或判分不满足门槛，只展示原始值。本站不合成综合分，也不与其他来源合并排序。',
     board_size: boardModels.length,
     multimodal_counted: false,
     multimodal_status_zh:

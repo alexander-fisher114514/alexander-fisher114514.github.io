@@ -3,12 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import '../styles/models.css';
 import '../styles/content-hubs.css';
-import { formatContextWindow, getAllModels, getCapabilityVisuals, getSnapshotDate, SITE_NAME, WECHAT_OA_NAME } from '../lib/hub-data';
+import { getModelFacts, getSnapshotDate, SITE_NAME, WECHAT_OA_NAME } from '../lib/hub-data';
 
-const visuals = getCapabilityVisuals();
-const countedDims = visuals.subitems.filter((item) => item.counted);
-const extraDims = visuals.subitems.filter((item) => !item.counted);
-const models = getAllModels();
+const facts = getModelFacts();
+const fields = facts.fields;
+const models = facts.rows;
+const livebench = facts.sources.find((source) => source.id === 'livebench');
 const snapshotDate = getSnapshotDate();
 ---
 
@@ -25,94 +25,67 @@ const snapshotDate = getSnapshotDate();
   <PageHeader
     kicker="METHODOLOGY / ABOUT"
     title="关于小特效率库与评测口径"
-    description="帮助开发者与效率用户看清主流 AI 模型的真实能力长板与调用账单，所有指标完全基于符合商用许可的公开快照确定性计算。"
+    description="本站是上游测评站的下游聚合：只搬运原始数值并做可读性加工，不合成综合分、不跨来源归一化、不排名次。"
     snapshotDate={snapshotDate}
   />
 
   <div class="prose-grid">
     <section class="panel prose-panel" data-reveal>
-      <h2>一、站点定位与三条数据铁律</h2>
+      <h2>一、站点定位：下游聚合，不做合成</h2>
       <p>
-        <strong>{SITE_NAME}</strong> 是一个聚焦「大模型选型对比、活跃 GitHub 开源工具与零币圈合规开发者权益」的结构化数据库。为避免主观印象打分与营销榜单误导，全站严格执行以下三条铁律：
+        <strong>{SITE_NAME}</strong> 是多个上游测评站的<strong>下游聚合</strong>：只搬运上游数据，再做可读性加工（表格、并列、缺测标注）。本站不自建维度、不自造加权综合分。
       </p>
       <ul>
         <li>
-          <strong>主键与思考档位独立存储：</strong>以 <code>models.dev</code> 的 <code>canonical_model_id</code> 为家族主键，将不同思考强度档位（<code>none / low / medium / high / xhigh / max / default</code>）独立核算，严禁拿高思考档跑分混搭快档低单价。
+          <strong>允许：</strong>在单张上游榜内按上游分数排序，并标注「仅本榜内有效」。
         </li>
         <li>
-          <strong>缺失数据诚实置空：</strong>上游缺少符合商用许可的公开实测时，JSON 固定存 <code>null</code>，界面统一渲染「未实测」，条形图在该项断开（不画 0 分），<strong>绝不补 0 拉歪图形或人工凭印象估分</strong>。
+          <strong>禁止：</strong>跨来源归一化、合并排序、把不同来源压成同一把尺子后相加。
         </li>
         <li>
-          <strong>滞后基准隔离：</strong>如 <code>SWE-bench Verified</code> 自 2026-02-26 起已停止新增且趋于饱和，全站严禁将其混入当前综合能力总分。
+          <strong>已下线：</strong>自研合成层——能力分、单维标准误、能力分方差、梯队、名次区间、标尺与权重配置。原因见<a href="/rankings/capability/">下线说明</a>。
+        </li>
+        <li>
+          <strong>缺测诚实置空：</strong>上游没有公开实测时，数据文件存 <code>null</code>，页面统一显示「未实测」，条形断开，不补零、不估算。
         </li>
       </ul>
     </section>
 
     <section class="panel prose-panel" data-reveal>
-      <h2>二、能力分算法与七项实测口径</h2>
+      <h2>二、每个数字的出处</h2>
       <p>
-        页面上的分数只有一个来源：<strong>能力主榜</strong>。三项计分维度用固定标尺换算成 0–100 后按权重相加，误差按单维标准误合成。规格、成本、偏好一律不参与。
+        页面上的每个数值都对应 <code>data/models/model-facts.json</code> 里的一条记录，记录里带来源、版本、抓取日期。缺测字段的 <code>missing_reason</code> 也会照实显示。
       </p>
-      <div class="formula-box">
-        单维分 = clamp(100 × (原始分 − 下限) / (上限 − 下限), 0, 100)<br />
-        能力分 = 0.50 × 推理 + 0.25 × 代码 + 0.25 × Agent 长任务<br />
-        单维标准误 = 100 × √(max(0.02, p(1−p)) / n)，n = 202 / 22 / 18<br />
-        能力分方差 = Σ(权重 × 100 / (上限 − 下限) × 单维标准误)²<br />
-        梯队：按能力分由高到低，首位胜过某模型的概率 Φ(Δ / √(σ²ₐ + σ²ᵦ)) ≥ 90% 时另开一队
-      </div>
-
-      <h3 style="margin-top:22px;font-size:15px">三项计分维度</h3>
       <div class="mc-table-scroll">
         <table class="mc-table">
           <thead>
-            <tr><th>维度</th><th>来源</th><th>标尺</th><th>权重</th><th>题量 n</th><th>判分</th></tr>
+            <tr><th>字段</th><th>来源</th><th>单位</th><th>覆盖</th><th>说明</th></tr>
           </thead>
           <tbody>
-            {countedDims.map((item) => (
+            {fields.map((field) => (
               <tr>
-                <td><strong>{item.label_zh}</strong></td>
-                <td>LiveBench {visuals.source.release}</td>
-                <td class="mono">{item.lower}–{item.upper}</td>
-                <td class="mono">{Math.round(item.weight * 100)}%</td>
-                <td class="mono">{item.sample_n}</td>
-                <td>{item.grading_zh}</td>
+                <td><strong>{field.label_zh}</strong></td>
+                <td class="mono">{field.source_id}</td>
+                <td class="mono">{field.unit}</td>
+                <td class="mono">{field.coverage}/{models.length}</td>
+                <td>{field.note_zh || '—'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-
-      <h3 style="margin-top:22px;font-size:15px">四项实测展示（不计分）</h3>
-      <div class="mc-table-scroll">
-        <table class="mc-table">
-          <thead>
-            <tr><th>子项</th><th>来源</th><th>判分方式</th><th>状态</th></tr>
-          </thead>
-          <tbody>
-            {extraDims.map((item) => (
-              <tr>
-                <td><strong>{item.label_zh}</strong></td>
-                <td>LiveBench {visuals.source.release}</td>
-                <td>{item.grading_zh}</td>
-                <td>{item.grading === 'llm_vision_votes' ? '仅展示，不进候选' : '展示，后续维度候选'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
       <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">
-        多模态：{visuals.excluded_text}。雷达图已于 v1.3 弃用：七根轴里只有三项是合格能力维度，混画偏好与规格等于给不合格维度加权，因此统一改用条形图，规格与成本另列。（见 <a href="/rankings/" style="text-decoration:underline">/rankings/</a>）
+        LiveBench 当前版本 {livebench?.release ?? '未注明'}，许可 {livebench?.license ?? '未注明'}。档位按来源实测记录，不用主档位字段代替；同一模型的三项须来自同一档位，否则按缺测处理。
       </p>
     </section>
 
     <section class="panel prose-panel" data-reveal>
-      <h2>三、规格与成本（不参与能力分）</h2>
+      <h2>三、规格与成本</h2>
       <ul>
-        <li><strong>首字延迟、吞吐</strong>按原值列出；首字延迟目前全站缺实测，显示「未实测」，不写 0。</li>
-        <li><strong>上下文窗口、输入/输出单价、单任务成本</strong>按原值列出，不换算成「性价比分数」。</li>
-        <li><strong>能力分 × 单任务成本</strong>用散点图并列展示，横轴对数刻度，纵轴能力分并带误差棒。</li>
-        <li><strong>Arena 中文偏好</strong>为投票，单独成榜，不计分。</li>
+        <li><strong>首字延迟、吞吐、服务在线率</strong>按原值列出；首字延迟目前全站缺实测，显示「未实测」，不写 0。在线率取近 1 天（<code>uptime_last_1d</code>）。</li>
+        <li><strong>上下文窗口、输入/输出单价、单任务成本</strong>按原值列出，不换算成分数，也不与其他字段相乘。</li>
+        <li><strong>Arena 中文偏好</strong>为投票分，单独成榜，不与其他来源合并。</li>
+        <li><strong>数学、事实可靠性、多模态</strong>目前只展示或不展示，不计分；转正需满足名副其实、覆盖 ≥70%、能拉开差距、许可允许商用四条。</li>
       </ul>
     </section>
 

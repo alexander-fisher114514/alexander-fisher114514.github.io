@@ -1,725 +1,79 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CapabilityBars from '../../components/CapabilityBars.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import '../../styles/models.css';
-import '../../styles/model-detail.css';
-import '../../styles/rankings.css';
-import {
-  DIMENSION_KEYS,
-  DEPLOY_DIFFICULTY_LABELS,
-  NEWS_CATEGORY_LABELS,
-  SITE_NAME,
-  computePeerAverageDims,
-  countValidDimensions,
-  formatContextWindow,
-  formatMetricOrNull,
-  getAllModels,
-  getAllNews,
-  getAllTools,
-  getCapabilityVisuals,
-  getRankingRow,
-  getSubscriptions,
-  resolveOutboundAction,
-  type ModelCard,
-} from '../../lib/hub-data';
-import { getLive2dModel, getLive2dTextureHref } from '../../lib/live2d';
-import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../../lib/icons';
+import { formatContextWindow, getModelBySlug, getModelFacts, getSnapshotDate, SITE_NAME } from '../../lib/hub-data';
 
 export function getStaticPaths() {
-  return getAllModels().map((model) => ({
-    params: { slug: model.slug },
-    props: { model },
-  }));
+  return getModelFacts().rows.map((row) => ({ params: { slug: row.slug }, props: { modelKey: row.model_key } }));
 }
 
-interface Props {
-  model: ModelCard;
-}
+const { modelKey } = Astro.props;
+const facts = getModelFacts();
+const model = facts.rows.find((row) => row.model_key === modelKey);
+if (!model) throw new Error(`unknown model ${modelKey}`);
 
-const { model } = Astro.props;
-const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
-const allModels = getAllModels();
-const allTools = getAllTools();
-const allNews = getAllNews();
-const visuals = getCapabilityVisuals();
-const visualRow =
-  visuals.rows.find((row) => row.model_key === model.canonical_model_id) ??
-  visuals.pending.find((row) => row.model_key === model.canonical_model_id) ??
-  null;
-
-const primaryVariant = model.variants[0];
-const live2dModel = getLive2dModel(model.slug);
-const live2dTextureHref = live2dModel ? getLive2dTextureHref(live2dModel) : null;
-// New three-view rankings + API/official-subscription dual-track value (data/models/rankings.json)
-const ranking = getRankingRow(model.canonical_model_id);
-const subsDoc = getSubscriptions();
-const sub = ranking?.subscription ?? null;
-const fmtOrDash = (value: number | null | undefined): string =>
-  value === null || value === undefined ? '—' : value.toFixed(1);
-const fmtSubPrice = (currency: string | null, price: number | null, usdEquiv: number | null): string => {
-  if (price === null || price === undefined) return '价格未公开';
-  return currency === 'CNY' ? `¥${price}/月（≈ $${usdEquiv}/月）` : `$${price}/月`;
-};
-const subPaidPlans = sub?.paid_plans ?? [];
-const subCheapest = subPaidPlans[0] ?? null;
-
-const specs = visualRow?.specs ?? null;
-const specRows = [
-  { label: '首字延迟 TTFT', value: specs?.ttft_ms != null ? `${Math.round(specs.ttft_ms)} ms` : '未实测' },
-  { label: '吞吐 TPS', value: specs?.tps != null ? `${specs.tps.toFixed(1)} tok/s` : '未实测' },
-  { label: '上下文窗口', value: specs?.context_window != null ? formatContextWindow(specs.context_window) : '未注明' },
-  {
-    label: '输入 / 输出单价',
-    value:
-      specs?.input_per_mtok != null && specs.output_per_mtok != null
-        ? `$${specs.input_per_mtok} / $${specs.output_per_mtok} 每百万 token`
-        : '未注明',
-  },
-  { label: '单任务成本', value: specs?.cost_per_task_usd != null ? `$${specs.cost_per_task_usd.toFixed(2)}` : '未实测' },
-];
-const capabilityScore = visualRow?.capability_score ?? null;
-const capabilityRank = visualRow?.rank ?? null;
-
-// Slot [03] Best Channel Selection (prefer official or lowest-cost verified channel)
-const pricedChannels = model.channels.filter(
-  (ch) => typeof ch.input_price_per_m === 'number' && typeof ch.output_price_per_m === 'number'
-);
-const bestChannel =
-  [...pricedChannels].sort(
-    (a, b) => (a.input_price_per_m! * 2 + a.output_price_per_m!) - (b.input_price_per_m! * 2 + b.output_price_per_m!)
-  )[0] || model.channels[0];
-
-const heroAction = resolveOutboundAction({
-  officialUrl: bestChannel?.official_url,
-  srcPage: `/models/${model.slug}/`,
-  slot: 'model_hero_cta',
-});
-
-const resolvedChannels = model.channels.map((ch) => ({
-  ...ch,
-  outbound: resolveOutboundAction({
-    officialUrl: ch.official_url,
-    srcPage: `/models/${model.slug}/`,
-    slot: 'pricing_table',
-  }),
-}));
-
-// Thinking tier switcher availability (strictly enable ONLY tiers with actual variant measurements)
-const availableTiers = new Set(model.variants.map((v) => v.thinking_tier));
-const hasStandardTier = ['none', 'low', 'medium', 'default'].some((t) => availableTiers.has(t as any));
-const hasHighTier = ['high', 'xhigh', 'max'].some((t) => availableTiers.has(t as any));
-
-// Relations for Bottom 3-Column Hub
-const altModels = (model.relations?.alternatives || [])
-  .map((s) => allModels.find((m) => m.slug === s))
-  .filter((m): m is ModelCard => Boolean(m));
-
-const recTools = (model.relations?.recommended_tools || [])
-  .map((s) => allTools.find((t) => t.slug === s))
-  .filter((t): t is NonNullable<typeof t> => Boolean(t));
-
-const modelChangelogs = allNews
-  .filter(
-    (n) =>
-      (model.relations?.changelog_ids || []).includes(n.id) ||
-      (n.related_models || []).includes(model.slug)
-  )
-  .slice(0, 5);
-
-const compareTargetSlugs = [model.slug, ...altModels.slice(0, 2).map((m) => m.slug)].join(',');
-
-// JSON-LD: SoftwareApplication + FAQPage
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: model.display_name,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Cloud API',
-    author: { '@type': 'Organization', name: model.provider },
-    description: model.positioning.summary_one_liner,
-    url: `${siteOrigin}/models/${model.slug}/`,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `${model.display_name} 适合替代哪些模型？`,
-        acceptedAnswer: { '@type': 'Answer', text: model.verdict.replacement_for },
-      },
-      {
-        '@type': 'Question',
-        name: `使用 ${model.display_name} 有哪些避雷场景？`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: model.verdict.avoid_when.join(' ') || '注意结合具体任务测试上下文与缓存命中。',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `${model.display_name} 怎么搭配高低配路由最省钱？`,
-        acceptedAnswer: { '@type': 'Answer', text: model.verdict.routing_combo },
-      },
-    ],
-  },
-];
-
-const CN_ACCESS_LABELS = {
-  direct: '国内直连',
-  proxy_needed: '需海外网络',
-  limited: '部分受限',
-} as const;
-
-const CHANNEL_TYPE_LABELS = {
-  official: '官方直连',
-  aggregator: '聚合网关',
-  cloud_host: '云托管',
-  local_selfhost: '开源自托管',
-} as const;
+const snapshotDate = getSnapshotDate();
+const slugByKey = new Map(facts.rows.map((row) => [row.model_key, row.slug]));
+const sourceById = new Map(facts.sources.map((source) => [source.id, source]));
+const measuredFields = facts.fields.filter((field) => model.values[field.key] !== null);
+const missingFields = facts.fields.filter((field) => model.values[field.key] === null);
+const fmt = (value: number | null, digits = 1) => (value === null ? '未实测' : value.toFixed(digits));
+const tierText = model.tier ? `${model.tier.label}（LiveBench ${model.tier.release} 实测）` : '未注明';
 ---
 
 <BaseLayout
-  title={`${model.display_name} 能力分与七项实测、多渠道 API 比价 | ${SITE_NAME}`}
-  description={`${model.provider} ${model.display_name}：${model.positioning.summary_one_liner} 查看能力分与 LiveBench 七项实测、误差与名次区间、避雷边界与多渠道调用成本。`}
+  title={`${model.display_name} · 上游原始数据 | ${SITE_NAME}`}
+  description={`${model.display_name}（${model.provider}）的上游实测原值：LiveBench 七项、Arena Elo、AI 十项全能、规格与成本，逐项标注来源与日期。本站不合成综合分。`}
   canonicalPath={`/models/${model.slug}/`}
   activeNav="models"
-  lastVerifiedAt={model.last_verified_at}
+  wide={true}
+  lastVerifiedAt={snapshotDate}
   breadcrumbs={[
     { label: '首页', href: '/' },
     { label: '模型库', href: '/models/' },
     { label: model.display_name, href: `/models/${model.slug}/` },
   ]}
-  jsonLd={jsonLd}
-  preloadImages={live2dTextureHref ? [live2dTextureHref] : []}
-  preloadScripts={
-    live2dModel
-      ? ['/live2d/llm-live2d.js', 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js']
-      : []
-  }
-  preloadFetches={live2dModel ? [`/live2d/models/${live2dModel}/${live2dModel}.model3.json`] : []}
-  preconnectOrigins={live2dModel ? ['https://cubism.live2d.com'] : []}
 >
-  <div class="md-back-row">
-    <a class="md-back-link" href="/models/">
-      <Fragment set:html={svgIcon('left', 16)} />
-      <span>返回模型库对比总台</span>
-    </a>
-    <span style="font:11.5px var(--mono);color:var(--dim)">
-      主键：{model.canonical_model_id} · 核验于 {model.last_verified_at}
-    </span>
-    <a class="md-back-link" href="/rankings/">
-      <span>榜单：能力主榜 / 分项同源榜 →</span>
-    </a>
-  </div>
+  <PageHeader
+    kicker="MODEL FACT SHEET"
+    title={model.display_name}
+    description={`${model.provider} · ${model.license_type === 'open_weights' ? '开放权重' : '商业闭源'} · 档位 ${tierText}。本页只放上游原值，不做任何换算与合计。`}
+    snapshotDate={snapshotDate}
+    extraMeta={[
+      model.release_date ? `发布 ${model.release_date}` : '发布日未注明',
+      `上下文 ${model.specs.context_window === null ? '未注明' : formatContextWindow(model.specs.context_window)}`,
+    ]}
+  />
 
-  <!-- 首屏综合档案卡：插槽 [01] + [02] + [03] -->
-  <section
-    class:list={['panel', 'md-hero-panel', live2dModel && 'md-hero-panel--live2d']}
-    data-reveal
-  >
-    <!-- [01] 1:1 虚拟二创形象预留槽（29 款接入 llm-live2d 真 Live2D：6 精细版 + 23 简化卡；未映射时保留原槽位） -->
-    <div class:list={['md-avatar-wrap', live2dModel && 'md-avatar-wrap--live2d']} data-slot="01">
-      {live2dModel ? (
-        <>
-          <div class="md-avatar-slot md-avatar-slot--live2d" data-live2d-model={live2dModel}>
-            <llm-live2d model={live2dModel}></llm-live2d>
-          </div>
-          <div class="md-avatar-credit">
-            Live2D 角色 · {live2dModel} · 视线跟随 / 点击互动
-          </div>
-        </>
-      ) : (
-        <>
-          <div class="md-avatar-slot">
-            {model.avatar.image_url ? (
-              <img
-                class="md-avatar-img"
-                src={model.avatar.image_url}
-                alt={`${model.display_name} 角色形象`}
-                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-              />
-            ) : null}
-            <div
-              class="md-avatar-crest"
-              style={model.avatar.image_url ? 'display:none' : undefined}
-              aria-label={`${model.display_name} 几何标识 ${model.avatar.placeholder_code}`}
-            >
-              <span class="md-crest-corners"></span>
-              <Fragment set:html={vendorLogoHtml(model.provider, 34)} />
-              <span class="md-crest-code">{model.avatar.placeholder_code}</span>
-              <span class="md-crest-sub">1:1 CREST · {model.provider}</span>
-            </div>
-          </div>
-          {model.avatar.image_url && (model.avatar.creator_credit || model.avatar.license_note) ? (
-            <div class="md-avatar-credit">
-              {model.avatar.creator_credit} {model.avatar.license_note ? `· ${model.avatar.license_note}` : ''}
-            </div>
-          ) : (
-            <div class="md-avatar-credit">形象槽位 ID：{model.avatar.placeholder_code}</div>
-          )}
-        </>
-      )}
-    </div>
-
-    <!-- [02] 首屏元信息与 4 项核心指标条 -->
-    <div class="md-meta-col" data-slot="02">
-      <div>
-        <div class="md-meta-tags">
-          <span class="tag tag--accent">{model.provider}</span>
-          <span class="tag">
-            {model.license_type === 'open_weights' ? '开放权重' : '商业闭源'}
-          </span>
-          <span class="tag">{primaryVariant?.thinking_tier || 'default'} 思考档</span>
-          <span class="tag">
-            {model.modalities.is_text_only ? '纯文本架构' : `多模态 (${model.modalities.input.join('/')})`}
-          </span>
-          {model.release_date && <span class="tag">发布：{model.release_date}</span>}
-        </div>
-
-        <div class="md-title-line">
-          <h1>{model.display_name}</h1>
-          <button
-            type="button"
-            class="watch-btn"
-            data-watch-btn
-            data-watch-kind="models"
-            data-watch-slug={model.slug}
-            data-watch-label={model.display_name}
-            aria-label={`收藏关注 ${model.display_name}`}
-          >
-            <Fragment set:html={svgIcon('bookmark', 16)} />
-          </button>
-        </div>
-
-        <p class="md-oneliner">{model.positioning.summary_one_liner}</p>
-      </div>
-
-      <div class="md-core-stats">
-        <div class="md-stat-item">
-          <small>能力分 · 冻结规则 v1.1</small>
-          <strong>
-            {model.ranking?.capability_score !== null && model.ranking?.capability_score !== undefined
-              ? formatMetricOrNull(model.ranking.capability_score, { digits: 1 })
-              : '暂不参评'}
-          </strong>
-          <span>
-            {model.ranking?.capability_score !== null && model.ranking?.capability_score !== undefined
-              ? `名次区间 #${model.ranking.capability_rank_interval?.[0]}–#${model.ranking.capability_rank_interval?.[1]} · 误差 ±${formatMetricOrNull(model.ranking.capability_se, { digits: 1 })}`
-              : '推理 / 代码 / Agent 三项缺一，不给总分与名次'}
-          </span>
-        </div>
-        <div class="md-stat-item">
-          <small>能力梯队</small>
-          <strong>
-            {model.ranking?.capability_tier ? `第 ${model.ranking.capability_tier} 梯队` : '暂定榜'}
-          </strong>
-          <span>同一梯队表示现有数据分不出胜负</span>
-        </div>
-        <div class="md-stat-item">
-          <small>双轨性价比 · API + 订阅</small>
-          <strong>
-            {ranking && ranking.value.dual_score !== null
-              ? formatMetricOrNull(ranking.value.dual_score, { digits: 1 })
-              : '暂无公开实测'}
-          </strong>
-          <span>
-            API {fmtOrDash(ranking?.value.api_score)} · 订阅 {fmtOrDash(ranking?.value.subscription_score)}（最优 0.6/0.4 合成）
-          </span>
-        </div>
-        <div class="md-stat-item">
-          <small>上下文窗口（规格）</small>
-          <strong>{formatContextWindow(primaryVariant?.context_window ?? null)}</strong>
-          <span>最大输出 {formatContextWindow(primaryVariant?.max_output_tokens ?? null)} · 规格项，不计入能力分</span>
-        </div>
-        <div class="md-stat-item">
-          <small>生成吞吐 TPS</small>
-          <strong>
-            {primaryVariant?.tps !== null && primaryVariant?.tps !== undefined
-              ? primaryVariant.tps.toFixed(1)
-              : '暂无公开实测'}
-          </strong>
-          <span>
-            {primaryVariant?.ttft_ms !== null && primaryVariant?.ttft_ms !== undefined
-              ? `首字延迟 ${Math.round(primaryVariant.ttft_ms)} ms`
-              : 'TTFT 暂无公开实测'}
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- [03] 去哪用最划算（渠道转化块） -->
-    <aside class="md-cta-box" data-slot="03">
-      <div>
-        <div class="md-cta-head">
-          <small>去哪用最划算</small>
-          {heroAction.isSponsored ? (
-            <span class="tag tag--sponsored">{heroAction.disclosureLabel}</span>
-          ) : (
-            <span class="tag">{bestChannel ? CHANNEL_TYPE_LABELS[bestChannel.channel_type] : '渠道参考'}</span>
-          )}
-        </div>
-        <strong style="display:block;font-size:15px;margin-top:6px">
-          {bestChannel?.channel_name || `${model.provider} 官方渠道`}
-        </strong>
-        <div class="md-cta-price">
-          {bestChannel && bestChannel.input_price_per_m !== null && bestChannel.output_price_per_m !== null
-            ? `$${bestChannel.input_price_per_m} / $${bestChannel.output_price_per_m}`
-            : '按量 / 算力计费'}
-        </div>
-        <small style="font:11px var(--mono);color:var(--dim)">每百万输入 / 输出 Token (USD)</small>
-        <p class="md-cta-note" style="margin-top:8px">
-          支持标准 API 接入，实际花费视上下文与缓存命中率而定。
-        </p>
-      </div>
-
-      <div class="md-cta-btns">
-        {!heroAction.hidden && heroAction.href && (
-          <a
-            class="btn primary"
-            href={heroAction.href}
-            target="_blank"
-            rel={heroAction.rel}
-          >
-            <span>前往渠道官网</span>
-            <Fragment set:html={svgIcon('up', 15)} />
-          </a>
-        )}
-        <a class="btn" href={`/models/?tab=score&compare=${compareTargetSlugs}`}>
-          <span>查看能力分横比</span>
-          <Fragment set:html={svgIcon('arrow', 15)} />
-        </a>
-        <a class="md-anchor-all" href="#channels-section">
-          查看全部 {resolvedChannels.length} 个接入渠道 ↓
-        </a>
-      </div>
-    </aside>
-  </section>
-
-  {live2dModel && <script is:inline defer src="/live2d/llm-live2d.js"></script>}
-
-  <!-- 中段：插槽 [04] 七项能力实测 + 插槽 [05] 规格与成本 -->
-  <div class="md-mid-grid">
-    <section class="panel md-capability-panel" data-slot="04" data-reveal data-capability-bars>
-      <div class="mc-panel-head">
-        <h2><span class="mc-idx">[04]</span>七项能力实测</h2>
-        <span class="tag">
-          {capabilityScore !== null && capabilityRank !== null
-            ? `能力分 ${capabilityScore.toFixed(1)} · 第 ${capabilityRank} 名`
-            : '暂定榜 · 不给总分与名次'}
-        </span>
-      </div>
-
-      {visualRow ? (
-        <CapabilityBars
-          name={model.display_name}
-          subitems={visuals.subitems}
-          values={visualRow.subitems}
-          median={visuals.median}
-        />
-      ) : (
-        <p class="null-text">该模型不在 LiveBench {visuals.source.release} 版实测名单内，七项全部缺测。</p>
-      )}
-
-      <p class="cb-note">{visuals.excluded_text}</p>
-
-      <div class="md-verdict-list">
-        <div class="md-verdict-item">
-          <h3>平替定位公式</h3>
-          <p>{model.verdict.replacement_for}</p>
-        </div>
-        <div class="md-verdict-item">
-          <h3>避雷与边界场景</h3>
-          {model.verdict.avoid_when.length > 0 ? (
-            <ul>
-              {model.verdict.avoid_when.map((line) => (
-                <li>{line}</li>
-              ))}
-            </ul>
-          ) : (
-            <p>长输入调用前请先确认前缀缓存策略与单项目账单限额。</p>
-          )}
-        </div>
-        <div class="md-verdict-item">
-          <h3>高低配路由搭配</h3>
-          <p>{model.verdict.routing_combo}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel md-analysis-panel" data-slot="05" data-reveal data-spec-table>
-      <div class="mc-panel-head">
-        <h2><span class="mc-idx">[05]</span>规格与成本</h2>
-        <small style="font:11.5px var(--mono);color:var(--muted)">原值并列展示，不换算、不参与能力分</small>
-      </div>
-
-      <table class="md-spec-table">
-        <tbody>
-          {specRows.map((row) => (
-            <tr>
-              <th scope="row">{row.label}</th>
-              <td class={row.value === '未实测' || row.value === '未注明' ? 'null-text' : ''}>{row.value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <div class="md-ext-note">
-        <strong>能力分：</strong>
-        {capabilityScore !== null
-          ? `能力分 ${capabilityScore.toFixed(1)}（第 ${capabilityRank} 名，区间 ${visualRow?.rank_low}–${visualRow?.rank_high}）`
-          : '缺项进暂定榜，不给总分与名次'}
-        · 来源 {visuals.source.name} {visuals.source.release} · 档位 {visualRow?.tier ?? '未注明'} · 实测日期 {visualRow?.measured_at ?? '未注明'}。
-        单维分 = 100×(原始分−下限)/(上限−下限)，按推理 50%、代码 25%、Agent 长任务 25% 加权；误差按单维标准误合成。
-      </div>
-
-      <div class="md-ext-note">
-        <strong>多模态：</strong>{visuals.excluded_text}。速度、成本、上下文按原值列在表内，不合成「性价比分数」。
-      </div>
-
-      {model.external_notes?.ai_decathlon_score !== null &&
-        model.external_notes?.ai_decathlon_score !== undefined && (
-          <div class="md-ext-note">
-            <strong>补充实操参考（AI 十项全能）：</strong> 原始实操总分{' '}
-            <code>{model.external_notes.ai_decathlon_score}</code> · 注记：
-            {model.external_notes.ai_decathlon_caveat || '偏娱乐与限时综合实操测试，仅供辅助参考。'}（
-            <a
-              href="https://octathlon.wendystars.com/decathlon/leaderboard/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="text-decoration:underline"
-            >
-              查看原作者榜单 ↗
-            </a>
-            ）
-          </div>
-        )}
-    </section>
-  </div>
-
-  <!-- [05B] API + 官方订阅双轨性价比（与 /rankings/ 口径一致） -->
-  <section class="panel md-subs-panel" id="subscription-section" data-slot="05b" data-reveal>
+  <section class="panel" data-reveal>
     <div class="mc-panel-head">
-      <h2><span class="mc-idx">[05B]</span>API + 官方订阅双轨性价比</h2>
-      <a href="/rankings/#subscriptions" style="font:12px var(--mono);color:var(--muted)">查看官方订阅档位 →</a>
+      <h2><span class="mc-idx">[01]</span>上游实测原值</h2>
+      <small style="font:12px var(--mono);color:var(--muted)">原值照搬，缺测断开</small>
     </div>
-
-    <div class="md-subs-grid">
-      <div class="md-subs-track">
-        <small>API 轨 · 单任务等效成本</small>
-        <strong>{fmtOrDash(ranking?.value.api_score)}</strong>
-        <p>
-          API 性价比分按 AI 十项全能单任务等效成本做 P5–P95 分位归一化（越省钱分越高）。
-          {primaryVariant?.est_cost_per_task_usd !== null && primaryVariant?.est_cost_per_task_usd !== undefined
-            ? `当前单任务等效成本约 $${primaryVariant.est_cost_per_task_usd.toFixed(2)}。`
-            : '该模型暂无公开单任务成本实测（保持待测，不补 0）。'}
-        </p>
-      </div>
-
-      <div class="md-subs-track md-subs-track--sub">
-        <small>官方订阅轨 · {sub?.status_label || '订阅信息待补'}</small>
-        <strong>{fmtOrDash(ranking?.value.subscription_score)}</strong>
-        {sub?.status === 'paid' && subCheapest ? (
-          <p>
-            覆盖该模型的最低官方月付订阅：<strong>{subCheapest.plan_name}</strong>（{subCheapest.provider}）·{' '}
-            {fmtSubPrice(subCheapest.currency, subCheapest.price_usd_monthly ?? subCheapest.price_cny_monthly, subCheapest.monthly_usd_equiv)}。
-            订阅轨按最低月付价做 log10 标度（$5 → 99 分，$200 → 10 分），人民币按 1 USD = {subsDoc.fx_cny_per_usd} CNY 折算。
-          </p>
-        ) : (
-          <p>{sub?.note || '暂无已核实覆盖该模型的一方 C 端订阅档；只按 API 轨计分。'}</p>
-        )}
-        {sub?.note && sub?.status === 'paid' && <p style="color:var(--muted)">{sub.note}</p>}
-      </div>
-
-      <div class="md-subs-track md-subs-track--formula">
-        <small>双轨合成 · 性价比分</small>
-        <strong>{fmtOrDash(ranking?.value.dual_score)}</strong>
-        <p>
-          {ranking && ranking.value.dual_score !== null && ranking.value.api_score !== null && ranking.value.subscription_score !== null
-            ? `0.6 × API ${fmtOrDash(ranking.value.api_score)} + 0.4 × 订阅 ${fmtOrDash(ranking.value.subscription_score)} = ${fmtOrDash(ranking.value.dual_score)}。`
-            : ranking && ranking.value.dual_score !== null
-              ? '只有一条轨可得，按可得轨计分。'
-              : 'API 与订阅两条轨都暂无数据，保持待测。'}
-          {' '}公式与权重见 <a href="/rankings/#formula" style="text-decoration:underline">/rankings/ 口径页</a>。
-        </p>
-      </div>
-    </div>
-
-    {sub && (sub.paid_plans.length > 0 || sub.free_plans.length > 0 || sub.unpriced_plans.length > 0) && (
-      <div class="rk-table-scroll md-subs-table-wrap">
-        <table class="rk-table rk-subs-table">
-          <thead>
-            <tr>
-              <th>官方订阅 / 方案</th>
-              <th>类型</th>
-              <th>月付标价</th>
-              <th>年付折合月价</th>
-              <th>附带额度 / API 对照</th>
-              <th>核验</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[...sub.paid_plans, ...sub.free_plans, ...sub.unpriced_plans].map((plan) => (
-              <tr>
-                <td>
-                  <strong>{plan.plan_name}</strong>
-                  <div style="font-size:11px;color:var(--muted)">{plan.provider}</div>
-                </td>
-                <td>
-                  <span class="tag">
-                    {plan.plan_type === 'consumer_membership'
-                      ? 'C 端会员'
-                      : plan.plan_type === 'api_token_plan'
-                        ? 'API Token 订阅'
-                        : '编程 / Agent 订阅'}
-                  </span>
-                </td>
-                <td style="font-family:var(--mono)">
-                  {plan.price_usd_monthly !== null
-                    ? `$${plan.price_usd_monthly}/月`
-                    : plan.price_cny_monthly !== null
-                      ? `¥${plan.price_cny_monthly}/月（≈ $${plan.monthly_usd_equiv}）`
-                      : '未公开'}
-                </td>
-                <td style="font-family:var(--mono)">
-                  {plan.annual_price_usd !== null
-                    ? `$${plan.annual_price_usd}/月`
-                    : plan.annual_price_cny !== null
-                      ? `¥${plan.annual_price_cny}/月`
-                      : '—'}
-                </td>
-                <td>
-                  {plan.bundled_credit_usd_monthly !== null
-                    ? `含 $${plan.bundled_credit_usd_monthly}/月 ${plan.bundled_credit_kind || 'API 额度'} · `
-                    : ''}
-                  {plan.limits_details || plan.api_vs_sub_note || '官方未公开具体额度'}
-                </td>
-                <td style="font-family:var(--mono)">{plan.verified_at}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    )}
-
-    <p class="rk-note">
-      订阅价与额度来自各厂商官方公开定价页 / 官方帮助中心（{subsDoc.verified_at} 核验，快照见 data/models/subscriptions.json）；未公开额度保持 null，不猜测不编造。
-    </p>
-  </section>
-
-  <!-- [06] 分档位多渠道价格表 + 月 Token 成本测算器 -->
-  <section class="panel md-channels-panel" id="channels-section" data-slot="06" data-reveal>
-    <div class="mc-panel-head">
-      <h2><span class="mc-idx">[06]</span>分档位多渠道比价与月成本测算</h2>
-      <a href="/disclosure/" style="font:12px var(--mono);color:var(--muted)">
-        价格独立核验 · 非商用声明 →
-      </a>
-    </div>
-
-    <div class="md-ch-controls">
-      <div class="md-token-calc">
-        <label for="md-mtok-slider">月调用规模测算（输入 70% / 输出 30%）：</label>
-        <input
-          type="range"
-          id="md-mtok-slider"
-          min="1"
-          max="100"
-          step="1"
-          value="10"
-        />
-        <output id="md-mtok-output" for="md-mtok-slider">10M Tokens / 月</output>
-      </div>
-
-      <div class="md-tier-pills" role="group" aria-label="可用思考档位">
-        <span style="font:11.5px var(--mono);color:var(--muted)">实测档位：</span>
-        <button type="button" class="active">
-          全部已测 ({model.variants.map((v) => v.thinking_tier).join(', ')})
-        </button>
-        <button type="button" disabled={!hasStandardTier} title={hasStandardTier ? '标准档已收录' : '暂无该档位独立公开实测'}>
-          标准档
-        </button>
-        <button type="button" disabled={!hasHighTier} title={hasHighTier ? '高思考档已收录' : '暂无该档位独立公开实测'}>
-          高思考档
-        </button>
-      </div>
-    </div>
-
     <div class="mc-table-scroll">
-      <table class="mc-table" id="md-channel-table">
+      <table class="mc-table">
         <thead>
           <tr>
-            <th>接入渠道</th>
-            <th>类型</th>
-            <th>输入 / 输出 ($/M)</th>
-            <th>前缀缓存输入 ($/M)</th>
-            <th>预估月支出 (常规 / 高缓存)</th>
-            <th>国内可用性</th>
-            <th>ZDR 零留存</th>
-            <th>TTFT / TPS</th>
-            <th>操作</th>
+            <th>字段</th>
+            <th>原值</th>
+            <th class="mc-col-desktop">来源</th>
+            <th class="mc-col-desktop">版本 / 日期</th>
           </tr>
         </thead>
         <tbody>
-          {resolvedChannels.map((ch) => {
-            const hasPrice = ch.input_price_per_m !== null && ch.output_price_per_m !== null;
+          {measuredFields.map((field) => {
+            const source = sourceById.get(field.source_id);
             return (
-              <tr
-                data-ch-in={hasPrice ? ch.input_price_per_m : ''}
-                data-ch-out={hasPrice ? ch.output_price_per_m : ''}
-                data-ch-cache={ch.cached_input_price_per_m !== null ? ch.cached_input_price_per_m : ''}
-              >
-                <td>
-                  <strong>{ch.channel_name}</strong>
-                  {ch.outbound.isSponsored && (
-                    <span class="tag tag--sponsored" style="margin-left:6px">
-                      {ch.outbound.disclosureLabel}
-                    </span>
-                  )}
+              <tr>
+                <td>{field.label_zh}</td>
+                <td class="mono">{fmt(model.values[field.key], field.unit === 'elo' ? 0 : 1)}</td>
+                <td class="mc-col-desktop">
+                  {source ? <a href={source.url} rel="nofollow noopener" target="_blank">{source.name}</a> : field.source_id}
                 </td>
-                <td>
-                  <span class="tag">{CHANNEL_TYPE_LABELS[ch.channel_type]}</span>
-                </td>
-                <td style="font-family:var(--mono)">
-                  {hasPrice ? `$${ch.input_price_per_m} / $${ch.output_price_per_m}` : <span class="null-text">按算力/自建</span>}
-                </td>
-                <td style="font-family:var(--mono)">
-                  {ch.cached_input_price_per_m !== null ? (
-                    `$${ch.cached_input_price_per_m}`
-                  ) : (
-                    <span class="null-text">—</span>
-                  )}
-                </td>
-                <td style="font-family:var(--mono)" data-ch-monthly>
-                  {hasPrice ? '计算中...' : <span class="null-text">暂缺渠道报价</span>}
-                </td>
-                <td>
-                  <span class:list={['tag', ch.cn_accessible === 'direct' ? 'tag--direct' : '']}>
-                    {CN_ACCESS_LABELS[ch.cn_accessible]}
-                  </span>
-                </td>
-                <td style="font-family:var(--mono)">
-                  {ch.zdr_supported === true ? '支持 ZDR' : ch.zdr_supported === false ? '不支持' : '依平台条款'}
-                </td>
-                <td style="font-family:var(--mono)">
-                  {ch.tps !== null
-                    ? `${ch.ttft_ms !== null ? `${Math.round(ch.ttft_ms)}ms / ` : ''}${ch.tps.toFixed(1)} TPS`
-                    : <span class="null-text">暂无公开实测</span>}
-                </td>
-                <td>
-                  {!ch.outbound.hidden && ch.outbound.href ? (
-                    <a
-                      class:list={['btn', 'btn--sm', { primary: ch.outbound.isSponsored }]}
-                      href={ch.outbound.href}
-                      target="_blank"
-                      rel={ch.outbound.rel}
-                    >
-                      <span>官方直达</span>
-                      <Fragment set:html={svgIcon('up', 13)} />
-                    </a>
-                  ) : (
-                    <span class="null-text">待配置</span>
-                  )}
+                <td class="mc-col-desktop mono">
+                  {source?.release ? `${source.release} · ` : ''}
+                  {model.measured_at[field.key] ?? '未注明'}
                 </td>
               </tr>
             );
@@ -727,124 +81,61 @@ const CHANNEL_TYPE_LABELS = {
         </tbody>
       </table>
     </div>
+    {missingFields.length > 0 && (
+      <p class="cb-note">
+        未实测：{missingFields.map((field) => `${field.label_zh}（${field.missing_reason ?? '来源未给出'}）`).join('、')}。缺测不补零、不估算。
+      </p>
+    )}
   </section>
 
-  <!-- 底部三列联动区：平替模型 | 适配开源工具 | 历史变更时间轴 -->
-  <section class="md-tri-hub" data-reveal>
-    <div class="panel md-hub-col">
-      <div class="mc-panel-head" style="margin-bottom:4px">
-        <h2>推荐平替与对标模型</h2>
-        <a href="/models/" style="font:11.5px var(--mono);color:var(--muted)">对比台 →</a>
-      </div>
-      <div class="md-hub-list">
-        {altModels.map((alt) => (
-          <a class="md-hub-item" href={`/models/${alt.slug}/`}>
-            <div style="display:flex;align-items:center;gap:10px">
-              <Fragment set:html={vendorLogoHtml(alt.provider, 26)} />
-              <div>
-                <strong>{alt.display_name}</strong>
-                <small>
-                  能力分 {formatMetricOrNull(alt.variants[0]?.composite_score)} · 双轨性价比{' '}
-                  {formatMetricOrNull(alt.variants[0]?.value_score)}
-                </small>
-              </div>
-            </div>
-            <Fragment set:html={svgIcon('arrow', 15)} />
-          </a>
-        ))}
-      </div>
+  <section class="panel" data-reveal>
+    <div class="mc-panel-head">
+      <h2><span class="mc-idx">[02]</span>规格与单价</h2>
+      <small style="font:12px var(--mono);color:var(--muted)">原值，不参与任何合计</small>
     </div>
-
-    <div class="panel md-hub-col">
-      <div class="mc-panel-head" style="margin-bottom:4px">
-        <h2>适配 GitHub 开源工具</h2>
-        <a href="/tools/" style="font:11.5px var(--mono);color:var(--muted)">工具库 →</a>
-      </div>
-      <div class="md-hub-list">
-        {recTools.map((tool) => (
-          <a class="md-hub-item" href={`/tools/${tool.slug}/`}>
-            <div style="display:flex;align-items:center;gap:10px">
-              <Fragment set:html={toolLogoHtml(tool.slug, 28)} />
-              <div>
-                <strong>{tool.name}</strong>
-                <small>
-                  {DEPLOY_DIFFICULTY_LABELS[tool.deploy_difficulty]} · {tool.license}
-                </small>
-              </div>
-            </div>
-            <Fragment set:html={svgIcon('arrow', 15)} />
-          </a>
-        ))}
-      </div>
+    <div class="mc-table-scroll">
+      <table class="mc-table">
+        <tbody>
+          <tr><td>上下文窗口</td><td class="mono">{model.specs.context_window === null ? '未注明' : formatContextWindow(model.specs.context_window)}</td></tr>
+          <tr><td>最大输出</td><td class="mono">{model.specs.max_output_tokens === null ? '未注明' : formatContextWindow(model.specs.max_output_tokens)}</td></tr>
+          <tr>
+            <td>输入 / 输出（每百万 token）</td>
+            <td class="mono">
+              {model.specs.input_per_mtok === null ? '未注明' : `$${model.specs.input_per_mtok} / $${model.specs.output_per_mtok}`}
+            </td>
+          </tr>
+          <tr><td>知识截止</td><td class="mono">{model.knowledge_cutoff ?? '未注明'}</td></tr>
+          <tr>
+            <td>输入模态</td>
+            <td class="mono">{model.modalities ? model.modalities.input.join(' · ') : '未注明'}</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-
-    <div class="panel md-hub-col">
-      <div class="mc-panel-head" style="margin-bottom:4px">
-        <h2>关联异动与版本时间轴</h2>
-        <a href="/news/changes/" style="font:11.5px var(--mono);color:var(--muted)">全部异动 →</a>
-      </div>
-      <div class="md-hub-list">
-        {modelChangelogs.length > 0 ? (
-          modelChangelogs.map((item) => (
-            <a class="md-hub-item" href={`/news/#${item.id}`}>
-              <div>
-                <strong>{item.title}</strong>
-                <small>
-                  {item.publish_date} · {item.impact_level} 级 · {NEWS_CATEGORY_LABELS[item.category]}
-                </small>
-              </div>
-              <Fragment set:html={svgIcon('up', 14)} />
-            </a>
-          ))
-        ) : (
-          <div style="padding:18px 2px;font-size:12.5px;color:var(--muted)">
-            近周期内价格与参数稳定，未触发大额波动记录；可关注顶部异动日志获取后续调价提醒。
-          </div>
-        )}
-      </div>
-    </div>
+    <p class="cb-note">
+      单价来源 {model.specs.price_source_id ?? '未注明'}，核验日期 {model.specs.price_checked_at ?? '未注明'}。价格随上游调整，以来源页面为准。
+    </p>
   </section>
 
-  <script is:inline>
-    (function () {
-      const slider = document.getElementById('md-mtok-slider');
-      const output = document.getElementById('md-mtok-output');
-      const rows = document.querySelectorAll('#md-channel-table tbody tr');
+  <section class="panel" data-reveal>
+    <div class="mc-panel-head">
+      <h2><span class="mc-idx">[03]</span>来源与许可</h2>
+      <small style="font:12px var(--mono);color:var(--muted)">本站非商用，逐条标注</small>
+    </div>
+    <ul class="cb-note" style="line-height:1.9">
+      {facts.sources.map((source) => (
+        <li>
+          <a href={source.url} rel="nofollow noopener" target="_blank">{source.name}</a>
+          {source.release ? ` · 版本 ${source.release}` : ''} · {source.license}
+        </li>
+      ))}
+    </ul>
+    <p class="cb-note">
+      同一模型的数字来自不同来源，口径不同，不能相加或换算成同一标尺。本站不做归一化、不加权、不排名次；缺测断开，不补零。
+    </p>
+  </section>
 
-      function updateChannelBills() {
-        const totalM = Number(slider?.value || 10);
-        if (output) output.textContent = `${totalM}M Tokens / 月`;
-        const inM = totalM * 0.7;
-        const outM = totalM * 0.3;
-
-        rows.forEach((tr) => {
-          const cell = tr.querySelector('[data-ch-monthly]');
-          if (!cell) return;
-          const inRaw = tr.getAttribute('data-ch-in');
-          const outRaw = tr.getAttribute('data-ch-out');
-          const cacheRaw = tr.getAttribute('data-ch-cache');
-          if (inRaw === '' || outRaw === '' || inRaw === null || outRaw === null) {
-            cell.innerHTML = '<span class="null-text">暂缺渠道报价</span>';
-            return;
-          }
-          const inP = Number(inRaw);
-          const outP = Number(outRaw);
-          const normalBill = inM * inP + outM * outP;
-          if (cacheRaw !== '' && cacheRaw !== null) {
-            const cP = Number(cacheRaw);
-            // High cache scenario: 60% of input tokens hit prompt cache
-            const cachedBill = inM * 0.4 * inP + inM * 0.6 * cP + outM * outP;
-            cell.innerHTML = `<strong>$${normalBill.toFixed(2)}</strong> <small style="color:var(--c-mint)">(缓存 $${cachedBill.toFixed(
-              2
-            )})</small>`;
-          } else {
-            cell.innerHTML = `<strong>$${normalBill.toFixed(2)}</strong>`;
-          }
-        });
-      }
-
-      slider?.addEventListener('input', updateChannelBills);
-      updateChannelBills();
-    })();
-  </script>
+  <p class="cb-note">
+    <a href="/models/">← 回到模型库</a> · <a href={`/models/?compare=${model.model_key}`}>加入对比</a>
+  </p>
 </BaseLayout>

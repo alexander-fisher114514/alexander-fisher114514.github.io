@@ -9,8 +9,10 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 const epoch = readJson('data/models/epoch-display.json');
-const capability = readJson('data/models/capability.json');
-const boardNames = capability.rows.map((row) => row.display_name);
+const facts = readJson('data/models/model-facts.json');
+const boardNames = facts.rows
+  .filter((row) => row.values.livebench_reasoning !== null)
+  .map((row) => row.display_name);
 const factuality = matchEpochRows(epoch.factuality.rows, boardNames);
 const math = matchEpochRows(epoch.math.rows, boardNames);
 
@@ -78,20 +80,17 @@ test('数学：覆盖够但已饱和，故不上榜', () => {
   assert.ok(allAtCeiling / epoch.math.dataset_rows < 0.2, '整份数据的满分比例应仍属少数');
 });
 
-test('数学与事实可靠性都不进能力分', () => {
+test('数学与事实可靠性都不进模型字段', () => {
   assert.equal(epoch.source.counted_in_capability, false);
-  const dims = capability.dimensions.map((dim) => dim.key);
-  assert.ok(!dims.includes('math'), '数学不得成为能力分维度');
-  assert.ok(!dims.includes('factuality'), '事实可靠性当前不得成为能力分维度');
-  const metricText = capability.dimensions.map((dim) => dim.metric).join(' ');
-  assert.ok(!/simpleqa|aime|factuality/i.test(metricText), `能力分指标引用了展示来源：${metricText}`);
+  const keys = facts.fields.map((field) => field.key).join(' ');
+  assert.ok(!/math|aime|simpleqa|factuality/i.test(keys), `模型字段混入展示来源：${keys}`);
 });
 
-test('增删展示行不影响能力分与梯队', () => {
+test('增删展示行不影响模型字段', () => {
   const snapshot = () =>
     JSON.stringify({
-      dims: capability.dimensions,
-      rows: capability.rows.map((row) => [row.model_key, row.score, row.tier, row.rank_low, row.rank_high]),
+      fields: facts.fields.map((field) => [field.key, field.source_id]),
+      rows: facts.rows.map((row) => [row.model_key, row.values.livebench_reasoning]),
     });
   const before = snapshot();
   const mutated = structuredClone(epoch);

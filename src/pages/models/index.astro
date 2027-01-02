@@ -1,57 +1,61 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import CapabilityCostScatter from '../../components/CapabilityCostScatter.astro';
 import ModelCompareWorkbench from '../../components/ModelCompareWorkbench.astro';
 import '../../styles/models.css';
-import { formatContextWindow, getAllModels, getCapabilityVisuals, getSnapshotDate, SITE_NAME } from '../../lib/hub-data';
+import { formatContextWindow, getModelFacts, getSnapshotDate, SITE_NAME } from '../../lib/hub-data';
 
-const models = getAllModels();
-const visuals = getCapabilityVisuals();
+const facts = getModelFacts();
 const snapshotDate = getSnapshotDate();
-const slugByModelKey = Object.fromEntries(models.map((m) => [m.canonical_model_id, m.slug]));
-const providerByModelKey = Object.fromEntries(models.map((m) => [m.canonical_model_id, m.provider]));
+const rows = facts.rows;
 
-const ranked = [...visuals.rows].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
-const countedDims = visuals.subitems.filter((item) => item.counted);
+// 只列有实测的字段；覆盖 0 的字段单独说明，不摆空列。
+const livebenchFields = facts.fields.filter((field) => field.source_id === 'livebench' && field.coverage > 0);
+const otherFields = facts.fields.filter((field) => field.source_id !== 'livebench' && field.coverage > 0);
+const emptyFields = facts.fields.filter((field) => field.coverage === 0);
 
-const scatterPoints = ranked.map((row) => ({
-  display_name: row.display_name,
-  capability_score: row.capability_score,
-  standard_error: row.standard_error,
-  cost: row.specs.cost_per_task_usd,
-  rank: row.rank,
-}));
+const sorted = [...rows].sort((a, b) => {
+  const va = a.values.livebench_reasoning;
+  const vb = b.values.livebench_reasoning;
+  if (va === null && vb === null) return a.display_name.localeCompare(b.display_name);
+  if (va === null) return 1;
+  if (vb === null) return -1;
+  if (vb !== va) return vb - va;
+  return a.display_name.localeCompare(b.display_name);
+});
 
-const fmtCell = (value: number | null, unit = '') => (value === null ? '未实测' : `${value.toFixed(1)}${unit}`);
+const slugByModelKey = Object.fromEntries(rows.map((row) => [row.model_key, row.slug]));
+const providerByModelKey = Object.fromEntries(rows.map((row) => [row.model_key, row.provider]));
+const measured = sorted.filter((row) => row.values.livebench_reasoning !== null).length;
+
+const fmt = (value: number | null | undefined, digits = 1) =>
+  value === null || value === undefined ? '未实测' : value.toFixed(digits);
 ---
 
 <BaseLayout
-  title={`模型库与能力分排行 (${ranked.length} 款 LiveBench 实测) | ${SITE_NAME}`}
-  description="按能力主榜的能力分排序 23 款主流模型，逐项展示 LiveBench 七项实测、误差、档位与规格成本；不合成性价比分数。"
+  title={`模型库 · 上游原始数据 (${measured} 款有 LiveBench 实测) | ${SITE_NAME}`}
+  description="搬运 LiveBench、Arena、AI 十项全能等上游原始分数，逐项标注来源、版本、日期与档位；本站不合成综合分、不排名次。"
   canonicalPath="/models/"
   activeNav="models"
   wide={true}
   lastVerifiedAt={snapshotDate}
   breadcrumbs={[
     { label: '首页', href: '/' },
-    { label: '模型库与能力分排行', href: '/models/' },
+    { label: '模型库', href: '/models/' },
   ]}
 >
   <PageHeader
     kicker="MODEL INDEX / 01"
-    title="模型库与能力分排行"
-    description="分数只有一个来源：能力主榜（LiveBench 三项 · 固定标尺 · 权重 50/25/25）。规格与成本按原值并列，不合成「性价比分数」；缺测一律写「未实测」，不补零。"
+    title="模型库 · 上游原始数据"
+    description="每个数字都能指回某个来源的某个字段。本站不做归一化、不加权、不合成综合分；缺测一律写「未实测」，不补零、不估算。"
     snapshotDate={snapshotDate}
-    extraMeta={[`已收录 ${models.length} 款模型快照`, '非商用项目 · 无广告无返佣']}
+    extraMeta={[`已收录 ${rows.length} 款模型`, '非商用项目 · 无广告无返佣']}
   />
 
   <a class="mc-rankings-link" href="/rankings/" id="mc-rankings-link">
-    <span class="mc-rankings-link-k">榜单</span>
-    <strong>能力主榜 · 分项同源榜 →</strong>
-    <span class="mc-rankings-link-d">
-      能力主榜（LiveBench 三项 · 固定标尺 · 含误差与梯队）+ 六个单维分项同源榜
-    </span>
+    <span class="mc-rankings-link-k">来源</span>
+    <strong>全部来源与覆盖情况 →</strong>
+    <span class="mc-rankings-link-d">每个来源的版本、覆盖款数、许可与最近抓取日期</span>
   </a>
 
   <a class="mc-rankings-link" href="/rankings/experimental/" id="mc-experimental-link">
@@ -61,43 +65,71 @@ const fmtCell = (value: number | null, unit = '') => (value === null ? '未实�
   </a>
 
   <ModelCompareWorkbench
-    rows={ranked}
-    subitems={visuals.subitems}
+    rows={rows}
+    fields={livebenchFields.map((field) => ({ key: field.key, label_zh: field.label_zh }))}
     slugs={slugByModelKey}
     providers={providerByModelKey}
+    sortField="livebench_reasoning"
   />
 
-  <section class="panel" id="capability-cost-section" data-reveal>
+  <section class="panel" id="other-sources-section" data-reveal>
     <div class="mc-panel-head">
-      <h2><span class="mc-idx">[03]</span>能力分 × 单任务成本</h2>
-      <small style="font:12px var(--mono);color:var(--muted)">两个量并列，不合成分数</small>
-    </div>
-    <CapabilityCostScatter points={scatterPoints} />
-  </section>
-
-  <section class="panel" id="specs-section" data-reveal>
-    <div class="mc-panel-head">
-      <h2><span class="mc-idx">[04]</span>规格与成本</h2>
-      <small style="font:12px var(--mono);color:var(--muted)">原值展示，不参与能力分</small>
+      <h2><span class="mc-idx">[03]</span>其他来源原值</h2>
+      <small style="font:12px var(--mono);color:var(--muted)">不同来源口径不同，不可直接横比</small>
     </div>
     <div class="mc-table-scroll">
       <table class="mc-table">
         <thead>
           <tr>
             <th>模型</th>
-            <th class="mc-col-desktop">首字延迟 TTFT</th>
-            <th class="mc-col-desktop">吞吐 TPS</th>
+            {otherFields.map((field) => (
+              <th class="mc-col-desktop">{field.label_zh} · {field.source_id}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr>
+              <td><a href={`/models/${row.slug}/`}>{row.display_name}</a></td>
+              {otherFields.map((field) => (
+                <td class="mc-col-desktop mono">{fmt(row.values[field.key], field.unit === 'elo' ? 0 : 1)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="cb-note">
+      这些数字来自不同来源、不同口径：Arena Elo 是人类偏好投票，AI 十项全能是实操任务单次运行，服务在线率是端点可用性。并排只为对照，不能相加、不能换算成同一标尺。
+    </p>
+    {emptyFields.length > 0 && (
+      <p class="cb-note">
+        未采集：{emptyFields.map((field) => `${field.label_zh}（${field.missing_reason ?? '未注明原因'}）`).join('、')}。没有数据就不摆列，也不写 0。
+      </p>
+    )}
+  </section>
+
+  <section class="panel" id="specs-section" data-reveal>
+    <div class="mc-panel-head">
+      <h2><span class="mc-idx">[04]</span>规格与成本</h2>
+      <small style="font:12px var(--mono);color:var(--muted)">原值展示，不参与任何分数</small>
+    </div>
+    <div class="mc-table-scroll">
+      <table class="mc-table">
+        <thead>
+          <tr>
+            <th>模型</th>
             <th class="mc-col-desktop">上下文窗口</th>
             <th class="mc-col-desktop">输入 / 输出（每百万 token）</th>
+            <th class="mc-col-desktop">吞吐 TPS</th>
+            <th class="mc-col-desktop">首字延迟 TTFT</th>
             <th>单任务成本</th>
           </tr>
         </thead>
         <tbody>
-          {ranked.map((row) => (
+          {sorted.map((row) => (
             <tr>
-              <td><a href={`/models/${slugByModelKey[row.model_key] ?? ''}/`}>{row.display_name}</a></td>
-              <td class="mc-col-desktop mono">{fmtCell(row.specs.ttft_ms, ' ms')}</td>
-              <td class="mc-col-desktop mono">{fmtCell(row.specs.tps, ' tok/s')}</td>
+              <td><a href={`/models/${row.slug}/`}>{row.display_name}</a></td>
               <td class="mc-col-desktop mono">
                 {row.specs.context_window === null ? '未注明' : formatContextWindow(row.specs.context_window)}
               </td>
@@ -106,17 +138,18 @@ const fmtCell = (value: number | null, unit = '') => (value === null ? '未实�
                   ? '未注明'
                   : `$${row.specs.input_per_mtok} / $${row.specs.output_per_mtok}`}
               </td>
+              <td class="mc-col-desktop mono">{fmt(row.values.tps)}</td>
+              <td class="mc-col-desktop mono">{fmt(row.values.ttft_ms, 0)}</td>
               <td class="mono">
-                {row.specs.cost_per_task_usd === null ? '未实测' : `$${row.specs.cost_per_task_usd.toFixed(2)}`}
+                {row.values.cost_per_task_usd === null ? '未实测' : `$${row.values.cost_per_task_usd.toFixed(2)}`}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="cb-note">{visuals.excluded_text}。首字延迟目前全站缺实测，按「未实测」显示，不写 0。</p>
     <p class="cb-note">
-      设计交付（design）判分含视觉模型投票，只作展示、不进能力分；浏览器操作、数据分析、研究写作三项为确定性判分，作为后续维度候选，同样未计入。
+      规格与单价取自 models.dev / OpenRouter 公开接口；吞吐与单任务成本取自 AI 十项全能实测。首字延迟目前全站缺实测，按「未实测」显示，不写 0。
     </p>
   </section>
 </BaseLayout>

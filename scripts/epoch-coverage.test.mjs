@@ -8,7 +8,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 const coverage = readJson('data/models/epoch-coverage.json');
-const capability = readJson('data/models/capability.json');
+const facts = readJson('data/models/model-facts.json');
 const byFile = new Map(coverage.benchmarks.map((item) => [item.file, item]));
 
 test('判定表覆盖整个数据包，分项之和等于总数', () => {
@@ -78,7 +78,10 @@ test('跨度不可比时留空并打标', () => {
 });
 
 test('覆盖数按主榜 23 款算，且与百分比自洽', () => {
-  assert.equal(coverage.board_models, capability.rows.length);
+  assert.equal(
+    coverage.board_models,
+    facts.rows.filter((row) => row.values.livebench_reasoning !== null).length,
+  );
   for (const item of coverage.benchmarks) {
     assert.ok(item.matched >= 0 && item.matched <= coverage.board_models);
     assert.ok(Math.abs(item.coverage - item.matched / coverage.board_models) < 0.001, `${item.file} 覆盖率不自洽`);
@@ -86,11 +89,10 @@ test('覆盖数按主榜 23 款算，且与百分比自洽', () => {
   }
 });
 
-test('判定表不进能力分', () => {
+test('判定表不进任何计分字段', () => {
   assert.equal(coverage.source.counted_in_capability, false);
-  const metrics = capability.dimensions.map((dim) => dim.metric).join(' ').toLowerCase();
-  assert.ok(!metrics.includes('epoch'), '能力分不得引用 Epoch 基准');
-  assert.equal(capability.dimensions.length, 3);
+  const epochFields = facts.fields.filter((field) => field.source_id === 'epoch');
+  assert.equal(epochFields.length, 0, 'Epoch 判定表不得成为模型字段');
 });
 
 test('排序稳定：覆盖降序、同覆盖按跨度降序', () => {
