@@ -343,6 +343,7 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 上游同日重发：本次抓到 `79f18f14…` / 2,554,738 B，8 个文件字节不同（含 `model_metadata.csv` 与 7 个 `_external`），原生基准数值逐值一致、覆盖率与判定 0 处变化；按 v2.2 第 7 条只记 `zip_republish_log`，不重写快照。
 - [x] 价格未追平：models.dev 现价已与 12-29 快照不同，按快照展示、页面标核对日，下次 `data:fetch` 一并更新，不单独记变动日志。
 - [x] 自测：`npm test` **86 用例全过**（21/21/13/8/15/8）；`npm run build` 61 页；`npm run data:validate:dist` A5 PASS（sources=16 models=29 measurements=414 nulls=152）。
+- [x] CI 补 PR 触发：`deploy-pages` 工作流加 `pull_request`，构建任务在 PR 上跑 `pnpm run test` + `build` + `qa-a5 --check-dist`，部署任务用 `if: github.event_name != 'pull_request'` 跳过。之前只有 push 到 main 才跑，等于合并前无人把关。PR #36 实测 Build and verify 通过 22s、Deploy skipped。
 
 ### 第六批：暂不开工
 
