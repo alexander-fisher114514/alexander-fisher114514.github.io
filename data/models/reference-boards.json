@@ -13,7 +13,7 @@
       "license": "未找到",
       "license_note": "GitHub API license: null，仓库根目录无 LICENSE，README 只给引用格式，无商用或再分发条款。站点非商用，仅引用公开数值并署名链接，不复制数据集。",
       "scoring": "高考客观题准确率（规则判分）",
-      "coverage_note": "高考子榜 87 款，本页只列能力主榜中严格同名的 3 款（3/3）。",
+      "coverage_note": "高考子榜 87 款，本页只列「有 LiveBench 实测的 23 款」评测集中严格同名的 3 款（3/3）。",
       "caveats": [
         "高考合计含英语科目，不是纯中文总分；逐科纯中文子榜（语文/数学/物理/历史）各 87 款。",
         "来源未公布样本数与误差，本页不补算。",
@@ -107,7 +107,7 @@
       "license": "可引用（须署名 + 读取日期）；仓库 Apache-2.0",
       "license_note": "About 页原文「Can I cite or reuse the scores? Yes, with credit to Roboflow Playground and the date you read the score.」站点正文未写 commercial 字样；仓库 LICENSE 为 Apache-2.0。",
       "scoring": "确定性规则判分，无 LLM judge（单值精确匹配 / 转写字符相似度 / JSON 字段匹配 / 定位 IoU）",
-      "coverage_note": "Low 档 OCR 榜覆盖能力主榜 17/23；只作视觉 OCR 专项，不代表通用多模态理解。",
+      "coverage_note": "Low 档 OCR 榜覆盖「有 LiveBench 实测的 23 款」中的 17 款；只作视觉 OCR 专项，不代表通用多模态理解。",
       "caveats": [
         "任务是 OCR 与目标检测，不是通用多模态推理，因此不进多模态维度、不进雷达。",
         "来源每个配置只跑一次，不发布误差；本页不补算误差。",
@@ -332,17 +332,17 @@
   "math_status": {
     "dimension": "数学",
     "verdict": "不上榜",
-    "reason": "无单一来源同时满足：规则客观判分 + 覆盖能力主榜 ≥70% 且含头部 + 许可已注明 + 型号与档位严格对应。",
+    "reason": "无单一来源同时满足：规则客观判分 + 覆盖「有 LiveBench 实测的 23 款」≥70% 且含头部 + 许可已注明 + 型号与档位严格对应。",
     "considered": [
       {
         "source": "Epoch AI · OTIS Mock AIME 2024–2025",
-        "coverage": "19/23",
-        "rejected_because": "判分含 LLM 抽取；19 款中 13 款 100% 饱和；缺 DeepSeek V4.1 Flash 1214；Claude Fable 5.2 与 Haiku 5.5 档位与主榜不对应"
+        "coverage": "17/23",
+        "rejected_because": "判分含 LLM 抽取；命中 17 款中 12 款满分（70.6% 饱和），分不出高下；缺 DeepSeek V4.1 Flash 1214、Kimi K3.2 Flash、Kimi K3.1 Pro、MiniMax M4"
       },
       {
         "source": "Epoch AI · FrontierMath T1–3 / Tier 4 v2",
-        "coverage": "16/23",
-        "rejected_because": "缺 Claude 头部；榜首 95.09% / 100% 饱和"
+        "coverage": "15/23",
+        "rejected_because": "覆盖 15/23 = 65.2%，低于 70%；缺 Claude Opus 5.6 与 Sonnet 5.6 两个头部"
       },
       {
         "source": "MathArena · ArXivMath 2026-11",

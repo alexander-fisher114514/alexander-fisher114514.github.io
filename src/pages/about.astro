@@ -14,7 +14,7 @@ const snapshotDate = getSnapshotDate();
 
 <BaseLayout
   title={`关于与评测口径 | ${SITE_NAME}`}
-  description="小特效率库站点定位、能力主榜固定标尺与误差口径、七项 LiveBench 实测的判分方式，以及缺测数据的诚实标注原则。"
+  description="小特效率库的站点定位：多个上游测评站的下游聚合，只搬运原始数值；七项 LiveBench 实测的判分方式、各来源口径差异，以及缺测数据的诚实标注原则。"
   canonicalPath="/about/"
   lastVerifiedAt={snapshotDate}
   breadcrumbs={[
@@ -85,7 +85,7 @@ const snapshotDate = getSnapshotDate();
         <li><strong>首字延迟、吞吐、服务在线率</strong>按原值列出；首字延迟目前全站缺实测，显示「未实测」，不写 0。在线率取近 1 天（<code>uptime_last_1d</code>）。</li>
         <li><strong>上下文窗口、输入/输出单价、单任务成本</strong>按原值列出，不换算成分数，也不与其他字段相乘。</li>
         <li><strong>Arena 中文偏好</strong>为投票分，单独成榜，不与其他来源合并。</li>
-        <li><strong>数学、事实可靠性、多模态</strong>目前只展示或不展示，不计分；转正需满足名副其实、覆盖 ≥70%、能拉开差距、许可允许商用四条。</li>
+        <li><strong>数学、事实可靠性、多模态</strong>目前只展示或不展示，不计分。能否上站看四条：名副其实、覆盖 ≥70%、能拉开差距、许可允许引用（本站非商用，条款允许非商业引用即可，须标注来源与许可）。</li>
       </ul>
     </section>
 

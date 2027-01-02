@@ -59,6 +59,7 @@ const tierText = model.tier ? `${model.tier.label}（LiveBench ${model.tier.rele
             <th>原值</th>
             <th class="mc-col-desktop">来源</th>
             <th class="mc-col-desktop">版本 / 日期</th>
+            <th class="mc-col-desktop">口径</th>
           </tr>
         </thead>
         <tbody>
@@ -75,6 +76,7 @@ const tierText = model.tier ? `${model.tier.label}（LiveBench ${model.tier.rele
                   {source?.release ? `${source.release} · ` : ''}
                   {model.measured_at[field.key] ?? '未注明'}
                 </td>
+                <td class="mc-col-desktop" style="white-space:normal;color:var(--muted)">{field.note_zh}</td>
               </tr>
             );
           })}

@@ -8,7 +8,7 @@
   "candidates": [
     {
       "source": "AI 十项全能 · visual 类别",
-      "coverage_zh": "19/23（82.6%）",
+      "coverage_zh": "19/23（82.6%，分母＝有 LiveBench 实测的 23 款）",
       "grading_zh": "两个实操任务均值，判分含评审",
       "verdict": "仅展示",
       "reason_zh": "覆盖够，但只有两个任务、判分混合、单次运行，不满足「可复现 + 有误差」"
@@ -66,7 +66,9 @@
       ],
       "grading_zh": "单个实操任务（三维空间拼装），确定性终态比对；每款只跑一次，无误差估计",
       "caveats": [
+        "入榜范围＝有 LiveBench 实测的 23 款，按上游同名匹配；分子与分母是同一集合",
         "覆盖 19/23，缺 4 款：Claude Opus 5.6、Claude Sonnet 5.6、Kimi K3.2 Flash、Muse Ember 1.1",
+        "另有 5 款有上游值但不在评测集内，未入表：GPT-6.2 Astra、Claude Mythos 5.2、Tencent Hy4、Step 5、ERNIE-5.5-Flash-Preview",
         "只有一个任务，单次运行、限时实操，不可复现同一条件，给不出标准误",
         "按规则「空间推理：实验性专项榜」单列，仅作展示",
         "不进能力分、不参与梯队与名次区间、不画进任何能力图形"
@@ -237,7 +239,9 @@
       ],
       "grading_zh": "两个实操任务的均值（视觉理解 + 界面操作），判分含人工/模型评审，非纯确定性",
       "caveats": [
+        "入榜范围＝有 LiveBench 实测的 23 款，按上游同名匹配；分子与分母是同一集合",
         "覆盖 19/23，缺 4 款：Claude Opus 5.6、Claude Sonnet 5.6、Kimi K3.2 Flash、Muse Ember 1.1",
+        "另有 5 款有上游值但不在评测集内，未入表：GPT-6.2 Astra、Claude Mythos 5.2、Tencent Hy4、Step 5、ERNIE-5.5-Flash-Preview",
         "只有两个任务，判分混合，不能代表通用多模态能力",
         "每款只跑一次，无误差估计；多模态因此仍不计分",
         "不进能力分、不参与梯队与名次区间、不画进任何能力图形"

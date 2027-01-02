@@ -78,8 +78,9 @@ function affirmativeHits(text) {
   return hits;
 }
 
-test('页面里不再出现自研口径的肯定式文案', async () => {
-  const files = await listFiles(path.join(ROOT, 'src'), '.astro');
+test('页面与对外文本里不再出现自研口径的肯定式文案', async () => {
+  // .ts 也要扫：llms.txt 这类对外自述不在 .astro 里，最容易漏。
+  const files = [...(await listFiles(path.join(ROOT, 'src'), '.astro')), ...(await listFiles(path.join(ROOT, 'src'), '.ts'))];
   const hits = [];
   for (const file of files) {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
@@ -88,6 +89,13 @@ test('页面里不再出现自研口径的肯定式文案', async () => {
     for (const name of affirmativeHits(text)) hits.push(`${rel}:${name}`);
   }
   assert.deepEqual(hits, [], `仍有旧口径文案：${hits.join(', ')}`);
+});
+
+test('llms.txt 对外自述只讲聚合口径，不出现加权与梯队', async () => {
+  const source = await fs.readFile(path.join(ROOT, 'src/pages/llms.txt.ts'), 'utf8');
+  const banned = [/固定标尺/, /含误差/, /散点/, /能力分排行/, /推理 50%/, /代码 25%/];
+  const hits = banned.filter((pattern) => pattern.test(source)).map((pattern) => pattern.source);
+  assert.deepEqual(hits, [], `llms.txt 仍写着已下线的口径：${hits.join(', ')}`);
 });
 
 test('数据层不再出现合成分或误差字段', async () => {

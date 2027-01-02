@@ -89,6 +89,32 @@ test('覆盖数按主榜 23 款算，且与百分比自洽', () => {
   }
 });
 
+test('参考页的数学不上榜数字与判定表一致', () => {
+  const reference = readJson('data/models/reference-boards.json');
+  const considered = reference.math_status.considered;
+  const pair = (file) => {
+    const item = byFile.get(file);
+    return `${item.matched}/${coverage.board_models}`;
+  };
+  const otis = considered.find((item) => item.source.includes('OTIS'));
+  assert.equal(otis.coverage, pair('otis_mock_aime_2024_2025.csv'), 'OTIS 覆盖数必须与判定表一致');
+  const otisItem = byFile.get('otis_mock_aime_2024_2025.csv');
+  const saturated = Math.round(otisItem.ceiling_share * otisItem.matched);
+  assert.ok(otis.rejected_because.includes(`${saturated} 款满分`), 'OTIS 满分款数必须由判定表算出');
+  const frontier = considered.find((item) => item.source.includes('FrontierMath'));
+  assert.equal(frontier.coverage, pair('frontiermath_tier_4_v2.csv'), 'FrontierMath 覆盖数必须与判定表一致');
+});
+
+test('覆盖率百分比不出现「100% 却低于 100%」这类自相矛盾', () => {
+  for (const item of coverage.benchmarks) {
+    const pct = Number(((item.matched / coverage.board_models) * 100).toFixed(1));
+    if (item.reason.includes('低于 70%')) {
+      assert.ok(pct < 70, `${item.file} 写着低于 70%，实算 ${pct}%`);
+      assert.ok(item.reason.includes(`${pct}%`), `${item.file} 应写一位小数的实算值 ${pct}%`);
+    }
+  }
+});
+
 test('判定表不进任何计分字段', () => {
   assert.equal(coverage.source.counted_in_capability, false);
   const epochFields = facts.fields.filter((field) => field.source_id === 'epoch');

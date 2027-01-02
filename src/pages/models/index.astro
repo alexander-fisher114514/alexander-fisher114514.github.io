@@ -102,6 +102,18 @@ const fmt = (value: number | null | undefined, digits = 1) =>
     <p class="cb-note">
       这些数字来自不同来源、不同口径：Arena Elo 是人类偏好投票，AI 十项全能是实操任务单次运行，服务在线率是端点可用性。并排只为对照，不能相加、不能换算成同一标尺。
     </p>
+    <details class="mc-notes" style="margin-top:10px">
+      <summary>字段口径（每个数字指回上游字段）</summary>
+      <ul class="cb-note" style="margin:8px 0 0;padding-left:18px">
+        {facts.fields
+          .filter((field) => field.coverage > 0)
+          .map((field) => (
+            <li>
+              <strong>{field.label_zh}</strong>：{field.note_zh}（覆盖 {field.coverage}/{rows.length}）
+            </li>
+          ))}
+      </ul>
+    </details>
     {emptyFields.length > 0 && (
       <p class="cb-note">
         未采集：{emptyFields.map((field) => `${field.label_zh}（${field.missing_reason ?? '未注明原因'}）`).join('、')}。没有数据就不摆列，也不写 0。

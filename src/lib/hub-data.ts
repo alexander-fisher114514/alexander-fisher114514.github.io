@@ -455,7 +455,6 @@ export interface EpochCoverageDoc {
 export interface ExperimentalBoardRow {
   model_key: string;
   display_name: string;
-  capability_score: number;
   value: number;
   rank: number;
   tied: boolean;
@@ -682,7 +681,7 @@ export function getTickerSummary() {
     snapshotDate,
     changeCount: changes.length,
     verifiedPerkCount: evergreen.length + limited.length,
-    latestHeadline: changes[0]?.title || '主流模型多渠道定价与能力分基线已同步',
+    latestHeadline: changes[0]?.title || '主流模型多渠道定价与上游实测基线已同步',
   };
 }
 
@@ -758,8 +757,8 @@ export function getGlobalSearchIndex(): SearchEntry[] {
       keywords: '省钱套装 组合 推荐 起步',
     },
     {
-      title: '评测口径与归一化公式',
-      subtitle: '能力主榜固定标尺、LiveBench 七项实测与分项同源榜来源',
+      title: '评测口径与来源清单',
+      subtitle: '上游聚合口径、七项 LiveBench 实测的判分方式与缺测标注原则',
       category: '栏目',
       href: '/about/',
       keywords: '关于 口径 公式 方法论',

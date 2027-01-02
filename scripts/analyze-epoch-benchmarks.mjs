@@ -200,7 +200,7 @@ async function main() {
       reason = 'Epoch 转录的外部数据，许可随原始来源，不得按 CC BY 复用；只能外链';
     } else if (coverage < COVERAGE_MIN) {
       verdict = 'display_only';
-      reason = `覆盖 ${matched.length}/${boardNames.length} = ${Math.round(coverage * 100)}%，低于 70%`;
+      reason = `覆盖 ${matched.length}/${boardNames.length} = ${(coverage * 100).toFixed(1)}%，低于 70%`;
     } else if (ceilingShare > SATURATION_MAX) {
       verdict = 'saturated';
       reason = `命中 ${matched.length} 款里 ${Math.round(ceilingShare * 100)}% 已满分，分不出高下`;

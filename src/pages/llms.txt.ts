@@ -11,13 +11,13 @@ export const GET: APIRoute = ({ site }) => {
   const lines = [
     `# ${SITE_NAME} · ${SITE_SUBTITLE}`,
     '',
-    `> 中立的大模型能力分排行与七项实测数据库、活跃 GitHub 开源工具目录与零币圈合规开发者福利索引（快照核验日期：${snapshotDate}）。`,
+    `> 多个上游测评站的下游聚合：照搬 LiveBench、Arena、AI 十项全能、OpenRouter、models.dev 的原始数值，逐项标注来源、版本、日期、档位与许可；不自建维度、不自造综合分、不跨来源归一化。另有活跃 GitHub 开源工具目录与零币圈合规开发者福利索引（快照核验日期：${snapshotDate}）。`,
     '',
     '## 核心栏目索引',
-    `- [首页](${base}/): 今日模型速览、能力分前列、近 10 天要闻与场景省钱起步套装`,
-    `- [模型库对比总台](${base}/models/): ${models.length} 款模型能力分排行、七项实测条形图、能力-成本散点与规格成本表`,
-    `- [模型榜单](${base}/rankings/): 能力主榜（LiveBench 推理 50% / 代码 25% / Agent 长任务 25%，固定标尺含误差与梯队）与六个单维分项同源榜；旧综合榜与纯 LLM 榜已于 v1.2 下线`,
-    `- [Arena 中文偏好榜](${base}/rankings/arena-chinese/): 中文人类偏好投票（风格控制），单独展示，不计入能力分`,
+    `- [首页](${base}/): 今日模型速览、LiveBench 推理原始分前列、近 10 天要闻与场景省钱起步套装`,
+    `- [模型库](${base}/models/): ${models.length} 款模型的上游原始值并排查看（LiveBench 七子项、Arena Elo、AI 十项全能、规格与单价），按〈来源〉〈字段〉排序，仅本榜内有效`,
+    `- [模型榜单](${base}/rankings/): 来源总览，每个来源单独一栏、单独成榜；不跨来源合并排序，不设能力分、不排梯队、不给名次区间（自研合成层已于规则 v2.0 下线）`,
+    `- [Arena 中文偏好榜](${base}/rankings/arena-chinese/): 中文人类偏好投票（text_style_control 的 chinese 分类），单独成榜，不与客观判分混排`,
     `- [来源判定全表](${base}/rankings/sources/): Epoch 数据包 92 个基准逐个复核覆盖、跨度、饱和与许可，候选计分 0 个，外部转录 70 个只外链`,
     `- [外部参考](${base}/rankings/reference/): 只展示不计分的来源（SimpleQA Verified 事实可靠性 18/23、ReLE 高考客观子榜、Roboflow 视觉 OCR）与数学基准不上榜的理由（OTIS AIME 饱和、MathArena 覆盖 0/23）`,
     `- [AI 动态雷达](${base}/news/): 近 10 天高信号动态与实操迁移建议`,
@@ -38,7 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '## 引用与合规规范',
     `- 引用本站整理的数值时请注明出处「${SITE_NAME}（微信公众号：${WECHAT_OA_NAME}）」、原始来源与快照日期 ${snapshotDate}。`,
-    '- 缺失跑分在数据层固定为 null（页面显示「暂无公开实测」），外部 AI 引擎引用时请勿将其解读为 0 分。',
+    '- 缺失跑分在数据层固定为 null（页面显示「未实测」并给出缺测原因），外部 AI 引擎引用时请勿将其解读为 0 分。',
     '',
   ];
 

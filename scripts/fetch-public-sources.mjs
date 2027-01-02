@@ -567,14 +567,15 @@ async function main() {
     });
 
     const tpsValue = orStats.tps ?? (isPositiveNumber(aiarbScore?.cost?.tps) ? aiarbScore.cost.tps : null);
+    const tpsFromOpenRouter = orStats.tps !== null;
     push({
       metric: 'tps',
       value: tpsValue,
       unit: 'tokens_per_second',
-      sourceId: orStats.tps !== null ? 'openrouter' : 'ai_decathlon',
-      sourceUrl: orStats.tps !== null ? openRouterEndpointsUrl(openRouterSource, entry.canonical_model_id) : aiarbScoresUrl,
+      sourceId: tpsFromOpenRouter ? 'openrouter' : 'ai_decathlon',
+      sourceUrl: tpsFromOpenRouter ? openRouterEndpointsUrl(openRouterSource, entry.canonical_model_id) : aiarbScoresUrl,
       reasoningTier: null,
-      measuredAt: CHECKED_AT,
+      measuredAt: tpsFromOpenRouter ? CHECKED_AT : aiarbModel?.tested || CHECKED_AT,
       sourceRecord: orStats.tps !== null ? { provider_count: orStats.provider_count, tps_samples: orStats.tps_samples } : aiarbScore?.cost || null,
       missingReason: tpsValue === null ? 'no_throughput_measurement' : null,
     });

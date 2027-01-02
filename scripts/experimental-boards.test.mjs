@@ -84,6 +84,27 @@ test('missing models are named and absent from the ranking', () => {
   }
 });
 
+test('入榜范围写明，且有上游值但不在评测集内的模型被点名', () => {
+  const inScope = new Set(boardKeys);
+  for (const board of doc.boards) {
+    const range = board.caveats.find((line) => line.startsWith('入榜范围'));
+    assert.ok(range, `${board.board_id} 缺「入榜范围」说明`);
+    assert.ok(range.includes(`${boardKeys.length} 款`), '入榜范围必须写明评测集大小');
+
+    const expected = measurements.rows
+      .filter((row) => row.metric === 'aiarb_total' && !inScope.has(row.canonical_model_id))
+      .filter((row) => typeof row.source_record?.categories?.[board.category] === 'number')
+      .map((row) => displayName(row.canonical_model_id));
+    const line = board.caveats.find((item) => item.startsWith('另有'));
+    if (expected.length === 0) {
+      assert.equal(line, undefined, `${board.board_id} 没有集外模型，不应写「另有」`);
+    } else {
+      assert.ok(line, `${board.board_id} 有 ${expected.length} 款集外模型，必须点名`);
+      for (const name of expected) assert.ok(line.includes(name), `${board.board_id} 漏写 ${name}`);
+    }
+  }
+});
+
 test('rows carry only upstream value and board-local rank', () => {
   for (const board of doc.boards) {
     for (const row of board.rows) {

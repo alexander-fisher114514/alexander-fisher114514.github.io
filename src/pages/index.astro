@@ -16,6 +16,14 @@ const facts = getModelFacts();
 const byReasoning = getAllModels().filter((row) => row.values.livebench_reasoning !== null);
 
 // 三张速览卡：都按上游字段取值，不给综合分。
+// 同分并名次：名次取首次出现的位置，并列者标「=」，不靠名字先后拆开。
+const topReasoningRows = byReasoning.slice(0, 6).map((row) => {
+  const value = row.values.livebench_reasoning;
+  const first = byReasoning.findIndex((other) => other.values.livebench_reasoning === value);
+  const tied = byReasoning.filter((other) => other.values.livebench_reasoning === value).length > 1;
+  return { row, rank: first + 1, tied };
+});
+
 const topReasoning = byReasoning[0];
 const cheapest = [...byReasoning]
   .filter((row) => row.values.cost_per_task_usd !== null)
@@ -253,10 +261,10 @@ const homeJsonLd = [
       </div>
 
       <ol class="home-cap-list">
-        {byReasoning.slice(0, 6).map((row, idx) => (
+        {topReasoningRows.map(({ row, rank, tied }) => (
           <li>
             <a href={`/models/${row.slug}/`}>
-              <span class="home-cap-rank">#{idx + 1}</span>
+              <span class="home-cap-rank">{tied ? `#${rank}=` : `#${rank}`}</span>
               <span class="home-cap-name">{row.display_name}</span>
               <span class="home-cap-bar">
                 <span style={`width:${Math.min(row.values.livebench_reasoning ?? 0, 100)}%`}></span>

@@ -140,6 +140,35 @@ test('fact layer coverage numbers equal the actual counts', () => {
   }
 });
 
+test('每个字段的说明写清来源口径，本站折算必须明说', () => {
+  const field = (key) => factsDoc.fields.find((item) => item.key === key);
+  assert.match(field('cost_per_task_usd').note_zh, /本站折算/, '单任务成本是 api_usd ÷ tasks，必须标本站折算');
+  assert.match(field('arena_elo').note_zh, /text\/latest|overall/, 'Arena Elo 必须写明是哪一榜');
+  assert.match(field('arena_elo').note_zh, /风格控制/, 'Arena Elo 必须说明未做风格控制');
+  for (const item of factsDoc.fields) {
+    assert.ok(item.note_zh.length > 0, `${item.key} 缺字段说明`);
+  }
+});
+
+test('同一上游记录的日期必须一致，不拿抓取日冒充测试日', () => {
+  const rows = factsDoc.rows;
+  const meta = new Map();
+  for (const row of rows) {
+    for (const [key, value] of Object.entries(row.meta ?? {})) meta.set(`${row.model_key}|${key}`, value);
+  }
+  for (const row of rows) {
+    const tps = row.meta?.tps;
+    const total = row.meta?.aiarb_total;
+    if (!tps || !total) continue;
+    if (tps.source_url !== total.source_url) continue;
+    assert.equal(
+      tps.measured_at,
+      total.measured_at,
+      `${row.model_key}: 吞吐与总分同出 AI 十项全能一条记录，日期必须相同`,
+    );
+  }
+});
+
 test('a model with no measurement stays null instead of being filled', () => {
   const missing = factsDoc.rows.filter((row) => row.values.livebench_reasoning === null);
   assert.ok(missing.length > 0, 'catalog should keep some models without LiveBench');

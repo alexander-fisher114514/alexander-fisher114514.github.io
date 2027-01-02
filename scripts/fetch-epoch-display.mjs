@@ -123,11 +123,11 @@ async function main() {
       metric: 'Best score (across scorers)',
       grader_note:
         '判分由官方 GPT-4.1 autorater 按官方提示给出，属模型判分而非纯规则判分；Epoch 在官方提示上加了「不要弃答」的指令，因此数值与 Kaggle 官方榜不可直接比较。',
-      coverage_note: 'Epoch 数据包 128 行模型版本，本页只列与能力主榜严格同名的 18 款。',
+      coverage_note: 'Epoch 数据包 128 行模型版本，本页只列与「有 LiveBench 实测的 23 款」严格同名的 18 款。',
       caveats: [
         '来源每款只跑一次，误差取数据集 stderr 字段，本页不补算。',
         'autorater 判分，不是纯规则客观判分；同一题集在 Kaggle 官方榜与 Epoch 的数值不可互换。',
-        '档位取 Model version 后缀（max / xhigh / high），与能力主榜的「最高可用档」需逐条核对。',
+        '档位取 Model version 后缀（max / xhigh / high），与 LiveBench 实测档位需逐条核对。',
       ],
       rows: factualityRows.map((row) => ({
         model_version: row['Model version'],

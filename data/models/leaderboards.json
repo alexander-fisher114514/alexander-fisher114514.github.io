@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:22:48.958Z",
+  "generated_at": "2027-01-02T12:03:45.920Z",
   "checked_at": "2026-12-29",
   "citations": {
     "epoch_ai": {
@@ -49,12 +49,14 @@
       "value": 88.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -68,12 +70,14 @@
       "value": 90.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -87,12 +91,14 @@
       "value": 74.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -106,12 +112,14 @@
       "value": 86.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -125,12 +133,14 @@
       "value": 84.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -216,7 +226,7 @@
       "reasoning_tier": "xhigh",
       "value": 84,
       "unit": "score_0_100",
-      "rank": 2,
+      "rank": 3,
       "published_at": "2026-11-18",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -290,12 +300,14 @@
       "value": 77.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -309,12 +321,14 @@
       "value": 90.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -328,12 +342,14 @@
       "value": 63.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -347,12 +363,14 @@
       "value": 90.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -366,12 +384,14 @@
       "value": 83.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -384,7 +404,7 @@
       "reasoning_tier": "xhigh",
       "value": 74.3,
       "unit": "score_0_100",
-      "rank": 4,
+      "rank": 6,
       "published_at": "2026-11-18",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -458,12 +478,14 @@
       "value": 77.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -477,12 +499,14 @@
       "value": 88.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -496,12 +520,14 @@
       "value": 55.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -515,12 +541,14 @@
       "value": 79.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -534,12 +562,14 @@
       "value": 81,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -552,7 +582,7 @@
       "reasoning_tier": "xhigh",
       "value": 45,
       "unit": "score_0_100",
-      "rank": 15,
+      "rank": 17,
       "published_at": "2026-11-04",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -577,7 +607,7 @@
       "reasoning_tier": "xhigh",
       "value": 77,
       "unit": "score_0_100",
-      "rank": 3,
+      "rank": 4,
       "published_at": "2026-12-05",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -651,12 +681,14 @@
       "value": 88.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -670,12 +702,14 @@
       "value": 92.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -689,12 +723,14 @@
       "value": 80,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -708,12 +744,14 @@
       "value": 93.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -727,12 +765,14 @@
       "value": 83.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -771,12 +811,14 @@
       "value": 79.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -790,12 +832,14 @@
       "value": 92.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -809,12 +853,14 @@
       "value": 72.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -828,12 +874,14 @@
       "value": 88.9,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -847,12 +895,14 @@
       "value": 84.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -865,7 +915,7 @@
       "reasoning_tier": "xhigh",
       "value": 62.9,
       "unit": "score_0_100",
-      "rank": 10,
+      "rank": 12,
       "published_at": "2026-11-04",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -939,12 +989,14 @@
       "value": 88.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -958,12 +1010,14 @@
       "value": 89.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -977,12 +1031,14 @@
       "value": 75.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -996,12 +1052,14 @@
       "value": 86.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -1015,12 +1073,14 @@
       "value": 84.9,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -1059,12 +1119,14 @@
       "value": 68.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -1078,12 +1140,14 @@
       "value": 91.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -1097,12 +1161,14 @@
       "value": 62.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -1116,12 +1182,14 @@
       "value": 88,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -1135,12 +1203,14 @@
       "value": 81.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -1153,7 +1223,7 @@
       "reasoning_tier": "xhigh",
       "value": 57.3,
       "unit": "score_0_100",
-      "rank": 12,
+      "rank": 14,
       "published_at": "2026-11-04",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -1227,12 +1297,14 @@
       "value": 68.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -1246,12 +1318,14 @@
       "value": 82.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -1265,12 +1339,14 @@
       "value": 47.9,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -1284,12 +1360,14 @@
       "value": 84.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -1303,12 +1381,14 @@
       "value": 79.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -1321,7 +1401,7 @@
       "reasoning_tier": "xhigh",
       "value": 40.7,
       "unit": "score_0_100",
-      "rank": 16,
+      "rank": 18,
       "published_at": "2026-11-04",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -1372,12 +1452,14 @@
       "value": 79.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -1391,12 +1473,14 @@
       "value": 88.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -1410,12 +1494,14 @@
       "value": 82.9,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -1429,12 +1515,14 @@
       "value": 94.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -1448,12 +1536,14 @@
       "value": 86.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -1466,7 +1556,7 @@
       "reasoning_tier": "xhigh",
       "value": 68.5,
       "unit": "score_0_100",
-      "rank": 7,
+      "rank": 9,
       "published_at": "2026-11-18",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -1540,12 +1630,14 @@
       "value": 79,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -1559,12 +1651,14 @@
       "value": 89.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -1578,12 +1672,14 @@
       "value": 82.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -1597,12 +1693,14 @@
       "value": 94.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -1616,12 +1714,14 @@
       "value": 81.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -1634,7 +1734,7 @@
       "reasoning_tier": "xhigh",
       "value": 70.6,
       "unit": "score_0_100",
-      "rank": 5,
+      "rank": 7,
       "published_at": "2026-11-19",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -1708,12 +1808,14 @@
       "value": 83.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -1727,12 +1829,14 @@
       "value": 90.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -1746,12 +1850,14 @@
       "value": 71.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -1765,12 +1871,14 @@
       "value": 92.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -1784,12 +1892,14 @@
       "value": 80.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -1802,7 +1912,7 @@
       "reasoning_tier": "high",
       "value": 59.4,
       "unit": "score_0_100",
-      "rank": 11,
+      "rank": 13,
       "published_at": "2026-11-13",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -1876,12 +1986,14 @@
       "value": 68.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -1895,12 +2007,14 @@
       "value": 88.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -1914,12 +2028,14 @@
       "value": 61.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -1933,12 +2049,14 @@
       "value": 86.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -1952,12 +2070,14 @@
       "value": 77.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -1970,7 +2090,7 @@
       "reasoning_tier": "xhigh",
       "value": 56.6,
       "unit": "score_0_100",
-      "rank": 13,
+      "rank": 15,
       "published_at": "2026-11-13",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -2067,12 +2187,14 @@
       "value": 67.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -2086,12 +2208,14 @@
       "value": 91.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -2105,12 +2229,14 @@
       "value": 45.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -2124,12 +2250,14 @@
       "value": 82.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -2143,12 +2271,14 @@
       "value": 77.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -2161,7 +2291,7 @@
       "reasoning_tier": "max",
       "value": 46.5,
       "unit": "score_0_100",
-      "rank": 14,
+      "rank": 16,
       "published_at": "2026-12-15",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -2203,6 +2333,111 @@
       }
     },
     {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_coding",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 71.8,
+      "unit": "score_0_100",
+      "rank": null,
+      "published_at": "20261216",
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "release": "20261216",
+        "column": "coding"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_reasoning",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 90.1,
+      "unit": "score_0_100",
+      "rank": null,
+      "published_at": "20261216",
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "release": "20261216",
+        "column": "reasoning"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_long_agentic",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 38.7,
+      "unit": "score_0_100",
+      "rank": null,
+      "published_at": "20261216",
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "release": "20261216",
+        "column": "long_agentic"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_research",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 92.6,
+      "unit": "score_0_100",
+      "rank": null,
+      "published_at": "20261216",
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "release": "20261216",
+        "column": "research"
+      }
+    },
+    {
+      "source_id": "livebench",
+      "board": "livebench-2.0",
+      "metric": "livebench_design",
+      "model_name_raw": "kimi-k3.2-flash",
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
+      "reasoning_tier": null,
+      "value": 75.2,
+      "unit": "score_0_100",
+      "rank": null,
+      "published_at": "20261216",
+      "leaderboard_publish_date": null,
+      "same_date_comparison_required": false,
+      "source_url": "https://livebench.ai/data/20261216/table.csv",
+      "is_fixture_example": false,
+      "missing_reason": null,
+      "metadata": {
+        "release": "20261216",
+        "column": "design"
+      }
+    },
+    {
       "source_id": "arena_ai",
       "board": "arena-text-overall",
       "metric": "arena_elo",
@@ -2237,12 +2472,14 @@
       "value": 51,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -2256,12 +2493,14 @@
       "value": 91.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -2275,12 +2514,14 @@
       "value": 38.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -2294,12 +2535,14 @@
       "value": 82.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -2313,12 +2556,14 @@
       "value": 76.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -2331,7 +2576,7 @@
       "reasoning_tier": "max",
       "value": 37.7,
       "unit": "score_0_100",
-      "rank": 18,
+      "rank": 20,
       "published_at": "2026-11-15",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -2357,12 +2602,14 @@
       "value": 47.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -2376,12 +2623,14 @@
       "value": 92.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -2395,12 +2644,14 @@
       "value": 46.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -2414,12 +2665,14 @@
       "value": 84.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -2433,12 +2686,14 @@
       "value": 79.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -2451,7 +2706,7 @@
       "reasoning_tier": "xhigh",
       "value": 27.1,
       "unit": "score_0_100",
-      "rank": 23,
+      "rank": 25,
       "published_at": "2026-11-15",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -2500,12 +2755,14 @@
       "value": 60.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -2519,12 +2776,14 @@
       "value": 85.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -2538,12 +2797,14 @@
       "value": 41.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -2557,12 +2818,14 @@
       "value": 86,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -2576,12 +2839,14 @@
       "value": 75.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -2594,7 +2859,7 @@
       "reasoning_tier": "high",
       "value": 27.1,
       "unit": "score_0_100",
-      "rank": 23,
+      "rank": 25,
       "published_at": "2026-11-22",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -2607,7 +2872,7 @@
         "agent": "ZCode",
         "done_tasks": 13,
         "cost_api_usd": null,
-        "cost_tps": 67.5
+        "cost_tps": 67.7
       }
     },
     {
@@ -2643,12 +2908,14 @@
       "value": 60.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -2662,12 +2929,14 @@
       "value": 85.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -2681,12 +2950,14 @@
       "value": 50.9,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -2700,12 +2971,14 @@
       "value": 86.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -2719,12 +2992,14 @@
       "value": 78,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -2737,7 +3012,7 @@
       "reasoning_tier": "high",
       "value": 37.9,
       "unit": "score_0_100",
-      "rank": 17,
+      "rank": 19,
       "published_at": "2026-12-03",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -2788,12 +3063,14 @@
       "value": 56,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -2807,12 +3084,14 @@
       "value": 85.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -2826,12 +3105,14 @@
       "value": 24.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -2845,12 +3126,14 @@
       "value": 80.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -2864,12 +3147,14 @@
       "value": 80.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -2882,7 +3167,7 @@
       "reasoning_tier": "high",
       "value": 27,
       "unit": "score_0_100",
-      "rank": 25,
+      "rank": 27,
       "published_at": "2026-12-06",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -2931,12 +3216,14 @@
       "value": 56.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -2950,12 +3237,14 @@
       "value": 90.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -2969,12 +3258,14 @@
       "value": 40.1,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -2988,12 +3279,14 @@
       "value": 90.9,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -3007,12 +3300,14 @@
       "value": 70.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -3050,7 +3345,7 @@
       "reasoning_tier": "high",
       "value": 27,
       "unit": "score_0_100",
-      "rank": 25,
+      "rank": 27,
       "published_at": "2026-11-13",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -3098,7 +3393,7 @@
       "reasoning_tier": "max",
       "value": 28.2,
       "unit": "score_0_100",
-      "rank": 22,
+      "rank": 24,
       "published_at": "2026-12-01",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -3149,12 +3444,14 @@
       "value": 42,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -3168,12 +3465,14 @@
       "value": 79.6,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -3187,12 +3486,14 @@
       "value": 36.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -3206,12 +3507,14 @@
       "value": 84.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -3225,12 +3528,14 @@
       "value": 73.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -3243,7 +3548,7 @@
       "reasoning_tier": "high",
       "value": 16.6,
       "unit": "score_0_100",
-      "rank": 31,
+      "rank": 33,
       "published_at": "2026-11-12",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -3317,12 +3622,14 @@
       "value": 50.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -3336,12 +3643,14 @@
       "value": 82.7,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -3355,12 +3664,14 @@
       "value": 45.3,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -3374,12 +3685,14 @@
       "value": 89.5,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -3393,12 +3706,14 @@
       "value": 75.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -3411,7 +3726,7 @@
       "reasoning_tier": "xhigh",
       "value": 21.7,
       "unit": "score_0_100",
-      "rank": 30,
+      "rank": 32,
       "published_at": "2026-11-16",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -3459,7 +3774,7 @@
       "reasoning_tier": "high",
       "value": 23,
       "unit": "score_0_100",
-      "rank": 28,
+      "rank": 30,
       "published_at": "2026-11-16",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -3510,12 +3825,14 @@
       "value": 73.8,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "coding"
       }
     },
@@ -3529,12 +3846,14 @@
       "value": 90.2,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "reasoning"
       }
     },
@@ -3548,12 +3867,14 @@
       "value": 72,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "long_agentic"
       }
     },
@@ -3567,12 +3888,14 @@
       "value": 91.4,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "research"
       }
     },
@@ -3586,12 +3909,14 @@
       "value": 76,
       "unit": "score_0_100",
       "rank": null,
+      "published_at": "20261216",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
       "source_url": "https://livebench.ai/data/20261216/table.csv",
       "is_fixture_example": false,
       "missing_reason": null,
       "metadata": {
+        "release": "20261216",
         "column": "design"
       }
     },
@@ -3604,7 +3929,7 @@
       "reasoning_tier": "xhigh",
       "value": 67.5,
       "unit": "score_0_100",
-      "rank": 9,
+      "rank": 11,
       "published_at": "2026-12-19",
       "leaderboard_publish_date": null,
       "same_date_comparison_required": false,
@@ -3618,101 +3943,6 @@
         "done_tasks": 13,
         "cost_api_usd": 180.4,
         "cost_tps": 368.9
-      }
-    },
-    {
-      "source_id": "livebench",
-      "board": "livebench-2.0",
-      "metric": "livebench_coding",
-      "model_name_raw": "kimi-k3.2-flash",
-      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-      "reasoning_tier": null,
-      "value": 71.8,
-      "unit": "score_0_100",
-      "rank": null,
-      "leaderboard_publish_date": null,
-      "same_date_comparison_required": false,
-      "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "is_fixture_example": false,
-      "missing_reason": null,
-      "metadata": {
-        "column": "coding"
-      }
-    },
-    {
-      "source_id": "livebench",
-      "board": "livebench-2.0",
-      "metric": "livebench_reasoning",
-      "model_name_raw": "kimi-k3.2-flash",
-      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-      "reasoning_tier": null,
-      "value": 90.1,
-      "unit": "score_0_100",
-      "rank": null,
-      "leaderboard_publish_date": null,
-      "same_date_comparison_required": false,
-      "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "is_fixture_example": false,
-      "missing_reason": null,
-      "metadata": {
-        "column": "reasoning"
-      }
-    },
-    {
-      "source_id": "livebench",
-      "board": "livebench-2.0",
-      "metric": "livebench_long_agentic",
-      "model_name_raw": "kimi-k3.2-flash",
-      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-      "reasoning_tier": null,
-      "value": 38.7,
-      "unit": "score_0_100",
-      "rank": null,
-      "leaderboard_publish_date": null,
-      "same_date_comparison_required": false,
-      "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "is_fixture_example": false,
-      "missing_reason": null,
-      "metadata": {
-        "column": "long_agentic"
-      }
-    },
-    {
-      "source_id": "livebench",
-      "board": "livebench-2.0",
-      "metric": "livebench_research",
-      "model_name_raw": "kimi-k3.2-flash",
-      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-      "reasoning_tier": null,
-      "value": 92.6,
-      "unit": "score_0_100",
-      "rank": null,
-      "leaderboard_publish_date": null,
-      "same_date_comparison_required": false,
-      "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "is_fixture_example": false,
-      "missing_reason": null,
-      "metadata": {
-        "column": "research"
-      }
-    },
-    {
-      "source_id": "livebench",
-      "board": "livebench-2.0",
-      "metric": "livebench_design",
-      "model_name_raw": "kimi-k3.2-flash",
-      "canonical_model_id": "moonshotai/kimi-k3.2-flash",
-      "reasoning_tier": null,
-      "value": 75.2,
-      "unit": "score_0_100",
-      "rank": null,
-      "leaderboard_publish_date": null,
-      "same_date_comparison_required": false,
-      "source_url": "https://livebench.ai/data/20261216/table.csv",
-      "is_fixture_example": false,
-      "missing_reason": null,
-      "metadata": {
-        "column": "design"
       }
     }
   ]

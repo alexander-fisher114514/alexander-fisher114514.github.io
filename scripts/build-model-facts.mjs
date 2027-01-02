@@ -17,12 +17,12 @@ const FIELDS = [
   { key: 'livebench_design', label_zh: '设计交付', source_id: 'livebench', unit: 'score_0_100', note_zh: '判分含视觉模型投票，非纯确定性' },
   { key: 'aa_intelligence_index', label_zh: 'AA 智能指数', source_id: 'artificial_analysis', unit: 'index', note_zh: 'Artificial Analysis 自有合成分，原值照搬' },
   { key: 'aa_coding_index', label_zh: 'AA 编码指数', source_id: 'artificial_analysis', unit: 'index', note_zh: 'Artificial Analysis 自有合成分，原值照搬' },
-  { key: 'arena_elo', label_zh: 'Arena Elo', source_id: 'arena_ai', unit: 'elo', note_zh: '人类偏好投票分，含票数与区间' },
+  { key: 'arena_elo', label_zh: 'Arena Elo', source_id: 'arena_ai', unit: 'elo', note_zh: 'Arena text/latest 总榜（overall，未做风格控制），上游原值四舍五入到整数' },
   { key: 'aiarb_total', label_zh: 'AI 十项全能总分', source_id: 'ai_decathlon', unit: 'score_0_100', note_zh: '13 个实操任务，单次运行' },
   { key: 'uptime_pct', label_zh: '服务在线率', source_id: 'openrouter', unit: 'percent', note_zh: '近 1 天，OpenRouter 端点' },
-  { key: 'tps', label_zh: '吞吐', source_id: 'ai_decathlon', unit: 'tokens_per_second', note_zh: '' },
-  { key: 'ttft_ms', label_zh: '首字延迟', source_id: 'openrouter', unit: 'milliseconds', note_zh: '' },
-  { key: 'cost_per_task_usd', label_zh: '单任务成本', source_id: 'ai_decathlon', unit: 'usd_per_task', note_zh: '按十项全能任务口径折算' },
+  { key: 'tps', label_zh: '吞吐', source_id: 'ai_decathlon', unit: 'tokens_per_second', note_zh: 'AI 十项全能实测吞吐（tokens/s），日期取上游记录自身测试日' },
+  { key: 'ttft_ms', label_zh: '首字延迟', source_id: 'openrouter', unit: 'milliseconds', note_zh: 'OpenRouter 端点近 30 分钟延迟；当前全站无可用实测，一律留空' },
+  { key: 'cost_per_task_usd', label_zh: '单任务成本', source_id: 'ai_decathlon', unit: 'usd_per_task', note_zh: '本站折算：上游记录 api_usd ÷ tasks，非上游直接字段' },
 ];
 
 // LiveBench 表里只有子项列、没有独立 metric 的字段，从 livebench_reasoning 行的 source_record 取。

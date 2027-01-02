@@ -57,7 +57,7 @@ const payload = rows.map((row) => ({
       </select>
     </label>
     <label class="mcw-field">
-      <span>排序</span>
+      <span>排序（仅本榜内有效）</span>
       <select id="mcw-sort">
         {fields.map((field) => <option value={`sub:${field.key}`}>{field.label_zh}</option>)}
         <option value="cost">单任务成本（低到高）</option>
