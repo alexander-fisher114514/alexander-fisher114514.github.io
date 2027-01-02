@@ -206,6 +206,15 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 
 体检发现（均已记录，未擅自改数据）：主榜 3 个指标 29/29 全空（`ttft_ms`、`aa_intelligence_index`、`aa_coding_index`）；`reasoning_tier` 空 321/414 属设计使然，实测档位只认 `capability.source_tier`；MiniMax M4 在 Epoch 元数据里查不到，日期不得补写。
 
+### 第七批：雷达下线与分数单一化（2027-01-03 已完成，OpenHands 兼写兼验）
+
+- [x] 新增 `data/models/capability-visuals.json`（`pnpm data:visuals`）：LiveBench 同源七子项 + 规格成本原值 + 各子项中位参照；计分仍只三项。
+- [x] 首页、对比台、档案页改条形图 / 能力-成本散点 / 规格表；`[04]` 七项实测、`[05]` 规格与成本。
+- [x] 删除 `radar.ts`、`radar-samples.ts`、`radar-weights.json`、`radar-metrics.schema.json`、`weightedScore()` 与三套预设；`/models/` 改服务端渲染。
+- [x] 关于页公式改成与代码一致，删预设矩阵；`bundles.json` 里指向 `tab=radar` 的深链改走 `/models/`。
+- [x] 守卫测试：雷达资产不得回归、页面不得再出现预设加权分；`qa-a5` 增加「能力视觉数据与能力主榜同源」检查。
+- [x] 干净检出独立重算 + 构建，验收记录见 `docs/iterations/2027-01-03-radar-retired-acceptance.md`。
+
 ### 第六批：暂不开工
 
 多模态计分（唯一候选 MMMU-Pro 覆盖 9/23）、雷达图重新启用（须先凑齐五根合格轴）、三个全空指标的补数。
