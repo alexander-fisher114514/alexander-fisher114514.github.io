@@ -958,7 +958,7 @@ export function getTickerSummary() {
     snapshotDate,
     changeCount: changes.length,
     verifiedPerkCount: evergreen.length + limited.length,
-    latestHeadline: changes[0]?.title || '主流模型多渠道定价与七维能力基线已同步',
+    latestHeadline: changes[0]?.title || '主流模型多渠道定价与能力分基线已同步',
   };
 }
 
@@ -1035,7 +1035,7 @@ export function getGlobalSearchIndex(): SearchEntry[] {
     },
     {
       title: '评测口径与归一化公式',
-      subtitle: '七维能力指标来源、P5–P95 分位与能力主榜固定标尺',
+      subtitle: '能力主榜固定标尺、LiveBench 七项实测与分项同源榜来源',
       category: '栏目',
       href: '/about/',
       keywords: '关于 口径 公式 方法论',

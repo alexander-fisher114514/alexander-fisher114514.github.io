@@ -181,8 +181,8 @@ const CHANNEL_TYPE_LABELS = {
 ---
 
 <BaseLayout
-  title={`${model.display_name} 七维能力详评与多渠道 API 比价 | ${SITE_NAME}`}
-  description={`${model.provider} ${model.display_name}：${model.positioning.summary_one_liner} 查看七维能力分位得分、同档位均线对比、避雷边界与多渠道调用成本。`}
+  title={`${model.display_name} 能力分与七项实测、多渠道 API 比价 | ${SITE_NAME}`}
+  description={`${model.provider} ${model.display_name}：${model.positioning.summary_one_liner} 查看能力分与 LiveBench 七项实测、误差与名次区间、避雷边界与多渠道调用成本。`}
   canonicalPath={`/models/${model.slug}/`}
   activeNav="models"
   lastVerifiedAt={model.last_verified_at}
@@ -387,7 +387,7 @@ const CHANNEL_TYPE_LABELS = {
           </a>
         )}
         <a class="btn" href={`/models/?tab=score&compare=${compareTargetSlugs}`}>
-          <span>加入七维雷达横比</span>
+          <span>查看能力分横比</span>
           <Fragment set:html={svgIcon('arrow', 15)} />
         </a>
         <a class="md-anchor-all" href="#channels-section">

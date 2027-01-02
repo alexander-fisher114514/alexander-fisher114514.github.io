@@ -276,9 +276,9 @@ function logoFor(provider: string | null): string {
 
     <div class="rk-formula-grid">
       <div class="rk-formula-card">
-        <h3>① 单维归一化（七维，P5–P95 → 10–99）</h3>
+        <h3>① 分项同源榜的单维归一化（P5–P95 → 10–99）</h3>
         <p>推理 / 代码 / Agent 长任务（LiveBench 三项）· Arena 偏好（Arena.ai Elo）· 多模态（暂无数据）· 速度（0.4×首字延迟分 + 0.6×吞吐分）· 性价比（单任务成本取对数）：同批模型按 P5–P95 分位映射到 10–99，缺失保持 <code>null</code>，绝不补 0。</p>
-        <p>这是<b>同侪相对</b>尺子，只用于单维排序与雷达图形；能力主榜用的是另一套<b>绝对</b>固定标尺，两者不要混读。</p>
+        <p>这是<b>同侪相对</b>尺子，只用于分项同源榜的单维排序；能力主榜用的是另一套<b>绝对</b>固定标尺，两者不要混读，页面上任何「能力分」都不取这里的值。</p>
       </div>
       <div class="rk-formula-card">
         <h3>② API + 官方订阅双轨性价比</h3>
