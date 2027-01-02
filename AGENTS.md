@@ -276,6 +276,7 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 新增守卫测试 `scripts/aggregator-guard.test.mjs`：合成层文件不得回归、页面不得出现肯定式旧口径文案、数据层不得出现合成分字段、`package.json` 不得残留 `data:capability` 之类命令。
 - [x] `npm run test` 纳入事实层与守卫测试；`npm run build` 先跑 `qa-a5` 再 `astro build`；`data:refresh` 改为 `fetch → facts → arena → epoch → coverage → experimental`。
 - [x] 快照日期改读 `data/models/measurements.json` 的 `checked_at`，不再依赖已删除的 `rankings.json`，仍禁止写死日期。
+- [x] 干净检出独立重算 + 构建，验收记录见 `docs/iterations/2027-01-03-v2-aggregator-acceptance.md`。
 
 ### 第六批：暂不开工
 
