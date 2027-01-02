@@ -58,14 +58,11 @@ export const NORMALIZATION_DIMENSIONS = [
   'speed',
   'value',
 ];
-export const PRESET_IDS = ['balanced', 'coding', 'writing'];
 
 /** Radar axes: every normalization dimension is drawn. */
-export const RADAR_AXIS_DIMENSIONS = [...NORMALIZATION_DIMENSIONS];
 
 export const SCHEMA_FILES = {
   model_card: 'model-card.schema.json',
-  radar_metrics: 'radar-metrics.schema.json',
   tool_item: 'tool-item.schema.json',
   perk_item: 'perk-item.schema.json',
   news_item: 'news-item.schema.json',

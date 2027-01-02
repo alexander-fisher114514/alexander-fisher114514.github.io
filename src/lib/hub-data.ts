@@ -144,37 +144,6 @@ export interface ModelCard {
   }[];
 }
 
-export interface RadarAxisSpec {
-  key: DimensionKey;
-  label_zh: string;
-  direction: 'higher_is_better';
-  omit_for_text_only: boolean;
-  description: string;
-  /** Index into DIMENSION_KEYS this radar axis reads from. */
-  dim_index: number;
-}
-
-export interface RadarExcludedAxis {
-  key: DimensionKey;
-  label_zh: string;
-  reason: string;
-}
-
-export interface RadarPresetSpec {
-  id: string;
-  label_zh: string;
-  weights: Record<DimensionKey, number>;
-}
-
-export interface RadarWeightsDoc {
-  version: string;
-  normalization_method: string;
-  axes: RadarAxisSpec[];
-  presets: RadarPresetSpec[];
-  /** Dimensions tracked but not drawn as radar axes (currently empty). */
-  excluded_axes?: RadarExcludedAxis[];
-}
-
 export interface NewsItem {
   is_fixture_example?: boolean;
   id: string;
@@ -325,10 +294,6 @@ export function getAllModels(): ModelCard[] {
 
 export function getModelBySlug(slug: string): ModelCard | undefined {
   return getAllModels().find((m) => m.slug === slug);
-}
-
-export function getRadarWeights(): RadarWeightsDoc {
-  return readJsonSync<RadarWeightsDoc>('data/models/radar-weights.json');
 }
 
 export interface RankingValueInfo {
@@ -715,6 +680,70 @@ export interface EpochCoverageDoc {
   board_models: number;
   tally: Record<string, number>;
   benchmarks: EpochCoverageBenchmark[];
+}
+
+export interface CapabilitySubitem {
+  key: string;
+  label_zh: string;
+  metric: string;
+  raw_field: string;
+  counted: boolean;
+  weight: number;
+  lower: number | null;
+  upper: number | null;
+  sample_n: number | null;
+  grading: string;
+  grading_zh: string;
+}
+
+export interface CapabilityVisualRow {
+  model_key: string;
+  display_name: string;
+  status: string;
+  tier: string | null;
+  tier_release: string | null;
+  measured_at: string | null;
+  source_url: string | null;
+  capability_score: number | null;
+  variance: number | null;
+  standard_error: number | null;
+  rank: number | null;
+  rank_low: number | null;
+  rank_high: number | null;
+  provisional_reasons: string[];
+  subitems: Record<string, { raw: number | null; score: number | null; standard_error: number | null }>;
+  specs: {
+    ttft_ms: number | null;
+    tps: number | null;
+    context_window: number | null;
+    input_per_mtok: number | null;
+    output_per_mtok: number | null;
+    cost_per_task_usd: number | null;
+  };
+}
+
+export interface CapabilityVisualsDoc {
+  schema_version: number;
+  generated_at: string;
+  rule_version: string;
+  source: { id: string; name: string; release: string; table_url: string; license: string };
+  scoring: {
+    method: string;
+    note_zh: string;
+    dimensions: { key: string; label_zh: string; lower: number; upper: number; weight: number; n: number }[];
+    tier_threshold: number;
+    simulation: { seed: number; iterations: number; low_quantile: number; high_quantile: number };
+  };
+  subitems: CapabilitySubitem[];
+  median: Record<string, number | null>;
+  excluded_text: string;
+  multimodal_covered: number;
+  rows: CapabilityVisualRow[];
+  pending: CapabilityVisualRow[];
+}
+
+export function getCapabilityVisuals(): CapabilityVisualsDoc {
+  return readJsonSync<CapabilityVisualsDoc>('data/models/capability-visuals.json');
 }
 
 export function getEpochCoverage(): EpochCoverageDoc {

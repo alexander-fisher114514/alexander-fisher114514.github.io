@@ -5,7 +5,6 @@ import {
   CARDS_DIR,
   DATA_DIR,
   NORMALIZATION_DIMENSIONS,
-  PRESET_IDS,
   ROOT,
   loadSources,
   readJson,
@@ -567,7 +566,7 @@ export async function buildModelCards() {
   for (const card of draftCards) {
     await writeJson(path.join(CARDS_DIR, `${card.slug}.json`), card);
   }
-  console.info(`data:cards OK cards=${draftCards.length} presets=${PRESET_IDS.length} dims=${NORMALIZATION_DIMENSIONS.length}`);
+  console.info(`data:cards OK cards=${draftCards.length} dims=${NORMALIZATION_DIMENSIONS.length}`);
   return draftCards;
 }
 

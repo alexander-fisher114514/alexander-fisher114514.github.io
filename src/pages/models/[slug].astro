@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CapabilityBars from '../../components/CapabilityBars.astro';
 import '../../styles/models.css';
 import '../../styles/model-detail.css';
 import '../../styles/rankings.css';
@@ -15,13 +16,12 @@ import {
   getAllModels,
   getAllNews,
   getAllTools,
-  getRadarWeights,
+  getCapabilityVisuals,
   getRankingRow,
   getSubscriptions,
   resolveOutboundAction,
   type ModelCard,
 } from '../../lib/hub-data';
-import { axisIndexes, radarPoint, radarShape } from '../../lib/radar';
 import { getLive2dModel, getLive2dTextureHref } from '../../lib/live2d';
 import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../../lib/icons';
 
@@ -41,15 +41,15 @@ const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.gi
 const allModels = getAllModels();
 const allTools = getAllTools();
 const allNews = getAllNews();
-const radarWeights = getRadarWeights();
+const visuals = getCapabilityVisuals();
+const visualRow =
+  visuals.rows.find((row) => row.model_key === model.canonical_model_id) ??
+  visuals.pending.find((row) => row.model_key === model.canonical_model_id) ??
+  null;
 
 const primaryVariant = model.variants[0];
 const live2dModel = getLive2dModel(model.slug);
 const live2dTextureHref = live2dModel ? getLive2dTextureHref(live2dModel) : null;
-const validDimsCount = countValidDimensions(model);
-const peerAvgDims = computePeerAverageDims(model);
-const modelDims = DIMENSION_KEYS.map((k) => model.dimensions[k]?.score ?? null);
-
 // New three-view rankings + API/official-subscription dual-track value (data/models/rankings.json)
 const ranking = getRankingRow(model.canonical_model_id);
 const subsDoc = getSubscriptions();
@@ -63,25 +63,22 @@ const fmtSubPrice = (currency: string | null, price: number | null, usdEquiv: nu
 const subPaidPlans = sub?.paid_plans ?? [];
 const subCheapest = subPaidPlans[0] ?? null;
 
-// Build server-rendered SVG geometry for Slot [04] (Model vs Peer Average Baseline)
-const radarAxes = axisIndexes(true);
-const modelGeom = radarShape(modelDims, radarAxes);
-const peerGeom = radarShape(peerAvgDims, radarAxes);
-// Pending (null) dimensions get no vertex at all: the outline breaks there and
-// the labels/tooltips/legend say 「待测」 instead of plotting a 0 at the center.
-const modelPendingVertices = modelGeom.vertices.filter((v) => v.pending);
-const modelPendingLabels = modelPendingVertices.map((v) => radarWeights.axes[v.axis].label_zh);
-const hasModelShape = modelGeom.vertices.some((v) => !v.pending);
-const hasPeerShape = peerGeom.vertices.some((v) => !v.pending);
-const analysisAxes = [...radarWeights.axes];
-const labelMeta = radarAxes.map((_, pos) => {
-  const angle = (pos * 2 * Math.PI) / radarAxes.length;
-  const sx = Math.sin(angle);
-  const r = Math.abs(sx) > 0.22 ? 146 : 151;
-  const [x, y] = radarPoint(pos, radarAxes.length, r);
-  const anchor = sx > 0.22 ? 'start' : sx < -0.22 ? 'end' : 'middle';
-  return { x, y, anchor };
-});
+const specs = visualRow?.specs ?? null;
+const specRows = [
+  { label: '首字延迟 TTFT', value: specs?.ttft_ms != null ? `${Math.round(specs.ttft_ms)} ms` : '未实测' },
+  { label: '吞吐 TPS', value: specs?.tps != null ? `${specs.tps.toFixed(1)} tok/s` : '未实测' },
+  { label: '上下文窗口', value: specs?.context_window != null ? formatContextWindow(specs.context_window) : '未注明' },
+  {
+    label: '输入 / 输出单价',
+    value:
+      specs?.input_per_mtok != null && specs.output_per_mtok != null
+        ? `$${specs.input_per_mtok} / $${specs.output_per_mtok} 每百万 token`
+        : '未注明',
+  },
+  { label: '单任务成本', value: specs?.cost_per_task_usd != null ? `$${specs.cost_per_task_usd.toFixed(2)}` : '未实测' },
+];
+const capabilityScore = visualRow?.capability_score ?? null;
+const capabilityRank = visualRow?.rank ?? null;
 
 // Slot [03] Best Channel Selection (prefer official or lowest-cost verified channel)
 const pricedChannels = model.channels.filter(
@@ -389,7 +386,7 @@ const CHANNEL_TYPE_LABELS = {
             <Fragment set:html={svgIcon('up', 15)} />
           </a>
         )}
-        <a class="btn" href={`/models/?tab=radar&compare=${compareTargetSlugs}`}>
+        <a class="btn" href={`/models/?tab=score&compare=${compareTargetSlugs}`}>
           <span>加入七维雷达横比</span>
           <Fragment set:html={svgIcon('arrow', 15)} />
         </a>
@@ -402,129 +399,30 @@ const CHANNEL_TYPE_LABELS = {
 
   {live2dModel && <script is:inline defer src="/live2d/llm-live2d.js"></script>}
 
-  <!-- 中段 38% / 62% 双栏：插槽 [04] 独立雷达与三结论 + 插槽 [05] 七维能力逐项解析 -->
+  <!-- 中段：插槽 [04] 七项能力实测 + 插槽 [05] 规格与成本 -->
   <div class="md-mid-grid">
-    <!-- [04] 独立雷达（叠加同档位均线）与三结论 -->
-    <section class="panel md-radar-panel" data-slot="04" data-reveal>
+    <section class="panel md-capability-panel" data-slot="04" data-reveal data-capability-bars>
       <div class="mc-panel-head">
-        <h2><span class="mc-idx">[04]</span>独立能力画像 vs 同档均线</h2>
-        <span class="tag">{validDimsCount}/8 维实测</span>
+        <h2><span class="mc-idx">[04]</span>七项能力实测</h2>
+        <span class="tag">
+          {capabilityScore !== null && capabilityRank !== null
+            ? `能力分 ${capabilityScore.toFixed(1)} · 第 ${capabilityRank} 名`
+            : '暂定榜 · 不给总分与名次'}
+        </span>
       </div>
 
-      <div class="mc-plot-wrap" style="min-height:295px">
-        <svg
-          class="mc-radar-svg"
-          viewBox="-35 0 490 340"
-          role="img"
-          aria-label={`${model.display_name} 与同档位模型均线七维对比雷达图`}
-        >
-          <g stroke="#8292a2" fill="none" stroke-width="0.8">
-            {[1, 2, 3, 4, 5].map((step) => {
-              const r = Number((step * 26.6).toFixed(1));
-              const pts = radarAxes.map((_, pos) => radarPoint(pos, radarAxes.length, r).join(',')).join(' ');
-              return (
-                <polygon
-                  points={pts}
-                  stroke-opacity={step === 5 ? '0.6' : '0.32'}
-                  stroke-dasharray={step < 5 ? '2 3' : undefined}
-                />
-              );
-            })}
-            {radarAxes.map((_, pos) => {
-              const end = radarPoint(pos, radarAxes.length, 133);
-              return <line x1="210" y1="170" x2={end[0]} y2={end[1]} stroke-opacity="0.35" />;
-            })}
-          </g>
+      {visualRow ? (
+        <CapabilityBars
+          name={model.display_name}
+          subitems={visuals.subitems}
+          values={visualRow.subitems}
+          median={visuals.median}
+        />
+      ) : (
+        <p class="null-text">该模型不在 LiveBench {visuals.source.release} 版实测名单内，七项全部缺测。</p>
+      )}
 
-          <g fill="#e2e2e2" font-size="12.5" font-weight="500">
-            {radarWeights.axes.map((ax, pos) => (
-              <text
-                x={labelMeta[pos].x}
-                y={labelMeta[pos].y + 4}
-                text-anchor={labelMeta[pos].anchor}
-                data-axis={ax.key}
-                data-pending={modelGeom.vertices[pos]?.pending ? 'true' : undefined}
-              >
-                {ax.label_zh}
-                {modelGeom.vertices[pos]?.pending && (
-                  <tspan dx="3" fill="#8e99a8" font-size="9.5" font-weight="600">待测</tspan>
-                )}
-              </text>
-            ))}
-          </g>
-
-          <!-- 同档位均线参考轮廓（缺测处断开，不画到圆心） -->
-          {hasPeerShape && (
-            <g opacity="0.72">
-              {peerGeom.runs.map((run) =>
-                run.length > 1 ? (
-                  <polyline
-                    points={run.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke="#8e99a8"
-                    stroke-width="1.5"
-                    stroke-dasharray="4 3"
-                  />
-                ) : (
-                  <circle cx={run[0][0]} cy={run[0][1]} r="2" fill="#8e99a8" />
-                )
-              )}
-            </g>
-          )}
-
-          <!-- 当前模型轮廓（缺测处断开，不画到圆心；标签/悬浮标「待测」） -->
-          {hasModelShape && (
-            <g data-radar-model={model.slug} data-pending-count={modelPendingVertices.length}>
-              {modelGeom.closed && (
-                <polygon
-                  points={modelGeom.runs[0].map((p) => p.join(',')).join(' ')}
-                  fill="#8bb9ff"
-                  fill-opacity="0.2"
-                />
-              )}
-              {modelGeom.runs.map((run) =>
-                run.length > 1 ? (
-                  <polyline
-                    points={run.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke="#8bb9ff"
-                    stroke-width="2.5"
-                    stroke-linejoin="round"
-                  />
-                ) : (
-                  <circle cx={run[0][0]} cy={run[0][1]} r="3.4" fill="#8bb9ff" stroke="#0b0b0b" stroke-width="1" />
-                )
-              )}
-              {modelGeom.vertices
-                .filter((v) => !v.pending)
-                .map((v) => (
-                  <circle
-                    cx={v.point![0]}
-                    cy={v.point![1]}
-                    r="3.4"
-                    fill="#8bb9ff"
-                    stroke="#0b0b0b"
-                    stroke-width="1"
-                    data-axis={radarWeights.axes[v.axis].key}
-                  >
-                    <title>{`${radarWeights.axes[v.axis].label_zh}: ${v.value}`}</title>
-                  </circle>
-                ))}
-            </g>
-          )}
-        </svg>
-      </div>
-
-      <div class="md-radar-legend">
-        <span><i style="width:10px;height:10px;background:#8bb9ff;display:inline-block"></i>{model.display_name}</span>
-        <span><i style="width:12px;height:2px;background:#8e99a8;display:inline-block"></i>同档位模型均线</span>
-        {modelPendingVertices.length > 0 && (
-          <span class="md-radar-legend-pending" data-pending-count={modelPendingVertices.length} title={`待测维度：${modelPendingLabels.join('、')}（暂无公开实测，轮廓在该轴断开，不画到圆心，也不写成实测 0 分）`}>
-            <i style="width:9px;height:9px;border:1.4px solid #8bb9ff;border-radius:50%;display:inline-block"></i>
-            待测 {modelPendingVertices.length} 维（该轴断开，不补 0 分）
-          </span>
-        )}
-      </div>
+      <p class="cb-note">{visuals.excluded_text}</p>
 
       <div class="md-verdict-list">
         <div class="md-verdict-item">
@@ -550,51 +448,34 @@ const CHANNEL_TYPE_LABELS = {
       </div>
     </section>
 
-    <!-- [05] 七维能力逐项解析 -->
-    <section class="panel md-analysis-panel" data-slot="05" data-reveal>
+    <section class="panel md-analysis-panel" data-slot="05" data-reveal data-spec-table>
       <div class="mc-panel-head">
-        <h2><span class="mc-idx">[05]</span>七维能力逐项解析</h2>
-        <small style="font:11.5px var(--mono);color:var(--muted)">P5–P95 归一化满分 100 · 缺测固定显示暂无公开实测</small>
+        <h2><span class="mc-idx">[05]</span>规格与成本</h2>
+        <small style="font:11.5px var(--mono);color:var(--muted)">原值并列展示，不换算、不参与能力分</small>
       </div>
 
-      <div class="md-dim-list">
-        {analysisAxes.map((ax) => {
-          const dim = model.dimensions[ax.key];
-          const hasScore = typeof dim?.score === 'number';
-          return (
-            <div class="md-dim-row">
-              <div class="md-dim-name">
-                <strong>{ax.label_zh}</strong>
-                <small>
-                  {dim?.source_refs?.length ? `源: ${dim.source_refs.join(', ')}` : '无公开源'}
-                </small>
-              </div>
+      <table class="md-spec-table">
+        <tbody>
+          {specRows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td class={row.value === '未实测' || row.value === '未注明' ? 'null-text' : ''}>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-              <div class="md-dim-score">
-                {hasScore ? (
-                  <>
-                    <b>{dim.score!.toFixed(1)}</b>
-                    <div class="seg-meter" style="height:7px">
-                      <span style={`--meter-w:${dim.score}%;--meter-color:#8bb9ff`}></span>
-                    </div>
-                  </>
-                ) : (
-                  <span class="null-text">暂无公开实测</span>
-                )}
-              </div>
+      <div class="md-ext-note">
+        <strong>能力分：</strong>
+        {capabilityScore !== null
+          ? `能力分 ${capabilityScore.toFixed(1)}（第 ${capabilityRank} 名，区间 ${visualRow?.rank_low}–${visualRow?.rank_high}）`
+          : '缺项进暂定榜，不给总分与名次'}
+        · 来源 {visuals.source.name} {visuals.source.release} · 档位 {visualRow?.tier ?? '未注明'} · 实测日期 {visualRow?.measured_at ?? '未注明'}。
+        单维分 = 100×(原始分−下限)/(上限−下限)，按推理 50%、代码 25%、Agent 长任务 25% 加权；误差按单维标准误合成。
+      </div>
 
-              <div class="md-dim-detail">
-                {dim?.highlights?.map((h) => (
-                  <p>{h}</p>
-                ))}
-                {dim?.pitfalls?.map((p) => (
-                  <p class="dim-pitfall">边界提示：{p}</p>
-                ))}
-                <p style="font-size:12px;color:var(--dim)">适用任务：{dim?.best_for || ax.description}</p>
-              </div>
-            </div>
-          );
-        })}
+      <div class="md-ext-note">
+        <strong>多模态：</strong>{visuals.excluded_text}。速度、成本、上下文按原值列在表内，不合成「性价比分数」。
       </div>
 
       {model.external_notes?.ai_decathlon_score !== null &&

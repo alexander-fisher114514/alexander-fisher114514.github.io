@@ -13,12 +13,11 @@
     "data:fetch": "node ./scripts/fetch-public-sources.mjs",
     "data:normalize": "node ./scripts/normalize-models.mjs",
     "data:cards": "node ./scripts/build-model-cards.mjs",
-    "data:refresh": "npm run data:fetch && npm run data:normalize && npm run data:cards && npm run data:rankings && npm run data:arena && npm run data:epoch && npm run data:coverage",
+    "data:refresh": "npm run data:fetch && npm run data:normalize && npm run data:cards && npm run data:rankings && npm run data:arena && npm run data:epoch && npm run data:coverage && npm run data:visuals",
     "data:validate": "node ./scripts/qa-a5.mjs",
     "data:validate:dist": "node ./scripts/qa-a5.mjs --check-dist",
     "test:data": "node --test ./scripts/data-foundation.test.mjs",
-    "test:radar": "node --test ./scripts/radar.test.mjs",
-    "test": "npm run test:data && npm run test:radar && npm run test:ranking && npm run test:benchmark-pairs && npm run test:capability && npm run test:arena && npm run test:epoch && npm run test:coverage",
+    "test": "npm run test:data && npm run test:ranking && npm run test:benchmark-pairs && npm run test:capability && npm run test:arena && npm run test:epoch && npm run test:coverage",
     "data:rankings": "node ./scripts/build-rankings.mjs",
     "data:capability": "node ./scripts/capability-board.mjs",
     "test:ranking": "node --test ./scripts/ranking.test.mjs",
@@ -30,7 +29,8 @@
     "data:epoch": "node ./scripts/fetch-epoch-display.mjs",
     "test:epoch": "node --test ./scripts/epoch-display.test.mjs",
     "data:coverage": "node ./scripts/analyze-epoch-benchmarks.mjs",
-    "test:coverage": "node --test ./scripts/epoch-coverage.test.mjs"
+    "test:coverage": "node --test ./scripts/epoch-coverage.test.mjs",
+    "data:visuals": "node ./scripts/build-capability-visuals.mjs"
   },
   "dependencies": {
     "astro": "^5.7.10"

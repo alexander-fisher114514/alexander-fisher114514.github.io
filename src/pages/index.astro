@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
-import { countValidDimensions, DIMENSION_KEYS, formatContextWindow, formatMetricOrNull, getActive10dNews, getAllModels, getAllTools, getBundles, getClassifiedPerks, getCapabilityBoard, getRadarWeights, getSnapshotDate, NEWS_CATEGORY_LABELS, PERK_CATEGORY_LABELS, SITE_NAME, SITE_SUBTITLE } from '../lib/hub-data';
+import { countValidDimensions, DIMENSION_KEYS, formatContextWindow, formatMetricOrNull, getActive10dNews, getAllModels, getAllTools, getBundles, getClassifiedPerks, getCapabilityBoard, getCapabilityVisuals, getSnapshotDate, NEWS_CATEGORY_LABELS, PERK_CATEGORY_LABELS, SITE_NAME, SITE_SUBTITLE } from '../lib/hub-data';
 import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../lib/icons';
 
 const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
 const models = getAllModels();
-const radarWeights = getRadarWeights();
+const capabilityVisuals = getCapabilityVisuals();
 const activeNews = getActive10dNews().slice(0, 5);
 const { evergreen, limited } = getClassifiedPerks();
 const topPerks = [...limited, ...evergreen].slice(0, 4);
@@ -58,22 +58,7 @@ const spotlightCards = [
   },
 ];
 
-// 3 Representative Models for Interactive Radar Preview
-const previewSlugs = [
-  'deepseek-deepseek-v4-1-flash-1214',
-  'openai-gpt-6-3-astra',
-  'google-gemini-4-carbon',
-];
-const previewModels = previewSlugs
-  .map((s) => models.find((m) => m.slug === s))
-  .filter((m): m is NonNullable<typeof m> => Boolean(m))
-  .map((m, idx) => ({
-    slug: m.slug,
-    name: m.display_name,
-    provider: m.provider,
-    color: ['#8bb9ff', '#ff926b', '#50e0bd'][idx],
-    dims: DIMENSION_KEYS.map((k) => m.dimensions[k]?.score ?? null),
-  }));
+const slugByModelKey = Object.fromEntries(models.map((m) => [m.canonical_model_id, m.slug]));
 
 const modelLookup = Object.fromEntries(models.map((m) => [m.slug, m.display_name]));
 
@@ -290,54 +275,35 @@ const homeJsonLd = [
 
   <!-- Layer 3: 多维雷达预览 + 近 10 天核心动态 + 精选福利与工具 -->
   <section class="home-section hub-matrix" data-reveal>
-    <div class="panel radar-preview-card">
-      <div>
-        <div class="rp-head">
-          <div class="s-label" style="margin-bottom:0">
-            <h2>多维雷达预览</h2>
-            <small>02 / 7D RADAR</small>
-          </div>
-          <div class="pill-bar" id="home-axis-mode">
-            <button type="button" data-home-mode="full" class="active">7 维全轴</button>
-            <button type="button" data-home-mode="text">6 维（去多模态）</button>
-          </div>
+    <div class="panel capability-preview-card">
+      <div class="rp-head">
+        <div class="s-label" style="margin-bottom:0">
+          <h2>能力分前列</h2>
+          <small>02 / CAPABILITY · LIVEBENCH {capabilityVisuals.source.release}</small>
         </div>
-
-        <div class="rp-stage">
-          <svg
-            id="home-radar-svg"
-            class="rp-svg"
-            viewBox="-35 0 490 340"
-            role="img"
-            aria-label="代表模型多维能力雷达预览"
-          ></svg>
-        </div>
-
-        <div class="rp-legend" id="home-radar-legend"></div>
+        <a class="btn ghost btn--sm" href="/rankings/">完整能力主榜 →</a>
       </div>
 
-      <div class="rp-controls">
-        <div class="pill-bar" id="home-preset-pills" role="group" aria-label="切换场景权重预设">
-          {radarWeights.presets.map((preset, idx) => (
-            <button
-              type="button"
-              data-home-preset={preset.id}
-              class:list={[{ active: idx === 0 }]}
-            >
-              {preset.label_zh}
-            </button>
-          ))}
-        </div>
+      <ol class="home-cap-list">
+        {capabilityVisuals.rows.slice(0, 6).map((row) => (
+          <li>
+            <a href={`/models/${slugByModelKey[row.model_key] ?? ''}/`}>
+              <span class="home-cap-rank">#{row.rank}</span>
+              <span class="home-cap-name">{row.display_name}</span>
+              <span class="home-cap-bar">
+                <span style={`width:${Math.min(row.capability_score ?? 0, 100)}%`}></span>
+                <i style={`left:${Math.min((row.capability_score ?? 0) + (row.standard_error ?? 0), 100)}%`}></i>
+              </span>
+              <span class="home-cap-score">{row.capability_score?.toFixed(1)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
 
-        <a
-          class="btn primary btn--sm"
-          id="home-enter-workbench-link"
-          href={`/models/?tab=radar&compare=${previewSlugs.join(',')}&preset=balanced&mode=full`}
-        >
-          <span>带当前参数进入对比台</span>
-          <Fragment set:html={svgIcon('arrow', 14)} />
-        </a>
-      </div>
+      <p class="cb-note">
+        能力分 = 推理 50% + 代码 25% + Agent 长任务 25%，单维分按固定标尺换算，误差按题量保守估算。主榜目前只有 LiveBench 一个来源，推理不含独立数学成绩。
+      </p>
+      <p class="cb-note">{capabilityVisuals.excluded_text}。速度、成本、上下文不参与能力分。</p>
     </div>
 
     <div class="hub-right-stack">
@@ -452,9 +418,6 @@ const homeJsonLd = [
   <script
     is:inline
     define:vars={{
-      previewModels,
-      axesSpec: radarWeights.axes,
-      presetsSpec: radarWeights.presets,
       modelLookup,
     }}
   >
@@ -572,192 +535,6 @@ const homeJsonLd = [
           { passive: true }
         );
       }
-
-      // 2. Interactive Homepage Radar Preview (8D / 7D + Scenario Presets)
-      let activePreset = 'balanced';
-      let activeMode = 'full';
-      let focusSlug = '';
-
-      const svgEl = document.getElementById('home-radar-svg');
-      const legendEl = document.getElementById('home-radar-legend');
-      const enterLink = document.getElementById('home-enter-workbench-link');
-
-      function computeWeighted(dims, presetId) {
-        const preset = presetsSpec.find((p) => p.id === presetId) || presetsSpec[0];
-        let sum = 0;
-        let wSum = 0;
-        axesSpec.forEach((ax, idx) => {
-          if (activeMode === 'text' && ax.omit_for_text_only) return;
-          const v = dims[ax.dim_index];
-          const w = preset.weights[ax.key] || 0;
-          if (typeof v === 'number' && w > 0) {
-            sum += v * w;
-            wSum += w;
-          }
-        });
-        return wSum > 0 ? (sum / wSum).toFixed(1) : '—';
-      }
-
-      function pt(pos, total, radius) {
-        const a = (pos * 2 * Math.PI) / total;
-        return [+(210 + Math.sin(a) * radius).toFixed(2), +(170 - Math.cos(a) * radius).toFixed(2)];
-      }
-
-      function drawHomeRadar() {
-        if (!svgEl) return;
-        const activeAxes = axesSpec
-          .map((ax, idx) => ({ ...ax, idx }))
-          .filter((ax) => activeMode === 'full' || !ax.omit_for_text_only);
-        const N = activeAxes.length;
-
-        const rings = [1, 2, 3, 4, 5]
-          .map((step) => {
-            const r = +(step * 25.6).toFixed(1);
-            const poly = activeAxes.map((_, p) => pt(p, N, r).join(',')).join(' ');
-            return `<polygon points="${poly}" stroke="#7d8b99" stroke-width="0.8" fill="none" stroke-opacity="${
-              step === 5 ? 0.58 : 0.32
-            }" ${step < 5 ? 'stroke-dasharray="2 3"' : ''} />`;
-          })
-          .join('');
-
-        const spokes = activeAxes
-          .map((_, p) => {
-            const end = pt(p, N, 128);
-            return `<line x1="210" y1="170" x2="${end[0]}" y2="${end[1]}" stroke="#7d8b99" stroke-width="0.8" stroke-opacity="0.34" />`;
-          })
-          .join('');
-
-        const labels = activeAxes
-          .map((ax, p) => {
-            const a = (p * 2 * Math.PI) / N;
-            const sx = Math.sin(a);
-            const r = Math.abs(sx) > 0.22 ? 142 : 148;
-            const anchor = sx > 0.22 ? 'start' : sx < -0.22 ? 'end' : 'middle';
-            const pos = pt(p, N, r);
-            return `<text x="${pos[0]}" y="${pos[1] + 4}" text-anchor="${anchor}" fill="#dedede" font-size="12.5" font-weight="500">${ax.label_zh}</text>`;
-          })
-          .join('');
-
-        const series = previewModels
-          .map((m) => {
-            const verts = activeAxes.map((ax, p) => {
-              const score = m.dims[ax.dim_index];
-              const pending = typeof score !== 'number';
-              return {
-                p,
-                pending,
-                score: pending ? null : score,
-                label: ax.label_zh,
-                coord: pending ? null : pt(p, N, Math.min(score, 100) * 1.28),
-              };
-            });
-            const measured = verts.filter((v) => !v.pending);
-            if (!measured.length) return '';
-            const dimmed = focusSlug && focusSlug !== m.slug;
-            // Start right after a missing axis so runs never wrap across a gap.
-            const firstGap = verts.findIndex((v) => v.pending);
-            const ordered = firstGap < 0 ? verts : [...verts.slice(firstGap + 1), ...verts.slice(0, firstGap + 1)];
-            const runs = [];
-            let run = [];
-            for (const v of ordered) {
-              if (v.coord) run.push(v.coord);
-              else if (run.length) { runs.push(run); run = []; }
-            }
-            if (run.length) runs.push(run);
-            const closed = runs.length === 1 && runs[0].length === N;
-            const fill = closed
-              ? `<polygon points="${runs[0].map((c) => c.join(',')).join(' ')}" fill="${m.color}" fill-opacity="${
-                  focusSlug === m.slug ? 0.2 : 0.08
-                }" />`
-              : '';
-            const edges = runs
-              .map((points) =>
-                points.length > 1
-                  ? `<polyline points="${points.map((c) => c.join(',')).join(' ')}" fill="none" stroke="${m.color}" stroke-width="${
-                      focusSlug === m.slug ? 2.6 : 2
-                    }" stroke-linejoin="round" />`
-                  : `<circle cx="${points[0][0]}" cy="${points[0][1]}" r="2.6" fill="${m.color}" />`
-              )
-              .join('');
-            const dots = measured
-              .map(
-                (v) =>
-                  `<circle cx="${v.coord[0]}" cy="${v.coord[1]}" r="3.2" fill="${m.color}" stroke="#0d0d0d" stroke-width="1"><title>${m.name} · ${v.label}: ${v.score}</title></circle>`
-              )
-              .join('');
-            return `<g opacity="${dimmed ? 0.2 : 1}" style="transition:opacity .2s">${fill}${edges}${dots}</g>`;
-          })
-          .join('');
-
-        const ticks = [20, 40, 60, 80]
-          .map(
-            (v) =>
-              `<text x="215" y="${(173 - v * 1.28).toFixed(1)}" fill="#9ba6b2" font-size="9" font-family="monospace">${v}</text>`
-          )
-          .join('');
-
-        svgEl.innerHTML = `${rings}${spokes}${labels}${series}${ticks}`;
-
-        if (legendEl) {
-          legendEl.innerHTML = previewModels
-            .map(
-              (m) => `
-              <button type="button" class="rp-legend-item" data-rp-focus="${m.slug}" style="--series-c:${m.color}">
-                <i></i>
-                <span>${m.name}</span>
-                <b>${computeWeighted(m.dims, activePreset)}</b>
-              </button>`
-            )
-            .join('');
-        }
-
-        if (enterLink) {
-          const slugs = previewModels.map((m) => m.slug).join(',');
-          enterLink.setAttribute(
-            'href',
-            `/models/?tab=radar&compare=${slugs}&preset=${activePreset}&mode=${activeMode}`
-          );
-        }
-      }
-
-      legendEl?.addEventListener('pointerover', (e) => {
-        const btn = e.target.closest('[data-rp-focus]');
-        if (!btn) return;
-        focusSlug = btn.getAttribute('data-rp-focus') || '';
-        drawHomeRadar();
-      });
-      legendEl?.addEventListener('pointerleave', () => {
-        focusSlug = '';
-        drawHomeRadar();
-      });
-      legendEl?.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-rp-focus]');
-        if (!btn) return;
-        const s = btn.getAttribute('data-rp-focus');
-        if (s) location.href = `/models/${s}/`;
-      });
-
-      document.getElementById('home-preset-pills')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-home-preset]');
-        if (!btn) return;
-        activePreset = btn.getAttribute('data-home-preset') || 'balanced';
-        document
-          .querySelectorAll('[data-home-preset]')
-          .forEach((b) => b.classList.toggle('active', b === btn));
-        drawHomeRadar();
-      });
-
-      document.getElementById('home-axis-mode')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-home-mode]');
-        if (!btn) return;
-        activeMode = btn.getAttribute('data-home-mode') || 'full';
-        document
-          .querySelectorAll('[data-home-mode]')
-          .forEach((b) => b.classList.toggle('active', b === btn));
-        drawHomeRadar();
-      });
-
-      drawHomeRadar();
 
       // 3. Perks vs Tools Mini Switcher
       document.getElementById('home-res-tabs')?.addEventListener('click', (e) => {

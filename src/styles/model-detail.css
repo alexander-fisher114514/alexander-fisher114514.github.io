@@ -267,7 +267,7 @@
   align-items: start;
 }
 
-.md-radar-panel {
+.md-capability-panel {
   padding: 22px;
   background:
     radial-gradient(ellipse at 50% 38%, rgba(45, 50, 62, 0.28), transparent 64%),
@@ -659,4 +659,112 @@
   .md-subs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* [04] 七项能力条形图 */
+.cb {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+.cb-row {
+  display: grid;
+  grid-template-columns: 148px 1fr 92px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.cb-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  color: var(--text);
+}
+.cb-tag {
+  font: 10.5px var(--mono);
+  font-style: normal;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.cb-tag--counted {
+  border-color: #8bb9ff;
+  color: #8bb9ff;
+}
+.cb-tag--warn {
+  border-color: #e2b04a;
+  color: #e2b04a;
+}
+.cb-track {
+  position: relative;
+  height: 12px;
+  background: rgb(255 255 255 / 6%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.cb-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #8bb9ff;
+  border-radius: 3px;
+}
+.cb-row--extra .cb-fill {
+  background: rgb(139 185 255 / 38%);
+}
+.cb-err {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid rgb(255 255 255 / 55%);
+  border-right: 1px solid rgb(255 255 255 / 55%);
+}
+.cb-median {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: #e2b04a;
+}
+.cb-value {
+  font: 12px var(--mono);
+  text-align: right;
+}
+.cb-value small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.cb-missing {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.cb-row--missing .cb-label {
+  color: var(--muted);
+}
+.cb-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* [05] 规格与成本 */
+.md-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0 14px;
+}
+.md-spec-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--muted);
+  padding: 7px 10px 7px 0;
+  white-space: nowrap;
+}
+.md-spec-table td {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
 }

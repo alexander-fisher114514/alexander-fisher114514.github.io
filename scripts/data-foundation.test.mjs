@@ -6,8 +6,6 @@ import {
   CARDS_DIR,
   DATA_DIR,
   NORMALIZATION_DIMENSIONS,
-  PRESET_IDS,
-  RADAR_AXIS_DIMENSIONS,
   SCHEMA_FILES,
   THINKING_TIERS,
   alternateRowsToCarry,
@@ -38,7 +36,7 @@ const measurementDoc = await readJson(path.join(DATA_DIR, 'measurements.json'));
 const pricingDoc = await readJson(path.join(DATA_DIR, 'pricing.json'));
 const leaderboardDoc = await readJson(path.join(DATA_DIR, 'leaderboards.json'));
 const normalizedDoc = await readJson(path.join(DATA_DIR, 'normalized.json'));
-const radarWeights = await readJson(path.join(DATA_DIR, 'radar-weights.json'));
+const capabilityVisuals = await readJson(path.join(DATA_DIR, 'capability-visuals.json'));
 const cardFiles = (await fs.readdir(CARDS_DIR)).filter((file) => file.endsWith('.json'));
 const cards = await Promise.all(cardFiles.map((file) => readJson(path.join(CARDS_DIR, file))));
 
@@ -62,23 +60,35 @@ test('all six reference schemas compile with their exact filenames', () => {
     'model-card.schema.json',
     'news-item.schema.json',
     'perk-item.schema.json',
-    'radar-metrics.schema.json',
     'tool-item.schema.json',
   ]);
 });
 
-test('radar draws all seven dimensions as axes', () => {
-  validateWithSchema('radar_metrics', radarWeights);
-  assert.deepEqual(radarWeights.axes.map((axis) => axis.key), RADAR_AXIS_DIMENSIONS);
-  assert.deepEqual(radarWeights.axes.map((axis) => axis.key), NORMALIZATION_DIMENSIONS);
-  assert.deepEqual(radarWeights.excluded_axes ?? [], []);
-  for (const axis of radarWeights.axes) {
-    assert.equal(axis.dim_index, NORMALIZATION_DIMENSIONS.indexOf(axis.key), `${axis.key} dim_index`);
+test('capability visuals expose seven LiveBench subitems with one score source', () => {
+  assert.equal(capabilityVisuals.subitems.length, 7);
+  const counted = capabilityVisuals.subitems.filter((item) => item.counted);
+  assert.deepEqual(counted.map((item) => item.key), ['reasoning', 'coding', 'agentic']);
+  const weightTotal = counted.reduce((sum, item) => sum + item.weight, 0);
+  assert.ok(Math.abs(weightTotal - 1) < 1e-6, `counted weights sum to ${weightTotal}`);
+  assert.deepEqual(counted.map((item) => item.sample_n), [202, 22, 18]);
+  const design = capabilityVisuals.subitems.find((item) => item.key === 'design');
+  assert.equal(design.grading, 'llm_vision_votes');
+  assert.equal(design.counted, false);
+  for (const row of capabilityVisuals.rows) {
+    for (const [key, cell] of Object.entries(row.subitems)) {
+      const spec = capabilityVisuals.subitems.find((item) => item.key === key);
+      if (!spec.counted) assert.equal(cell.score, null, `${row.model_key}/${key} 明细项不得有单维分`);
+    }
   }
-  assert.deepEqual(radarWeights.presets.map((preset) => preset.id), PRESET_IDS);
-  for (const preset of radarWeights.presets) {
-    const total = Object.values(preset.weights).reduce((sum, value) => sum + value, 0);
-    assert.ok(Math.abs(total - 1) < 0.001, `${preset.id} weights sum to ${total}`);
+});
+
+test('雷达图组件与七维预设权重已下线，页面不再出现第二套分数', async () => {
+  for (const gone of ['src/lib/radar.ts', 'src/lib/radar-samples.ts', 'data/models/radar-weights.json']) {
+    await assert.rejects(fs.stat(path.join(process.cwd(), gone)), `${gone} 必须已删除`);
+  }
+  for (const page of ['src/pages/models/index.astro', 'src/pages/models/[slug].astro', 'src/pages/index.astro']) {
+    const source = await fs.readFile(path.join(process.cwd(), page), 'utf8');
+    assert.ok(!/weightedScore|radar-weights|preset/i.test(source), `${page} 不得再引用预设加权分`);
   }
 });
 
