@@ -178,9 +178,10 @@ export function rankIntervals(ranked, config) {
   const intervals = {};
   for (const [key, list] of ranks) {
     const sorted = [...list].sort((a, b) => a - b);
+    // 分位插值会得到小数，名次是整数：向下/向上取整，区间只会变宽不会漏掉真实名次。
     intervals[key] = {
-      low: quantile(sorted, lowQ),
-      high: quantile(sorted, highQ),
+      low: Math.floor(quantile(sorted, lowQ)),
+      high: Math.ceil(quantile(sorted, highQ)),
     };
   }
   return intervals;
