@@ -3,16 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import '../styles/models.css';
 import '../styles/content-hubs.css';
-import { getAllModels, getRadarWeights, getSnapshotDate, SITE_NAME, WECHAT_OA_NAME } from '../lib/hub-data';
+import { formatContextWindow, getAllModels, getCapabilityVisuals, getSnapshotDate, SITE_NAME, WECHAT_OA_NAME } from '../lib/hub-data';
 
-const radarWeights = getRadarWeights();
+const visuals = getCapabilityVisuals();
+const countedDims = visuals.subitems.filter((item) => item.counted);
+const extraDims = visuals.subitems.filter((item) => !item.counted);
 const models = getAllModels();
 const snapshotDate = getSnapshotDate();
 ---
 
 <BaseLayout
-  title={`关于与七维能力评测口径 | ${SITE_NAME}`}
-  description="小特效率库站点定位、七维能力分位归一化公式、能力主榜固定标尺、三套场景权重预设及缺测数据诚实标注原则。"
+  title={`关于与评测口径 | ${SITE_NAME}`}
+  description="小特效率库站点定位、能力主榜固定标尺与误差口径、七项 LiveBench 实测的判分方式，以及缺测数据的诚实标注原则。"
   canonicalPath="/about/"
   lastVerifiedAt={snapshotDate}
   breadcrumbs={[
@@ -22,7 +24,7 @@ const snapshotDate = getSnapshotDate();
 >
   <PageHeader
     kicker="METHODOLOGY / ABOUT"
-    title="关于小特效率库与七维能力评测口径"
+    title="关于小特效率库与评测口径"
     description="帮助开发者与效率用户看清主流 AI 模型的真实能力长板与调用账单，所有指标完全基于符合商用许可的公开快照确定性计算。"
     snapshotDate={snapshotDate}
   />
@@ -38,7 +40,7 @@ const snapshotDate = getSnapshotDate();
           <strong>主键与思考档位独立存储：</strong>以 <code>models.dev</code> 的 <code>canonical_model_id</code> 为家族主键，将不同思考强度档位（<code>none / low / medium / high / xhigh / max / default</code>）独立核算，严禁拿高思考档跑分混搭快档低单价。
         </li>
         <li>
-          <strong>缺失数据诚实置空：</strong>上游缺少符合商用许可的公开实测时，JSON 固定存 <code>null</code>，界面统一渲染「暂无公开实测」，雷达图把待测轴画到圆心并标注「待测」（不补成 0 分），<strong>绝不补 0 拉歪图形或人工凭印象估分</strong>。
+          <strong>缺失数据诚实置空：</strong>上游缺少符合商用许可的公开实测时，JSON 固定存 <code>null</code>，界面统一渲染「未实测」，条形图在该项断开（不画 0 分），<strong>绝不补 0 拉歪图形或人工凭印象估分</strong>。
         </li>
         <li>
           <strong>滞后基准隔离：</strong>如 <code>SWE-bench Verified</code> 自 2026-02-26 起已停止新增且趋于饱和，全站严禁将其混入当前综合能力总分。
@@ -47,78 +49,71 @@ const snapshotDate = getSnapshotDate();
     </section>
 
     <section class="panel prose-panel" data-reveal>
-      <h2>二、七维能力归一化计算公式</h2>
+      <h2>二、能力分算法与七项实测口径</h2>
       <p>
-        所有维度统一映射至 <code>0–100</code> 区间，且方向统一为<strong>数值越高越优</strong>（耗时、延迟与单任务成本均经对数反向折算）：
+        页面上的分数只有一个来源：<strong>能力主榜</strong>。三项计分维度用固定标尺换算成 0–100 后按权重相加，误差按单维标准误合成。规格、成本、偏好一律不参与。
       </p>
       <div class="formula-box">
-        正向分值维度：score = clamp((x - P5) / (P95 - P5) * 80 + 10, 5, 99)<br />
-        速度体验 speed：0.4 × Norm(-ln(TTFT_ms)) + 0.6 × Norm(ln(TPS))<br />
-        API 性价比 value：Norm(-ln(cost_per_task_usd))<br />
-        Agent 长任务 agentic：LiveBench long_agentic 原始分按同批 P5–P95 分位映射<br />
-        双轨性价比 value_dual：0.6 × API 价值分 + 0.4 × 官方订阅分（订阅分按覆盖该模型的最低官方月付价做 log10 标度：$5→99，$200→10）
+        单维分 = clamp(100 × (原始分 − 下限) / (上限 − 下限), 0, 100)<br />
+        能力分 = 0.50 × 推理 + 0.25 × 代码 + 0.25 × Agent 长任务<br />
+        单维标准误 = 100 × √(max(0.02, p(1−p)) / n)，n = 202 / 22 / 18<br />
+        能力分方差 = Σ(权重 × 100 / (上限 − 下限) × 单维标准误)²<br />
+        梯队：按能力分由高到低，首位胜过某模型的概率 Φ(Δ / √(σ²ₐ + σ²ᵦ)) ≥ 90% 时另开一队
       </div>
 
-      <h3 style="margin-top:22px;font-size:15px">能力主榜与分项榜口径（v1.2）</h3>
-      <ul>
-        <li><strong>能力主榜</strong>：LiveBench 推理 50%（标尺 70–100）+ 代码 25%（30–100）+ Agent 长任务 25%（10–100），单维分 = 100 ×（原始分 − 下限）/（上限 − 下限）截断到 0–100；三项缺一进暂定榜，不给总分与名次。附单维标准误、梯队与名次区间。</li>
-        <li><strong>分项同源榜</strong>：六个单维视图各按单一信源排序（推理 / 代码 / Agent LiveBench、Arena 偏好 Arena.ai、速度 models.dev、性价比 LiteLLM 定价库），缺测模型沉底标「待测」，每维标出已测覆盖数。</li>
-        <li><strong>Arena 偏好</strong>属偏好投票，单独成榜不计分；<strong>速度 / 性价比 / 上下文窗口</strong>归入规格与成本，只并列展示，不合成分数。</li>
-        <li>旧综合榜与纯 LLM 榜已于 v1.2 下线；单维缺测即断开，不补 0、不按剩余维度重归一化去凑总分。</li>
-      </ul>
-      <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">权重与标度全部在仓库 <code>data/models/ranking-weights.json</code>，改完重跑 <code>pnpm data:rankings</code> 即重算；榜单页见 <a href="/rankings/" style="text-decoration:underline">/rankings/</a>。</p>
-
-      <div class="mc-table-scroll" style="margin-top:16px">
-        <table class="mc-table">
-          <thead>
-            <tr>
-              <th>维度键名</th>
-              <th>中文名称</th>
-              <th>核心考察内容</th>
-              <th>纯文本模型处理</th>
-            </tr>
-          </thead>
-          <tbody>
-            {radarWeights.axes.map((ax) => (
-              <tr>
-                <td style="font-family:var(--mono)">{ax.key}</td>
-                <td><strong>{ax.label_zh}</strong></td>
-                <td>{ax.description}</td>
-                <td>{ax.omit_for_text_only ? '7 维模式下剔除' : '保留参与计算'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel prose-panel" data-reveal>
-      <h2>三、{radarWeights.presets.length} 套场景权重预设矩阵</h2>
+      <h3 style="margin-top:22px;font-size:15px">三项计分维度</h3>
       <div class="mc-table-scroll">
         <table class="mc-table">
           <thead>
-            <tr>
-              <th>预设场景</th>
-              {radarWeights.axes.map((ax) => (
-                <th>{ax.label_zh}</th>
-              ))}
-            </tr>
+            <tr><th>维度</th><th>来源</th><th>标尺</th><th>权重</th><th>题量 n</th><th>判分</th></tr>
           </thead>
           <tbody>
-            {radarWeights.presets.map((preset) => (
+            {countedDims.map((item) => (
               <tr>
-                <td><strong>{preset.label_zh}</strong></td>
-                {radarWeights.axes.map((ax) => (
-                  <td style="font-family:var(--mono)">{Math.round((preset.weights[ax.key] || 0) * 100)}%</td>
-                ))}
+                <td><strong>{item.label_zh}</strong></td>
+                <td>LiveBench {visuals.source.release}</td>
+                <td class="mono">{item.lower}–{item.upper}</td>
+                <td class="mono">{Math.round(item.weight * 100)}%</td>
+                <td class="mono">{item.sample_n}</td>
+                <td>{item.grading_zh}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <h3 style="margin-top:22px;font-size:15px">四项实测展示（不计分）</h3>
+      <div class="mc-table-scroll">
+        <table class="mc-table">
+          <thead>
+            <tr><th>子项</th><th>来源</th><th>判分方式</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            {extraDims.map((item) => (
+              <tr>
+                <td><strong>{item.label_zh}</strong></td>
+                <td>LiveBench {visuals.source.release}</td>
+                <td>{item.grading_zh}</td>
+                <td>{item.grading === 'llm_vision_votes' ? '仅展示，不进候选' : '展示，后续维度候选'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">
-        预设只影响雷达图的相对形状，不影响能力主榜：能力主榜用固定标尺，Arena 偏好、速度、性价比、多模态等轴不计入能力分。
+        多模态：{visuals.excluded_text}。雷达图已于 v1.3 弃用：七根轴里只有三项是合格能力维度，混画偏好与规格等于给不合格维度加权，因此统一改用条形图，规格与成本另列。（见 <a href="/rankings/" style="text-decoration:underline">/rankings/</a>）
       </p>
+    </section>
+
+    <section class="panel prose-panel" data-reveal>
+      <h2>三、规格与成本（不参与能力分）</h2>
+      <ul>
+        <li><strong>首字延迟、吞吐</strong>按原值列出；首字延迟目前全站缺实测，显示「未实测」，不写 0。</li>
+        <li><strong>上下文窗口、输入/输出单价、单任务成本</strong>按原值列出，不换算成「性价比分数」。</li>
+        <li><strong>能力分 × 单任务成本</strong>用散点图并列展示，横轴对数刻度，纵轴能力分并带误差棒。</li>
+        <li><strong>Arena 中文偏好</strong>为投票，单独成榜，不计分。</li>
+      </ul>
     </section>
 
     <section class="panel prose-panel" data-reveal>

@@ -8,8 +8,6 @@ import {
   DATA_DIR,
   HISTORICAL_SOURCE_IDS,
   NORMALIZATION_DIMENSIONS,
-  PRESET_IDS,
-  RADAR_AXIS_DIMENSIONS,
   ROOT,
   SCHEMA_FILES,
   THINKING_TIERS,
@@ -164,38 +162,33 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
     }),
   );
 
-  const radarWeights = await readJson(path.join(DATA_DIR, 'radar-weights.json'));
+  const capabilityVisuals = await readJson(path.join(DATA_DIR, 'capability-visuals.json'));
+  const capabilityBoard = await readJson(path.join(DATA_DIR, 'capability.json'));
   checks.push(
-    check('radar_weights_schema', () => {
-      validateWithSchema('radar_metrics', radarWeights);
-      const keys = radarWeights.axes.map((axis) => axis.key);
-      if (JSON.stringify(keys) !== JSON.stringify(RADAR_AXIS_DIMENSIONS)) {
-        fail(`radar axes must be ${RADAR_AXIS_DIMENSIONS.join(', ')}`);
+    check('capability_visuals_single_source', () => {
+      const counted = capabilityVisuals.subitems.filter((item) => item.counted);
+      const boardKeys = capabilityBoard.dimensions.map((dim) => dim.key);
+      if (JSON.stringify(counted.map((item) => item.key)) !== JSON.stringify(boardKeys)) {
+        fail(`counted subitems must match the capability board dimensions: ${boardKeys.join(', ')}`);
       }
-      // Every axis must read from the matching normalization dimension.
-      for (const axis of radarWeights.axes) {
-        const expected = NORMALIZATION_DIMENSIONS.indexOf(axis.key);
-        if (axis.dim_index !== expected) fail(`${axis.key}: dim_index must be ${expected}`);
+      const weightTotal = counted.reduce((sum, item) => sum + item.weight, 0);
+      if (Math.abs(weightTotal - 1) > 0.001) fail(`counted weights sum to ${weightTotal}`);
+      for (const item of capabilityVisuals.subitems) {
+        if (item.grading === 'llm_vision_votes' && item.counted) fail(`${item.key}: LLM-graded subitem cannot be counted`);
       }
-      const excluded = (radarWeights.excluded_axes ?? []).map((axis) => axis.key);
-      for (const key of excluded) {
-        if (keys.includes(key)) fail(`${key} must not be a radar axis`);
-      }
-      const presetIds = radarWeights.presets.map((preset) => preset.id);
-      if (JSON.stringify(presetIds) !== JSON.stringify(PRESET_IDS)) fail(`radar presets must be ${PRESET_IDS.join(', ')}`);
-      for (const preset of radarWeights.presets) {
-        const weightKeys = Object.keys(preset.weights);
-        if (weightKeys.length !== RADAR_AXIS_DIMENSIONS.length) fail(`${preset.id}: weight count mismatch`);
-        for (const key of RADAR_AXIS_DIMENSIONS) {
-          if (typeof preset.weights[key] !== 'number') fail(`${preset.id}: missing weight ${key}`);
+      if (capabilityVisuals.subitems.length !== 7) fail('expected seven LiveBench subitems');
+      // 分数只有一个来源：每行的能力分必须等于能力主榜的值
+      const boardByKey = new Map(capabilityBoard.rows.map((row) => [row.model_key, row.score]));
+      for (const row of capabilityVisuals.rows) {
+        if (boardByKey.get(row.model_key) !== row.capability_score) {
+          fail(`${row.model_key}: capability_score must equal capability board score`);
         }
-        const total = Object.values(preset.weights).reduce((sum, value) => sum + value, 0);
-        if (Math.abs(total - 1) > 0.001) fail(`${preset.id}: weights sum to ${total}`);
       }
-      return { presets: presetIds.length };
+      return { subitems: capabilityVisuals.subitems.length, rows: capabilityVisuals.rows.length };
     }),
   );
 
+  
   const cardFiles = await readCards();
   checks.push(
     check('model_cards_schema', () => {

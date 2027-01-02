@@ -782,3 +782,50 @@ dialog.bottom-sheet {
   color: var(--muted);
   line-height: 1.5;
 }
+
+/* 首页能力分前列（替代雷达预览卡） */
+.home-cap-list {
+  list-style: none;
+  margin: 12px 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.home-cap-list a {
+  display: grid;
+  grid-template-columns: 34px minmax(120px, 1fr) 1.4fr 52px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  text-decoration: none;
+  color: inherit;
+}
+.home-cap-rank {
+  font: 11.5px var(--mono);
+  color: var(--muted);
+}
+.home-cap-bar {
+  position: relative;
+  height: 9px;
+  background: rgb(255 255 255 / 6%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.home-cap-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #8bb9ff;
+  border-radius: 3px;
+}
+.home-cap-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 60%);
+}
+.home-cap-score {
+  font: 12px var(--mono);
+  text-align: right;
+}

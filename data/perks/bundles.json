@@ -52,7 +52,7 @@
         "role": "模型",
         "name": "Claude Sonnet 5.6 + DeepSeek V4.1 Flash",
         "desc": "主力编码 Agent 搭配高吞吐低单价快档，按任务复杂度分层调用。",
-        "href": "/models/?tab=radar&compare=anthropic-claude-sonnet-5-6,deepseek-deepseek-v4-1-flash-1214,openai-gpt-6-3-astra&preset=coding"
+        "href": "/models/?compare=anthropic-claude-sonnet-5-6,deepseek-deepseek-v4-1-flash-1214,openai-gpt-6-3-astra"
       },
       {
         "role": "工具",
