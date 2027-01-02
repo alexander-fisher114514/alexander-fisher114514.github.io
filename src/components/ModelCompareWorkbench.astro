@@ -1,52 +1,40 @@
 ---
 // 交互式对比台：服务端渲染全表，客户端只做筛选、排序与多选对比。
-// 对比面板只并排展示能力主榜的同一套分数与七个同源子项，不合成第二套分，也不画雷达。
-interface SubitemMeta {
+// 只并排展示上游原始值（LiveBench 七个子项 + 规格），不合成任何分数、不排名次、不画雷达。
+interface FieldMeta {
   key: string;
   label_zh: string;
-  counted: boolean;
 }
 
 interface CompareRow {
   model_key: string;
   display_name: string;
-  provider?: string;
-  tier: string | null;
-  capability_score: number | null;
-  standard_error: number | null;
-  rank: number | null;
-  rank_low: number | null;
-  rank_high: number | null;
-  subitems: Record<string, { raw: number | null } | undefined>;
-  specs: { cost_per_task_usd: number | null };
+  tier: { label: string } | null;
+  values: Record<string, number | null>;
+  specs: { cost_per_task_usd?: number | null; context_window: number | null };
 }
 
 interface Props {
   rows: CompareRow[];
-  subitems: SubitemMeta[];
+  fields: FieldMeta[];
   slugs: Record<string, string>;
   providers: Record<string, string>;
+  sortField: string;
 }
 
-const { rows, subitems, slugs, providers } = Astro.props;
+const { rows, fields, slugs, providers, sortField } = Astro.props;
 const providerOf = (key: string) => providers[key] ?? '—';
-const counted = subitems.filter((item) => item.counted);
 const providerNames = [...new Set(rows.map((row) => providerOf(row.model_key)))].sort((a, b) => a.localeCompare(b));
-const fmt = (value: number | null, digits = 1) => (value === null || Number.isNaN(value) ? '—' : value.toFixed(digits));
+const fmt = (value: number | null | undefined, digits = 1) => (value === null || value === undefined ? '未实测' : value.toFixed(digits));
 
 const payload = rows.map((row) => ({
   key: row.model_key,
   name: row.display_name,
   slug: slugs[row.model_key] ?? '',
   provider: providerOf(row.model_key),
-  tier: row.tier,
-  score: row.capability_score ?? 0,
-  se: row.standard_error ?? 0,
-  rank: row.rank,
-  low: row.rank_low,
-  high: row.rank_high,
-  cost: row.specs.cost_per_task_usd,
-  subs: Object.fromEntries(subitems.map((item) => [item.key, row.subitems[item.key]?.raw ?? null])),
+  tier: row.tier?.label ?? null,
+  cost: row.specs.cost_per_task_usd ?? null,
+  subs: Object.fromEntries(fields.map((field) => [field.key, row.values[field.key] ?? null])),
 }));
 ---
 
@@ -69,10 +57,9 @@ const payload = rows.map((row) => ({
       </select>
     </label>
     <label class="mcw-field">
-      <span>排序</span>
+      <span>排序（仅本榜内有效）</span>
       <select id="mcw-sort">
-        <option value="score">能力分</option>
-        {counted.map((item) => <option value={`sub:${item.key}`}>{item.label_zh}</option>)}
+        {fields.map((field) => <option value={`sub:${field.key}`}>{field.label_zh}</option>)}
         <option value="cost">单任务成本（低到高）</option>
         <option value="name">模型名</option>
       </select>
@@ -85,7 +72,7 @@ const payload = rows.map((row) => ({
     <p class="mcw-compare-hint" id="mcw-compare-hint">勾选左侧表格的「对比」列，最多 4 款。</p>
     <div class="mcw-compare-body" id="mcw-compare-body"></div>
     <p class="cb-note">
-      条形长度取 LiveBench 原始分（0–100），实色三项计入能力分，浅色四项只展示。能力分与误差来自能力主榜，未截断。
+      条形长度取 LiveBench 原始分（0–100），全部为上游数值，本站不换算、不加权、不排名次。缺测写「未实测」，不补零。
     </p>
   </div>
 
@@ -94,14 +81,10 @@ const payload = rows.map((row) => ({
       <thead>
         <tr>
           <th style="width:52px">对比</th>
-          <th style="width:44px">#</th>
           <th>模型</th>
           <th class="mc-col-desktop">厂商</th>
           <th class="mc-col-desktop">档位</th>
-          <th>能力分</th>
-          <th class="mc-col-desktop">名次区间</th>
-          <th class="mc-col-desktop">误差</th>
-          <th class="mc-col-desktop">{counted.map((item) => item.label_zh).join(' / ')}</th>
+          <th class="mc-col-desktop">{fields.map((field) => field.label_zh).join(' / ')}</th>
         </tr>
       </thead>
       <tbody>
@@ -110,7 +93,7 @@ const payload = rows.map((row) => ({
             data-key={row.model_key}
             data-name={row.display_name}
             data-provider={providerOf(row.model_key)}
-            data-score={row.capability_score ?? 0}
+            data-score={row.values[sortField] ?? ''}
             data-cost={row.specs.cost_per_task_usd ?? ''}
           >
             <td>
@@ -121,15 +104,11 @@ const payload = rows.map((row) => ({
                 aria-label={`对比 ${row.display_name}`}
               />
             </td>
-            <td class="mono">{row.rank ?? '—'}</td>
             <td><a href={`/models/${slugs[row.model_key] ?? ''}/`}>{row.display_name}</a></td>
             <td class="mc-col-desktop">{providerOf(row.model_key)}</td>
-            <td class="mc-col-desktop mono">{row.tier ?? '未注明'}</td>
-            <td class="mono">{fmt(row.capability_score)}</td>
-            <td class="mc-col-desktop mono">{row.rank_low ?? '—'}–{row.rank_high ?? '—'}</td>
-            <td class="mc-col-desktop mono">±{fmt(row.standard_error, 2)}</td>
+            <td class="mc-col-desktop mono">{row.tier?.label ?? '未注明'}</td>
             <td class="mc-col-desktop mono">
-              {counted.map((item) => fmt(row.subitems[item.key]?.raw ?? null)).join(' / ')}
+              {fields.map((field) => fmt(row.values[field.key])).join(' / ')}
             </td>
           </tr>
         ))}
@@ -138,7 +117,7 @@ const payload = rows.map((row) => ({
   </div>
 </section>
 
-<script type="application/json" id="mcw-data" set:html={JSON.stringify({ rows: payload, subitems, counted })} />
+<script type="application/json" id="mcw-data" set:html={JSON.stringify({ rows: payload, subitems: fields, sortField })} />
 <script>
   const MAX_PICKS = 4;
   const dataEl = document.getElementById('mcw-data');
@@ -160,15 +139,11 @@ const payload = rows.map((row) => ({
         slug: string;
         provider: string;
         tier: string | null;
-        score: number;
-        se: number;
-        rank: number | null;
-        low: number | null;
-        high: number | null;
         cost: number | null;
         subs: Record<string, number | null>;
       }[];
-      subitems: { key: string; label_zh: string; counted: boolean }[];
+      subitems: { key: string; label_zh: string }[];
+      sortField: string;
     };
     const byKey = new Map(data.rows.map((row) => [row.key, row]));
     const subitems = data.subitems;
@@ -197,7 +172,7 @@ const payload = rows.map((row) => ({
       if (picks.size > 0) params.set('compare', [...picks].join(','));
       if (qInput.value.trim()) params.set('q', qInput.value.trim());
       if (providerSelect.value !== 'all') params.set('provider', providerSelect.value);
-      if (sortSelect.value !== 'score') params.set('sort', sortSelect.value);
+      if (sortSelect.value !== `sub:${data.sortField}`) params.set('sort', sortSelect.value);
       const query = params.toString();
       const next = `${window.location.pathname}${query ? `?${query}` : ''}`;
       window.history.replaceState(null, '', next);
@@ -208,7 +183,7 @@ const payload = rows.map((row) => ({
       if (!row) return Number.NEGATIVE_INFINITY;
       if (mode === 'cost') return row.cost ?? Number.POSITIVE_INFINITY;
       if (mode.startsWith('sub:')) return row.subs[mode.slice(4)] ?? Number.NEGATIVE_INFINITY;
-      return row.score;
+      return Number.NEGATIVE_INFINITY;
     };
 
     const applyFilters = () => {
@@ -230,15 +205,15 @@ const payload = rows.map((row) => ({
         // 成本按低到高，缺成本排最后；其余维度按高到低
         const diff =
           mode === 'cost' ? sortValue(a, mode) - sortValue(b, mode) : sortValue(b, mode) - sortValue(a, mode);
-        // 同值时按能力分兜底，保证排序稳定、不随点击顺序抖动
-        return diff === 0 ? sortValue(b, 'score') - sortValue(a, 'score') : diff;
+        // 同值时按模型名兜底，保证排序稳定、不随点击顺序抖动
+        return diff === 0 ? (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '') : diff;
       });
       rowEls.forEach((rowEl) => body.appendChild(rowEl));
     };
 
-    const bar = (label: string, value: number | null, counted: boolean, max: number) => {
+    const bar = (label: string, value: number | null, max: number) => {
       const width = value === null ? 0 : Math.max(2, Math.min(100, (value / max) * 100));
-      return `<div class="mcw-bar${counted ? ' is-counted' : ''}">
+      return `<div class="mcw-bar">
         <span class="mcw-bar-label">${label}</span>
         <span class="mcw-bar-track"><span class="mcw-bar-fill" style="width:${width}%"></span></span>
         <span class="mcw-bar-value">${value === null ? '未实测' : value.toFixed(1)}</span>
@@ -254,21 +229,16 @@ const payload = rows.map((row) => ({
         compareBody.innerHTML = '';
         return;
       }
-      const best = Math.max(...chosen.map((row) => row.score));
       compareBody.innerHTML = chosen
         .map((row) => {
-          const delta = row.score - best;
           return `<article class="mcw-card">
             <header class="mcw-card-head">
               <a href="/models/${row.slug}/">${row.name}</a>
-              <span class="mcw-card-score">${row.score.toFixed(1)}</span>
-              <span class="mcw-card-meta">±${row.se.toFixed(2)} · ${row.tier ?? '未注明'} · 名次 ${
-                row.low === null ? '—' : `${row.low}–${row.high}`
-              }${delta === 0 ? '' : ` · 比首位低 ${Math.abs(delta).toFixed(1)}`}</span>
+              <span class="mcw-card-meta">档位 ${row.tier ?? '未注明'} · 上游原始分，本站不换算</span>
             </header>
             <div class="mcw-bars">
               ${subitems
-                .map((item) => bar(item.label_zh, row.subs[item.key] ?? null, item.counted, 100))
+                .map((item) => bar(item.label_zh, row.subs[item.key] ?? null, 100))
                 .join('')}
             </div>
             <footer class="mcw-card-foot">

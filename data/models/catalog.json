@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:22:48.958Z",
+  "generated_at": "2027-01-02T12:03:45.920Z",
   "checked_at": "2026-12-29",
   "models": [
     {
@@ -892,12 +892,13 @@
         "models_dev",
         "openrouter",
         "litellm_prices",
-        "arena_ai"
+        "arena_ai",
+        "livebench"
       ],
       "is_fixture_example": false,
       "aliases": {
         "arena": "Kimi K3.2 Flash (Max)",
-        "livebench": null,
+        "livebench": "kimi-k3.2-flash",
         "ai_all_round_bench": null,
         "modeldial": "kimi-k3-2-flash",
         "epoch": null,
@@ -1218,10 +1219,7 @@
       "vendor": "Tencent",
       "reasoning_tiers": [
         "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
+        "high"
       ],
       "primary_reasoning_tier": "high",
       "context_window": 1048576,

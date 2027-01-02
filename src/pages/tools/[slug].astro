@@ -135,8 +135,8 @@ const jsonLd = [
               <thead>
                 <tr>
                   <th>模型</th>
-                  <th>综合分</th>
-                  <th>性价比分</th>
+                  <th>LiveBench 推理</th>
+                  <th>单任务成本</th>
                   <th>上下文</th>
                   <th>单任务估价</th>
                   <th>档案</th>
@@ -144,7 +144,7 @@ const jsonLd = [
               </thead>
               <tbody>
                 {recommendedModels.map((m) => {
-                  const v = m.variants[0];
+                  const cost = m.values.cost_per_task_usd;
                   return (
                     <tr>
                       <td>
@@ -153,14 +153,9 @@ const jsonLd = [
                           <strong>{m.display_name}</strong>
                         </a>
                       </td>
-                      <td style="font-family:var(--mono)">{formatMetricOrNull(v?.composite_score)}</td>
-                      <td style="font-family:var(--mono)">{formatMetricOrNull(v?.value_score)}</td>
-                      <td style="font-family:var(--mono)">{formatContextWindow(v?.context_window ?? null)}</td>
-                      <td style="font-family:var(--mono)">
-                        {v?.est_cost_per_task_usd !== null && v?.est_cost_per_task_usd !== undefined
-                          ? `$${v.est_cost_per_task_usd.toFixed(2)}`
-                          : '暂无公开实测'}
-                      </td>
+                      <td style="font-family:var(--mono)">{formatMetricOrNull(m.values.livebench_reasoning)}</td>
+                      <td style="font-family:var(--mono)">{cost === null ? '未实测' : `$${cost.toFixed(2)}`}</td>
+                      <td style="font-family:var(--mono)">{formatContextWindow(m.specs.context_window)}</td>
                       <td>
                         <a class="btn btn--sm ghost" href={`/models/${m.slug}/`}>查看档案 →</a>
                       </td>

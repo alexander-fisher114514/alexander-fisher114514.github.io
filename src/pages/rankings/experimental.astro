@@ -6,16 +6,15 @@ import '../../styles/rankings.css';
 import {
   SITE_NAME,
   getAllModels,
-  getCapabilityBoard,
   getExperimentalBoards,
   getSnapshotDate,
 } from '../../lib/hub-data';
 
 const doc = getExperimentalBoards();
-const capability = getCapabilityBoard();
 const snapshotDate = getSnapshotDate();
 const models = getAllModels();
-const slugByKey = new Map(models.map((m) => [m.canonical_model_id, m.slug]));
+const slugByKey = new Map(models.map((m) => [m.model_key, m.slug]));
+const livebenchCovered = models.filter((m) => m.values.livebench_reasoning !== null).length;
 const slugFor = (key: string) => slugByKey.get(key);
 const fmt = (value: number | null) => (value === null ? '未实测' : value.toFixed(1));
 ---
@@ -36,7 +35,7 @@ const fmt = (value: number | null) => (value === null ? '未实测' : value.toFi
     title="空间推理与多模态"
     description={doc.note_zh}
     snapshotDate={snapshotDate}
-    extraMeta={[`${doc.boards.length} 个实验性专项`, '全部不计分', `能力分仍是 ${capability.rows.length} 款`]}
+    extraMeta={[`${doc.boards.length} 个实验性专项`, '全部不计分', `LiveBench 覆盖 ${livebenchCovered} 款`]}
   />
 
   <section class="rf-note" data-reveal>
@@ -60,24 +59,18 @@ const fmt = (value: number | null) => (value === null ? '未实测' : value.toFi
             <th scope="col">名次</th>
             <th scope="col">模型</th>
             <th scope="col">{board.label_zh}（0–100）</th>
-            <th scope="col">能力分</th>
-            <th scope="col">差</th>
+            <th scope="col">任务数</th>
           </tr>
         </thead>
         <tbody>
           {board.rows.map((row) => {
             const slug = slugFor(row.model_key);
-            const delta = row.value - row.capability_score;
             return (
               <tr>
                 <td class="rf-num">{row.tied ? `#${row.rank}=` : `#${row.rank}`}</td>
                 <td>{slug ? <a href={`/models/${slug}/`}>{row.display_name}</a> : row.display_name}</td>
                 <td class="rf-score">{fmt(row.value)}</td>
-                <td class="rf-sub">{fmt(row.capability_score)}</td>
-                <td class="rf-sub">
-                  {delta >= 0 ? '+' : ''}
-                  {delta.toFixed(1)}
-                </td>
+                <td class="rf-sub">{board.tasks.length}</td>
               </tr>
             );
           })}
@@ -132,8 +125,8 @@ const fmt = (value: number | null) => (value === null ? '未实测' : value.toFi
       <li>判分可复现：确定性判分或公布置信区间；单次实操、混合评审给不出误差，只能展示。</li>
       <li>许可允许：本站非商用，但仍要求原始来源可引用、可署名。</li>
       <li>
-        四条同时满足才进能力分。当前 0 个来源满足，所以能力分仍是推理、代码、Agent 长任务三项。
-        能力排名见 <a href="/rankings/capability/">能力主榜</a>。
+        四条同时满足才可能进榜计分。当前 0 个来源满足，所以本站不提供任何综合分；
+        需要横比时请在同一来源内横比，见<a href="/models/">模型库原始值</a>。
       </li>
     </ul>
   </section>

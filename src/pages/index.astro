@@ -1,64 +1,64 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
-import { countValidDimensions, DIMENSION_KEYS, formatContextWindow, formatMetricOrNull, getActive10dNews, getAllModels, getAllTools, getBundles, getClassifiedPerks, getCapabilityBoard, getCapabilityVisuals, getSnapshotDate, NEWS_CATEGORY_LABELS, PERK_CATEGORY_LABELS, SITE_NAME, SITE_SUBTITLE } from '../lib/hub-data';
+import { formatContextWindow, formatMetricOrNull, getActive10dNews, getAllModels, getAllTools, getBundles, getClassifiedPerks, getModelFacts, getSnapshotDate, NEWS_CATEGORY_LABELS, PERK_CATEGORY_LABELS, SITE_NAME, SITE_SUBTITLE } from '../lib/hub-data';
 import { svgIcon, toolLogoHtml, vendorLogoHtml } from '../lib/icons';
 
 const siteOrigin = (Astro.site?.toString() || 'https://alexander-fisher114514.github.io').replace(/\/+$/, '');
 const models = getAllModels();
-const capabilityVisuals = getCapabilityVisuals();
 const activeNews = getActive10dNews().slice(0, 5);
 const { evergreen, limited } = getClassifiedPerks();
 const topPerks = [...limited, ...evergreen].slice(0, 4);
 const topTools = getAllTools().slice(0, 4);
 const bundles = getBundles();
 
-const capability = getCapabilityBoard();
-const capabilityByKey = new Map(capability.rows.map((row) => [row.model_key, row]));
-const firstTier = (capability.tiers[0]?.members ?? []).map((key) => {
-  const row = capabilityByKey.get(key);
-  const model = models.find((m) => m.canonical_model_id === key);
-  return { key, name: row?.display_name ?? key, score: row?.score ?? null, slug: model?.slug ?? null };
+const facts = getModelFacts();
+const byReasoning = getAllModels().filter((row) => row.values.livebench_reasoning !== null);
+
+// 三张速览卡：都按上游字段取值，不给综合分。
+// 同分并名次：名次取首次出现的位置，并列者标「=」，不靠名字先后拆开。
+const topReasoningRows = byReasoning.slice(0, 6).map((row) => {
+  const value = row.values.livebench_reasoning;
+  const first = byReasoning.findIndex((other) => other.values.livebench_reasoning === value);
+  const tied = byReasoning.filter((other) => other.values.livebench_reasoning === value).length > 1;
+  return { row, rank: first + 1, tied };
 });
+
+const topReasoning = byReasoning[0];
+const cheapest = [...byReasoning]
+  .filter((row) => row.values.cost_per_task_usd !== null)
+  .sort((a, b) => (a.values.cost_per_task_usd ?? 0) - (b.values.cost_per_task_usd ?? 0))[0];
+const latestRelease = [...byReasoning]
+  .filter((row) => row.release_date)
+  .sort((a, b) => String(b.release_date).localeCompare(String(a.release_date)))[0];
 
 const snapshotDate = getSnapshotDate();
 
-// 3 Spotlight Cards: 1. 综合能力领先, 2. 性价比标杆, 3. 最新入库 / 异动焦点
-const topCompositeModel = models[0];
-const topValueModel =
-  [...models]
-    .filter((m) => m.slug !== topCompositeModel.slug && m.variants[0]?.value_score !== null)
-    .sort((a, b) => (b.variants[0]?.value_score ?? 0) - (a.variants[0]?.value_score ?? 0))[0] || models[1];
-const latestReleaseModel =
-  [...models]
-    .filter((m) => m.slug !== topCompositeModel.slug && m.slug !== topValueModel.slug)
-    .sort((a, b) => String(b.release_date || '').localeCompare(String(a.release_date || '')))[0] || models[2];
-
 const spotlightCards = [
   {
-    role: '01 / 能力主榜',
-    badge: '冻结规则 v1.1 · 含误差',
-    model: topCompositeModel,
-    primaryLabel: '能力分',
-    primaryScore: topCompositeModel.variants[0]?.composite_score,
+    role: '01 / LiveBench 推理',
+    badge: `LIVEBENCH ${facts.sources.find((source) => source.id === 'livebench')?.release ?? ''}`,
+    model: topReasoning,
+    primaryLabel: '推理原始分',
+    primaryScore: topReasoning?.values.livebench_reasoning ?? null,
   },
   {
-    role: '02 / 性价比标杆',
-    badge: '高吞吐低成本',
-    model: topValueModel,
-    primaryLabel: '性价比分',
-    primaryScore: topValueModel.variants[0]?.value_score,
+    role: '02 / 单任务成本',
+    badge: 'AI 十项全能实测',
+    model: cheapest,
+    primaryLabel: '单任务成本',
+    primaryScore: cheapest?.values.cost_per_task_usd ?? null,
   },
   {
-    role: '03 / 最新入库焦点',
-    badge: latestReleaseModel.release_date ? `${latestReleaseModel.release_date} 发布` : '近期热议',
-    model: latestReleaseModel,
-    primaryLabel: '能力分',
-    primaryScore: latestReleaseModel.variants[0]?.composite_score,
+    role: '03 / 最新入库',
+    badge: latestRelease?.release_date ? `${latestRelease.release_date} 发布` : '近期入库',
+    model: latestRelease,
+    primaryLabel: '推理原始分',
+    primaryScore: latestRelease?.values.livebench_reasoning ?? null,
   },
 ];
 
-const slugByModelKey = Object.fromEntries(models.map((m) => [m.canonical_model_id, m.slug]));
+const slugByModelKey = Object.fromEntries(models.map((m) => [m.model_key, m.slug]));
 
 const modelLookup = Object.fromEntries(models.map((m) => [m.slug, m.display_name]));
 
@@ -85,8 +85,8 @@ const homeJsonLd = [
 ---
 
 <BaseLayout
-  title={`${SITE_NAME} · ${SITE_SUBTITLE} — 能力分排行、开源工具与核验福利`}
-  description="小特效率库：汇集 29 款主流大模型的能力分排行与 LiveBench 七项实测、多渠道真实调用单价测算、近 10 天高信号动态、精选 GitHub 开源工具与零币圈合规开发者福利。"
+  title={`${SITE_NAME} · ${SITE_SUBTITLE} — 上游实测原值、开源工具与核验福利`}
+  description="小特效率库：把 LiveBench、Arena、AI 十项全能等上游测评的原始分数搬运过来，逐项标注来源、版本、日期与档位；另有多渠道真实调用单价、近 10 天高信号动态、精选 GitHub 开源工具与零币圈合规开发者福利。本站不合成综合分。"
   canonicalPath="/"
   activeNav="home"
   lastVerifiedAt={snapshotDate}
@@ -123,10 +123,10 @@ const homeJsonLd = [
         <i></i>
       </div>
       <h1 id="hero-headline">
-        AI 模型<span>能力与成本</span>
+        AI 模型<span>实测与成本</span>
       </h1>
       <p class="born-lead" id="hero-desc">
-        用同一快照下的能力分（三项固定标尺加权）与七项实测明细、响应速率与真实渠道单价，看清 29 款主流模型的长板与账单边界。
+        把 LiveBench 七项实测、Arena 偏好分、AI 十项全能与真实渠道单价并排摊开，逐条标注来源与日期；本站不换算标尺、不加权、不合成综合分。
       </p>
       <div class="born-ctas">
         <a class="btn primary" id="hero-cta-primary" href="/models/">
@@ -176,29 +176,6 @@ const homeJsonLd = [
     </a>
   </div>
 
-  <!-- 能力主榜第一梯队（冻结规则 v1.1），不宣布单一冠军 -->
-  <section class="home-section tier-strip" data-reveal>
-    <div class="s-label">
-      <h2>能力主榜 · 第一梯队</h2>
-      <small>LIVEBENCH {capability.source.release} · 冻结规则 {capability.rule_version}</small>
-      <a class="s-more" href="/rankings/capability/">
-        <span>查看能力主榜</span>
-        <Fragment set:html={svgIcon('arrow', 15)} />
-      </a>
-    </div>
-    <p class="tier-strip-note">
-      同队表示现有数据分不出胜负；主榜目前只有 LiveBench 一个来源，推理不含独立数学成绩。
-    </p>
-    <ul class="tier-strip-list">
-      {firstTier.map((item) => (
-        <li>
-          {item.slug ? <a href={`/models/${item.slug}/`}>{item.name}</a> : <span>{item.name}</span>}
-          {item.score !== null && <em>{item.score.toFixed(1)}</em>}
-        </li>
-      ))}
-    </ul>
-  </section>
-
   <!-- Layer 2: 今日选型速览 (3 列等宽) -->
   <section class="home-section" data-reveal>
     <div class="s-label">
@@ -212,13 +189,9 @@ const homeJsonLd = [
 
     <div class="spotlight-grid">
       {spotlightCards.map((item, idx) => {
-        const v = item.model.variants[0];
-        const validCount = countValidDimensions(item.model);
+        const cost = item.model.values.cost_per_task_usd;
         const scoreNum = item.primaryScore ?? 0;
-        const costText =
-          v?.est_cost_per_task_usd !== null && v?.est_cost_per_task_usd !== undefined
-            ? `$${v.est_cost_per_task_usd.toFixed(2)} / 任务`
-            : '单任务价暂无公开实测';
+        const costText = cost === null ? '单任务价暂无公开实测' : `$${cost.toFixed(2)} / 任务`;
         return (
           <article class="panel panel--interactive spot-card" style={`--delay:${idx * 70}ms`} data-reveal>
             <div class="spot-top">
@@ -250,7 +223,7 @@ const homeJsonLd = [
             <div class="spot-metrics">
               <small>{item.primaryLabel}</small>
               <strong>{formatMetricOrNull(item.primaryScore, { digits: 1 })}</strong>
-              <small>/ 100</small>
+              <small>{item.primaryLabel === '单任务成本' ? 'USD' : '/ 100'}</small>
               <em>{costText}</em>
             </div>
 
@@ -258,14 +231,17 @@ const homeJsonLd = [
               <span style={`--meter-w:${Math.max(8, Math.min(100, scoreNum))}%`}></span>
             </div>
 
-            <p class="spot-desc">{item.model.positioning.summary_one_liner}</p>
+            <p class="spot-desc">
+              {item.model.provider} · 档位 {item.model.tier?.label ?? '未注明'} · LiveBench{' '}
+              {facts.sources.find((source) => source.id === 'livebench')?.release ?? ''} 实测
+            </p>
 
             <div class="spot-foot">
               <span>
                 {item.model.license_type === 'open_weights' ? '开放权重' : '商业闭源'} ·{' '}
-                {formatContextWindow(v?.context_window ?? null)} 上下文
+                {formatContextWindow(item.model.specs.context_window)} 上下文
               </span>
-              <span>{validCount}/8 维公开实测</span>
+              <span>{item.model.values.livebench_reasoning === null ? '推理未实测' : '推理已实测'}</span>
             </div>
           </article>
         );
@@ -273,37 +249,38 @@ const homeJsonLd = [
     </div>
   </section>
 
-  <!-- Layer 3: 能力分前列 + 近 10 天核心动态 + 精选福利与工具 -->
+  <!-- Layer 3: LiveBench 推理原始分前列 + 近 10 天核心动态 + 精选福利与工具 -->
   <section class="home-section hub-matrix" data-reveal>
     <div class="panel capability-preview-card">
       <div class="rp-head">
         <div class="s-label" style="margin-bottom:0">
-          <h2>能力分前列</h2>
-          <small>02 / CAPABILITY · LIVEBENCH {capabilityVisuals.source.release}</small>
+          <h2>LiveBench 推理原始分前列</h2>
+          <small>02 / LIVEBENCH {facts.sources.find((source) => source.id === 'livebench')?.release ?? ''}</small>
         </div>
-        <a class="btn ghost btn--sm" href="/rankings/">完整能力主榜 →</a>
+        <a class="btn ghost btn--sm" href="/models/">完整原始数据 →</a>
       </div>
 
       <ol class="home-cap-list">
-        {capabilityVisuals.rows.slice(0, 6).map((row) => (
+        {topReasoningRows.map(({ row, rank, tied }) => (
           <li>
-            <a href={`/models/${slugByModelKey[row.model_key] ?? ''}/`}>
-              <span class="home-cap-rank">#{row.rank}</span>
+            <a href={`/models/${row.slug}/`}>
+              <span class="home-cap-rank">{tied ? `#${rank}=` : `#${rank}`}</span>
               <span class="home-cap-name">{row.display_name}</span>
               <span class="home-cap-bar">
-                <span style={`width:${Math.min(row.capability_score ?? 0, 100)}%`}></span>
-                <i style={`left:${Math.min((row.capability_score ?? 0) + (row.standard_error ?? 0), 100)}%`}></i>
+                <span style={`width:${Math.min(row.values.livebench_reasoning ?? 0, 100)}%`}></span>
               </span>
-              <span class="home-cap-score">{row.capability_score?.toFixed(1)}</span>
+              <span class="home-cap-score">{row.values.livebench_reasoning?.toFixed(1)}</span>
             </a>
           </li>
         ))}
       </ol>
 
       <p class="cb-note">
-        能力分 = 推理 50% + 代码 25% + Agent 长任务 25%，单维分按固定标尺换算，误差按题量保守估算。主榜目前只有 LiveBench 一个来源，推理不含独立数学成绩。
+        按 LiveBench 推理子项原始分排序，仅本榜内有效。本站不换算标尺、不加权、不合成综合分；缺测不补分。
       </p>
-      <p class="cb-note">{capabilityVisuals.excluded_text}。速度、成本、上下文不参与能力分。</p>
+      <p class="cb-note">
+        同一模型的其他来源（Arena Elo、AI 十项全能等）口径不同，见<a href="/models/">模型库</a>并列展示，不能相加。
+      </p>
     </div>
 
     <div class="hub-right-stack">
@@ -427,7 +404,7 @@ const homeJsonLd = [
         {
           kicker: 'XT INDEX  /  INTELLIGENCE',
           h1: 'AI 模型<span>能力与成本</span>',
-          desc: '用同一快照下的能力分（三项固定标尺加权）与七项实测明细、响应速率与真实渠道单价，看清 29 款主流模型的长板与账单边界。',
+          desc: '把 LiveBench 七项实测、Arena 偏好分、AI 十项全能与真实渠道单价并排摊开，逐条标注来源与日期；本站不换算标尺、不加权、不合成综合分。',
           cta1: ['进入模型对比台', '/models/'],
           cta2: ['查看精选福利', '/perks/'],
         },

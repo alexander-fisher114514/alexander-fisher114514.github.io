@@ -110,7 +110,7 @@ sources:
 
   - id: livebench
     tier: P1
-    role: [contamination_free_scores, radar_axes]
+    role: [contamination_free_scores, raw_values_by_subitem]
     access: csv_json_files
     endpoints:
       site: "https://livebench.ai"
@@ -214,4 +214,4 @@ sources:
     endpoints:
       leaderboards_json: "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
     commercial_ok: true
-    caveat: "Verified 自 2026-02-26 起无新条目且趋近饱和；Pro 须区分标准化公开榜与厂商自报；禁止混入当前总分"
+    caveat: "Verified 自 2026-02-26 起无新条目且趋近饱和；Pro 须区分标准化公开榜与厂商自报；本站不设总分，此源只作历史代码参考，不进模型页数值"

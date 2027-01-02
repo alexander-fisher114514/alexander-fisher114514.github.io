@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:22:48.958Z",
+  "generated_at": "2027-01-02T12:03:45.920Z",
   "checked_at": "2026-12-29",
   "currency": "USD",
   "unit": "per_million_tokens",
@@ -604,9 +604,9 @@
         {
           "source_id": "openrouter",
           "provider": "openrouter",
-          "input_per_mtok": 0.015,
-          "output_per_mtok": 0.06,
-          "cache_read_per_mtok": 0.0003,
+          "input_per_mtok": 0.15,
+          "output_per_mtok": 0.6,
+          "cache_read_per_mtok": 0.003,
           "context_window": 1048576,
           "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all"
         },
@@ -902,7 +902,7 @@
       "offers": [
         {
           "source_id": "models_dev",
-          "provider": "llmgateway",
+          "provider": "deepinfra",
           "input_per_mtok": 0.834,
           "output_per_mtok": 2.501,
           "cache_read_per_mtok": 0.042,

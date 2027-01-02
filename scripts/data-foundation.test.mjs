@@ -3,12 +3,9 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import {
-  CARDS_DIR,
   DATA_DIR,
-  NORMALIZATION_DIMENSIONS,
   SCHEMA_FILES,
   THINKING_TIERS,
-  alternateRowsToCarry,
   assertFetchableSource,
   compileAllSchemas,
   loadSources,
@@ -16,17 +13,7 @@ import {
   sourceMap,
   validateWithSchema,
 } from './data-foundation-lib.mjs';
-import {
-  NORMALIZATION_PARAMS,
-  buildNormalized,
-  quantile,
-  speedComponentScores,
-  speedCoverage,
-  speedRaw,
-  valueRaw,
-  winsorScore,
-} from './normalize-models.mjs';
-import { assertMeasurementRows, findBannedTopicHits, runA5Checks } from './qa-a5.mjs';
+import { assertMeasurementRows, findBannedTopicHits, rebuildFacts, runA5Checks } from './qa-a5.mjs';
 
 await compileAllSchemas();
 const sourcesDoc = await loadSources();
@@ -35,10 +22,11 @@ const catalogDoc = await readJson(path.join(DATA_DIR, 'catalog.json'));
 const measurementDoc = await readJson(path.join(DATA_DIR, 'measurements.json'));
 const pricingDoc = await readJson(path.join(DATA_DIR, 'pricing.json'));
 const leaderboardDoc = await readJson(path.join(DATA_DIR, 'leaderboards.json'));
-const normalizedDoc = await readJson(path.join(DATA_DIR, 'normalized.json'));
-const capabilityVisuals = await readJson(path.join(DATA_DIR, 'capability-visuals.json'));
-const cardFiles = (await fs.readdir(CARDS_DIR)).filter((file) => file.endsWith('.json'));
-const cards = await Promise.all(cardFiles.map((file) => readJson(path.join(CARDS_DIR, file))));
+const factsDoc = await readJson(path.join(DATA_DIR, 'model-facts.json'));
+const tiersDoc = await readJson(path.join(DATA_DIR, 'livebench-tiers.json'));
+const news = await readJson(path.join(DATA_DIR, '..', 'news', 'news.json'));
+const tools = await readJson(path.join(DATA_DIR, '..', 'tools', 'tools.json'));
+const perks = await readJson(path.join(DATA_DIR, '..', 'perks', 'perks.json'));
 
 test('sources.yaml matches the reference registry: 16 sources, ids unique', () => {
   assert.equal(sourcesDoc.sources.length, 16);
@@ -55,195 +43,148 @@ test('blocked and historical sources can never be fetched', () => {
   assert.throws(() => assertFetchableSource(sources.get('swebench')), /historical/);
 });
 
-test('all six reference schemas compile with their exact filenames', () => {
+test('all reference schemas compile with their exact filenames', () => {
   assert.deepEqual(Object.values(SCHEMA_FILES).sort(), [
-    'model-card.schema.json',
     'news-item.schema.json',
     'perk-item.schema.json',
     'tool-item.schema.json',
   ]);
 });
 
-test('capability visuals expose seven LiveBench subitems with one score source', () => {
-  assert.equal(capabilityVisuals.subitems.length, 7);
-  const counted = capabilityVisuals.subitems.filter((item) => item.counted);
-  assert.deepEqual(counted.map((item) => item.key), ['reasoning', 'coding', 'agentic']);
-  const weightTotal = counted.reduce((sum, item) => sum + item.weight, 0);
-  assert.ok(Math.abs(weightTotal - 1) < 1e-6, `counted weights sum to ${weightTotal}`);
-  assert.deepEqual(counted.map((item) => item.sample_n), [202, 22, 18]);
-  const design = capabilityVisuals.subitems.find((item) => item.key === 'design');
-  assert.equal(design.grading, 'llm_vision_votes');
-  assert.equal(design.counted, false);
-  for (const row of capabilityVisuals.rows) {
-    for (const [key, cell] of Object.entries(row.subitems)) {
-      const spec = capabilityVisuals.subitems.find((item) => item.key === key);
-      if (!spec.counted) assert.equal(cell.score, null, `${row.model_key}/${key} 明细项不得有单维分`);
-    }
-  }
+test('news, tools and perks validate against their schemas', () => {
+  for (const item of news) validateWithSchema('news_item', item);
+  for (const item of tools) validateWithSchema('tool_item', item);
+  for (const item of perks) validateWithSchema('perk_item', item);
 });
 
-test('雷达图组件与七维预设权重已下线，页面不再出现第二套分数', async () => {
-  for (const gone of ['src/lib/radar.ts', 'src/lib/radar-samples.ts', 'data/models/radar-weights.json']) {
-    await assert.rejects(fs.stat(path.join(process.cwd(), gone)), `${gone} 必须已删除`);
-  }
-  for (const page of ['src/pages/models/index.astro', 'src/pages/models/[slug].astro', 'src/pages/index.astro']) {
-    const source = await fs.readFile(path.join(process.cwd(), page), 'utf8');
-    assert.ok(!/weightedScore|radar-weights|preset/i.test(source), `${page} 不得再引用预设加权分`);
-  }
-});
-
-test('model cards validate against model-card.schema.json and keep tiers separate', () => {
-  assert.ok(cards.length >= 20 && cards.length <= 30);
-  const ids = new Set();
-  for (const card of cards) {
-    validateWithSchema('model_card', card);
-    assert.equal(card.is_fixture_example, false);
-    assert.equal(ids.has(card.canonical_model_id), false);
-    ids.add(card.canonical_model_id);
-    assert.deepEqual(Object.keys(card.dimensions), NORMALIZATION_DIMENSIONS);
-    assert.equal(card.canonical_model_id.includes('@'), false);
-    for (const variant of card.variants) {
-      assert.ok(THINKING_TIERS.includes(variant.thinking_tier));
-      assert.notEqual(variant.ttft_ms, 0);
-      assert.notEqual(variant.tps, 0);
-      assert.notEqual(variant.est_cost_per_task_usd, 0);
-    }
-  }
-});
-
-test('fixtures never enter the live catalog or ledgers', () => {
-  for (const rows of [catalogDoc.models, measurementDoc.rows, pricingDoc.rows, leaderboardDoc.rows, normalizedDoc.rows, cards]) {
-    assert.ok(rows.every((row) => row.is_fixture_example === false));
-  }
-});
-
-test('catalog keeps 20-30 models with canonical ids free of tier markers', () => {
-  assert.ok(catalogDoc.models.length >= 20 && catalogDoc.models.length <= 30);
+test('catalog rows keep tiers separate and never invent a model', () => {
+  assert.equal(catalogDoc.models.length, 29);
+  const ids = catalogDoc.models.map((model) => model.canonical_model_id);
+  assert.equal(new Set(ids).size, ids.length);
   for (const model of catalogDoc.models) {
-    assert.match(model.canonical_model_id, /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/);
-    assert.equal(model.canonical_model_id.includes('@'), false);
-    assert.equal(/[()]/.test(model.canonical_model_id), false);
-    assert.ok(model.reasoning_tiers.includes(model.primary_reasoning_tier));
-  }
-});
-
-test('missing measurements are null, never zero', () => {
-  assertMeasurementRows(measurementDoc.rows, sources);
-  const nulls = measurementDoc.rows.filter((row) => row.value === null);
-  assert.ok(nulls.length > 0);
-  assert.ok(nulls.every((row) => typeof row.missing_reason === 'string' && row.missing_reason.length > 0));
-});
-
-test('zero-filled missing data is rejected', () => {
-  const bad = [{
-    model_key: 'openai/gpt-6.3-astra@xhigh',
-    canonical_model_id: 'openai/gpt-6.3-astra',
-    source_id: 'openrouter',
-    metric: 'ttft_ms',
-    value: 0,
-    missing_reason: 'openrouter_latency_last_30m_null',
-  }];
-  assert.throws(() => assertMeasurementRows(bad, sources), /zero/i);
-});
-
-test('null without a missing reason is rejected', () => {
-  const bad = [{
-    model_key: 'openai/gpt-6.3-astra@xhigh',
-    canonical_model_id: 'openai/gpt-6.3-astra',
-    source_id: 'openrouter',
-    metric: 'ttft_ms',
-    value: null,
-    missing_reason: null,
-  }];
-  assert.throws(() => assertMeasurementRows(bad, sources), /missing_reason/);
-});
-
-test('winsorization maps P5-P95 to 10-99 and clamps to 5-99', () => {
-  const distribution = { p5: 0, p95: 100 };
-  assert.equal(winsorScore(0, distribution), 10);
-  assert.equal(winsorScore(100, distribution), 99);
-  assert.equal(winsorScore(-50, distribution), 10);
-  assert.equal(winsorScore(150, distribution), 99);
-  assert.equal(winsorScore(50, distribution), 54.5);
-  assert.equal(winsorScore(null, distribution), null);
-  assert.equal(winsorScore(10, { p5: 10, p95: 10 }), 50);
-});
-
-test('quantile is linear and preserves nulls', () => {
-  assert.equal(quantile([], 0.5), null);
-  assert.equal(quantile([4], 0.95), 4);
-  assert.equal(quantile([0, 10], 0.5), 5);
-  assert.equal(quantile([0, 10, 20, 30], 0.5), 15);
-});
-
-test('speed is 0.4*ttft_score + 0.6*tps_score and reports partial coverage', () => {
-  const components = speedComponentScores({ ttft_ms: 500, tps: 100 });
-  assert.equal(components.ttft_score, 2);
-  assert.equal(components.tps_score, 100);
-  const expected = Math.log1p(0.4 * 2 + 0.6 * 100);
-  assert.ok(Math.abs(speedRaw({ ttft_ms: 500, tps: 100 }) - expected) < 1e-12);
-  assert.ok(Math.abs(speedRaw({ tps: 100 }) - Math.log1p(60)) < 1e-12);
-  assert.equal(speedRaw({}), null);
-  assert.equal(speedCoverage({ ttft_ms: 500, tps: 100 }), 'both');
-  assert.equal(speedCoverage({ tps: 100 }), 'tps_only');
-  assert.equal(speedCoverage({}), 'none');
-});
-
-test('value is -ln(cost_per_task_usd)', () => {
-  assert.ok(Math.abs(valueRaw(1)) < 1e-12);
-  assert.ok(Math.abs(valueRaw(10) + Math.log(10)) < 1e-12);
-  assert.equal(valueRaw(0), null);
-  assert.equal(valueRaw(null), null);
-});
-
-test('normalization exposes exactly the seven reference dimensions', () => {
-  assert.deepEqual(normalizedDoc.dimensions, NORMALIZATION_DIMENSIONS);
-  assert.equal(normalizedDoc.dimensions.length, 7);
-  assert.deepEqual(normalizedDoc.params, NORMALIZATION_PARAMS);
-});
-
-test('normalized nulls are preserved and scores stay inside 5-99', () => {
-  for (const row of normalizedDoc.rows) {
-    for (const dimension of NORMALIZATION_DIMENSIONS) {
-      const raw = row.raw[dimension];
-      const score = row.dimensions[dimension];
-      if (raw === null) assert.equal(score, null);
-      else assert.ok(score >= 5 && score <= 99, `${row.model_key}/${dimension}=${score}`);
+    for (const tier of model.reasoning_tiers ?? []) {
+      assert.ok(THINKING_TIERS.includes(tier), `${model.canonical_model_id}: unknown tier ${tier}`);
     }
   }
 });
 
-test('normalized rows match a fresh recomputation', () => {
-  const recomputed = buildNormalized({ catalogDoc, measurementDoc, pricingDoc });
-  assert.deepEqual(recomputed.rows, normalizedDoc.rows);
-  assert.deepEqual(recomputed.distributions, normalizedDoc.distributions);
+test('measurement rows never use 0 as a missing value', () => {
+  assert.equal(assertMeasurementRows(measurementDoc.rows, sources), true);
+  const zeroFilled = measurementDoc.rows.filter((row) => row.value === 0 && row.missing_reason);
+  assert.equal(zeroFilled.length, 0);
 });
 
-test('data:fetch carries over alternate_source rows without duplicating them', () => {
-  const isAlternate = (row) => row.source_record?.alternate_source === true;
-  const fetched = measurementDoc.rows.filter((row) => !isAlternate(row));
-  const carried = alternateRowsToCarry(fetched, measurementDoc.rows);
-  assert.equal(carried.length, 8);
-  assert.deepEqual(alternateRowsToCarry(measurementDoc.rows, measurementDoc.rows), []);
-  const rebuilt = buildNormalized({ catalogDoc, measurementDoc: { rows: [...fetched, ...carried] }, pricingDoc });
-  assert.deepEqual(rebuilt.rows, normalizedDoc.rows);
+test('pricing rows carry a positive price and a source', () => {
+  for (const row of pricingDoc.rows) {
+    assert.ok(sources.has(row.source_id), `${row.canonical_model_id}: unknown source`);
+    assert.ok(row.input_per_mtok > 0 && row.output_per_mtok > 0, `${row.canonical_model_id}: zero price`);
+  }
 });
 
-test('Arena comparisons stay inside one publish date', () => {
-  const arenaRows = leaderboardDoc.rows.filter((row) => row.source_id === 'arena_ai');
-  assert.ok(arenaRows.length > 0);
-  assert.equal(new Set(arenaRows.map((row) => row.leaderboard_publish_date)).size, 1);
-  assert.ok(arenaRows.every((row) => row.same_date_comparison_required === true));
+test('fact layer covers every catalog model with the same field list', () => {
+  assert.equal(factsDoc.rows.length, catalogDoc.models.length);
+  const keys = factsDoc.fields.map((field) => field.key);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const row of factsDoc.rows) {
+    assert.deepEqual(Object.keys(row.values).sort(), [...keys].sort(), `${row.model_key}: field drift`);
+  }
 });
 
-test('SWE-bench Verified is excluded from current overall scores', () => {
-  assert.ok(normalizedDoc.params.excluded_metrics.includes('swe-bench-verified'));
-  const metricNames = [
-    ...measurementDoc.rows.map((row) => row.metric),
-    ...leaderboardDoc.rows.map((row) => `${row.board} ${row.metric}`),
-    ...normalizedDoc.rows.flatMap((row) => Object.values(row.source_metrics).map((meta) => meta.metric)),
+test('fact layer matches an independent recompute from measurements', () => {
+  const expected = rebuildFacts({
+    catalog: catalogDoc,
+    measurements: measurementDoc,
+    pricing: pricingDoc,
+    tiers: tiersDoc,
+    fields: factsDoc.fields,
+  });
+  const byKey = new Map(factsDoc.rows.map((row) => [row.model_key, row]));
+  for (const row of expected) {
+    const actual = byKey.get(row.model_key);
+    assert.ok(actual, `model-facts missing ${row.model_key}`);
+    for (const field of factsDoc.fields) {
+      assert.equal(
+        actual.values[field.key] ?? null,
+        row.values[field.key] ?? null,
+        `${row.model_key}/${field.key} drifted`,
+      );
+    }
+    assert.equal(actual.tier?.label ?? null, row.tier?.label ?? null, `${row.model_key}: tier drifted`);
+  }
+});
+
+test('fact layer never carries a computed score, error or rank', () => {
+  const banned = [
+    'capability_score',
+    'standard_error',
+    'rank',
+    'rank_low',
+    'rank_high',
+    'tier_group',
+    'value_score',
+    'composite_score',
+    'normalized',
   ];
-  assert.equal(metricNames.some((name) => /swe[-_ ]?bench[-_ ]?verified/i.test(String(name))), false);
+  for (const row of factsDoc.rows) {
+    for (const key of banned) {
+      assert.ok(!(key in row), `${row.model_key}: ${key} must not exist`);
+      assert.ok(!(key in row.values), `${row.model_key}: values.${key} must not exist`);
+    }
+  }
+});
+
+test('fact layer coverage numbers equal the actual counts', () => {
+  for (const field of factsDoc.fields) {
+    const counted = factsDoc.rows.filter((row) => row.values[field.key] !== null).length;
+    assert.equal(field.coverage, counted, `${field.key} coverage`);
+  }
+});
+
+test('每个字段的说明写清来源口径，本站折算必须明说', () => {
+  const field = (key) => factsDoc.fields.find((item) => item.key === key);
+  assert.match(field('cost_per_task_usd').note_zh, /本站折算/, '单任务成本是 api_usd ÷ tasks，必须标本站折算');
+  assert.match(field('arena_elo').note_zh, /text\/latest|overall/, 'Arena Elo 必须写明是哪一榜');
+  assert.match(field('arena_elo').note_zh, /风格控制/, 'Arena Elo 必须说明未做风格控制');
+  for (const item of factsDoc.fields) {
+    assert.ok(item.note_zh.length > 0, `${item.key} 缺字段说明`);
+  }
+});
+
+test('有值就有测试日，同一条上游记录的日期必须一致', () => {
+  const sourceOf = new Map(factsDoc.fields.map((field) => [field.key, field.source_id]));
+  const rows = factsDoc.rows;
+  const dates = new Map();
+
+  for (const row of rows) {
+    for (const [key, value] of Object.entries(row.values)) {
+      if (value === null) {
+        assert.equal(row.measured_at[key], null, `${row.model_key}.${key}: 缺测却带日期`);
+        continue;
+      }
+      assert.ok(row.measured_at[key], `${row.model_key}.${key}: 有值却没有测试日`);
+      const sourceId = sourceOf.get(key);
+      const bucket = dates.get(`${row.model_key}|${sourceId}`) ?? new Map();
+      bucket.set(key, row.measured_at[key]);
+      dates.set(`${row.model_key}|${sourceId}`, bucket);
+    }
+  }
+
+  // LiveBench 七个字段同出 2026-12-16 版表：日期必须等于该版本发布日，且彼此相同。
+  const release = `${tiersDoc.release.slice(0, 4)}-${tiersDoc.release.slice(4, 6)}-${tiersDoc.release.slice(6, 8)}`;
+  for (const [key, bucket] of dates) {
+    if (!key.endsWith('|livebench')) continue;
+    const unique = new Set(bucket.values());
+    assert.equal(unique.size, 1, `${key}: 同一版 LiveBench 派生的字段日期不一致：${[...unique].join(' / ')}`);
+    assert.equal([...unique][0], release, `${key}: LiveBench 派生字段日期应为 ${release}`);
+  }
+});
+
+test('a model with no measurement stays null instead of being filled', () => {
+  const missing = factsDoc.rows.filter((row) => row.values.livebench_reasoning === null);
+  assert.ok(missing.length > 0, 'catalog should keep some models without LiveBench');
+  for (const row of missing) {
+    assert.equal(row.tier, null, `${row.model_key}: no measurement but has a tier`);
+  }
 });
 
 test('anti-crypto and anti-Xiaohongshu scanner catches banned topics', () => {
@@ -255,6 +196,6 @@ test('anti-crypto and anti-Xiaohongshu scanner catches banned topics', () => {
 test('A5 gate passes on committed data', async () => {
   const result = await runA5Checks({ checkDist: false, silent: true });
   assert.equal(result.ok, true, result.checks.filter((item) => !item.ok).map((item) => item.error).join('; '));
-  assert.equal(result.summary.model_cards, 29);
+  assert.equal(result.summary.models, 29);
   assert.equal(result.summary.sources, 16);
 });

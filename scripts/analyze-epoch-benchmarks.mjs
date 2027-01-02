@@ -4,8 +4,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import zlib from 'node:zlib';
 import { DATA_DIR, ROOT, writeJson } from './data-foundation-lib.mjs';
+import { buildGroupIndex, loadZip, parseCsv, pickGroupRow, resolveGroup, zipEntries } from './epoch-match.mjs';
 
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
 const ZIP_CACHE = path.join(ROOT, 'data', 'raw', 'epoch', 'benchmark_data.zip');
@@ -53,73 +53,6 @@ const DIMENSIONS = {
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
-function zipEntries(zipBuf) {
-  const eocd = zipBuf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
-  if (eocd < 0) throw new Error('zip: 未找到 EOCD');
-  const count = zipBuf.readUInt16LE(eocd + 10);
-  let ptr = zipBuf.readUInt32LE(eocd + 16);
-  const out = new Map();
-  for (let i = 0; i < count; i += 1) {
-    if (zipBuf.readUInt32LE(ptr) !== 0x02014b50) throw new Error('zip: 中央目录损坏');
-    const method = zipBuf.readUInt16LE(ptr + 10);
-    const compressedSize = zipBuf.readUInt32LE(ptr + 20);
-    const nameLen = zipBuf.readUInt16LE(ptr + 28);
-    const extraLen = zipBuf.readUInt16LE(ptr + 30);
-    const commentLen = zipBuf.readUInt16LE(ptr + 32);
-    const localOffset = zipBuf.readUInt32LE(ptr + 42);
-    const name = zipBuf.toString('utf8', ptr + 46, ptr + 46 + nameLen);
-    const localNameLen = zipBuf.readUInt16LE(localOffset + 26);
-    const localExtraLen = zipBuf.readUInt16LE(localOffset + 28);
-    const start = localOffset + 30 + localNameLen + localExtraLen;
-    const raw = zipBuf.subarray(start, start + compressedSize);
-    out.set(name, method === 0 ? raw : zlib.inflateRawSync(raw));
-    ptr += 46 + nameLen + extraLen + commentLen;
-  }
-  return out;
-}
-
-function parseCsv(text) {
-  const rows = [];
-  let field = '';
-  let row = [];
-  let quoted = false;
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i += 1;
-        } else quoted = false;
-      } else field += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ',') {
-      row.push(field);
-      field = '';
-    } else if (ch === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else if (ch !== '\r') field += ch;
-  }
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  const [header, ...body] = rows.filter((entry) => entry.length > 1);
-  return body.map((cells) => Object.fromEntries(header.map((key, i) => [key.trim(), cells[i] ?? ''])));
-}
-
-const normalize = (name) =>
-  String(name ?? '')
-    .toLowerCase()
-    .replace(/[.\s_]+/g, '-')
-    .replace(/[^a-z0-9-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '');
-const baseName = (modelVersion) => String(modelVersion ?? '').replace(/_[a-z0-9]+$/, '');
-
 // 分数列：原生基准有 mean_score / Best score；外部转录列名各异，取第一个数值列兜底。
 function scoreColumn(rows) {
   const preferred = ['Best score (across scorers)', 'mean_score'];
@@ -132,24 +65,44 @@ function scoreColumn(rows) {
   return null;
 }
 
-async function main() {
-  const board = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'capability.json'), 'utf8'));
-  const boardNames = board.rows.map((row) => row.display_name);
-
-  let zipBuf;
+// 上游同日重发包：指纹变了但数值没变时，只记指纹，不重写历史快照（规则 v2.2 第 7 条）。
+async function republishLog(outPath, zipSha, zipBytes) {
+  const log = [];
   try {
-    zipBuf = await fs.readFile(ZIP_CACHE);
+    const previous = JSON.parse(await fs.readFile(outPath, 'utf8'));
+    log.push(...(previous.source?.zip_republish_log ?? []));
+    const prevSha = previous.source?.zip_sha256;
+    if (prevSha && prevSha !== zipSha) {
+      log.unshift({ date: new Date().toISOString().slice(0, 10), previous_sha256: prevSha, previous_bytes: previous.source?.zip_bytes ?? null });
+    }
   } catch {
-    const res = await fetch(ZIP_URL, { signal: AbortSignal.timeout(120_000) });
-    if (!res.ok) throw new Error(`${ZIP_URL} -> HTTP ${res.status}`);
-    zipBuf = Buffer.from(await res.arrayBuffer());
-    await fs.mkdir(path.dirname(ZIP_CACHE), { recursive: true });
-    await fs.writeFile(ZIP_CACHE, zipBuf);
+    return log.slice(0, 5);
   }
+  return log.slice(0, 5);
+}
+
+async function main() {
+  const facts = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'model-facts.json'), 'utf8'));
+  const catalog = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'catalog.json'), 'utf8'));
+  const epochAlias = new Map(
+    catalog.models.map((model) => [model.canonical_model_id, model.aliases?.epoch ?? null]),
+  );
+  const targets = facts.rows
+    .filter((row) => row.values.livebench_reasoning !== null)
+    .map((row) => ({
+      name: row.display_name,
+      model_key: row.model_key,
+      epoch_alias: epochAlias.get(row.model_key) ?? null,
+      tier: row.tier?.label ?? null,
+    }));
+  const boardNames = targets.map((target) => target.name);
+
+  const zipBuf = await loadZip(ZIP_CACHE, ZIP_URL);
 
   const entries = zipEntries(zipBuf);
   const meta = parseCsv(entries.get('benchmark_metadata.csv').toString('utf8'));
   const benchmarkNames = new Map(meta.map((row) => [row.source_file, row.benchmark]));
+  const groups = buildGroupIndex(parseCsv(entries.get('model_metadata.csv').toString('utf8')));
 
   const benchmarks = [];
   for (const [file, buf] of [...entries.entries()].filter(([name]) => name.endsWith('.csv'))) {
@@ -162,21 +115,42 @@ async function main() {
     const rawValues = rows.map((row) => Number(row[column])).filter((value) => Number.isFinite(value));
     const scale = rawValues.length && Math.max(...rawValues) > 1.5 ? 100 : 1;
 
-    const best = new Map();
+    const byVersion = new Map();
     for (const row of rows) {
-      const key = normalize(baseName(row['Model version']));
+      const version = row['Model version'];
       const raw = Number(row[column]);
-      if (!Number.isFinite(raw)) continue;
+      if (!version || !Number.isFinite(raw)) continue;
       const value = raw / scale;
-      const current = best.get(key);
-      if (!current || value > current.value) best.set(key, { value, modelVersion: row['Model version'] });
+      const current = byVersion.get(version);
+      if (!current || value > current.value) byVersion.set(version, { value, modelVersion: version });
     }
+    const presentVersions = new Set(byVersion.keys());
     const matched = [];
     const missing = [];
-    for (const name of boardNames) {
-      const hit = best.get(normalize(name));
-      if (hit) matched.push({ name, score: hit.value, model_version: hit.modelVersion });
-      else missing.push(name);
+    const missingDetail = [];
+    for (const target of targets) {
+      const group = resolveGroup(groups, { epochAlias: target.epoch_alias, displayName: target.name });
+      const pick = pickGroupRow(group, presentVersions, target.tier);
+      const hits = pick.rows
+        .map((row) => ({ row, hit: byVersion.get(row.model_version) }))
+        .filter((entry) => entry.hit);
+      hits.sort((a, b) => b.hit.value - a.hit.value);
+      const best = hits[0] ?? null;
+      if (best) {
+        matched.push({
+          name: target.name,
+          model_key: target.model_key,
+          score: best.hit.value,
+          model_version: best.hit.modelVersion,
+          group: group.group,
+          effort: best.row.effort,
+          tested_at: best.row.date ?? null,
+          match_note: pick.note,
+        });
+      } else {
+        missing.push(target.name);
+        missingDetail.push({ name: target.name, model_key: target.model_key, reason: pick.note });
+      }
     }
     const scores = matched.map((item) => item.score);
     const rawSpread = scores.length ? Math.max(...scores) - Math.min(...scores) : 0;
@@ -198,10 +172,10 @@ async function main() {
       reason = 'Epoch 转录的外部数据，许可随原始来源，不得按 CC BY 复用；只能外链';
     } else if (coverage < COVERAGE_MIN) {
       verdict = 'display_only';
-      reason = `覆盖 ${matched.length}/${boardNames.length} = ${Math.round(coverage * 100)}%，低于 70%`;
+      reason = `覆盖 ${matched.length}/${boardNames.length} = ${(coverage * 100).toFixed(1)}%，低于 70%`;
     } else if (ceilingShare > SATURATION_MAX) {
       verdict = 'saturated';
-      reason = `命中 ${matched.length} 款里 ${Math.round(ceilingShare * 100)}% 已满分，分不出高下`;
+      reason = `命中 ${matched.length} 款里 ${(ceilingShare * 100).toFixed(1)}% 已满分，分不出高下`;
     } else if (spread === null || spread < SPREAD_MIN) {
       verdict = 'no_spread';
       reason = spread === null ? '分数单位不可比（归一后跨度仍 >1），不采用' : `跨度仅 ${(spread * 100).toFixed(1)} 点，低于 20 点`;
@@ -210,7 +184,7 @@ async function main() {
       reason = '未对应到计划维度，覆盖再高也不进能力分';
     } else {
       verdict = 'candidate';
-      reason = `覆盖 ${matched.length}/${boardNames.length}、跨度 ${(spread * 100).toFixed(1)} 点、满分占比 ${Math.round(ceilingShare * 100)}%，四项条件齐（维度 ${dimension}）`;
+      reason = `覆盖 ${matched.length}/${boardNames.length}、跨度 ${(spread * 100).toFixed(1)} 点、满分占比 ${(ceilingShare * 100).toFixed(1)}%，四项条件齐（维度 ${dimension}）`;
     }
 
     benchmarks.push({
@@ -228,7 +202,9 @@ async function main() {
       ceiling_share: Number(ceilingShare.toFixed(4)),
       verdict,
       reason,
+      matched_rows: matched,
       missing,
+      missing_detail: missingDetail,
     });
   }
 
@@ -238,12 +214,16 @@ async function main() {
     return acc;
   }, {});
 
+  const zipSha = sha256(zipBuf);
+  const republish = await republishLog(OUT_PATH, zipSha, zipBuf.length);
   await writeJson(OUT_PATH, {
     schema_version: 1,
     source: {
       id: 'epoch_ai',
       zip_url: ZIP_URL,
-      zip_sha256: sha256(zipBuf),
+      zip_sha256: zipSha,
+      zip_bytes: zipBuf.length,
+      zip_republish_log: republish,
       license: 'CC-BY-4.0',
       license_url: 'https://creativecommons.org/licenses/by/4.0/',
       citation: "Epoch AI, 'Capabilities & benchmarking'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/benchmarks' [online resource].",

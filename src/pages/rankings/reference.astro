@@ -6,19 +6,33 @@ import '../../styles/rankings.css';
 import {
   SITE_NAME,
   getAllModels,
-  getCapabilityBoard,
+  getEpochCoverage,
   getEpochDisplay,
   getReferenceBoards,
   getSnapshotDate,
-  matchEpochRows,
 } from '../../lib/hub-data';
+import { buildMathRows } from '../../lib/math-status';
 
 const doc = getReferenceBoards();
 const epoch = getEpochDisplay();
-const capability = getCapabilityBoard();
-const boardNames = capability.rows.map((row) => row.display_name);
-const factuality = matchEpochRows(epoch.factuality.rows, boardNames);
-const mathEpoch = matchEpochRows(epoch.math.rows, boardNames);
+const coverageDoc = getEpochCoverage();
+const models = getAllModels();
+const boardNames = models
+  .filter((m) => m.values.livebench_reasoning !== null)
+  .map((m) => m.display_name);
+const boardCount = boardNames.length;
+// 站内模型与上游行的对齐在上游数据生成时按 model_group 做完（scripts/fetch-epoch-display.mjs）。
+const boardRows = (board: { board_rows?: any[] }) => board.board_rows ?? [];
+const asMatched = (board: { board_rows?: any[] }) =>
+  boardRows(board).map((row) => ({ name: row.display_name, row, effort: row.effort, key: row.model_key }));
+const asMissing = (board: { board_rows?: any[] }) => {
+  const hit = new Set(boardRows(board).map((row) => row.model_key));
+  return models
+    .filter((m) => m.values.livebench_reasoning !== null && !hit.has(m.model_key))
+    .map((m) => m.display_name);
+};
+const factuality = { matched: asMatched(epoch.factuality), missing: asMissing(epoch.factuality) };
+const mathEpoch = { matched: asMatched(epoch.math), missing: asMissing(epoch.math) };
 const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
 const factualitySpread = factuality.matched.length
   ? [
@@ -28,9 +42,10 @@ const factualitySpread = factuality.matched.length
   : [0, 0];
 const mathSaturated = mathEpoch.matched.filter((item) => item.row.score >= 0.999).length;
 const mathAllAtCeiling = epoch.math.rows.filter((row) => row.score >= 0.999).length;
+
+const mathRows = buildMathRows(doc.math_status.considered, coverageDoc);
 const snapshotDate = getSnapshotDate();
-const models = getAllModels();
-const slugByKey = new Map(models.map((m) => [m.canonical_model_id, m.slug]));
+const slugByKey = new Map(models.map((m) => [m.model_key, m.slug]));
 const slugFor = (name: string, cid?: string | null) => {
   if (cid && slugByKey.has(cid)) return slugByKey.get(cid);
   const hit = models.find((m) => m.display_name === name);
@@ -54,7 +69,7 @@ const math = doc.math_status;
   <PageHeader
     kicker="REFERENCE / DISPLAY ONLY"
     title="外部参考"
-    description="这些来源只展示原始数值，不计入能力分、不参与梯队与名次区间。每一条都标了它为什么不能计分。"
+    description="这些来源只展示原始数值，不参与任何计分或合并排序。每一条都标了它为什么不能计分。"
     snapshotDate={snapshotDate}
     extraMeta={[`${doc.boards.length} 个来源`, '全部不计分']}
   />
@@ -163,7 +178,7 @@ const math = doc.math_status;
   </section>
 
   <section class="rf-board" data-reveal>
-    <h2 class="rf-h2">{epoch.factuality.label_zh}（{factuality.matched.length}/{boardNames.length}）</h2>
+    <h2 class="rf-h2">{epoch.factuality.label_zh}（{factuality.matched.length}/{boardCount}）</h2>
     <p class="rf-meta">
       {epoch.source.name} · {epoch.factuality.dataset_rows} 个模型版本 · 指标 {epoch.factuality.metric} · 抓取日 {epoch.source.retrieved_at}
     </p>
@@ -220,34 +235,35 @@ const math = doc.math_status;
     <h2 class="rf-h2">数学：{math.verdict}</h2>
     <p class="rf-meta">{math.reason}</p>
     <p class="rf-meta">
-      2027-01-02 实测复核：Epoch 数据包里的 {epoch.math.label_zh} 覆盖能力主榜 {mathEpoch.matched.length}/{boardNames.length}
-      （{Math.round((mathEpoch.matched.length / boardNames.length) * 100)}%），但命中的 {mathEpoch.matched.length} 款里有
-      {mathSaturated} 款已经是满分、标准误 0；整份数据 {epoch.math.dataset_rows} 行里有 {mathAllAtCeiling} 行满分。
+      实测复核：Epoch 数据包里的 {epoch.math.label_zh} 按上游 model_group 对齐模型库
+      {mathEpoch.matched.length}/{boardCount}（{((mathEpoch.matched.length / boardCount) * 100).toFixed(1)}%），
+      但命中的 {mathEpoch.matched.length} 款里有 {mathSaturated} 款已经是满分、标准误 0；整份数据
+      {epoch.math.dataset_rows} 行里有 {mathAllAtCeiling} 行满分。
       分数打满、误差为 0，说明这套题已经分不出高下，不满足「能拉开差距」。
     </p>
     <p class="rf-meta">
-      MathArena 复核：final-answer 总榜最新为 GPT-5.5 一代，能力主榜 23 款命中 0 款；不得用旧一代成绩顶替。
+      MathArena 复核：final-answer 总榜最新为 GPT-5.5 一代，模型库 23 款命中 0 款；不得用旧一代成绩顶替。
     </p>
     <table class="rf-table">
       <thead>
         <tr>
           <th scope="col">被评估的来源</th>
-          <th scope="col">覆盖能力主榜</th>
+          <th scope="col">覆盖 23 款评测集</th>
           <th scope="col">不采用的原因</th>
         </tr>
       </thead>
       <tbody>
-        {math.considered.map((item) => (
+        {mathRows.map((item) => (
           <tr>
             <td>{item.source}</td>
             <td class="rf-num">{item.coverage}</td>
-            <td class="rf-reason">{item.rejected_because}</td>
+            <td class="rf-reason">{item.reason}</td>
           </tr>
         ))}
       </tbody>
     </table>
     <p class="rf-meta">
-      因此能力主榜的推理维度只含 LiveBench 通用推理，不含独立数学成绩；等有来源同时满足四项门槛后再单列。
+      因此通用推理只采用 LiveBench 通用推理子项，不含独立数学成绩；等有来源同时满足四项门槛后再单列。
     </p>
   </section>
 </BaseLayout>

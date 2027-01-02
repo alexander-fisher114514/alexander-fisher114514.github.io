@@ -7,7 +7,6 @@ import { parse as parseYaml } from 'yaml';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DATA_DIR = path.join(ROOT, 'data', 'models');
-export const CARDS_DIR = path.join(DATA_DIR, 'cards');
 export const RAW_DIR = path.join(ROOT, 'data', 'raw');
 export const SCHEMA_DIR = path.join(ROOT, 'schemas');
 export const SOURCES_PATH = path.join(ROOT, 'sources.yaml');
@@ -49,20 +48,7 @@ export const BLOCKED_URL_FRAGMENTS = [
 ];
 
 export const THINKING_TIERS = ['none', 'low', 'medium', 'high', 'xhigh', 'max', 'default'];
-export const NORMALIZATION_DIMENSIONS = [
-  'reasoning',
-  'coding_tools',
-  'language_instruction',
-  'multimodal',
-  'agentic',
-  'speed',
-  'value',
-];
-
-/** Radar axes: every normalization dimension is drawn. */
-
 export const SCHEMA_FILES = {
-  model_card: 'model-card.schema.json',
   tool_item: 'tool-item.schema.json',
   perk_item: 'perk-item.schema.json',
   news_item: 'news-item.schema.json',

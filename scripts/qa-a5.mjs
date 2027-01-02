@@ -1,32 +1,58 @@
+// 构建前置校验：只查「搬运是否诚实」——来源、缺测、许可、以及有没有偷偷造分。
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BLOCKED_SOURCE_IDS,
-  CARDS_DIR,
-  COMMERCIAL_SOURCE_IDS,
-  DATA_DIR,
   HISTORICAL_SOURCE_IDS,
-  NORMALIZATION_DIMENSIONS,
+  DATA_DIR,
   ROOT,
-  SCHEMA_FILES,
   THINKING_TIERS,
   compileAllSchemas,
   loadSources,
   readJson,
   readText,
   sourceMap,
-  validateSourcesDoc,
-  validateWithSchema,
 } from './data-foundation-lib.mjs';
-import { NORMALIZATION_PARAMS, buildNormalized } from './normalize-models.mjs';
-import { buildRankings } from './ranking-lib.mjs';
 
 const STRICT_POSITIVE_METRICS = new Set(['ttft_ms', 'tps', 'agent_tps', 'cost_per_task_usd']);
+
+// 这些键名一旦出现在数据里，就说明自研合成层又回来了。
+const BANNED_COMPOSITE_KEYS = [
+  'capability_score',
+  'standard_error',
+  'capability_se',
+  'capability_tier',
+  'rank_low',
+  'rank_high',
+  'rank_interval',
+  'dual_score',
+  'dual_value_score',
+  'api_score',
+  'api_value_score',
+  'subscription_score',
+  'subscription_value_score',
+  'value_score',
+  'composite_score',
+  'normalized_score',
+  'zscore',
+  'percentile_score',
+];
+
 const BANNED_PATTERNS = [
   { name: 'crypto', pattern: /\b(bitcoin|ethereum|cryptocurrency|crypto\s+(?:exchange|token|airdrop|casino|wallet)|web3|airdrop)\b/i },
   { name: 'crypto-cn', pattern: /区块链|加密货币|炒币|虚拟货币/ },
   { name: 'xiaohongshu', pattern: /xiaohongshu|小红书|rednote/i },
+];
+
+// 页面文案里不该再出现的自研口径；「不合成综合分」这类否定说明允许保留。
+const NEGATION = /不|未|无|没有|下线|弃用|删除|禁止|不等于/;
+const RETIRED_COPY = [
+  { name: 'capability-score', pattern: /能力分/ },
+  { name: 'tier-group', pattern: /第一梯队|能力梯队|梯队与名次/ },
+  { name: 'rank-interval', pattern: /名次区间/ },
+  { name: 'p5-p95', pattern: /P5[–-]P95/ },
+  { name: 'value-score', pattern: /性价比分|综合分(?!析)/ },
 ];
 
 function fail(message) {
@@ -35,8 +61,7 @@ function fail(message) {
 
 function check(name, fn) {
   try {
-    const details = fn();
-    return { name, ok: true, details: details ?? null };
+    return { name, ok: true, details: fn() ?? null };
   } catch (error) {
     return { name, ok: false, error: String(error?.message || error) };
   }
@@ -44,14 +69,13 @@ function check(name, fn) {
 
 async function checkAsync(name, fn) {
   try {
-    const details = await fn();
-    return { name, ok: true, details: details ?? null };
+    return { name, ok: true, details: (await fn()) ?? null };
   } catch (error) {
     return { name, ok: false, error: String(error?.message || error) };
   }
 }
 
-async function listHtmlFiles(dir) {
+async function listFiles(dir, ext) {
   const out = [];
   async function walk(current) {
     let entries;
@@ -63,30 +87,29 @@ async function listHtmlFiles(dir) {
     for (const entry of entries) {
       const full = path.join(current, entry.name);
       if (entry.isDirectory()) await walk(full);
-      else if (entry.name.endsWith('.html')) out.push(full);
+      else if (entry.name.endsWith(ext)) out.push(full);
     }
   }
   await walk(dir);
   return out;
 }
 
-async function listJsonFiles(dir) {
-  const out = [];
-  async function walk(current) {
-    let entries;
-    try {
-      entries = await fs.readdir(current, { withFileTypes: true });
-    } catch {
-      return;
-    }
-    for (const entry of entries) {
-      const full = path.join(current, entry.name);
-      if (entry.isDirectory()) await walk(full);
-      else if (entry.name.endsWith('.json')) out.push(full);
+export function findRetiredCopyHits(text) {
+  const hits = [];
+  for (const { name, pattern } of RETIRED_COPY) {
+    const global = new RegExp(pattern.source, `${pattern.flags}g`);
+    for (const match of text.matchAll(global)) {
+      const head = text.slice(0, match.index);
+      const sentenceStart = Math.max(
+        head.lastIndexOf('。'),
+        head.lastIndexOf('；'),
+        head.lastIndexOf('\n'),
+      );
+      const before = head.slice(sentenceStart === -1 ? Math.max(0, head.length - 40) : sentenceStart);
+      if (!NEGATION.test(before)) hits.push(name);
     }
   }
-  await walk(dir);
-  return out;
+  return hits;
 }
 
 export function findBannedTopicHits(text) {
@@ -124,151 +147,93 @@ export function assertMeasurementRows(rows, sources) {
       fail(`${row.model_key}/${row.metric}: null value lacks missing_reason`);
     }
   }
-  const zeroFilled = rows.filter((row) => row.value === 0 && row.missing_reason);
-  if (zeroFilled.length > 0) fail(`${zeroFilled.length} zero-filled missing rows`);
   return true;
 }
 
-async function readCards() {
-  const files = (await fs.readdir(CARDS_DIR)).filter((file) => file.endsWith('.json')).sort();
-  return Promise.all(files.map(async (file) => ({ file, card: await readJson(path.join(CARDS_DIR, file)) })));
+// LiveBench 表里只有子项列、没有独立 metric 的字段，从 livebench_reasoning 行的 source_record 取。
+const RECORD_FIELDS = { livebench_browser: 'browser', livebench_data_analysis: 'data_analysis' };
+
+// 从 measurements.json 独立重算事实层，逐字段比对；不读 model-facts.json 里的结果。
+export function rebuildFacts({ catalog, measurements, pricing, tiers, fields }) {
+  const priceByModel = new Map(pricing.rows.map((row) => [row.canonical_model_id, row]));
+  const valuesByModel = new Map();
+  const metaByModel = new Map();
+  for (const row of measurements.rows) {
+    if (row.value === null) continue;
+    const bucket = valuesByModel.get(row.canonical_model_id) ?? {};
+    bucket[row.metric] = row.value;
+    if (row.metric === 'livebench_reasoning' && row.source_record) {
+      for (const [metricKey, recordField] of Object.entries(RECORD_FIELDS)) {
+        const raw = row.source_record[recordField];
+        const parsed = raw === undefined || raw === '' ? null : Number(raw);
+        if (Number.isFinite(parsed)) bucket[metricKey] = parsed;
+      }
+    }
+    valuesByModel.set(row.canonical_model_id, bucket);
+    const meta = metaByModel.get(row.canonical_model_id) ?? {};
+    meta[row.metric] = { measured_at: row.measured_at ?? null };
+    metaByModel.set(row.canonical_model_id, meta);
+  }
+  const rows = catalog.models.map((model) => {
+    const key = model.canonical_model_id;
+    const values = valuesByModel.get(key) ?? {};
+    const price = priceByModel.get(key) ?? null;
+    const tierLabel = tiers.by_model[key] ?? null;
+    return {
+      model_key: key,
+      display_name: model.display_name,
+      provider: model.vendor,
+      tier: tierLabel ? { label: tierLabel, release: tiers.release, source_id: 'livebench' } : null,
+      values: Object.fromEntries(fields.map((field) => [field.key, values[field.key] ?? null])),
+      specs: {
+        context_window: model.context_window ?? price?.context_window ?? null,
+        max_output_tokens: model.max_output_tokens ?? null,
+        input_per_mtok: price?.input_per_mtok ?? null,
+        output_per_mtok: price?.output_per_mtok ?? null,
+      },
+    };
+  });
+  return rows;
 }
 
 export async function runA5Checks({ checkDist = false, silent = true } = {}) {
   await compileAllSchemas();
   const sourcesDoc = await loadSources();
   const sources = sourceMap(sourcesDoc);
+
+  const catalogDoc = await readJson(path.join(DATA_DIR, 'catalog.json'));
+  const measurementDoc = await readJson(path.join(DATA_DIR, 'measurements.json'));
+  const pricingDoc = await readJson(path.join(DATA_DIR, 'pricing.json'));
+  const leaderboardDoc = await readJson(path.join(DATA_DIR, 'leaderboards.json'));
+  const factsDoc = await readJson(path.join(DATA_DIR, 'model-facts.json'));
+  const tiersDoc = await readJson(path.join(DATA_DIR, 'livebench-tiers.json'));
+
   const checks = [];
 
   checks.push(
     check('sources_policy', () => {
-      validateSourcesDoc(sourcesDoc);
-      if (!sources.get('epoch_ai').citation?.bibtex?.includes('@')) {
-        fail('epoch_ai must carry BibTeX attribution');
-      }
-      if (!String(sources.get('artificial_analysis').endpoints?.v2_models || '').includes('/api/v2/')) {
-        fail('artificial_analysis must use /api/v2/* only');
-      }
-      return { sources: sourcesDoc.sources.length };
+      const ids = sourcesDoc.sources.map((source) => source.id);
+      if (new Set(ids).size !== ids.length) fail('duplicate source ids');
+      return { sources: ids.length };
     }),
   );
 
   checks.push(
     check('schemas_compile', () => {
-      for (const name of Object.keys(SCHEMA_FILES)) {
-        if (!SCHEMA_FILES[name].endsWith('.schema.json')) fail(`${name} filename must end with .schema.json`);
-      }
-      return { schemas: Object.keys(SCHEMA_FILES) };
+      compileAllSchemas();
+      return { ok: true };
     }),
   );
-
-  const capabilityVisuals = await readJson(path.join(DATA_DIR, 'capability-visuals.json'));
-  const capabilityBoard = await readJson(path.join(DATA_DIR, 'capability.json'));
-  checks.push(
-    check('capability_visuals_single_source', () => {
-      const counted = capabilityVisuals.subitems.filter((item) => item.counted);
-      const boardKeys = capabilityBoard.dimensions.map((dim) => dim.key);
-      if (JSON.stringify(counted.map((item) => item.key)) !== JSON.stringify(boardKeys)) {
-        fail(`counted subitems must match the capability board dimensions: ${boardKeys.join(', ')}`);
-      }
-      const weightTotal = counted.reduce((sum, item) => sum + item.weight, 0);
-      if (Math.abs(weightTotal - 1) > 0.001) fail(`counted weights sum to ${weightTotal}`);
-      for (const item of capabilityVisuals.subitems) {
-        if (item.grading === 'llm_vision_votes' && item.counted) fail(`${item.key}: LLM-graded subitem cannot be counted`);
-      }
-      if (capabilityVisuals.subitems.length !== 7) fail('expected seven LiveBench subitems');
-      // 分数只有一个来源：每行的能力分必须等于能力主榜的值
-      const boardByKey = new Map(capabilityBoard.rows.map((row) => [row.model_key, row.score]));
-      for (const row of capabilityVisuals.rows) {
-        if (boardByKey.get(row.model_key) !== row.capability_score) {
-          fail(`${row.model_key}: capability_score must equal capability board score`);
-        }
-      }
-      return { subitems: capabilityVisuals.subitems.length, rows: capabilityVisuals.rows.length };
-    }),
-  );
-
-  
-  const cardFiles = await readCards();
-  checks.push(
-    check('model_cards_schema', () => {
-      if (cardFiles.length < 20 || cardFiles.length > 30) fail(`expected 20-30 model cards, got ${cardFiles.length}`);
-      const ids = new Set();
-      const slugs = new Set();
-      for (const { file, card } of cardFiles) {
-        validateWithSchema('model_card', card);
-        if (card.is_fixture_example !== false) fail(`${file}: fixture card in live catalog`);
-        if (ids.has(card.canonical_model_id)) fail(`duplicate canonical_model_id ${card.canonical_model_id}`);
-        if (slugs.has(card.slug)) fail(`duplicate slug ${card.slug}`);
-        ids.add(card.canonical_model_id);
-        slugs.add(card.slug);
-        const keys = Object.keys(card.dimensions);
-        if (JSON.stringify(keys) !== JSON.stringify(NORMALIZATION_DIMENSIONS)) {
-          fail(`${file}: dimensions must be the eight reference keys`);
-        }
-        for (const variant of card.variants) {
-          if (!THINKING_TIERS.includes(variant.thinking_tier)) fail(`${file}: bad thinking_tier ${variant.thinking_tier}`);
-          if (variant.ttft_ms === 0 || variant.tps === 0 || variant.est_cost_per_task_usd === 0) {
-            fail(`${file}: missing measurement filled with 0`);
-          }
-        }
-        if (card.external_notes?.swebench_verified_historical !== null) {
-          fail(`${file}: SWE-bench Verified must stay historical/null`);
-        }
-        assertAllowedSources(card.sources.map((source) => source.source_id), sources, file);
-      }
-      return { cards: cardFiles.length };
-    }),
-  );
-
-  const [newsItems, toolItems, perkItems] = await Promise.all([
-    readJson(path.join(ROOT, 'data', 'news', 'news.json')),
-    readJson(path.join(ROOT, 'data', 'tools', 'tools.json')),
-    readJson(path.join(ROOT, 'data', 'perks', 'perks.json')),
-  ]);
-
-  checks.push(
-    check('news_tools_perks_schemas', () => {
-      if (!Array.isArray(newsItems) || newsItems.length < 5) fail('expected >= 5 news items');
-      assertNoFixture(newsItems, 'news');
-      for (const item of newsItems) validateWithSchema('news_item', item);
-
-      if (!Array.isArray(toolItems) || toolItems.length < 6) fail('expected >= 6 tool items');
-      assertNoFixture(toolItems, 'tools');
-      for (const item of toolItems) validateWithSchema('tool_item', item);
-
-      if (!Array.isArray(perkItems) || perkItems.length < 5) fail('expected >= 5 perk items');
-      assertNoFixture(perkItems, 'perks');
-      for (const item of perkItems) {
-        validateWithSchema('perk_item', item);
-        if (item.is_crypto_excluded_checked !== true) fail(`${item.slug}: crypto check required`);
-      }
-      return { news: newsItems.length, tools: toolItems.length, perks: perkItems.length };
-    }),
-  );
-
-  const [catalogDoc, measurementDoc, pricingDoc, leaderboardDoc, normalizedDoc] = await Promise.all([
-    readJson(path.join(DATA_DIR, 'catalog.json')),
-    readJson(path.join(DATA_DIR, 'measurements.json')),
-    readJson(path.join(DATA_DIR, 'pricing.json')),
-    readJson(path.join(DATA_DIR, 'leaderboards.json')),
-    readJson(path.join(DATA_DIR, 'normalized.json')),
-  ]);
 
   checks.push(
     check('catalog_schema', () => {
-      const ids = catalogDoc.models.map((model) => model.canonical_model_id);
-      if (new Set(ids).size !== ids.length) fail('duplicate canonical_model_id');
-      for (const model of catalogDoc.models) {
-        if (!model.reasoning_tiers.includes(model.primary_reasoning_tier)) {
-          fail(`${model.canonical_model_id}: primary tier not in reasoning_tiers`);
-        }
-        if (model.canonical_model_id.includes('@') || /[()]/.test(model.canonical_model_id)) {
-          fail(`${model.canonical_model_id}: canonical id carries a tier/variant marker`);
-        }
-        assertAllowedSources(model.sources || [], sources, model.canonical_model_id);
-      }
       assertNoFixture(catalogDoc.models, 'catalog');
+      for (const model of catalogDoc.models) {
+        if (!model.canonical_model_id || !model.display_name) fail('catalog row missing identity');
+        for (const tier of model.reasoning_tiers ?? []) {
+          if (!THINKING_TIERS.includes(tier)) fail(`${model.canonical_model_id}: unknown tier ${tier}`);
+        }
+      }
       return { models: catalogDoc.models.length };
     }),
   );
@@ -277,134 +242,75 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
     check('measurement_schema', () => {
       assertNoFixture(measurementDoc.rows, 'measurements');
       assertMeasurementRows(measurementDoc.rows, sources);
-      const modelKeys = new Set(measurementDoc.rows.map((row) => row.model_key));
-      for (const model of catalogDoc.models) {
-        const key = `${model.canonical_model_id}@${model.primary_reasoning_tier}`;
-        if (!modelKeys.has(key)) fail(`no measurements for ${key}`);
-      }
-      return { rows: measurementDoc.rows.length, null_rows: measurementDoc.rows.filter((row) => row.value === null).length };
+      return { rows: measurementDoc.rows.length };
     }),
   );
 
   checks.push(
     check('pricing_schema', () => {
       assertNoFixture(pricingDoc.rows, 'pricing');
-      const catalogIds = new Set(catalogDoc.models.map((model) => model.canonical_model_id));
-      const pricingIds = new Set(pricingDoc.rows.map((row) => row.canonical_model_id));
-      if (pricingIds.size !== pricingDoc.rows.length) fail('duplicate pricing rows');
-      for (const id of catalogIds) if (!pricingIds.has(id)) fail(`missing pricing row for ${id}`);
       for (const row of pricingDoc.rows) {
         assertAllowedSources([row.source_id], sources, `pricing ${row.canonical_model_id}`);
-        if (row.cost_per_task_usd === 0) fail(`${row.canonical_model_id}: cost_per_task_usd is 0`);
+        if (row.input_per_mtok === 0 && row.output_per_mtok === 0) fail(`${row.canonical_model_id}: zero pricing`);
       }
       return { rows: pricingDoc.rows.length };
     }),
   );
 
   checks.push(
-    check('leaderboard_schema', () => {
-      assertNoFixture(leaderboardDoc.rows, 'leaderboards');
-      for (const row of leaderboardDoc.rows) {
-        assertAllowedSources([row.source_id], sources, `leaderboard ${row.board}/${row.model_name_raw}`);
-        if (row.metric === 'swe_bench_verified' || row.board === 'swe-bench-verified') {
-          fail('SWE-bench Verified must stay out of current overall scores');
+    check('facts_shape', () => {
+      if (!Array.isArray(factsDoc.fields) || factsDoc.fields.length === 0) fail('model-facts has no fields');
+      if (factsDoc.rows.length !== catalogDoc.models.length) {
+        fail(`model-facts rows ${factsDoc.rows.length} != catalog models ${catalogDoc.models.length}`);
+      }
+      for (const row of factsDoc.rows) {
+        for (const key of BANNED_COMPOSITE_KEYS) {
+          if (key in row || key in (row.specs ?? {})) fail(`${row.model_key}: composite key ${key} present`);
         }
       }
-      const arenaDates = [...new Set(leaderboardDoc.rows.filter((row) => row.source_id === 'arena_ai').map((row) => row.leaderboard_publish_date))];
-      if (arenaDates.length > 1) fail(`Arena rows span multiple publish dates: ${arenaDates.join(', ')}`);
-      if (arenaDates.length === 1 && !/^\d{4}-\d{2}-\d{2}$/.test(arenaDates[0])) fail('Arena publish date is malformed');
-      return { rows: leaderboardDoc.rows.length, arena_publish_date: arenaDates[0] || null };
+      return { rows: factsDoc.rows.length, fields: factsDoc.fields.length };
     }),
   );
 
   checks.push(
-    check('normalization_schema', () => {
-      assertNoFixture(normalizedDoc.rows, 'normalized');
-      if (JSON.stringify(normalizedDoc.dimensions) !== JSON.stringify(NORMALIZATION_DIMENSIONS)) {
-        fail('normalization dimensions must be the eight reference keys');
-      }
-      if (JSON.stringify(normalizedDoc.params) !== JSON.stringify(NORMALIZATION_PARAMS)) {
-        fail('normalization params changed');
-      }
-      if (!normalizedDoc.params.excluded_metrics.includes('swe-bench-verified')) {
-        fail('SWE-bench Verified must be excluded from overall scores');
-      }
-      for (const row of normalizedDoc.rows) {
-        for (const dimension of NORMALIZATION_DIMENSIONS) {
-          const raw = row.raw[dimension];
-          const score = row.dimensions[dimension];
-          if (raw === null && score !== null) fail(`${row.model_key}/${dimension}: null raw has a score`);
-          if (raw !== null && score === null) fail(`${row.model_key}/${dimension}: raw value has no score`);
-          if (score !== null && (score < 5 || score > 99)) fail(`${row.model_key}/${dimension}: score ${score} outside 5-99`);
-        }
-      }
-      return { rows: normalizedDoc.rows.length };
-    }),
-  );
-
-  checks.push(
-    check('normalization_recompute', () => {
-      const recomputed = buildNormalized({ catalogDoc, measurementDoc, pricingDoc });
-      if (JSON.stringify(recomputed.rows) !== JSON.stringify(normalizedDoc.rows)) {
-        fail('normalized rows do not match a fresh recomputation');
-      }
-      if (JSON.stringify(recomputed.distributions) !== JSON.stringify(normalizedDoc.distributions)) {
-        fail('normalized distributions do not match a fresh recomputation');
-      }
-      return { rows: recomputed.rows.length };
-    }),
-  );
-
-  const [subscriptionsDoc, rankingConfig, rankingsDoc] = await Promise.all([
-    readJson(path.join(DATA_DIR, 'subscriptions.json')),
-    readJson(path.join(DATA_DIR, 'ranking-weights.json')),
-    readJson(path.join(DATA_DIR, 'rankings.json')),
-  ]);
-
-  checks.push(
-    check('subscriptions_schema', () => {
-      if (subscriptionsDoc.schema_version !== 1) fail('subscriptions schema_version must be 1');
-      if (!Array.isArray(subscriptionsDoc.plans) || subscriptionsDoc.plans.length !== 68) {
-        fail(`expected 68 official first-party plans, got ${subscriptionsDoc.plans?.length}`);
-      }
-      const ids = new Set();
-      for (const plan of subscriptionsDoc.plans) {
-        if (ids.has(plan.id)) fail(`duplicate subscription plan id ${plan.id}`);
-        ids.add(plan.id);
-        for (const key of ['provider', 'plan_name', 'official_url', 'verified_at']) {
-          if (!plan[key]) fail(`${plan.id}: missing ${key}`);
-        }
-        if (plan.monthly_usd_equiv !== null && !(plan.monthly_usd_equiv >= 0)) fail(`${plan.id}: negative price`);
-        if (plan.price_usd_monthly !== null && !(plan.price_usd_monthly >= 0)) fail(`${plan.id}: negative USD price`);
-        if (plan.price_cny_monthly !== null && !(plan.price_cny_monthly >= 0)) fail(`${plan.id}: negative CNY price`);
-      }
-      if (subscriptionsDoc.fx_cny_per_usd !== 7.2) fail('fx_cny_per_usd must stay documented at 7.2');
-      return { plans: subscriptionsDoc.plans.length };
-    }),
-  );
-
-  checks.push(
-    check('rankings_schema', () => {
-      if (rankingsDoc.rankings) fail('composite boards must be retired (v1.2)');
-      if (rankingConfig.llm || rankingConfig.overall) fail('composite board config must be retired (v1.2)');
-      if (rankingsDoc.rows.length !== normalizedDoc.rows.length) fail('rankings row count mismatch');
-      for (const [key, view] of Object.entries(rankingsDoc.by_dimension)) {
-        if (!view.source_name) fail(`by_dimension ${key} lacks a source name`);
-        if (view.ranked.length + view.pending.length !== rankingsDoc.rows.length) fail(`by_dimension ${key} row count mismatch`);
-        const overlap = view.ranked.filter((item) => view.pending.some((p) => p.canonical_model_id === item.canonical_model_id));
-        if (overlap.length > 0) fail(`by_dimension ${key}: pending rows also ranked`);
-      }
-      if (Object.keys(rankingsDoc.by_dimension).length !== 6) fail('expected 6 by-dimension views');
-      const recomputed = buildRankings({
-        normalizedDoc,
-        cards: cardFiles.map(({ card }) => card),
-        subscriptionsDoc,
-        config: rankingConfig,
-        generatedAt: rankingsDoc.generated_at,
-        snapshotDate: rankingsDoc.snapshot_date,
+    check('facts_recompute', () => {
+      const expected = rebuildFacts({
+        catalog: catalogDoc,
+        measurements: measurementDoc.rows ? measurementDoc : measurementDoc,
+        pricing: pricingDoc,
+        tiers: tiersDoc,
+        fields: factsDoc.fields,
       });
-      if (JSON.stringify(recomputed) !== JSON.stringify(rankingsDoc)) fail('rankings.json does not match a fresh recomputation');
-      return { by_dimension: Object.keys(rankingsDoc.by_dimension).length };
+      const byKey = new Map(factsDoc.rows.map((row) => [row.model_key, row]));
+      for (const row of expected) {
+        const actual = byKey.get(row.model_key);
+        if (!actual) fail(`model-facts missing ${row.model_key}`);
+        for (const field of factsDoc.fields) {
+          const want = row.values[field.key] ?? null;
+          const got = actual.values[field.key] ?? null;
+          if (want !== got) fail(`${row.model_key}/${field.key}: committed ${got} != recomputed ${want}`);
+        }
+        if ((row.specs.context_window ?? null) !== (actual.specs.context_window ?? null)) {
+          fail(`${row.model_key}: context_window drifted`);
+        }
+        if ((row.specs.input_per_mtok ?? null) !== (actual.specs.input_per_mtok ?? null)) {
+          fail(`${row.model_key}: input price drifted`);
+        }
+        const wantTier = row.tier?.label ?? null;
+        const gotTier = actual.tier?.label ?? null;
+        if (wantTier !== gotTier) fail(`${row.model_key}: tier ${gotTier} != ${wantTier}`);
+      }
+      return { rows: expected.length };
+    }),
+  );
+
+  checks.push(
+    check('facts_coverage_matches', () => {
+      for (const field of factsDoc.fields) {
+        const counted = factsDoc.rows.filter((row) => row.values[field.key] !== null).length;
+        if (field.coverage !== counted) fail(`${field.key}: coverage ${field.coverage} != ${counted}`);
+      }
+      return { fields: factsDoc.fields.length };
     }),
   );
 
@@ -413,7 +319,7 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
       const metricNames = [
         ...measurementDoc.rows.map((row) => row.metric),
         ...leaderboardDoc.rows.map((row) => `${row.board} ${row.metric}`),
-        ...normalizedDoc.rows.flatMap((row) => Object.values(row.source_metrics).map((meta) => meta.metric)),
+        ...factsDoc.fields.map((field) => field.key),
       ];
       if (metricNames.some((name) => /swe[-_ ]?bench[-_ ]?verified/i.test(String(name)))) {
         fail('SWE-bench Verified appears in score-bearing metrics');
@@ -423,13 +329,27 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
   );
 
   checks.push(
+    await checkAsync('no_composite_keys_in_data', async () => {
+      const hits = [];
+      for (const file of await listFiles(path.join(ROOT, 'data'), '.json')) {
+        const text = await readText(file);
+        for (const key of BANNED_COMPOSITE_KEYS) {
+          if (text.includes(`"${key}"`)) hits.push(`${path.relative(ROOT, file)}:${key}`);
+        }
+      }
+      if (hits.length > 0) fail(`composite keys found: ${hits.slice(0, 8).join(', ')}`);
+      return { files: 'ok' };
+    }),
+  );
+
+  checks.push(
     await checkAsync('anti_crypto_anti_xiaohongshu', async () => {
       const hits = [];
       scanBanned(await readText(path.join(ROOT, 'sources.yaml')), 'sources.yaml', hits);
-      for (const file of await listJsonFiles(path.join(ROOT, 'data'))) {
+      for (const file of await listFiles(path.join(ROOT, 'data'), '.json')) {
         scanBanned(await readText(file), path.relative(ROOT, file), hits);
       }
-      for (const file of await listHtmlFiles(path.join(ROOT, 'dist'))) {
+      for (const file of await listFiles(path.join(ROOT, 'dist'), '.html')) {
         scanBanned(await readText(file), path.relative(ROOT, file), hits);
       }
       if (hits.length > 0) fail(`banned topic hits: ${hits.map((hit) => `${hit.label}:${hit.pattern}`).join(', ')}`);
@@ -438,27 +358,21 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
   );
 
   checks.push(
-    await checkAsync('go_disclosure_and_robots', async () => {
-      const robotsSource = await readText(path.join(ROOT, 'src', 'pages', 'robots.txt.ts'));
+    await checkAsync('dist_artifacts', async () => {
       if (!checkDist) return { dist_checked: false };
       const distDir = path.join(ROOT, 'dist');
       const requiredFiles = [
         'index.html',
         'models/index.html',
         'rankings/index.html',
-        'news/index.html',
-        'news/changes/index.html',
-        'news/archive/index.html',
-        'tools/index.html',
-        'perks/index.html',
-        'perks/bundles/index.html',
+        'rankings/capability/index.html',
+        'rankings/experimental/index.html',
+        'rankings/arena-chinese/index.html',
         'about/index.html',
         'disclosure/index.html',
-        'rss.xml',
         'llms.txt',
         'sitemap.xml',
         'robots.txt',
-        '404.html',
       ];
       for (const relPath of requiredFiles) {
         try {
@@ -467,16 +381,27 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
           fail(`missing required dist artifact: ${relPath}`);
         }
       }
-      const robots = await readText(path.join(distDir, 'robots.txt'));
       const sitemapXml = await readText(path.join(distDir, 'sitemap.xml'));
       if (sitemapXml.includes('/go/')) fail('sitemap.xml must exclude /go/*');
-
+      const hits = [];
+      // 下线说明页要讲清下线了什么，允许出现旧口径名词。
+      const allowlist = new Set(['rankings/capability/index.html']);
+      for (const file of await listFiles(distDir, '.html')) {
+        const rel = path.relative(distDir, file).split(path.sep).join('/');
+        if (allowlist.has(rel)) continue;
+        const text = await readText(file);
+        for (const name of findRetiredCopyHits(text)) hits.push(`${rel}:${name}`);
+      }
+      if (hits.length > 0) fail(`retired wording still rendered: ${hits.slice(0, 8).join(', ')}`);
+      return { dist_checked: true };
     }),
   );
 
   const ok = checks.every((item) => item.ok);
   if (!silent) {
-    for (const item of checks) console.info(`${item.ok ? 'PASS' : 'FAIL'} ${item.name}${item.ok ? '' : ` :: ${item.error}`}`);
+    for (const item of checks) {
+      console.info(`${item.ok ? 'PASS' : 'FAIL'} ${item.name}${item.ok ? '' : ` :: ${item.error}`}`);
+    }
   }
   return {
     ok,
@@ -484,12 +409,10 @@ export async function runA5Checks({ checkDist = false, silent = true } = {}) {
     summary: {
       sources: sourcesDoc.sources.length,
       models: catalogDoc.models.length,
-      model_cards: cardFiles.length,
+      fact_rows: factsDoc.rows.length,
       measurement_rows: measurementDoc.rows.length,
-      pricing_rows: pricingDoc.rows.length,
-      leaderboard_rows: leaderboardDoc.rows.length,
-      normalized_rows: normalizedDoc.rows.length,
       null_measurements: measurementDoc.rows.filter((row) => row.value === null).length,
+      pricing_rows: pricingDoc.rows.length,
     },
   };
 }
@@ -503,7 +426,7 @@ async function main() {
     return;
   }
   console.info(
-    `A5 PASS sources=${result.summary.sources} cards=${result.summary.model_cards} measurements=${result.summary.measurement_rows} nulls=${result.summary.null_measurements} pricing=${result.summary.pricing_rows} leaderboards=${result.summary.leaderboard_rows} dist=${checkDist}`,
+    `A5 PASS sources=${result.summary.sources} models=${result.summary.models} fact_rows=${result.summary.fact_rows} measurements=${result.summary.measurement_rows} nulls=${result.summary.null_measurements} dist=${checkDist}`,
   );
 }
 

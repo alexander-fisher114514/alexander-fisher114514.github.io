@@ -16,16 +16,17 @@ const median = (values) => {
 const round1 = (value) => Math.round(value * 10) / 10;
 
 async function main() {
-  const [capability, measurements] = await Promise.all([
-    readJson('capability.json'),
+  const [facts, measurements] = await Promise.all([
+    readJson('model-facts.json'),
     readJson('measurements.json'),
   ]);
 
-  const boardModels = capability.rows.map((row) => ({
-    model_key: row.model_key,
-    display_name: row.display_name,
-    capability_score: row.score,
-  }));
+  const boardModels = facts.rows
+    .filter((row) => row.values.livebench_reasoning !== null)
+    .map((row) => ({
+      model_key: row.model_key,
+      display_name: row.display_name,
+    }));
   const boardKeys = new Set(boardModels.map((row) => row.model_key));
 
   const decathlon = measurements.rows
@@ -35,6 +36,14 @@ async function main() {
 
   const byKey = new Map(decathlon.map((row) => [row.model_key, row]));
 
+  // 有上游值、但不在「有 LiveBench 实测的 23 款」评测集内的模型，页面必须点名，不能静默略去。
+  const nameByKey = new Map(facts.rows.map((row) => [row.model_key, row.display_name]));
+  const outOfScope = (category) =>
+    measurements.rows
+      .filter((row) => row.metric === 'aiarb_total' && !boardKeys.has(row.canonical_model_id))
+      .filter((row) => typeof row.source_record?.categories?.[category] === 'number')
+      .map((row) => nameByKey.get(row.canonical_model_id) ?? row.canonical_model_id);
+
   const collect = (category) =>
     boardModels.map((model) => {
       const record = byKey.get(model.model_key)?.record;
@@ -42,7 +51,6 @@ async function main() {
       return {
         model_key: model.model_key,
         display_name: model.display_name,
-        capability_score: model.capability_score,
         value: typeof value === 'number' ? value : null,
       };
     });
@@ -68,7 +76,7 @@ async function main() {
     return {
       board_id: id,
       label_zh,
-      counted_in_capability: false,
+      counted: false,
       source_id: 'ai_decathlon',
       source_name: 'AI 十项全能（AI-All-Round-Bench）',
       source_url: 'https://github.com/Wendystar0628/AI-All-Round-Bench',
@@ -79,10 +87,14 @@ async function main() {
       tasks,
       grading_zh,
       caveats: [
+        `入榜范围＝有 LiveBench 实测的 ${boardModels.length} 款，按上游同名匹配；分子与分母是同一集合`,
         `覆盖 ${rows.length}/${boardModels.length}，缺 ${missing.length} 款：${missing.join('、')}`,
+        outOfScope(category).length > 0
+          ? `另有 ${outOfScope(category).length} 款有上游值但不在评测集内，未入表：${outOfScope(category).join('、')}`
+          : null,
         ...caveatNotes,
         '不进能力分、不参与梯队与名次区间、不画进任何能力图形',
-      ],
+      ].filter(Boolean),
       coverage: { covered: rows.length, total: boardModels.length },
       coverage_pct: round1((rows.length / boardModels.length) * 100),
       span: values.length > 0 ? round1(Math.max(...values) - Math.min(...values)) : null,
@@ -121,7 +133,7 @@ async function main() {
   const candidates = [
     {
       source: 'AI 十项全能 · visual 类别',
-      coverage_zh: '19/23（82.6%）',
+      coverage_zh: '19/23（82.6%，分母＝有 LiveBench 实测的 23 款）',
       grading_zh: '两个实操任务均值，判分含评审',
       verdict: '仅展示',
       reason_zh: '覆盖够，但只有两个任务、判分混合、单次运行，不满足「可复现 + 有误差」',
@@ -165,9 +177,9 @@ async function main() {
 
   await writeJson(path.join(DATA_DIR, 'experimental-boards.json'), {
     schema_version: 1,
-    rule_version: capability.rule_version,
+    rule_version: 'v2.0',
     note_zh:
-      '实验性专项榜：来源覆盖或判分不满足计分门槛，只展示原始值。不进能力分、不参与梯队与名次区间、不画进任何能力图形。',
+      '实验性专项榜：来源覆盖或判分不满足门槛，只展示原始值。本站不合成综合分，也不与其他来源合并排序。',
     board_size: boardModels.length,
     multimodal_counted: false,
     multimodal_status_zh:

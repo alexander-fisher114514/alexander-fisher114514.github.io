@@ -1,25 +1,61 @@
 # 模型测评改版：规则与任务
 
-本文件是测评改版的唯一依据。状态：**v2.0 定位改为下游聚合，自研合成层下线，改造进行中（2027-01-03）**。
+本文件是测评改版的唯一依据。状态：**v2.2 下游聚合，第九批第二轮退回已修完，待验收复核（2027-01-03）**。
 
 ## 分工
 
-- 查找 agents：查公开成绩，不评价，不推算。
-- **OpenHands：定规则 + 写代码**，自己写的批次须在干净检出上独立复算并留记录。
-- **验收员（独立对话）：只验收，不写代码、不改规则。** 每轮改动完成后独立对账，结论只回用户，见 `docs/acceptance/reviewer-brief.md`。
-- DS 通过 opencode 写代码（按需分工，不是必经环节）。
-- 合并由 OpenHands 执行，用户保留否决权。
-- 用户：在各方之间转达，做最终决定。
+只有三个角色，不要给 OpenHands 加「只定规则、不写代码」这类限制。
+
+- **OpenHands（本对话）：规划 + 执行。** 定规则、写任务单、写代码、跑自测、推送分支、开 PR。自己写的批次自己先验一遍，留记录。
+- **独立验收员（另一对话）：只验收。** 在干净检出上独立重算、独立对账，不写代码、不改规则，结论只回用户。
+- **用户：转达 + 最终决定。** 合并保留否决权。
+
+- 查找 agents：查公开成绩，不评价，不推算（按需，不是必经环节）。
+- DS 通过 opencode 写代码：按需，不是必经环节。
 
 分工变更记录：
 
 - 2027-01-01：验收不再限定「没有参与编写的 agent」，改由 OpenHands 验收，编写者须在干净检出上独立复算并留验收记录。理由：用户决定由 OpenHands 兼写兼验，少转一手。
 - 2027-01-02：OpenHands 的角色由「只定规则和验收」改为「定规则 + 写代码 + 验收」，不再等 DS 转手。理由：用户明确要求，且转手会丢掉上下文。标尺、权重、门槛未变。
 - 2027-01-03（v2.0）：验收从 OpenHands 自验改为**独立验收员**。理由：v2.0 之后站内不再有自研公式，验收变成「站内数据与上游是否逐值一致」，这个检查必须由不写代码的人做，否则等于自证。
+- 2027-01-03（v2.2 起）：明确 OpenHands 是**规划 + 执行**，撤销一切「总指挥只定规则、不写代码」的写法。理由：用户指出这类限制是被规则文本污染的产物，实际分工一直是 OpenHands 干活、另一对话检验。规则、任务单、代码、自测都由 OpenHands 出，独立验收员只做检验。
 
-## 冻结规则 v2.0
+## 冻结规则 v2.1
 
 改动任何规则必须升版本并写明理由。名次不合预期不是理由。
+
+### v2.2（2027-01-03）：上游分组匹配与渲染口径
+
+**触发**：第九批第二轮验收退回，范围仍是数字口径。根因是匹配器拿站内显示名去撞上游带 `-oss` 的 slug，漏掉 Mistral Large 4（上游 `mistral-large-4-0-oss_high`，`model_group` = `Mistral Large 4`，2026-10-29，0.9944）。
+
+1. **匹配键**：Epoch 侧一律用数据包自带 `model_metadata.csv` 的 `model_group` + `date`，档位后缀（`_high` / `_medium` / `_unknown` / `_max`）须与站内档位一致。站内显示名只用于展示，不参与匹配。
+2. **型号唯一**：同族多组必须唯一确定；`Preview` 组不得顶替正式型号（`Mistral Large 4 Preview` 2026-10-06 与 `Mistral Large 4` 2026-10-29 是两款）。无法唯一确定则留空并标「上游多档未唯一匹配」，不得取第一条命中。
+3. **判定由脚本算**：覆盖率、饱和率、判定与缺测名单一律脚本重算，人不手改。覆盖率跨过 70% 后原「低于 70%」理由失效，判定须由四条门槛重新给出，页面理由随之改写。
+4. **名单不截断**：缺测名单由 `missing` 数组整体渲染，禁止手写或截断；「缺 X 款」的 X 必须等于数组长度。
+5. **精度统一**：百分比一律 1 位小数，正文、表格、JSON 三处同精度（不得出现 74% 与 73.9% 并存）。
+6. **日期全量一致**：同一条上游记录派生的所有字段日期必须相同；守卫按来源分组全量比对，不抽样。
+7. **上游重发**：指纹变了但数值没变，只记 `fetch-report`，不记变动日志、不改历史快照；数值变了才记变动并留快照。
+8. **不假设包结构**：匹配键字段名以本次抓到的数据包为准，包指纹与匹配键来源一起记进 `fetch-report`。
+9. **托管商变体不顶替**：同一 `model_group` 内带托管商标签的行（如 `Kimi K3.1 Pro (Together, max)`）不当作该型号成绩，缺测原因写明 `provider_only`。理由：托管栈与模型本体不是一件事。
+10. **档位回落须标注**：某基准上游只跑了别的档位时，允许回落到该分组内其它档位，但命中行必须记 `effort` 与 `match_note`，页面显示所用档位。只用于仅展示类基准；LiveBench 三项仍要求同档位。
+
+**理由**：v2.0 要求「每个数字能指回上游字段」。上述十条把「指回」落到可检查的匹配键、渲染条数与精度上。不改定位，不改任何计分规则。
+
+### v2.1（2027-01-03）：口径澄清，v2.0 定位不变
+
+**触发**：第九批被独立验收退回，两条阻断都属「对外声明与上游不一致」，不是数据层错。
+
+**改动（只澄清口径，不动定位与任何计分相关阈值）**：
+
+1. 覆盖率分母固定为「有 LiveBench 实测的 23 款」评测集，页面必须写明这句话。分子必须属于同一集合，分子分母不是一个集合即为错。
+2. 覆盖率百分比一律保留 1 位小数。禁止出现「70% 却低于 70%」这类四舍五入自相矛盾。
+3. 有上游值但不在评测集内的模型，页面必须点名数量与型号，不得静默略去。
+4. 上站第四条由「许可允许商用」改为「许可允许引用」：本站非商用，条款允许非商业引用即可，须标注来源与许可。
+5. 日期一律取上游记录自身的测试日或发布日，不拿本站抓取日代替。同一上游记录派生出的字段，日期必须相同。
+6. 本站自己折算的字段（如单任务成本 = api_usd ÷ tasks）必须标「本站折算」，不得呈现为上游直接字段。
+7. 对外文本（`llms.txt`、meta description、搜索索引）与页面同受口径约束，纳入守卫测试。
+
+**理由**：v2.0 要求「每个数字能指回上游字段」，上述七条是这句话的可检查形式。改 4 条属门槛改动，故升版本。
 
 ### v2.0（2027-01-03）：定位改为下游聚合，自研合成层下线
 
@@ -146,7 +182,7 @@ v1 → v1.1（2027-01-01），标尺和权重未变：
 - 多模态维度仍不计分：Roboflow 只是视觉 OCR/检测专项；雷达图已弃用，多模态在条形图中不占位置，页面写明「未覆盖 23/23」。
 - 客观中文测试仍无「可计分」来源；ReLE 只展示，转正须先有明确许可。
 - 事实可靠性覆盖 18/23 = 78%、跨度 70 点、许可 CC BY 4.0 均已达标，但判分是 autorater 且 Epoch 改过提示词，2027-01-02 决定不转正计分，维持仅展示。
-- 2027-01-02 复核更正：旧记录写 MathArena 7/23、OTIS AIME 19/23，实测分别为 0/23 与 17/23；旧记录的分母口径不清，此后一律以「能力主榜 23 款」为分母。
+- 2027-01-02 复核更正：旧记录写 MathArena 7/23、OTIS AIME 19/23，实测分别为 0/23 与 17/23；旧记录的分母口径不清，此后一律以「有 LiveBench 实测的 23 款」为分母（v2.0 起能力主榜已退役，此分母是评测集，不是榜单）。
 - 「仅展示」的来源一律不进能力分、不进条形图的计分项、不参与梯队与名次区间。
 
 Epoch 数据包中文件名带 `_external` 的是外部转录数据，许可随原始来源，不得按 CC BY 直接使用。
@@ -261,6 +297,53 @@ Preview、旧版、不同日期版不得代替正式型号，例如 Step 5 Previ
 - [x] 守卫测试 `scripts/experimental-boards.test.mjs`：实验性榜不得进能力分、行序与覆盖可由 measurements 独立重算、缺测点名且不占名次、候选结论限定在「实验性专项榜 / 仅展示 / 弃用」、对比台不得出现雷达与预设加权分。
 
 结论一句话：多模态不是「数据难以量化」的玄学问题，是现有来源在覆盖、判分、误差三件事上各缺一角；等哪天有一个来源同时补齐，再按转正条件重新评估。
+
+### 第九批：v2.0 落地——合成层下线、事实层上线（2027-01-03，OpenHands 兼写兼验）
+
+规则版本：**v2.0**（定位改为下游聚合）。本批不改任何阈值，只把规则落到代码。
+
+- [x] 新增事实层 `data/models/model-facts.json`（`npm run data:facts` → `scripts/build-model-facts.mjs`）：逐模型列出上游原值 + 每个字段的来源、版本、抓取日期、缺测原因；文件内不含任何本站计算的分数、名次、误差、加权合计。
+- [x] 新增 `data/models/livebench-tiers.json`：来源实测档位（source_id / release / table_url / license / verified_at / by_model），替代旧 `capability-board.json` 的档位来源。
+- [x] `/models/`、`/models/[slug]/`、对比台改为上游原值并排：LiveBench 七子项、Arena Elo、AI 十项全能、规格与成本；无综合分、无排名、无雷达。
+- [x] `/rankings/` 改为来源索引（`src/pages/rankings/sources.astro`）：每个来源一行，列版本、覆盖、许可、站内入口；`/rankings/capability/` 改为下线说明页（`noindex`），解释下线了什么、为什么下线。
+- [x] 中文偏好榜、实验性专项榜、外链清单去掉一切「能力分 / 名次区间 / 梯队」列与文案，改为档位、任务数、许可。
+- [x] 下线自研合成层：删除 `capability-board.mjs`、`build-capability-visuals.mjs`、`build-rankings.mjs`、`ranking-lib.mjs`、`normalize-models.mjs`、`build-model-cards.mjs`、`CapabilityBars.astro`、`CapabilityCostScatter.astro`，以及 `capability.json`、`capability-board.json`、`capability-visuals.json`、`normalized.json`、`rankings.json`、`ranking-weights.json`、`data/models/cards/`、`model-card.schema.json` 与对应测试。
+- [x] `qa-a5` 重写为「搬运是否诚实」校验：来源策略、缺测不得补零、事实层可由 `measurements.json` 独立重算逐值一致、覆盖数自洽、数据层不得出现 `capability_score` / `standard_error` / `value_score` 等键、dist 不得渲染旧口径文案。
+- [x] 新增守卫测试 `scripts/aggregator-guard.test.mjs`：合成层文件不得回归、页面不得出现肯定式旧口径文案、数据层不得出现合成分字段、`package.json` 不得残留 `data:capability` 之类命令。
+- [x] `npm run test` 纳入事实层与守卫测试；`npm run build` 先跑 `qa-a5` 再 `astro build`；`data:refresh` 改为 `fetch → facts → arena → epoch → coverage → experimental`。
+- [x] 快照日期改读 `data/models/measurements.json` 的 `checked_at`，不再依赖已删除的 `rankings.json`，仍禁止写死日期。
+- [x] 干净检出独立重算 + 构建，验收记录见 `docs/iterations/2027-01-03-v2-aggregator-acceptance.md`。
+
+### 第九批修正（2027-01-03，验收退回后）：口径修正
+
+独立验收结论为退回，范围限于对外声明，数据层逐值对账干净（LiveBench 161 格、Arena 中文 408 行、Arena Elo 20 款、SimpleQA 128 行全量一致）。已修：
+
+- [x] 阻断 1：`reference-boards.json` 数学不上榜表按 23 款口径重算——OTIS 19/23 → **17/23、17 款中 12 款满分（70.6%）**，FrontierMath 16/23 → **15/23**；并加测试，要求这两个数字与 `epoch-coverage.json` 一致，防止再写死。
+- [x] 阻断 2：`llms.txt` 对外自述改为聚合口径，删掉「能力分排行」「加权 50/25/25」「含误差与梯队」「能力-成本散点」。
+- [x] 覆盖率百分比改 1 位小数：GPQA 不再出现「70% 却低于 70%」（实为 69.6%）。
+- [x] 模型页新增「口径」列，模型库新增「字段口径」清单：单任务成本标明「本站折算：api_usd ÷ tasks」，Arena Elo 标明「text/latest 总榜（overall，未做风格控制），四舍五入到整数」。
+- [x] 吞吐日期改取上游记录自身测试日（`aiarbModel.tested`），不再用抓取日；`measurements.json` 重抓后 GLM-5.4 吞吐 67.5 → **67.7**，日期回到 2026-11-22。同批上游变动仅此两处（另一处为 Mistral Large 4 在线率 100 → 99.93）。
+- [x] 实验性两榜写明入榜范围（＝有 LiveBench 实测的 23 款），并点名 5 款有上游值未入表的模型（GPT-6.2 Astra、Claude Mythos 5.2、Tencent Hy4、Step 5、ERNIE-5.5-Flash-Preview）。
+- [x] 首页前六同分并名次（92.2 两款同为 #1=，91.1 两款同为 #5=）。
+- [x] 来源判定表删掉「冻结规则 v1.2」「覆盖按能力主榜 23 款算」；`/rankings/` 的 AI 十项全能版本改为 2026-12-23。
+- [x] 搜索索引、关于页 meta description、「许可允许商用」表述、`sources.yaml` 里 LiveBench 的 `radar_axes` 与 SWE-bench 的「禁止混入当前总分」一并修正。
+- [x] 守卫加固：旧口径文案扫描从 `.astro` 扩到 `.ts`（`llms.txt` 就是这样漏掉的），新增 llms.txt 专项检查、字段说明检查、同一上游记录日期一致检查、参考页数字一致性检查、入榜范围检查。
+- [x] Epoch 数据包重发包已随 `data:refresh` 刷新指纹（zip `e2a430…` / 2,554,736 B），128 行数值未变。
+
+### 第九批第二轮修正（2027-01-03，第二次退回后）：匹配键与渲染
+
+第二次退回仍只限数字口径。根因：匹配器拿站内显示名撞上游带 `-oss` 的 slug，漏掉 Mistral Large 4。按 v2.2 重做匹配与渲染：
+
+- [x] 匹配改按上游 `model_metadata.csv` 的 `model_group` + `date`（新增 `scripts/epoch-match.mjs`，判定脚本与展示脚本共用）。Mistral Large 4 命中 `mistral-large-4-0-oss_high`（2026-10-29，0.9944），未用 Preview 组。
+- [x] 覆盖率随之重算：OTIS **18/23（78.3%）**、12 款满分（**66.7%** 饱和）、缺测名单 **5 款**列全；SimpleQA **19/23（82.6%）**；GPQA **17/23（73.9%）**，原「低于 70%」理由失效，判定由脚本改为 `no_spread`（跨度 7.1 点 < 20），页面理由同步改写。FrontierMath 15/23（65.2%）按两个文件并集现算。
+- [x] 数学不上榜表不再手写数字：`reference-boards.json` 只留来源、文件与文字理由，覆盖率/饱和率/缺测名单由 `src/lib/math-status.js` 从 `epoch-coverage.json` 现算；加测试禁止再写回 `coverage` / `rejected_because` 字段。
+- [x] 缺测名单不再截断：`missing_detail` 与 `missing` 一一对应（含 `no_row` / `no_group` / `provider_only` 原因），「缺 X 款」的 X 等于数组长度。
+- [x] 46 格日期补齐：LiveBench `browser` / `data_analysis` 从宿主行继承测试日 2026-12-16。原守卫用 `row.meta`（该字段不存在）导致空跑，已改为按来源分组全量比对，并校验「有值必须有测试日」。
+- [x] 百分比一律 1 位小数：Arena 中文覆盖、Epoch 判定理由里的饱和占比都改为 `toFixed(1)`。
+- [x] 上游同日重发：本次抓到 `79f18f14…` / 2,554,738 B，8 个文件字节不同（含 `model_metadata.csv` 与 7 个 `_external`），原生基准数值逐值一致、覆盖率与判定 0 处变化；按 v2.2 第 7 条只记 `zip_republish_log`，不重写快照。
+- [x] 价格未追平：models.dev 现价已与 12-29 快照不同，按快照展示、页面标核对日，下次 `data:fetch` 一并更新，不单独记变动日志。
+- [x] 自测：`npm test` **86 用例全过**（21/21/13/8/15/8）；`npm run build` 61 页；`npm run data:validate:dist` A5 PASS（sources=16 models=29 measurements=414 nulls=152）。
+- [x] CI 补 PR 触发：`deploy-pages` 工作流加 `pull_request`，构建任务在 PR 上跑 `pnpm run test` + `build` + `qa-a5 --check-dist`，部署任务用 `if: github.event_name != 'pull_request'` 跳过。之前只有 push 到 main 才跑，等于合并前无人把关。PR #36 实测 Build and verify 通过 22s、Deploy skipped。
 
 ### 第六批：暂不开工
 

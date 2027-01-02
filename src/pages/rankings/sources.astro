@@ -31,7 +31,7 @@ const coverageText = (item: { matched: number }) => `${item.matched}/${doc.board
   <PageHeader
     kicker="SOURCES / VERDICTS"
     title="来源判定全表"
-    description={`Epoch AI 数据包里的 ${doc.benchmarks.length} 个基准逐个算覆盖、跨度和饱和，再按冻结规则 v1.2 的转正条件给结论。算得出覆盖，算不出判分方式和权利链，那部分用人工否决表补。`}
+    description={`Epoch AI 数据包里的 ${doc.benchmarks.length} 个基准逐个算覆盖、跨度和饱和，再按冻结规则 v2.1 的判定条件给结论。算得出覆盖，算不出判分方式和权利链，那部分用人工否决表补。`}
     snapshotDate={snapshotDate}
     extraMeta={[
       `数据包 ${doc.source.zip_sha256.slice(0, 12)}`,
@@ -126,8 +126,8 @@ const coverageText = (item: { matched: number }) => `${item.matched}/${doc.board
   <section class="rf-board" data-reveal>
     <h2 class="rf-h2">这份表怎么用</h2>
     <ul class="rf-caveats">
-      <li>判定为「候选计分」只表示四项条件齐，不等于已经计分；进能力分要另立任务单并升版。</li>
-      <li>覆盖按能力主榜 {doc.board_models} 款算，严格同名，近名版本不顶替。</li>
+      <li>判定为「候选」只表示四项条件齐；本站不出综合分，候选只影响是否单列展示。</li>
+      <li>覆盖分母为「有 LiveBench 实测的 {doc.board_models} 款」评测集，分子必须属于同一集合，严格同名，近名版本不顶替。</li>
       <li>跨度与满分占比只说明这套题能不能分出高下，不说明判分硬不硬。</li>
       <li>许可：{doc.source.license}（<a href={doc.source.license_url} rel="nofollow noopener" target="_blank">许可原文</a>）。引用：{doc.source.citation}</li>
       <li>原始数据包：<a href={doc.source.zip_url} rel="nofollow noopener" target="_blank">{doc.source.zip_url}</a>，抓取日 {doc.source.retrieved_at}。</li>
