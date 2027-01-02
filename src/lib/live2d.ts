@@ -1,5 +1,5 @@
 /**
- * 29 real Live2D characters (`llm-live2d` bundle from `l2d_work@b587452`)
+ * 29 real Live2D characters (`llm-live2d` bundle from `l2d_work@c5609eb`)
  * → Triss-Tools model detail slugs.
  *
  * 6 flagship (rigged, layered) characters:
@@ -52,16 +52,16 @@ export function getLive2dModel(slug: string): string | null {
 
 /** Texture content versions (sha256[:8]) matching `?v=` in each model3.json Textures[0]. */
 export const LIVE2D_TEXTURE_VERSION: Record<string, string> = {
-  'astra': 'f163047c',
+  'astra': '5f693cd2',
   'claude-fable-5-2': 'b010942c',
   'claude-haiku-5-5': 'b9157a8a',
   'claude-mythos-5-2': '2c20c4b3',
   'claude-opus-5-5': '14cfa33a',
   'claude-sonnet-5-5': '7894e2a5',
   'claude-sonnet-5-6': 'ba5fde54',
-  'ember': '807837e7',
+  'ember': 'd3675f53',
   'ernie-5-5-flash': '3b870f39',
-  'gemini': '97e7acd5',
+  'gemini': 'c47fd204',
   'gemini-4-argon': '075555a2',
   'gemini-4-carbon': '263bd065',
   'gemini-4-hydrogen': '24889141',
@@ -76,11 +76,11 @@ export const LIVE2D_TEXTURE_VERSION: Record<string, string> = {
   'mimo-v2-6-pro': '11d1974e',
   'minimax-m4': '6802772a',
   'mistral-large-4': '5164c807',
-  'opus': 'ca9a3da5',
-  'qwen': 'df291b48',
+  'opus': '0e06b330',
+  'qwen': '8d804f80',
   'step-5': '7e3b0374',
   'tencent-hy4': '1365dcc0',
-  'whale': '3bd7f2b7',
+  'whale': '525d19e9',
 };
 
 /** Public URL of the texture with its content-version query (matches model3.json + <link rel=preload>). */
