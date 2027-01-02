@@ -43,7 +43,7 @@ const coveragePct = Math.round((matched.length / mainBoardNames.length) * 100);
   <PageHeader
     kicker="ARENA / CHINESE · STYLE CONTROL"
     title="Arena 中文偏好榜"
-    description={`${board.row_count} 款模型的中文人类偏好评分，风格控制校正。这是偏好投票，不是客观答对率；单独成榜，不计入能力分、不进雷达。`}
+    description={`${board.row_count} 款模型的中文人类偏好评分，风格控制校正。这是偏好投票，不是客观答对率；单独成榜，不计入能力分。`}
     snapshotDate={snapshotDate}
     extraMeta={[
       `发布日 ${board.publish_date}`,
@@ -163,7 +163,7 @@ const coveragePct = Math.round((matched.length / mainBoardNames.length) * 100);
     <ul class="acz-list">
       <li>分数是人类偏好投票拟合的 Bradley–Terry / Elo 式评分，经风格控制校正；不是单选题答对率。</li>
       <li>95% CI 取数据集 <code>rating_lower</code> / <code>rating_upper</code>；票数是该模型在本分类的总对战数。</li>
-      <li>本榜不计入能力分、不进雷达、不参与梯队与名次区间；能力排名只看 <a href="/rankings/capability/">能力主榜</a>。</li>
+      <li>本榜不计入能力分、不参与梯队与名次区间；能力排名只看 <a href="/rankings/capability/">能力主榜</a>。</li>
       <li>数学基准暂无符合条件的公开来源，因此不计入任何榜单；详见 <a href="/rankings/capability/">能力主榜</a> 的口径说明。</li>
     </ul>
   </section>
